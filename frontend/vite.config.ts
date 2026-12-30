@@ -27,6 +27,7 @@ export default defineConfig({
     // dev servers: MUI component renders that take <1s in isolation
     // stretch past 5s under CPU contention (different tests each run, all timeouts).
     testTimeout: limit(20_000),
+    provide: { findWithin: limit(3_000) }, // src/test-setup.ts
     hookTimeout: limit(20_000),
     // Says which tests did not run on this computer, and why
     globalSetup: ['../engine/test/not-run.mjs'],

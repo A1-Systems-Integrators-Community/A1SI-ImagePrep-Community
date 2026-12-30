@@ -11,6 +11,10 @@ import type { expect } from 'vitest';
 import type { TestingLibraryMatchers } from '@testing-library/jest-dom/matchers';
 
 declare module 'vitest' {
+  /** What vite.config.ts hands to test-setup.ts. */
+  interface ProvidedContext {
+    findWithin: number;
+  }
   // An augmentation adds members by extending, so the body stays empty; `T` must be declared to
   // match Vitest's own declaration even though these matchers don't use it.
   // eslint-disable-next-line @typescript-eslint/no-empty-object-type, @typescript-eslint/no-unused-vars
