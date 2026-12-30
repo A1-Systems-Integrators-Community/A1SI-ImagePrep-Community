@@ -1,0 +1,32 @@
+[
+  {
+    "file": "files.test.ts",
+    "test": "openRegularFile > a file under an unreadable folder is unreadable; an unreadable file is too",
+    "on": ["win32", "root"],
+    "why": "it needs permission bits that bind the user: Windows has none, and root passes them"
+  },
+  {
+    "file": "files.test.ts",
+    "test": "openRegularFile > a pipe is not a regular file",
+    "on": "win32",
+    "why": "Windows keeps no pipe in a folder"
+  },
+  {
+    "file": "files.test.ts",
+    "test": "openRegularFile > a device is not a regular file",
+    "on": "win32",
+    "why": "Windows has no device in a folder; its device paths are refused by name (another test)"
+  },
+  {
+    "file": "library.test.ts",
+    "test": "read > an unreadable file is io",
+    "on": ["win32", "root"],
+    "why": "it needs permission bits that bind the user: Windows has none, and root passes them"
+  },
+  {
+    "file": "library.test.ts",
+    "test": "read > a FIFO planted in the library cannot block a read (O_NONBLOCK, then not a regular file)",
+    "on": "win32",
+    "why": "Windows keeps no pipe in a folder"
+  }
+]

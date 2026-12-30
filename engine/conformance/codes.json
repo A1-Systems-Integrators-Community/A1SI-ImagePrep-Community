@@ -1,0 +1,50 @@
+{
+  "//": "Error codes of the contract (packages/contract/errors.json) that no recorded trace can produce (conformance criterion 1). tests: the engine test that checks the code instead (it must pass and name the code in a passing test's title); pending: the engine does not produce it yet, with the task that will. A code a trace produces may not be listed.",
+  "tests": {
+    "busy": {
+      "test": "packages/library-api/test/bundle.test.ts",
+      "why": "needs a second bundle import while one runs: a race over HTTP"
+    },
+    "cancelled": {
+      "test": "packages/library-api/test/transfers.test.ts",
+      "why": "needs a Cancel that arrives while an export runs: a race over HTTP"
+    },
+    "changed": {
+      "test": "packages/library-api/test/import-paths.test.ts",
+      "why": "needs a file that changes between the check and the read"
+    },
+    "folder_too_large": {
+      "test": "packages/library-api/test/folder-scan.test.ts",
+      "why": "needs a folder past the limit on files or entries"
+    },
+    "import_failed": {
+      "test": "packages/library-api/test/folder-scan.test.ts",
+      "why": "needs a file that fails while it is stored"
+    },
+    "insufficient_space": {
+      "test": "packages/storage/test/files.test.ts",
+      "why": "needs a full disk"
+    },
+    "invalid_dimensions": {
+      "test": "packages/pixels/test/limits.test.ts",
+      "why": "a zero side is invalid_image at open; only the check itself can answer it"
+    },
+    "not_a_folder": {
+      "test": "packages/library-api/test/folder-scan.test.ts",
+      "why": "a scenario’s disk has no folder to scan; the scan itself answers it"
+    },
+    "parse_budget": {
+      "test": "packages/sidecar/test/upload-parse.test.ts",
+      "why": "needs a parser a crafted file sends into a loop: a stand-in worker plays it"
+    },
+    "parse_failed": {
+      "test": "packages/sidecar/test/upload-parse.test.ts",
+      "why": "needs a parser that dies on a file: a stand-in worker plays it"
+    },
+    "refused_before_decoding": {
+      "test": "packages/pixels/test/limits.test.ts",
+      "why": "task side only: no response carries it"
+    }
+  },
+  "pending": {}
+}

@@ -1,0 +1,39 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2025-2026 A1 Systems Integrators LLC
+# SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
+#
+# The scripts tests (scripts/tests/) on Linux. No secrets.
+#
+# `make test-scripts` runs the same tests on a developer's machine.
+name: CI Scripts
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-scripts-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  scripts:
+    name: Scripts Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      # The pin the host run installs too (Makefile, test-scripts).
+      - run: pip install -r scripts/tests/requirements.txt
+      - name: pytest scripts/tests
+        run: python -m pytest scripts/tests/ -v --no-header

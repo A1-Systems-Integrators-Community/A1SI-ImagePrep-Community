@@ -1,0 +1,449 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "denoise-bilateral",
+      "fixture": "cv/noisy.png",
+      "options": {
+        "denoise_method": "bilateral",
+        "denoise_strength": 50
+      },
+      "class": "V"
+    },
+    {
+      "id": "denoise-bilateral-low",
+      "fixture": "cv/noisy.png",
+      "options": {
+        "denoise_method": "bilateral",
+        "denoise_strength": 5
+      },
+      "class": "V"
+    },
+    {
+      "id": "denoise-nlm",
+      "fixture": "cv/noisy.png",
+      "options": {
+        "denoise_method": "nlm",
+        "denoise_strength": 50
+      },
+      "class": "V",
+      "tolerance": {
+        "meanAbs": 0.7,
+        "maxAbs": 1,
+        "ssim": 0.995
+      },
+      "accepted": "A-C03"
+    },
+    {
+      "id": "denoise-gaussian",
+      "fixture": "cv/noisy.png",
+      "options": {
+        "denoise_method": "gaussian",
+        "denoise_strength": 50
+      },
+      "class": "V"
+    },
+    {
+      "id": "denoise-median",
+      "fixture": "cv/speckled.png",
+      "options": {
+        "denoise_method": "median",
+        "denoise_strength": 50
+      },
+      "class": "V"
+    },
+    {
+      "id": "denoise-median-max",
+      "fixture": "cv/speckled.png",
+      "options": {
+        "denoise_method": "median",
+        "denoise_strength": 100
+      },
+      "class": "V"
+    },
+    {
+      "id": "denoise-wavelet",
+      "fixture": "cv/noisy.png",
+      "options": {
+        "denoise_method": "wavelet",
+        "denoise_strength": 50
+      },
+      "class": "V"
+    },
+    {
+      "id": "denoise-tv",
+      "fixture": "cv/noisy.png",
+      "options": {
+        "denoise_method": "tv",
+        "denoise_strength": 30
+      },
+      "class": "V"
+    },
+    {
+      "id": "denoise-unknown-method",
+      "fixture": "cv/noisy.png",
+      "options": {
+        "denoise_method": "fancy",
+        "denoise_strength": 40
+      },
+      "class": "V"
+    },
+    {
+      "id": "denoise-rgba",
+      "fixture": "pixels/transparent.png",
+      "options": {
+        "denoise_method": "bilateral",
+        "denoise_strength": 60
+      },
+      "class": "V"
+    },
+    {
+      "id": "dehaze",
+      "fixture": "cv/hazy.png",
+      "options": {
+        "dehaze": true,
+        "dehaze_strength": 50
+      },
+      "class": "V",
+      "tolerance": {
+        "meanAbs": 0.001,
+        "maxAbs": 1,
+        "ssim": 0.999
+      },
+      "accepted": "A-C03"
+    },
+    {
+      "id": "dehaze-strong",
+      "fixture": "cv/hazy.png",
+      "options": {
+        "dehaze": true,
+        "dehaze_strength": 95
+      },
+      "class": "V",
+      "tolerance": {
+        "meanAbs": 0.001,
+        "maxAbs": 1,
+        "ssim": 0.999
+      },
+      "accepted": "A-C03"
+    },
+    {
+      "id": "lens-ca",
+      "fixture": "cv/vignetted.png",
+      "options": {
+        "lens_ca_removal": true,
+        "lens_ca_strength": 80
+      },
+      "class": "V"
+    },
+    {
+      "id": "lens-vignette",
+      "fixture": "cv/vignetted.png",
+      "options": {
+        "lens_vignette_correction": true,
+        "lens_vignette_strength": 70
+      },
+      "class": "V"
+    },
+    {
+      "id": "lens-distortion",
+      "fixture": "cv/vignetted.png",
+      "options": {
+        "lens_distortion_correction": true,
+        "lens_distortion_k1": -0.2,
+        "lens_distortion_k2": 0.05
+      },
+      "class": "V"
+    },
+    {
+      "id": "lens-distortion-pincushion",
+      "fixture": "cv/vignetted.png",
+      "options": {
+        "lens_distortion_correction": true,
+        "lens_distortion_k1": 0.15,
+        "lens_distortion_k2": 0
+      },
+      "class": "V"
+    },
+    {
+      "id": "lens-distortion-rgba",
+      "fixture": "pixels/transparent.png",
+      "options": {
+        "lens_distortion_correction": true,
+        "lens_distortion_k1": -0.3,
+        "lens_distortion_k2": 0
+      },
+      "class": "V"
+    },
+    {
+      "id": "lens-distortion-zero",
+      "fixture": "cv/vignetted.png",
+      "options": {
+        "lens_distortion_correction": true,
+        "lens_distortion_k1": 0,
+        "lens_distortion_k2": 0
+      },
+      "class": "X"
+    },
+    {
+      "id": "purple-fringe",
+      "fixture": "cv/purple_fringe.png",
+      "options": {
+        "purple_fringe_removal": true,
+        "purple_fringe_strength": 80
+      },
+      "class": "V"
+    },
+    {
+      "id": "despeckle-light",
+      "fixture": "cv/speckled.png",
+      "options": {
+        "despeckle": true,
+        "despeckle_strength": 20
+      },
+      "class": "V"
+    },
+    {
+      "id": "despeckle-strong",
+      "fixture": "cv/speckled.png",
+      "options": {
+        "despeckle": true,
+        "despeckle_strength": 80
+      },
+      "class": "V"
+    },
+    {
+      "id": "dust-scratch",
+      "fixture": "cv/dusty.png",
+      "options": {
+        "dust_scratch_removal": true,
+        "dust_scratch_radius": 3,
+        "dust_scratch_threshold": 20
+      },
+      "class": "V"
+    },
+    {
+      "id": "dust-scratch-wide",
+      "fixture": "cv/dusty.png",
+      "options": {
+        "dust_scratch_removal": true,
+        "dust_scratch_radius": 10,
+        "dust_scratch_threshold": 5
+      },
+      "class": "V"
+    },
+    {
+      "id": "moire",
+      "fixture": "cv/moire.png",
+      "options": {
+        "moire_removal": true,
+        "moire_strength": 60
+      },
+      "class": "V"
+    },
+    {
+      "id": "descreen",
+      "fixture": "cv/moire.png",
+      "options": {
+        "descreen": true,
+        "descreen_strength": 60
+      },
+      "class": "V"
+    },
+    {
+      "id": "auto-trim",
+      "fixture": "cv/bordered.png",
+      "options": {
+        "auto_trim": true,
+        "auto_trim_fuzz": 10
+      },
+      "class": "X"
+    },
+    {
+      "id": "auto-trim-rgba",
+      "fixture": "pixels/transparent.png",
+      "options": {
+        "auto_trim": true,
+        "auto_trim_fuzz": 5
+      },
+      "class": "X"
+    },
+    {
+      "id": "color-cast-auto",
+      "fixture": "pixels/color_cast_warm.jpg",
+      "options": {
+        "remove_color_cast": true,
+        "color_cast_target": "auto"
+      },
+      "class": "V"
+    },
+    {
+      "id": "color-cast-warm",
+      "fixture": "pixels/color_cast_warm.jpg",
+      "options": {
+        "remove_color_cast": true,
+        "color_cast_target": "warm"
+      },
+      "class": "X"
+    },
+    {
+      "id": "color-cast-cool",
+      "fixture": "pixels/color_cast_warm.jpg",
+      "options": {
+        "remove_color_cast": true,
+        "color_cast_target": "cool"
+      },
+      "class": "X"
+    },
+    {
+      "id": "restore-faded",
+      "fixture": "cv/faded.png",
+      "options": {
+        "restore_faded": true,
+        "restore_faded_strength": 60
+      },
+      "class": "V"
+    },
+    {
+      "id": "restore-faded-light",
+      "fixture": "cv/faded.png",
+      "options": {
+        "restore_faded": true,
+        "restore_faded_strength": 15
+      },
+      "class": "V"
+    },
+    {
+      "id": "binarize-otsu",
+      "fixture": "cv/doc_skewed.png",
+      "options": {
+        "binarize": true,
+        "binarize_method": "otsu"
+      },
+      "class": "V"
+    },
+    {
+      "id": "binarize-adaptive",
+      "fixture": "cv/faded.png",
+      "options": {
+        "binarize": true,
+        "binarize_method": "adaptive",
+        "binarize_block_size": 12
+      },
+      "class": "V"
+    },
+    {
+      "id": "binarize-sauvola",
+      "fixture": "cv/faded.png",
+      "options": {
+        "binarize": true,
+        "binarize_method": "sauvola",
+        "binarize_block_size": 15
+      },
+      "class": "X"
+    },
+    {
+      "id": "invert-negative",
+      "fixture": "cv/faded.png",
+      "options": {
+        "invert_negative": true
+      },
+      "class": "X"
+    },
+    {
+      "id": "deskew",
+      "fixture": "cv/doc_skewed.png",
+      "options": {
+        "deskew": true
+      },
+      "class": "V"
+    },
+    {
+      "id": "deskew-rgba",
+      "fixture": "cv/doc_skewed_rgba.png",
+      "options": {
+        "deskew": true
+      },
+      "class": "V",
+      "visible": true
+    },
+    {
+      "id": "deskew-photo",
+      "fixture": "cv/hazy.png",
+      "options": {
+        "deskew": true
+      },
+      "class": "V"
+    },
+    {
+      "id": "dewarp",
+      "fixture": "cv/doc_curved.png",
+      "options": {
+        "content_dewarp": true,
+        "content_dewarp_strength": 80
+      },
+      "class": "V"
+    },
+    {
+      "id": "dewarp-rgba",
+      "fixture": "cv/doc_curved_rgba.png",
+      "options": {
+        "content_dewarp": true,
+        "content_dewarp_strength": 50
+      },
+      "class": "V"
+    },
+    {
+      "id": "dewarp-flat",
+      "fixture": "cv/hazy.png",
+      "options": {
+        "content_dewarp": true,
+        "content_dewarp_strength": 50
+      },
+      "class": "V"
+    },
+    {
+      "id": "red-eye",
+      "fixture": "cv/face_redeye.png",
+      "options": {
+        "red_eye_removal": true
+      },
+      "class": "V"
+    },
+    {
+      "id": "red-eye-group",
+      "fixture": "cv/redeye_group.png",
+      "options": {
+        "red_eye_removal": true
+      },
+      "class": "V"
+    },
+    {
+      "id": "red-eye-threequarter",
+      "fixture": "cv/redeye_threequarter.png",
+      "options": {
+        "red_eye_removal": true
+      },
+      "class": "V"
+    },
+    {
+      "id": "red-eye-none",
+      "fixture": "cv/hazy.png",
+      "options": {
+        "red_eye_removal": true
+      },
+      "class": "X"
+    },
+    {
+      "id": "face-aware-crop",
+      "fixture": "cv/face_portrait_nasa.jpg",
+      "options": {
+        "crop_mode": "face_aware",
+        "target_width": 160,
+        "target_height": 160
+      },
+      "class": "R",
+      "accepted": "A-C01"
+    }
+  ]
+}

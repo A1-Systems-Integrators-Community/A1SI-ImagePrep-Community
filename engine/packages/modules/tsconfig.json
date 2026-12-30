@@ -1,0 +1,30 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "composite": true,
+    "outDir": "dist",
+    "rootDir": "src",
+    "tsBuildInfoFile": "dist/.tsbuildinfo"
+  },
+  "include": ["src"],
+  "references": [
+    {
+      "path": "../db"
+    },
+    {
+      "path": "../jobs"
+    },
+    {
+      "path": "../storage"
+    },
+    {
+      "path": "../jobs-api"
+    },
+    {
+      "path": "../library-api"
+    },
+    {
+      "path": "../tasks"
+    }
+  ]
+}

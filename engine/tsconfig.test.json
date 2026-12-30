@@ -1,0 +1,10 @@
+{
+  "//": "Type-checks every test against the packages' sources. No emit; tests may import testkit, which the build graph does not.",
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "emitDeclarationOnly": false,
+    "declaration": false
+  },
+  "include": ["test", "*/*/test", "conformance/test"]
+}

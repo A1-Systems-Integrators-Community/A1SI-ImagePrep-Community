@@ -1,0 +1,626 @@
+{
+  "name": "downloads",
+  "description": "Downloads: an original, a job and a batch ZIP (member names), and the refusals.",
+  "start": "development",
+  "normalise": {
+    "rules": [
+      {
+        "pattern": "job-[0-9a-f]{8}_",
+        "replace": "job-<short>_"
+      }
+    ]
+  },
+  "disk": [
+    {
+      "path": "in/1/test-photo.jpg",
+      "fixture": "fixtures/test-photo.jpg"
+    },
+    {
+      "path": "in/2/test-square.png",
+      "fixture": "fixtures/test-square.png"
+    }
+  ],
+  "version": 1,
+  "steps": [
+    {
+      "name": "set up an account without a password",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/local/setup/",
+        "auth": "launch",
+        "json": {
+          "password_protected": false,
+          "name": "Oracle"
+        }
+      },
+      "capture": {
+        "session": "$.session.token"
+      },
+      "ignore": [
+        "$.session.expires_at"
+      ],
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "session": {
+              "idle_minutes": null,
+              "token": "<secret:43 b64url>"
+            },
+            "recovery_code": null
+          }
+        }
+      }
+    },
+    {
+      "name": "resolve the organization",
+      "request": {
+        "path": "/api/v1/user/me/",
+        "auth": "session"
+      },
+      "capture": {
+        "org": "$.memberships[0].organization.id"
+      },
+      "pick": [
+        "$.first_name",
+        "$.memberships[0].role",
+        "$.memberships[0].organization.name"
+      ],
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.first_name": "Oracle",
+            "$.memberships[0].role": "owner",
+            "$.memberships[0].organization.name": "Oracle"
+          }
+        }
+      }
+    },
+    {
+      "name": "import the photo",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/images/import/",
+        "auth": "main",
+        "json": {
+          "paths": [
+            "{{disk}}/in/1/test-photo.jpg"
+          ]
+        }
+      },
+      "capture": {
+        "image": "$.results[0].id"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "results": [
+              {
+                "index": 0,
+                "status": "ok",
+                "id": "<uuid:1>",
+                "duplicate": false
+              }
+            ],
+            "stopped": null
+          }
+        }
+      }
+    },
+    {
+      "name": "import the photo: the image",
+      "request": {
+        "path": "/api/v1/images/{{image}}/"
+      },
+      "pick": [
+        "$.filename",
+        "$.content_type",
+        "$.folder",
+        "$.width",
+        "$.height"
+      ],
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.filename": "test-photo.jpg",
+            "$.content_type": "image/jpeg",
+            "$.folder": null,
+            "$.width": 800,
+            "$.height": 600
+          }
+        }
+      }
+    },
+    {
+      "name": "import the square",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/images/import/",
+        "auth": "main",
+        "json": {
+          "paths": [
+            "{{disk}}/in/2/test-square.png"
+          ]
+        }
+      },
+      "capture": {
+        "image2": "$.results[0].id"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "results": [
+              {
+                "index": 0,
+                "status": "ok",
+                "id": "<uuid:2>",
+                "duplicate": false
+              }
+            ],
+            "stopped": null
+          }
+        }
+      }
+    },
+    {
+      "name": "import the square: the image",
+      "request": {
+        "path": "/api/v1/images/{{image2}}/"
+      },
+      "pick": [
+        "$.filename",
+        "$.content_type",
+        "$.folder",
+        "$.width",
+        "$.height"
+      ],
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.filename": "test-square.png",
+            "$.content_type": "image/png",
+            "$.folder": null,
+            "$.width": 1000,
+            "$.height": 1000
+          }
+        }
+      }
+    },
+    {
+      "name": "download the original",
+      "request": {
+        "path": "/api/v1/images/{{image}}/download/",
+        "auth": "org"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "image/jpeg",
+          "content-disposition": "attachment; filename=\"test-photo.jpg\"",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "binary",
+          "contentType": "image/jpeg"
+        }
+      }
+    },
+    {
+      "name": "create a batch",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/batches/",
+        "auth": "org",
+        "json": {
+          "name": "Pack"
+        }
+      },
+      "capture": {
+        "batch": "$.id"
+      },
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "id": "<uuid:3>",
+            "organization": 1,
+            "created_by": 1,
+            "created_by_username": "local-<id>",
+            "name": "Pack",
+            "description": "",
+            "image_count": 0,
+            "created_at": "<ts:Z.6>",
+            "updated_at": "<ts:Z.6>"
+          }
+        }
+      }
+    },
+    {
+      "name": "add both",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/batches/{{batch}}/images/",
+        "auth": "org",
+        "json": {
+          "image_ids": [
+            "{{image}}",
+            "{{image2}}"
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "added": 2,
+            "image_count": 2
+          }
+        }
+      }
+    },
+    {
+      "name": "process the batch",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/jobs/",
+        "auth": "org",
+        "json": {
+          "batch_id": "{{batch}}",
+          "output_format": "webp",
+          "quality": 80,
+          "target_width": 300
+        }
+      },
+      "capture": {
+        "job": "$.id"
+      },
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "id": "<uuid:4>",
+            "name": "",
+            "organization": 1,
+            "created_by": 1,
+            "created_by_username": "local-<id>",
+            "batch": "<uuid:3>",
+            "preset": null,
+            "preset_name": null,
+            "options_snapshot": {
+              "preset_id": null,
+              "preset_name": "Custom (inline)",
+              "target_width": 300,
+              "target_height": null,
+              "output_format": "webp",
+              "quality": 80,
+              "resize_mode": "fit",
+              "resampling": "lanczos",
+              "crop_mode": "none",
+              "crop_aspect_ratio": "",
+              "upscale_scale": null,
+              "auto_orient": false,
+              "rotation_fixed": "",
+              "rotation_angle": null,
+              "rotation_expand": true,
+              "rotation_fill_color": [],
+              "flip_horizontal": false,
+              "flip_vertical": false,
+              "deskew": false,
+              "brightness": null,
+              "contrast_adjust": null,
+              "exposure_ev": null,
+              "gamma": null,
+              "shadows": null,
+              "highlights": null,
+              "auto_levels": false,
+              "auto_contrast": false,
+              "auto_white_balance": false,
+              "histogram_equalization": false,
+              "tone_curve_preset": "",
+              "saturation_adjust": null,
+              "vibrance": null,
+              "color_temperature": null,
+              "tint_adjust": null,
+              "color_profile": "",
+              "sharpen_amount": null,
+              "sharpen_radius": null,
+              "sharpen_threshold": null,
+              "clarity": null,
+              "denoise_method": "",
+              "denoise_strength": null,
+              "dehaze": false,
+              "dehaze_strength": null,
+              "lens_ca_removal": false,
+              "lens_ca_strength": null,
+              "lens_vignette_correction": false,
+              "lens_vignette_strength": null,
+              "lens_distortion_correction": false,
+              "lens_distortion_k1": null,
+              "lens_distortion_k2": null,
+              "purple_fringe_removal": false,
+              "purple_fringe_strength": null,
+              "despeckle": false,
+              "despeckle_strength": null,
+              "dust_scratch_removal": false,
+              "dust_scratch_radius": null,
+              "dust_scratch_threshold": null,
+              "moire_removal": false,
+              "moire_strength": null,
+              "descreen": false,
+              "descreen_strength": null,
+              "auto_trim": false,
+              "auto_trim_fuzz": null,
+              "remove_color_cast": false,
+              "color_cast_target": "auto",
+              "restore_faded": false,
+              "restore_faded_strength": null,
+              "binarize": false,
+              "binarize_method": "otsu",
+              "binarize_block_size": null,
+              "invert_negative": false,
+              "watermark_text": "",
+              "watermark_position": "bottom_right",
+              "watermark_opacity": null,
+              "watermark_color": "#ffffff",
+              "border_width": null,
+              "border_color": "#000000",
+              "aspect_ratio_pad": "",
+              "aspect_ratio_pad_color": "#000000",
+              "circle_crop": false,
+              "circle_crop_background": "",
+              "dpi": null,
+              "film_grain": false,
+              "film_grain_intensity": null,
+              "film_grain_size": null,
+              "film_grain_color": true,
+              "red_eye_removal": false,
+              "deconvolution_sharpen": false,
+              "deconvolution_sigma": null,
+              "deconvolution_method": "wiener",
+              "content_dewarp": false,
+              "content_dewarp_strength": null,
+              "optimize_file_size": false,
+              "optimize_target_bytes": null,
+              "quality_validation": false,
+              "quality_min_ssim": null,
+              "quality_min_psnr": null
+            },
+            "status": "pending",
+            "total_images": 0,
+            "completed_images": 0,
+            "failed_images": 0,
+            "progress_percent": 0,
+            "stage": "",
+            "image_progress": 0,
+            "image_eta_seconds": null,
+            "error_summary": [],
+            "started_at": null,
+            "completed_at": null,
+            "created_at": "<ts:Z.6>"
+          }
+        }
+      }
+    },
+    {
+      "name": "wait for the job",
+      "request": {
+        "path": "/api/v1/jobs/{{job}}/",
+        "auth": "org"
+      },
+      "poll": {
+        "path": "$.status",
+        "until": [
+          "completed",
+          "failed",
+          "partial",
+          "cancelled"
+        ]
+      },
+      "pick": [
+        "$.status",
+        "$.total_images",
+        "$.completed_images",
+        "$.failed_images"
+      ],
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.status": "completed",
+            "$.total_images": 2,
+            "$.completed_images": 2,
+            "$.failed_images": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "the job ZIP",
+      "request": {
+        "path": "/api/v1/jobs/{{job}}/download/",
+        "auth": "org"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/zip",
+          "content-disposition": "attachment; filename=\"job-<short>_outputs.zip\"",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "zip",
+          "names": [
+            "test-photo_Custom (inline)_300x225.webp",
+            "test-square_Custom (inline)_300x300.webp"
+          ]
+        }
+      }
+    },
+    {
+      "name": "the batch ZIP",
+      "request": {
+        "path": "/api/v1/batches/{{batch}}/download/",
+        "auth": "org"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/zip",
+          "content-disposition": "attachment; filename=\"Pack.zip\"",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "zip",
+          "names": [
+            "originals/test-photo.jpg",
+            "originals/test-square.png",
+            "processed/test-photo.jpg/test-photo_Custom (inline)_300x225.webp",
+            "processed/test-square.png/test-square_Custom (inline)_300x300.webp"
+          ]
+        }
+      }
+    },
+    {
+      "name": "download variants",
+      "request": {
+        "path": "/api/v1/images/{{image}}/download-variants/",
+        "auth": "org"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/zip",
+          "content-disposition": "attachment; filename=\"test-photo_variants.zip\"",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "zip",
+          "names": [
+            "test-photo_Custom (inline)_300x225.webp"
+          ]
+        }
+      }
+    },
+    {
+      "name": "an unknown image download",
+      "request": {
+        "path": "/api/v1/images/00000000-0000-4000-8000-000000000000/download/",
+        "auth": "org"
+      },
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "detail": "Image not found."
+          }
+        }
+      }
+    }
+  ]
+}

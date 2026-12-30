@@ -1,0 +1,470 @@
+{
+  "name": "library-names",
+  "description": "The download names of awkward file names.",
+  "start": "development",
+  "disk": [
+    {
+      "path": "in/3/my photo (1).png",
+      "fixture": "fixtures/gradient.png"
+    },
+    {
+      "path": "in/4/日本語.png",
+      "fixture": "fixtures/test-square.png"
+    },
+    {
+      "path": "in/5/café.jpg",
+      "fixture": "fixtures/test-photo.jpg"
+    },
+    {
+      "path": "in/6/again.png",
+      "fixture": "fixtures/test-square.png"
+    }
+  ],
+  "version": 1,
+  "steps": [
+    {
+      "name": "set up an account without a password",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/local/setup/",
+        "auth": "launch",
+        "json": {
+          "password_protected": false,
+          "name": "Oracle"
+        }
+      },
+      "capture": {
+        "session": "$.session.token"
+      },
+      "ignore": [
+        "$.session.expires_at"
+      ],
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "session": {
+              "idle_minutes": null,
+              "token": "<secret:43 b64url>"
+            },
+            "recovery_code": null
+          }
+        }
+      }
+    },
+    {
+      "name": "resolve the organization",
+      "request": {
+        "path": "/api/v1/user/me/",
+        "auth": "session"
+      },
+      "capture": {
+        "org": "$.memberships[0].organization.id"
+      },
+      "pick": [
+        "$.first_name",
+        "$.memberships[0].role",
+        "$.memberships[0].organization.name"
+      ],
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.first_name": "Oracle",
+            "$.memberships[0].role": "owner",
+            "$.memberships[0].organization.name": "Oracle"
+          }
+        }
+      }
+    },
+    {
+      "name": "a name with spaces and brackets",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/images/import/",
+        "auth": "main",
+        "json": {
+          "paths": [
+            "{{disk}}/in/3/my photo (1).png"
+          ]
+        }
+      },
+      "capture": {
+        "spaced": "$.results[0].id"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "results": [
+              {
+                "index": 0,
+                "status": "ok",
+                "id": "<uuid:1>",
+                "duplicate": false
+              }
+            ],
+            "stopped": null
+          }
+        }
+      }
+    },
+    {
+      "name": "a name with spaces and brackets: the image",
+      "request": {
+        "path": "/api/v1/images/{{spaced}}/"
+      },
+      "pick": [
+        "$.filename"
+      ],
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.filename": "my photo (1).png"
+          }
+        }
+      }
+    },
+    {
+      "name": "its download name",
+      "request": {
+        "path": "/api/v1/images/{{spaced}}/download/",
+        "auth": "org"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "image/png",
+          "content-disposition": "attachment; filename=\"my photo (1).png\"",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "binary",
+          "contentType": "image/png"
+        }
+      }
+    },
+    {
+      "name": "a CJK name",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/images/import/",
+        "auth": "main",
+        "json": {
+          "paths": [
+            "{{disk}}/in/4/日本語.png"
+          ]
+        }
+      },
+      "capture": {
+        "cjk": "$.results[0].id"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "results": [
+              {
+                "index": 0,
+                "status": "ok",
+                "id": "<uuid:2>",
+                "duplicate": false
+              }
+            ],
+            "stopped": null
+          }
+        }
+      }
+    },
+    {
+      "name": "a CJK name: the image",
+      "request": {
+        "path": "/api/v1/images/{{cjk}}/"
+      },
+      "pick": [
+        "$.filename"
+      ],
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.filename": "日本語.png"
+          }
+        }
+      }
+    },
+    {
+      "name": "its download name in UTF-8",
+      "request": {
+        "path": "/api/v1/images/{{cjk}}/download/",
+        "auth": "org"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "image/png",
+          "content-disposition": "attachment; filename=\"download.png\"; filename*=utf-8''%E6%97%A5%E6%9C%AC%E8%AA%9E.png",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "binary",
+          "contentType": "image/png"
+        }
+      }
+    },
+    {
+      "name": "an accented name",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/images/import/",
+        "auth": "main",
+        "json": {
+          "paths": [
+            "{{disk}}/in/5/café.jpg"
+          ]
+        }
+      },
+      "capture": {
+        "cafe": "$.results[0].id"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "results": [
+              {
+                "index": 0,
+                "status": "ok",
+                "id": "<uuid:3>",
+                "duplicate": false
+              }
+            ],
+            "stopped": null
+          }
+        }
+      }
+    },
+    {
+      "name": "an accented name: the image",
+      "request": {
+        "path": "/api/v1/images/{{cafe}}/"
+      },
+      "pick": [
+        "$.filename"
+      ],
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.filename": "café.jpg"
+          }
+        }
+      }
+    },
+    {
+      "name": "its inline name",
+      "request": {
+        "path": "/api/v1/images/{{cafe}}/file/",
+        "auth": "org"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "image/jpeg",
+          "content-disposition": "inline; filename=\"cafe.jpg\"; filename*=utf-8''caf%C3%A9.jpg",
+          "cache-control": "private, max-age=3600",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "binary",
+          "contentType": "image/jpeg"
+        }
+      }
+    },
+    {
+      "name": "and its download name",
+      "request": {
+        "path": "/api/v1/images/{{cafe}}/download/",
+        "auth": "org"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "image/jpeg",
+          "content-disposition": "attachment; filename=\"cafe.jpg\"; filename*=utf-8''caf%C3%A9.jpg",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "binary",
+          "contentType": "image/jpeg"
+        }
+      }
+    },
+    {
+      "name": "rename to a device name",
+      "request": {
+        "method": "PATCH",
+        "path": "/api/v1/images/{{spaced}}/",
+        "auth": "org",
+        "json": {
+          "filename": "NUL.txt.png"
+        }
+      },
+      "pick": [
+        "$.filename"
+      ],
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.filename": "NUL.txt.png"
+          }
+        }
+      }
+    },
+    {
+      "name": "the device name is made safe on download",
+      "request": {
+        "path": "/api/v1/images/{{spaced}}/download/",
+        "auth": "org"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "image/png",
+          "content-disposition": "attachment; filename=\"_NUL.txt.png\"",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "binary",
+          "contentType": "image/png"
+        }
+      }
+    },
+    {
+      "name": "the same picture again is skipped",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/images/import/",
+        "auth": "main",
+        "json": {
+          "paths": [
+            "{{disk}}/in/6/again.png"
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "results": [
+              {
+                "index": 0,
+                "status": "present",
+                "id": "<uuid:2>"
+              }
+            ],
+            "stopped": null
+          }
+        }
+      }
+    }
+  ]
+}

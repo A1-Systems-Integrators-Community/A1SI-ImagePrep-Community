@@ -1,0 +1,20 @@
+{
+  "name": "@imageprep/cv",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "dependencies": {
+    "@imageprep/pixels": "*",
+    "@imageprep/scoring": "*",
+    "onnxruntime-node": "1.31.1"
+  },
+  "devDependencies": {
+    "@imageprep/testkit": "*"
+  }
+}

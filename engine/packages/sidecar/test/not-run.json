@@ -1,0 +1,44 @@
+[
+  {
+    "file": "parts.test.ts",
+    "test": "ensurePrivate permissions > reports a parent folder it may not search",
+    "on": ["win32", "root"],
+    "why": "it needs permission bits that bind the user: Windows has none, and root passes them"
+  },
+  {
+    "file": "parts.test.ts",
+    "test": "ensurePrivate making the folder > reports a folder it may not make (POSIX bits)",
+    "on": ["win32", "root"],
+    "why": "it needs permission bits that bind the user: Windows has none, and root passes them"
+  },
+  {
+    "file": "parts.test.ts",
+    "test": "privateAddress > is a socket in a folder of its own, short enough for the system",
+    "on": "win32",
+    "why": "the address is a pipe there, which another test holds"
+  },
+  {
+    "file": "parts.test.ts",
+    "test": "privateAddress > takes Linux’s runtime folder, and passes over one too long, gone or open to others",
+    "on": "win32",
+    "why": "the address is a pipe there, which another test holds"
+  },
+  {
+    "file": "process.test.ts",
+    "test": "the sidecar process > stops on SIGTERM",
+    "on": "win32",
+    "why": "Windows has no SIGTERM: the end of stdin stops it there, as it does everywhere"
+  },
+  {
+    "file": "run.test.ts",
+    "test": "run > ends when its socket is cleared away under it, so that the shell starts another",
+    "on": "win32",
+    "why": "the address is a pipe there, not a file that can be cleared away"
+  },
+  {
+    "file": "run.test.ts",
+    "test": "run > refuses a data folder open to others (exit 5)",
+    "on": "win32",
+    "why": "it needs permission bits: a folder on Windows takes the rights of the one above it"
+  }
+]

@@ -1,0 +1,7 @@
+node_modules/
+dist/
+fixtures/test-image.png
+test-results/
+playwright-report/
+blob-report/
+test-reports/

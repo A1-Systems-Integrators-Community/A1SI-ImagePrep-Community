@@ -1,0 +1,213 @@
+{
+  "aom": {
+    "version": "3.15.3",
+    "files": [
+      "aom/1-LICENSE",
+      "aom/2-PATENTS"
+    ]
+  },
+  "archive": {
+    "version": "3.8.11",
+    "files": [
+      "archive/1-COPYING"
+    ]
+  },
+  "cairo": {
+    "version": "1.18.6",
+    "files": [
+      "cairo/1-COPYING",
+      "cairo/2-COPYING-MPL-1.1"
+    ]
+  },
+  "cgif": {
+    "version": "0.5.4",
+    "files": [
+      "cgif/1-LICENSE"
+    ]
+  },
+  "exif": {
+    "version": "0.6.26",
+    "files": [
+      "exif/1-COPYING"
+    ]
+  },
+  "expat": {
+    "version": "2.11.0",
+    "files": [
+      "expat/1-COPYING"
+    ]
+  },
+  "ffi": {
+    "version": "3.8.2",
+    "files": [
+      "ffi/1-LICENSE"
+    ]
+  },
+  "fontconfig": {
+    "version": "2.18.4",
+    "files": [
+      "fontconfig/1-COPYING"
+    ]
+  },
+  "freetype": {
+    "version": "2.15.0",
+    "files": [
+      "freetype/1-FTL.TXT"
+    ]
+  },
+  "fribidi": {
+    "version": "1.0.18",
+    "files": [
+      "fribidi/1-COPYING"
+    ]
+  },
+  "glib": {
+    "version": "2.91.0",
+    "files": [
+      "glib/1-LGPL-2.1-or-later.txt"
+    ]
+  },
+  "harfbuzz": {
+    "version": "15.2.0",
+    "files": [
+      "harfbuzz/1-COPYING"
+    ]
+  },
+  "heif": {
+    "version": "1.23.7",
+    "files": [
+      "heif/1-COPYING"
+    ]
+  },
+  "highway": {
+    "version": "1.4.0",
+    "files": [
+      "highway/1-LICENSE"
+    ]
+  },
+  "imagequant": {
+    "version": "2.4.1",
+    "files": [
+      "imagequant/1-COPYRIGHT"
+    ]
+  },
+  "lcms": {
+    "version": "2.20",
+    "files": [
+      "lcms/1-LICENSE"
+    ]
+  },
+  "mozjpeg": {
+    "version": "0826579",
+    "files": [
+      "mozjpeg/1-LICENSE.md",
+      "mozjpeg/2-README.ijg"
+    ]
+  },
+  "pango": {
+    "version": "1.58.2",
+    "files": [
+      "pango/1-COPYING"
+    ]
+  },
+  "pixman": {
+    "version": "0.46.4",
+    "files": [
+      "pixman/1-COPYING"
+    ]
+  },
+  "png": {
+    "version": "1.6.59",
+    "files": [
+      "png/1-LICENSE"
+    ]
+  },
+  "proxy-libintl": {
+    "version": "0.5",
+    "files": [
+      "proxy-libintl/1-COPYING"
+    ]
+  },
+  "rsvg": {
+    "version": "2.63.4",
+    "files": [
+      "rsvg/1-COPYING.LIB"
+    ]
+  },
+  "tiff": {
+    "version": "4.7.2",
+    "files": [
+      "tiff/1-LICENSE.md"
+    ]
+  },
+  "uhdr": {
+    "version": "2.0.2",
+    "files": [
+      "uhdr/1-LICENSE"
+    ]
+  },
+  "vips": {
+    "version": "8.18.8",
+    "files": [
+      "vips/1-LICENSE",
+      "vips/2-COPYING"
+    ]
+  },
+  "webp": {
+    "version": "1.6.0",
+    "files": [
+      "webp/1-COPYING",
+      "webp/2-PATENTS"
+    ]
+  },
+  "xml2": {
+    "version": "2.15.4",
+    "files": [
+      "xml2/1-Copyright"
+    ]
+  },
+  "zlib-ng": {
+    "version": "2.3.3",
+    "files": [
+      "zlib-ng/1-LICENSE.md"
+    ]
+  },
+  "gnu": {
+    "version": "3",
+    "files": [
+      "gnu/1-LGPL-3.0-only.txt",
+      "gnu/2-GPL-3.0-only.txt"
+    ]
+  },
+  "onnxruntime": {
+    "version": "1.31.1",
+    "files": [
+      "onnxruntime/1-LICENSE",
+      "onnxruntime/2-ThirdPartyNotices.txt"
+    ]
+  },
+  "realesrgan": {
+    "version": "0.2.5.0",
+    "files": [
+      "realesrgan/1-LICENSE"
+    ]
+  },
+  "opencv": {
+    "version": "5.1.0",
+    "files": [
+      "opencv/1-LICENSE"
+    ]
+  },
+  "pillow": {
+    "version": "13.0.0",
+    "files": [
+      "pillow/1-LICENSE"
+    ]
+  },
+  "django": {
+    "version": "5.2",
+    "files": [
+      "django/1-LICENSE"
+    ]
+  }
+}

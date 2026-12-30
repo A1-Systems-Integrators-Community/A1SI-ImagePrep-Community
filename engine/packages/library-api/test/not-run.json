@@ -1,0 +1,8 @@
+[
+  {
+    "file": "folder-scan.test.ts",
+    "test": "scanFolder > takes no pipe, whatever its name says",
+    "on": "win32",
+    "why": "Windows keeps no pipe in a folder"
+  }
+]

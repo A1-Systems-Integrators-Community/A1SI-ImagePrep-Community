@@ -1,0 +1,814 @@
+[
+  {
+    "id": "kodak-01",
+    "bucket": "kodak",
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "test-suite",
+      "lossless",
+      "png",
+      "standard-image"
+    ],
+    "origin": {
+      "type": "direct",
+      "url": "https://r0k.us/graphics/kodak/kodak/kodim01.png",
+      "page": "https://r0k.us/graphics/kodak/"
+    },
+    "licence": {
+      "name": "Released by Kodak for unrestricted usage",
+      "url": "https://r0k.us/graphics/kodak/",
+      "author": "Eastman Kodak Company"
+    }
+  },
+  {
+    "id": "kodak-02",
+    "bucket": "kodak",
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "test-suite",
+      "lossless",
+      "png",
+      "standard-image"
+    ],
+    "origin": {
+      "type": "direct",
+      "url": "https://r0k.us/graphics/kodak/kodak/kodim02.png",
+      "page": "https://r0k.us/graphics/kodak/"
+    },
+    "licence": {
+      "name": "Released by Kodak for unrestricted usage",
+      "url": "https://r0k.us/graphics/kodak/",
+      "author": "Eastman Kodak Company"
+    }
+  },
+  {
+    "id": "kodak-03",
+    "bucket": "kodak",
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "test-suite",
+      "lossless",
+      "png",
+      "standard-image"
+    ],
+    "origin": {
+      "type": "direct",
+      "url": "https://r0k.us/graphics/kodak/kodak/kodim03.png",
+      "page": "https://r0k.us/graphics/kodak/"
+    },
+    "licence": {
+      "name": "Released by Kodak for unrestricted usage",
+      "url": "https://r0k.us/graphics/kodak/",
+      "author": "Eastman Kodak Company"
+    }
+  },
+  {
+    "id": "kodak-04",
+    "bucket": "kodak",
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "test-suite",
+      "lossless",
+      "png",
+      "standard-image"
+    ],
+    "origin": {
+      "type": "direct",
+      "url": "https://r0k.us/graphics/kodak/kodak/kodim04.png",
+      "page": "https://r0k.us/graphics/kodak/"
+    },
+    "licence": {
+      "name": "Released by Kodak for unrestricted usage",
+      "url": "https://r0k.us/graphics/kodak/",
+      "author": "Eastman Kodak Company"
+    }
+  },
+  {
+    "id": "kodak-05",
+    "bucket": "kodak",
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "test-suite",
+      "lossless",
+      "png",
+      "standard-image"
+    ],
+    "origin": {
+      "type": "direct",
+      "url": "https://r0k.us/graphics/kodak/kodak/kodim05.png",
+      "page": "https://r0k.us/graphics/kodak/"
+    },
+    "licence": {
+      "name": "Released by Kodak for unrestricted usage",
+      "url": "https://r0k.us/graphics/kodak/",
+      "author": "Eastman Kodak Company"
+    }
+  },
+  {
+    "id": "kodak-06",
+    "bucket": "kodak",
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "test-suite",
+      "lossless",
+      "png",
+      "standard-image"
+    ],
+    "origin": {
+      "type": "direct",
+      "url": "https://r0k.us/graphics/kodak/kodak/kodim06.png",
+      "page": "https://r0k.us/graphics/kodak/"
+    },
+    "licence": {
+      "name": "Released by Kodak for unrestricted usage",
+      "url": "https://r0k.us/graphics/kodak/",
+      "author": "Eastman Kodak Company"
+    }
+  },
+  {
+    "id": "kodak-07",
+    "bucket": "kodak",
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "test-suite",
+      "lossless",
+      "png",
+      "standard-image"
+    ],
+    "origin": {
+      "type": "direct",
+      "url": "https://r0k.us/graphics/kodak/kodak/kodim07.png",
+      "page": "https://r0k.us/graphics/kodak/"
+    },
+    "licence": {
+      "name": "Released by Kodak for unrestricted usage",
+      "url": "https://r0k.us/graphics/kodak/",
+      "author": "Eastman Kodak Company"
+    }
+  },
+  {
+    "id": "kodak-08",
+    "bucket": "kodak",
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "test-suite",
+      "lossless",
+      "png",
+      "standard-image"
+    ],
+    "origin": {
+      "type": "direct",
+      "url": "https://r0k.us/graphics/kodak/kodak/kodim08.png",
+      "page": "https://r0k.us/graphics/kodak/"
+    },
+    "licence": {
+      "name": "Released by Kodak for unrestricted usage",
+      "url": "https://r0k.us/graphics/kodak/",
+      "author": "Eastman Kodak Company"
+    }
+  },
+  {
+    "id": "kodak-09",
+    "bucket": "kodak",
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "test-suite",
+      "lossless",
+      "png",
+      "standard-image"
+    ],
+    "origin": {
+      "type": "direct",
+      "url": "https://r0k.us/graphics/kodak/kodak/kodim09.png",
+      "page": "https://r0k.us/graphics/kodak/"
+    },
+    "licence": {
+      "name": "Released by Kodak for unrestricted usage",
+      "url": "https://r0k.us/graphics/kodak/",
+      "author": "Eastman Kodak Company"
+    }
+  },
+  {
+    "id": "kodak-10",
+    "bucket": "kodak",
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "test-suite",
+      "lossless",
+      "png",
+      "standard-image"
+    ],
+    "origin": {
+      "type": "direct",
+      "url": "https://r0k.us/graphics/kodak/kodak/kodim10.png",
+      "page": "https://r0k.us/graphics/kodak/"
+    },
+    "licence": {
+      "name": "Released by Kodak for unrestricted usage",
+      "url": "https://r0k.us/graphics/kodak/",
+      "author": "Eastman Kodak Company"
+    }
+  },
+  {
+    "id": "kodak-11",
+    "bucket": "kodak",
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "test-suite",
+      "lossless",
+      "png",
+      "standard-image"
+    ],
+    "origin": {
+      "type": "direct",
+      "url": "https://r0k.us/graphics/kodak/kodak/kodim11.png",
+      "page": "https://r0k.us/graphics/kodak/"
+    },
+    "licence": {
+      "name": "Released by Kodak for unrestricted usage",
+      "url": "https://r0k.us/graphics/kodak/",
+      "author": "Eastman Kodak Company"
+    }
+  },
+  {
+    "id": "kodak-12",
+    "bucket": "kodak",
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "test-suite",
+      "lossless",
+      "png",
+      "standard-image"
+    ],
+    "origin": {
+      "type": "direct",
+      "url": "https://r0k.us/graphics/kodak/kodak/kodim12.png",
+      "page": "https://r0k.us/graphics/kodak/"
+    },
+    "licence": {
+      "name": "Released by Kodak for unrestricted usage",
+      "url": "https://r0k.us/graphics/kodak/",
+      "author": "Eastman Kodak Company"
+    }
+  },
+  {
+    "id": "kodak-13",
+    "bucket": "kodak",
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "test-suite",
+      "lossless",
+      "png",
+      "standard-image"
+    ],
+    "origin": {
+      "type": "direct",
+      "url": "https://r0k.us/graphics/kodak/kodak/kodim13.png",
+      "page": "https://r0k.us/graphics/kodak/"
+    },
+    "licence": {
+      "name": "Released by Kodak for unrestricted usage",
+      "url": "https://r0k.us/graphics/kodak/",
+      "author": "Eastman Kodak Company"
+    }
+  },
+  {
+    "id": "kodak-14",
+    "bucket": "kodak",
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "test-suite",
+      "lossless",
+      "png",
+      "standard-image"
+    ],
+    "origin": {
+      "type": "direct",
+      "url": "https://r0k.us/graphics/kodak/kodak/kodim14.png",
+      "page": "https://r0k.us/graphics/kodak/"
+    },
+    "licence": {
+      "name": "Released by Kodak for unrestricted usage",
+      "url": "https://r0k.us/graphics/kodak/",
+      "author": "Eastman Kodak Company"
+    }
+  },
+  {
+    "id": "kodak-15",
+    "bucket": "kodak",
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "test-suite",
+      "lossless",
+      "png",
+      "standard-image"
+    ],
+    "origin": {
+      "type": "direct",
+      "url": "https://r0k.us/graphics/kodak/kodak/kodim15.png",
+      "page": "https://r0k.us/graphics/kodak/"
+    },
+    "licence": {
+      "name": "Released by Kodak for unrestricted usage",
+      "url": "https://r0k.us/graphics/kodak/",
+      "author": "Eastman Kodak Company"
+    }
+  },
+  {
+    "id": "kodak-16",
+    "bucket": "kodak",
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "test-suite",
+      "lossless",
+      "png",
+      "standard-image"
+    ],
+    "origin": {
+      "type": "direct",
+      "url": "https://r0k.us/graphics/kodak/kodak/kodim16.png",
+      "page": "https://r0k.us/graphics/kodak/"
+    },
+    "licence": {
+      "name": "Released by Kodak for unrestricted usage",
+      "url": "https://r0k.us/graphics/kodak/",
+      "author": "Eastman Kodak Company"
+    }
+  },
+  {
+    "id": "kodak-17",
+    "bucket": "kodak",
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "test-suite",
+      "lossless",
+      "png",
+      "standard-image"
+    ],
+    "origin": {
+      "type": "direct",
+      "url": "https://r0k.us/graphics/kodak/kodak/kodim17.png",
+      "page": "https://r0k.us/graphics/kodak/"
+    },
+    "licence": {
+      "name": "Released by Kodak for unrestricted usage",
+      "url": "https://r0k.us/graphics/kodak/",
+      "author": "Eastman Kodak Company"
+    }
+  },
+  {
+    "id": "kodak-18",
+    "bucket": "kodak",
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "test-suite",
+      "lossless",
+      "png",
+      "standard-image"
+    ],
+    "origin": {
+      "type": "direct",
+      "url": "https://r0k.us/graphics/kodak/kodak/kodim18.png",
+      "page": "https://r0k.us/graphics/kodak/"
+    },
+    "licence": {
+      "name": "Released by Kodak for unrestricted usage",
+      "url": "https://r0k.us/graphics/kodak/",
+      "author": "Eastman Kodak Company"
+    }
+  },
+  {
+    "id": "kodak-19",
+    "bucket": "kodak",
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "test-suite",
+      "lossless",
+      "png",
+      "standard-image"
+    ],
+    "origin": {
+      "type": "direct",
+      "url": "https://r0k.us/graphics/kodak/kodak/kodim19.png",
+      "page": "https://r0k.us/graphics/kodak/"
+    },
+    "licence": {
+      "name": "Released by Kodak for unrestricted usage",
+      "url": "https://r0k.us/graphics/kodak/",
+      "author": "Eastman Kodak Company"
+    }
+  },
+  {
+    "id": "kodak-20",
+    "bucket": "kodak",
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "test-suite",
+      "lossless",
+      "png",
+      "standard-image"
+    ],
+    "origin": {
+      "type": "direct",
+      "url": "https://r0k.us/graphics/kodak/kodak/kodim20.png",
+      "page": "https://r0k.us/graphics/kodak/"
+    },
+    "licence": {
+      "name": "Released by Kodak for unrestricted usage",
+      "url": "https://r0k.us/graphics/kodak/",
+      "author": "Eastman Kodak Company"
+    }
+  },
+  {
+    "id": "kodak-21",
+    "bucket": "kodak",
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "test-suite",
+      "lossless",
+      "png",
+      "standard-image"
+    ],
+    "origin": {
+      "type": "direct",
+      "url": "https://r0k.us/graphics/kodak/kodak/kodim21.png",
+      "page": "https://r0k.us/graphics/kodak/"
+    },
+    "licence": {
+      "name": "Released by Kodak for unrestricted usage",
+      "url": "https://r0k.us/graphics/kodak/",
+      "author": "Eastman Kodak Company"
+    }
+  },
+  {
+    "id": "kodak-22",
+    "bucket": "kodak",
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "test-suite",
+      "lossless",
+      "png",
+      "standard-image"
+    ],
+    "origin": {
+      "type": "direct",
+      "url": "https://r0k.us/graphics/kodak/kodak/kodim22.png",
+      "page": "https://r0k.us/graphics/kodak/"
+    },
+    "licence": {
+      "name": "Released by Kodak for unrestricted usage",
+      "url": "https://r0k.us/graphics/kodak/",
+      "author": "Eastman Kodak Company"
+    }
+  },
+  {
+    "id": "kodak-23",
+    "bucket": "kodak",
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "test-suite",
+      "lossless",
+      "png",
+      "standard-image"
+    ],
+    "origin": {
+      "type": "direct",
+      "url": "https://r0k.us/graphics/kodak/kodak/kodim23.png",
+      "page": "https://r0k.us/graphics/kodak/"
+    },
+    "licence": {
+      "name": "Released by Kodak for unrestricted usage",
+      "url": "https://r0k.us/graphics/kodak/",
+      "author": "Eastman Kodak Company"
+    }
+  },
+  {
+    "id": "kodak-24",
+    "bucket": "kodak",
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "test-suite",
+      "lossless",
+      "png",
+      "standard-image"
+    ],
+    "origin": {
+      "type": "direct",
+      "url": "https://r0k.us/graphics/kodak/kodak/kodim24.png",
+      "page": "https://r0k.us/graphics/kodak/"
+    },
+    "licence": {
+      "name": "Released by Kodak for unrestricted usage",
+      "url": "https://r0k.us/graphics/kodak/",
+      "author": "Eastman Kodak Company"
+    }
+  },
+  {
+    "id": "nasa-01",
+    "bucket": "nasa",
+    "tier": "professional",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "astro",
+      "nasa",
+      "space",
+      "public-domain"
+    ],
+    "origin": {
+      "type": "nasa",
+      "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000842/GSFC_20171208_Archive_e000842~orig.jpg",
+      "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000842",
+      "nasaId": "GSFC_20171208_Archive_e000842",
+      "title": "Hubble Goes High Def to Revisit the Iconic 'Pillars of Creation'"
+    },
+    "licence": {
+      "name": "NASA media (public domain; NASA Media Usage Guidelines)",
+      "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "author": "NASA (GSFC)"
+    }
+  },
+  {
+    "id": "nasa-02",
+    "bucket": "nasa",
+    "tier": "professional",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "space",
+      "nasa",
+      "space",
+      "public-domain"
+    ],
+    "origin": {
+      "type": "nasa",
+      "url": "https://images-assets.nasa.gov/image/art002e021278/art002e021278~orig.jpg",
+      "page": "https://images.nasa.gov/details/art002e021278",
+      "nasaId": "art002e021278",
+      "title": "A Breathtaking Earthset from Orion"
+    },
+    "licence": {
+      "name": "NASA media (public domain; NASA Media Usage Guidelines)",
+      "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "author": "NASA (JSC)"
+    }
+  },
+  {
+    "id": "nasa-03",
+    "bucket": "nasa",
+    "tier": "professional",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "photo",
+      "space",
+      "nasa",
+      "space",
+      "public-domain"
+    ],
+    "origin": {
+      "type": "nasa",
+      "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000496/GSFC_20171208_Archive_e000496~orig.png",
+      "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000496",
+      "nasaId": "GSFC_20171208_Archive_e000496",
+      "title": "NASA Releases New High-Resolution Earthrise Image"
+    },
+    "licence": {
+      "name": "NASA media (public domain; NASA Media Usage Guidelines)",
+      "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "author": "NASA (GSFC)"
+    }
+  },
+  {
+    "id": "nasa-04",
+    "bucket": "nasa",
+    "tier": "professional",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "astro",
+      "nasa",
+      "space",
+      "public-domain"
+    ],
+    "origin": {
+      "type": "nasa",
+      "url": "https://images-assets.nasa.gov/image/PIA03606/PIA03606~orig.jpg",
+      "page": "https://images.nasa.gov/details/PIA03606",
+      "nasaId": "PIA03606",
+      "title": "Most Detailed Image of the Crab Nebula"
+    },
+    "licence": {
+      "name": "NASA media (public domain; NASA Media Usage Guidelines)",
+      "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "author": "NASA (JPL)"
+    }
+  },
+  {
+    "id": "nasa-05",
+    "bucket": "nasa",
+    "tier": "professional",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "photo",
+      "astro",
+      "nasa",
+      "space",
+      "public-domain"
+    ],
+    "origin": {
+      "type": "nasa",
+      "url": "https://images-assets.nasa.gov/image/carina_nebula/carina_nebula~orig.png",
+      "page": "https://images.nasa.gov/details/carina_nebula",
+      "nasaId": "carina_nebula",
+      "title": "James Webb Space Telescope NIRCam Image of the “Cosmic Cliffs” in Carina Nebula"
+    },
+    "licence": {
+      "name": "NASA media (public domain; NASA Media Usage Guidelines)",
+      "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "author": "NASA (STScI (Webb))"
+    }
+  },
+  {
+    "id": "nasa-06",
+    "bucket": "nasa",
+    "tier": "professional",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "space",
+      "nasa",
+      "space",
+      "public-domain"
+    ],
+    "origin": {
+      "type": "nasa",
+      "url": "https://images-assets.nasa.gov/image/PIA21647/PIA21647~orig.jpg",
+      "page": "https://images.nasa.gov/details/PIA21647",
+      "nasaId": "PIA21647",
+      "title": "Stormy Day at Jupiter"
+    },
+    "licence": {
+      "name": "NASA media (public domain; NASA Media Usage Guidelines)",
+      "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "author": "NASA (JPL)"
+    }
+  },
+  {
+    "id": "nasa-07",
+    "bucket": "nasa",
+    "tier": "professional",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "space",
+      "nasa",
+      "space",
+      "public-domain"
+    ],
+    "origin": {
+      "type": "nasa",
+      "url": "https://images-assets.nasa.gov/image/PIA17199/PIA17199~orig.jpg",
+      "page": "https://images.nasa.gov/details/PIA17199",
+      "nasaId": "PIA17199",
+      "title": "The Edge of the Night"
+    },
+    "licence": {
+      "name": "NASA media (public domain; NASA Media Usage Guidelines)",
+      "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "author": "NASA (JPL)"
+    }
+  },
+  {
+    "id": "nasa-08",
+    "bucket": "nasa",
+    "tier": "professional",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "space",
+      "nasa",
+      "space",
+      "public-domain"
+    ],
+    "origin": {
+      "type": "nasa",
+      "url": "https://images-assets.nasa.gov/image/PIA25406/PIA25406~orig.jpg",
+      "page": "https://images.nasa.gov/details/PIA25406",
+      "nasaId": "PIA25406",
+      "title": "Perseverance's Panorama of Potential Mars Sample Return Landing Site"
+    },
+    "licence": {
+      "name": "NASA media (public domain; NASA Media Usage Guidelines)",
+      "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "author": "NASA (JPL)"
+    }
+  },
+  {
+    "id": "nasa-09",
+    "bucket": "nasa",
+    "tier": "professional",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "space",
+      "nasa",
+      "space",
+      "public-domain"
+    ],
+    "origin": {
+      "type": "nasa",
+      "url": "https://images-assets.nasa.gov/image/iss040e091208/iss040e091208~orig.jpg",
+      "page": "https://images.nasa.gov/details/iss040e091208",
+      "nasaId": "iss040e091208",
+      "title": "Earth Observation"
+    },
+    "licence": {
+      "name": "NASA media (public domain; NASA Media Usage Guidelines)",
+      "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "author": "NASA (JSC)"
+    }
+  },
+  {
+    "id": "nasa-10",
+    "bucket": "nasa",
+    "tier": "professional",
+    "format": "tiff",
+    "ext": "tif",
+    "tags": [
+      "photo",
+      "astro",
+      "nasa",
+      "space",
+      "public-domain"
+    ],
+    "origin": {
+      "type": "nasa",
+      "url": "https://images-assets.nasa.gov/image/PIA22089/PIA22089~orig.tif",
+      "page": "https://images.nasa.gov/details/PIA22089",
+      "nasaId": "PIA22089",
+      "title": "Hubble Space Telescope,Spitzer Space Telescope"
+    },
+    "licence": {
+      "name": "NASA media (public domain; NASA Media Usage Guidelines)",
+      "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "author": "NASA (JPL)"
+    }
+  }
+]

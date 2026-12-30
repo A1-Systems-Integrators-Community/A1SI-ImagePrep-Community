@@ -1,0 +1,342 @@
+{
+  "name": "import-paths",
+  "description": "Import by path (main process only): every per-path refusal and the two request refusals.",
+  "start": "desktop",
+  "disk": [
+    {
+      "path": "photo.png",
+      "fixture": "fixtures/gradient.png"
+    },
+    {
+      "path": "link.png",
+      "symlink": "photo.png"
+    },
+    {
+      "path": "dir",
+      "dir": true
+    },
+    {
+      "path": "pipe",
+      "fifo": true
+    },
+    {
+      "path": "locked.png",
+      "fixture": "fixtures/gradient.png",
+      "mode": 0
+    },
+    {
+      "path": "big.jpg",
+      "bytes": 52428801
+    },
+    {
+      "path": "notes.png",
+      "text": "not an image"
+    },
+    {
+      "path": "placed.png",
+      "fixture": "fixtures/gradient.png",
+      "inData": true
+    }
+  ],
+  "version": 1,
+  "steps": [
+    {
+      "name": "set up an account without a password",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/local/setup/",
+        "auth": "launch",
+        "json": {
+          "password_protected": false,
+          "name": "Oracle"
+        }
+      },
+      "capture": {
+        "session": "$.session.token"
+      },
+      "ignore": [
+        "$.session.expires_at"
+      ],
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "session": {
+              "idle_minutes": null,
+              "token": "<secret:43 b64url>"
+            },
+            "recovery_code": null
+          }
+        }
+      }
+    },
+    {
+      "name": "resolve the organization",
+      "request": {
+        "path": "/api/v1/user/me/",
+        "auth": "session"
+      },
+      "capture": {
+        "org": "$.memberships[0].organization.id"
+      },
+      "pick": [
+        "$.first_name",
+        "$.memberships[0].role",
+        "$.memberships[0].organization.name"
+      ],
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.first_name": "Oracle",
+            "$.memberships[0].role": "owner",
+            "$.memberships[0].organization.name": "Oracle"
+          }
+        }
+      }
+    },
+    {
+      "name": "the renderer may not import by path",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/images/import/",
+        "auth": "org",
+        "json": {
+          "paths": [
+            "{{disk}}/photo.png"
+          ]
+        }
+      },
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "detail": "This route is for the app's main process only."
+          }
+        }
+      }
+    },
+    {
+      "name": "one result a path",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/images/import/",
+        "auth": "main",
+        "json": {
+          "paths": [
+            "{{disk}}/photo.png",
+            "relative.png",
+            "{{disk}}/dir/../photo.png",
+            "{{disk}}/missing.png",
+            "{{disk}}/link.png",
+            "{{disk}}/dir",
+            "{{disk}}/pipe",
+            "{{data}}/placed.png",
+            "{{disk}}/locked.png",
+            "{{disk}}/big.jpg",
+            "{{disk}}/notes.png",
+            "{{disk}}/photo.png"
+          ]
+        }
+      },
+      "ignore": [
+        "$.results[*].id"
+      ],
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "results": [
+              {
+                "index": 0,
+                "status": "ok",
+                "duplicate": false
+              },
+              {
+                "index": 1,
+                "status": "refused",
+                "code": "invalid_path"
+              },
+              {
+                "index": 2,
+                "status": "refused",
+                "code": "invalid_path"
+              },
+              {
+                "index": 3,
+                "status": "refused",
+                "code": "not_found"
+              },
+              {
+                "index": 4,
+                "status": "refused",
+                "code": "symlink"
+              },
+              {
+                "index": 5,
+                "status": "refused",
+                "code": "directory"
+              },
+              {
+                "index": 6,
+                "status": "refused",
+                "code": "not_regular"
+              },
+              {
+                "index": 7,
+                "status": "refused",
+                "code": "inside_library"
+              },
+              {
+                "index": 8,
+                "status": "refused",
+                "code": "unreadable"
+              },
+              {
+                "index": 9,
+                "status": "refused",
+                "code": "file_too_large"
+              },
+              {
+                "index": 10,
+                "status": "refused",
+                "code": "unsupported_type"
+              },
+              {
+                "index": 11,
+                "status": "present"
+              }
+            ],
+            "stopped": null
+          }
+        }
+      }
+    },
+    {
+      "name": "a folder that is not there",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/images/import/",
+        "auth": "main",
+        "json": {
+          "paths": [
+            "{{disk}}/photo.png"
+          ],
+          "folder_id": "00000000-0000-4000-8000-000000000000"
+        }
+      },
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "detail": "Folder not found.",
+            "code": "folder_not_found"
+          }
+        }
+      }
+    },
+    {
+      "name": "a tag that is not there",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/images/import/",
+        "auth": "main",
+        "json": {
+          "paths": [
+            "{{disk}}/photo.png"
+          ],
+          "tag_ids": [
+            999999
+          ]
+        }
+      },
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "detail": "Tag not found.",
+            "code": "tag_not_found"
+          }
+        }
+      }
+    },
+    {
+      "name": "no paths",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/images/import/",
+        "auth": "main",
+        "json": {
+          "paths": []
+        }
+      },
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "paths": [
+              "Ensure this field has at least 1 elements."
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

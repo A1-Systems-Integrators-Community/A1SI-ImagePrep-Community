@@ -1,0 +1,234 @@
+{
+  "name": "refusal-codes",
+  "description": "Refusals of the estimate and the import that no other trace reaches.",
+  "start": "development",
+  "disk": [
+    {
+      "path": "in/1/exif.png",
+      "fixture": "fixtures/exif-too-large.png"
+    },
+    {
+      "path": "in/2/zero.png",
+      "fixture": "fixtures/zero-size.png"
+    }
+  ],
+  "version": 1,
+  "steps": [
+    {
+      "name": "set up an account without a password",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/local/setup/",
+        "auth": "launch",
+        "json": {
+          "password_protected": false,
+          "name": "Oracle"
+        }
+      },
+      "capture": {
+        "session": "$.session.token"
+      },
+      "ignore": [
+        "$.session.expires_at"
+      ],
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "session": {
+              "idle_minutes": null,
+              "token": "<secret:43 b64url>"
+            },
+            "recovery_code": null
+          }
+        }
+      }
+    },
+    {
+      "name": "resolve the organization",
+      "request": {
+        "path": "/api/v1/user/me/",
+        "auth": "session"
+      },
+      "capture": {
+        "org": "$.memberships[0].organization.id"
+      },
+      "pick": [
+        "$.first_name",
+        "$.memberships[0].role",
+        "$.memberships[0].organization.name"
+      ],
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.first_name": "Oracle",
+            "$.memberships[0].role": "owner",
+            "$.memberships[0].organization.name": "Oracle"
+          }
+        }
+      }
+    },
+    {
+      "name": "an estimate without a size",
+      "request": {
+        "path": "/api/v1/jobs/estimate/?scale=2",
+        "auth": "org"
+      },
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "detail": "width, height and scale are required whole numbers; the size is at least 1.",
+            "code": "invalid_size"
+          }
+        }
+      }
+    },
+    {
+      "name": "an estimate at an unsupported scale",
+      "request": {
+        "path": "/api/v1/jobs/estimate/?width=100&height=100&scale=5",
+        "auth": "org"
+      },
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "detail": "scale must be one of [2, 3, 4].",
+            "code": "unsupported_scale"
+          }
+        }
+      }
+    },
+    {
+      "name": "an estimate past the output limit",
+      "request": {
+        "path": "/api/v1/jobs/estimate/?width=9000&height=5000&scale=4",
+        "auth": "org"
+      },
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "detail": "Upscale x4 of a 9000x5000 image is refused: Image dimensions 36000x20000 exceed the maximum allowed dimension of 10000px.",
+            "code": "output_too_large"
+          }
+        }
+      }
+    },
+    {
+      "name": "an EXIF block over 256 KiB",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/images/import/",
+        "auth": "main",
+        "json": {
+          "paths": [
+            "{{disk}}/in/1/exif.png"
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "results": [
+              {
+                "index": 0,
+                "status": "refused",
+                "code": "exif_too_large"
+              }
+            ],
+            "stopped": null
+          }
+        }
+      }
+    },
+    {
+      "name": "an image of no size",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/images/import/",
+        "auth": "main",
+        "json": {
+          "paths": [
+            "{{disk}}/in/2/zero.png"
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "results": [
+              {
+                "index": 0,
+                "status": "refused",
+                "code": "invalid_image"
+              }
+            ],
+            "stopped": null
+          }
+        }
+      }
+    }
+  ]
+}

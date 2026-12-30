@@ -1,0 +1,237 @@
+{
+  "auto-trim": {
+    "mode": "RGB",
+    "size": [200, 132],
+    "sourceMode": "RGB"
+  },
+  "auto-trim-rgba": {
+    "mode": "RGBA",
+    "size": [400, 300],
+    "sourceMode": "RGBA"
+  },
+  "binarize-adaptive": {
+    "mode": "RGB",
+    "size": [320, 213],
+    "sourceMode": "RGB"
+  },
+  "binarize-otsu": {
+    "mode": "RGB",
+    "size": [502, 390],
+    "sourceMode": "RGB"
+  },
+  "binarize-sauvola": {
+    "mode": "RGB",
+    "size": [320, 213],
+    "sourceMode": "RGB"
+  },
+  "color-cast-auto": {
+    "mode": "RGB",
+    "size": [800, 526],
+    "sourceMode": "RGB"
+  },
+  "color-cast-cool": {
+    "mode": "RGB",
+    "size": [800, 526],
+    "sourceMode": "RGB"
+  },
+  "color-cast-warm": {
+    "mode": "RGB",
+    "size": [800, 526],
+    "sourceMode": "RGB"
+  },
+  "dehaze": {
+    "mode": "RGB",
+    "size": [320, 180],
+    "sourceMode": "RGB"
+  },
+  "dehaze-strong": {
+    "mode": "RGB",
+    "size": [320, 180],
+    "sourceMode": "RGB"
+  },
+  "denoise-bilateral": {
+    "mode": "RGB",
+    "size": [320, 213],
+    "sourceMode": "RGB"
+  },
+  "denoise-bilateral-low": {
+    "mode": "RGB",
+    "size": [320, 213],
+    "sourceMode": "RGB"
+  },
+  "denoise-gaussian": {
+    "mode": "RGB",
+    "size": [320, 213],
+    "sourceMode": "RGB"
+  },
+  "denoise-median": {
+    "mode": "RGB",
+    "size": [240, 160],
+    "sourceMode": "RGB"
+  },
+  "denoise-median-max": {
+    "mode": "RGB",
+    "size": [240, 160],
+    "sourceMode": "RGB"
+  },
+  "denoise-nlm": {
+    "mode": "RGB",
+    "size": [320, 213],
+    "sourceMode": "RGB"
+  },
+  "denoise-rgba": {
+    "mode": "RGBA",
+    "size": [400, 300],
+    "sourceMode": "RGBA"
+  },
+  "denoise-tv": {
+    "mode": "RGB",
+    "size": [320, 213],
+    "sourceMode": "RGB"
+  },
+  "denoise-unknown-method": {
+    "mode": "RGB",
+    "size": [320, 213],
+    "sourceMode": "RGB"
+  },
+  "denoise-wavelet": {
+    "mode": "RGB",
+    "size": [320, 213],
+    "sourceMode": "RGB"
+  },
+  "descreen": {
+    "mode": "RGB",
+    "size": [320, 213],
+    "sourceMode": "RGB"
+  },
+  "deskew": {
+    "mode": "RGB",
+    "size": [524, 420],
+    "sourceMode": "RGB"
+  },
+  "deskew-photo": {
+    "mode": "RGB",
+    "size": [324, 186],
+    "sourceMode": "RGB"
+  },
+  "deskew-rgba": {
+    "mode": "RGBA",
+    "size": [544, 446],
+    "sourceMode": "RGBA"
+  },
+  "despeckle-light": {
+    "mode": "RGB",
+    "size": [240, 160],
+    "sourceMode": "RGB"
+  },
+  "despeckle-strong": {
+    "mode": "RGB",
+    "size": [240, 160],
+    "sourceMode": "RGB"
+  },
+  "dewarp": {
+    "mode": "RGB",
+    "size": [480, 360],
+    "sourceMode": "RGB"
+  },
+  "dewarp-flat": {
+    "mode": "RGB",
+    "size": [320, 180],
+    "sourceMode": "RGB"
+  },
+  "dewarp-rgba": {
+    "mode": "RGBA",
+    "size": [480, 360],
+    "sourceMode": "RGBA"
+  },
+  "dust-scratch": {
+    "mode": "RGB",
+    "size": [240, 160],
+    "sourceMode": "RGB"
+  },
+  "dust-scratch-wide": {
+    "mode": "RGB",
+    "size": [240, 160],
+    "sourceMode": "RGB"
+  },
+  "face-aware-crop": {
+    "mode": "RGB",
+    "size": [160, 160],
+    "sourceMode": "RGB"
+  },
+  "invert-negative": {
+    "mode": "RGB",
+    "size": [320, 213],
+    "sourceMode": "RGB"
+  },
+  "lens-ca": {
+    "mode": "RGB",
+    "size": [320, 213],
+    "sourceMode": "RGB"
+  },
+  "lens-distortion": {
+    "mode": "RGB",
+    "size": [320, 213],
+    "sourceMode": "RGB"
+  },
+  "lens-distortion-pincushion": {
+    "mode": "RGB",
+    "size": [320, 213],
+    "sourceMode": "RGB"
+  },
+  "lens-distortion-rgba": {
+    "mode": "RGBA",
+    "size": [400, 300],
+    "sourceMode": "RGBA"
+  },
+  "lens-distortion-zero": {
+    "mode": "RGB",
+    "size": [320, 213],
+    "sourceMode": "RGB"
+  },
+  "lens-vignette": {
+    "mode": "RGB",
+    "size": [320, 213],
+    "sourceMode": "RGB"
+  },
+  "moire": {
+    "mode": "RGB",
+    "size": [320, 213],
+    "sourceMode": "RGB"
+  },
+  "purple-fringe": {
+    "mode": "RGB",
+    "size": [260, 200],
+    "sourceMode": "RGB"
+  },
+  "red-eye": {
+    "mode": "RGB",
+    "size": [410, 512],
+    "sourceMode": "RGB"
+  },
+  "red-eye-group": {
+    "mode": "RGB",
+    "size": [800, 518],
+    "sourceMode": "RGB"
+  },
+  "red-eye-none": {
+    "mode": "RGB",
+    "size": [320, 180],
+    "sourceMode": "RGB"
+  },
+  "red-eye-threequarter": {
+    "mode": "RGB",
+    "size": [140, 220],
+    "sourceMode": "RGB"
+  },
+  "restore-faded": {
+    "mode": "RGB",
+    "size": [320, 213],
+    "sourceMode": "RGB"
+  },
+  "restore-faded-light": {
+    "mode": "RGB",
+    "size": [320, 213],
+    "sourceMode": "RGB"
+  }
+}

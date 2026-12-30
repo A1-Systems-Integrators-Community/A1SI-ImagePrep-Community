@@ -1,0 +1,36 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "composite": true,
+    "outDir": "dist",
+    "rootDir": "src",
+    "tsBuildInfoFile": "dist/.tsbuildinfo"
+  },
+  "include": ["src"],
+  "references": [
+    {
+      "path": "../contract"
+    },
+    {
+      "path": "../db"
+    },
+    {
+      "path": "../auth"
+    },
+    {
+      "path": "../http"
+    },
+    {
+      "path": "../storage"
+    },
+    {
+      "path": "../library-api"
+    },
+    {
+      "path": "../jobs"
+    },
+    {
+      "path": "../pixels"
+    }
+  ]
+}

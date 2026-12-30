@@ -1,0 +1,145 @@
+{
+  "name": "account",
+  "description": "The local account: setup refusals, a password, lock, wrong unlock, unlock, status, activity.",
+  "start": "development",
+  "steps": [
+    {
+      "name": "no account",
+      "request": {
+        "path": "/api/v1/local/status/",
+        "auth": "launch"
+      }
+    },
+    {
+      "name": "unlock with no account",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/local/unlock/",
+        "auth": "launch",
+        "json": {}
+      }
+    },
+    {
+      "name": "setup with no body",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/local/setup/",
+        "auth": "launch",
+        "json": {}
+      }
+    },
+    {
+      "name": "a weak password is refused",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/local/setup/",
+        "auth": "launch",
+        "json": {
+          "password_protected": true,
+          "password": "abc",
+          "name": "Oracle"
+        }
+      }
+    },
+    {
+      "name": "set up with a password",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/local/setup/",
+        "auth": "launch",
+        "json": {
+          "password_protected": true,
+          "password": "correct horse battery staple 42",
+          "name": "Oracle"
+        }
+      },
+      "capture": {
+        "session": "$.session.token"
+      },
+      "ignore": ["$.session.expires_at"]
+    },
+    {
+      "name": "a second setup is refused",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/local/setup/",
+        "auth": "launch",
+        "json": {
+          "password_protected": false,
+          "name": "Other"
+        }
+      }
+    },
+    {
+      "name": "status with an account",
+      "request": {
+        "path": "/api/v1/local/status/",
+        "auth": "launch"
+      }
+    },
+    {
+      "name": "the session works",
+      "request": {
+        "path": "/api/v1/user/me/",
+        "auth": "session"
+      },
+      "pick": ["$.first_name"]
+    },
+    {
+      "name": "activity is recorded",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/local/activity/",
+        "auth": "session",
+        "json": {}
+      }
+    },
+    {
+      "name": "settings",
+      "request": {
+        "path": "/api/v1/local/settings/",
+        "auth": "session"
+      }
+    },
+    {
+      "name": "lock",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/local/lock/",
+        "auth": "session",
+        "json": {}
+      }
+    },
+    {
+      "name": "the old session is refused",
+      "request": {
+        "path": "/api/v1/user/me/",
+        "auth": "session"
+      }
+    },
+    {
+      "name": "a wrong password",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/local/unlock/",
+        "auth": "launch",
+        "json": {
+          "password": "wrong wrong wrong wrong"
+        }
+      },
+      "ignore": ["$.retry_after"]
+    },
+    {
+      "name": "the right password unlocks",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/local/unlock/",
+        "auth": "launch",
+        "json": {
+          "password": "correct horse battery staple 42"
+        }
+      },
+      "ignore": ["$.retry_after"]
+    }
+  ]
+}

@@ -1,0 +1,3028 @@
+[
+  {
+    "id": "landscape-01",
+    "bucket": "landscape",
+    "tier": "professional",
+    "format": "jpeg",
+    "file": "sources/landscape-01.jpg",
+    "bytes": 8290451,
+    "sha256": "2fb39f1fa75b092a135f5a125240c47c47230bcdf597ddb4ba7e8d7f601a88f5",
+    "width": 8200,
+    "height": 2461,
+    "tags": [
+      "photo",
+      "landscape",
+      "featured"
+    ],
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:Flamencos andinos (Phoenicoparrus andinus), Laguna Cañapa, Bolivia, 2016-02-03, DD 63.JPG",
+      "page": "https://commons.wikimedia.org/wiki/File%3AFlamencos_andinos_(Phoenicoparrus_andinus)%2C_Laguna_Ca%C3%B1apa%2C_Bolivia%2C_2016-02-03%2C_DD_63.JPG",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Flamencos_andinos_%28Phoenicoparrus_andinus%29%2C_Laguna_Ca%C3%B1apa%2C_Bolivia%2C_2016-02-03%2C_DD_63.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "006120c6dbd63bc9a8555c62cdc6641744322f88",
+      "timestamp": "2016-03-31T19:58:56Z"
+    },
+    "licence": {
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "author": "Diego Delso",
+      "attributionRequired": "true"
+    }
+  },
+  {
+    "id": "landscape-02",
+    "bucket": "landscape",
+    "tier": "professional",
+    "format": "jpeg",
+    "file": "sources/landscape-02.jpg",
+    "bytes": 12681678,
+    "sha256": "9597cbbbe4893aca63f018eade93b6a2758f2427e47949dbde48a523a6975d44",
+    "width": 4987,
+    "height": 3325,
+    "tags": [
+      "photo",
+      "landscape",
+      "featured"
+    ],
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:Almsee Nordbucht-4224.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3AAlmsee_Nordbucht-4224.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Almsee_Nordbucht-4224.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "01e48ef051615915f5222c5fa631ced2877c41cb",
+      "timestamp": "2018-12-29T13:36:34Z"
+    },
+    "licence": {
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "author": "Isiwal",
+      "attributionRequired": "true"
+    }
+  },
+  {
+    "id": "landscape-03",
+    "bucket": "landscape",
+    "tier": "professional",
+    "format": "jpeg",
+    "file": "sources/landscape-03.jpg",
+    "bytes": 33807792,
+    "sha256": "fb194d07cc8d88faa0e73b426d952286cbe35d8a8fa6905735b413aefb977072",
+    "width": 6717,
+    "height": 4198,
+    "tags": [
+      "photo",
+      "landscape",
+      "featured"
+    ],
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:Mount Shasta as seen from Heart Lake in September 2020.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3AMount_Shasta_as_seen_from_Heart_Lake_in_September_2020.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Mount_Shasta_as_seen_from_Heart_Lake_in_September_2020.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "0235acf85ff78e0cc7d5317b6503e9ec0390c822",
+      "timestamp": "2020-09-29T00:20:09Z"
+    },
+    "licence": {
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "author": "Frank Schulenburg",
+      "attributionRequired": "true"
+    }
+  },
+  {
+    "id": "kodak-01",
+    "bucket": "kodak",
+    "tier": "prosumer",
+    "format": "png",
+    "tags": [
+      "test-suite",
+      "lossless",
+      "png",
+      "standard-image"
+    ],
+    "origin": {
+      "type": "direct",
+      "url": "https://r0k.us/graphics/kodak/kodak/kodim01.png",
+      "page": "https://r0k.us/graphics/kodak/"
+    },
+    "licence": {
+      "name": "Released by Kodak for unrestricted usage",
+      "url": "https://r0k.us/graphics/kodak/",
+      "author": "Eastman Kodak Company"
+    },
+    "file": "sources/kodak-01.png",
+    "sha256": "a56e27cbf5f843c048b6af1d6e090760e9c92fadba88b7dee0205918a37523bd",
+    "bytes": 736501,
+    "width": 768,
+    "height": 512
+  },
+  {
+    "id": "kodak-02",
+    "bucket": "kodak",
+    "tier": "prosumer",
+    "format": "png",
+    "tags": [
+      "test-suite",
+      "lossless",
+      "png",
+      "standard-image"
+    ],
+    "origin": {
+      "type": "direct",
+      "url": "https://r0k.us/graphics/kodak/kodak/kodim02.png",
+      "page": "https://r0k.us/graphics/kodak/"
+    },
+    "licence": {
+      "name": "Released by Kodak for unrestricted usage",
+      "url": "https://r0k.us/graphics/kodak/",
+      "author": "Eastman Kodak Company"
+    },
+    "file": "sources/kodak-02.png",
+    "sha256": "4f4b74a79237e311d72cad958237b5f7088d8bce1c82305ebefe1a70e3022dfd",
+    "bytes": 617995,
+    "width": 768,
+    "height": 512
+  },
+  {
+    "id": "kodak-03",
+    "bucket": "kodak",
+    "tier": "prosumer",
+    "format": "png",
+    "tags": [
+      "test-suite",
+      "lossless",
+      "png",
+      "standard-image"
+    ],
+    "origin": {
+      "type": "direct",
+      "url": "https://r0k.us/graphics/kodak/kodak/kodim03.png",
+      "page": "https://r0k.us/graphics/kodak/"
+    },
+    "licence": {
+      "name": "Released by Kodak for unrestricted usage",
+      "url": "https://r0k.us/graphics/kodak/",
+      "author": "Eastman Kodak Company"
+    },
+    "file": "sources/kodak-03.png",
+    "sha256": "e25ca1ff2f0c0cb5fdfd5f9b0a0bb21ac4c3de3c84a67f35b09a85d3306249db",
+    "bytes": 502888,
+    "width": 768,
+    "height": 512
+  },
+  {
+    "id": "kodak-04",
+    "bucket": "kodak",
+    "tier": "prosumer",
+    "format": "png",
+    "tags": [
+      "test-suite",
+      "lossless",
+      "png",
+      "standard-image"
+    ],
+    "origin": {
+      "type": "direct",
+      "url": "https://r0k.us/graphics/kodak/kodak/kodim04.png",
+      "page": "https://r0k.us/graphics/kodak/"
+    },
+    "licence": {
+      "name": "Released by Kodak for unrestricted usage",
+      "url": "https://r0k.us/graphics/kodak/",
+      "author": "Eastman Kodak Company"
+    },
+    "file": "sources/kodak-04.png",
+    "sha256": "e3b946107c5d3441c022f678d0c3caf1e224d81b1604ba840a4f88e562de61aa",
+    "bytes": 637432,
+    "width": 512,
+    "height": 768
+  },
+  {
+    "id": "kodak-05",
+    "bucket": "kodak",
+    "tier": "prosumer",
+    "format": "png",
+    "tags": [
+      "test-suite",
+      "lossless",
+      "png",
+      "standard-image"
+    ],
+    "origin": {
+      "type": "direct",
+      "url": "https://r0k.us/graphics/kodak/kodak/kodim05.png",
+      "page": "https://r0k.us/graphics/kodak/"
+    },
+    "licence": {
+      "name": "Released by Kodak for unrestricted usage",
+      "url": "https://r0k.us/graphics/kodak/",
+      "author": "Eastman Kodak Company"
+    },
+    "file": "sources/kodak-05.png",
+    "sha256": "10349e963c5c813d327852f82c1795fa4148d69fedffc4c589bee458e3ac3d53",
+    "bytes": 785610,
+    "width": 768,
+    "height": 512
+  },
+  {
+    "id": "kodak-06",
+    "bucket": "kodak",
+    "tier": "prosumer",
+    "format": "png",
+    "tags": [
+      "test-suite",
+      "lossless",
+      "png",
+      "standard-image"
+    ],
+    "origin": {
+      "type": "direct",
+      "url": "https://r0k.us/graphics/kodak/kodak/kodim06.png",
+      "page": "https://r0k.us/graphics/kodak/"
+    },
+    "licence": {
+      "name": "Released by Kodak for unrestricted usage",
+      "url": "https://r0k.us/graphics/kodak/",
+      "author": "Eastman Kodak Company"
+    },
+    "file": "sources/kodak-06.png",
+    "sha256": "363510303b715d4cbc384e1ce227e466b613a09e1b71ae985882bf8e7fbd9b18",
+    "bytes": 618959,
+    "width": 768,
+    "height": 512
+  },
+  {
+    "id": "kodak-07",
+    "bucket": "kodak",
+    "tier": "prosumer",
+    "format": "png",
+    "tags": [
+      "test-suite",
+      "lossless",
+      "png",
+      "standard-image"
+    ],
+    "origin": {
+      "type": "direct",
+      "url": "https://r0k.us/graphics/kodak/kodak/kodim07.png",
+      "page": "https://r0k.us/graphics/kodak/"
+    },
+    "licence": {
+      "name": "Released by Kodak for unrestricted usage",
+      "url": "https://r0k.us/graphics/kodak/",
+      "author": "Eastman Kodak Company"
+    },
+    "file": "sources/kodak-07.png",
+    "sha256": "b77d3f006f42414bb242222e0482e750c0fb9e5ee8d4bed2f6f11c5605fe54a4",
+    "bytes": 566322,
+    "width": 768,
+    "height": 512
+  },
+  {
+    "id": "kodak-08",
+    "bucket": "kodak",
+    "tier": "prosumer",
+    "format": "png",
+    "tags": [
+      "test-suite",
+      "lossless",
+      "png",
+      "standard-image"
+    ],
+    "origin": {
+      "type": "direct",
+      "url": "https://r0k.us/graphics/kodak/kodak/kodim08.png",
+      "page": "https://r0k.us/graphics/kodak/"
+    },
+    "licence": {
+      "name": "Released by Kodak for unrestricted usage",
+      "url": "https://r0k.us/graphics/kodak/",
+      "author": "Eastman Kodak Company"
+    },
+    "file": "sources/kodak-08.png",
+    "sha256": "ba23983c76b4832ee0e8af0592664756841a16779acd69f792e268fb6d13d6e7",
+    "bytes": 788470,
+    "width": 768,
+    "height": 512
+  },
+  {
+    "id": "kodak-09",
+    "bucket": "kodak",
+    "tier": "prosumer",
+    "format": "png",
+    "tags": [
+      "test-suite",
+      "lossless",
+      "png",
+      "standard-image"
+    ],
+    "origin": {
+      "type": "direct",
+      "url": "https://r0k.us/graphics/kodak/kodak/kodim09.png",
+      "page": "https://r0k.us/graphics/kodak/"
+    },
+    "licence": {
+      "name": "Released by Kodak for unrestricted usage",
+      "url": "https://r0k.us/graphics/kodak/",
+      "author": "Eastman Kodak Company"
+    },
+    "file": "sources/kodak-09.png",
+    "sha256": "6a4361c2fc194feb4edaa9f9a4a0620fb9943e460ac7fdf037fb0f6dd6607a7d",
+    "bytes": 582899,
+    "width": 512,
+    "height": 768
+  },
+  {
+    "id": "kodak-10",
+    "bucket": "kodak",
+    "tier": "prosumer",
+    "format": "png",
+    "tags": [
+      "test-suite",
+      "lossless",
+      "png",
+      "standard-image"
+    ],
+    "origin": {
+      "type": "direct",
+      "url": "https://r0k.us/graphics/kodak/kodak/kodim10.png",
+      "page": "https://r0k.us/graphics/kodak/"
+    },
+    "licence": {
+      "name": "Released by Kodak for unrestricted usage",
+      "url": "https://r0k.us/graphics/kodak/",
+      "author": "Eastman Kodak Company"
+    },
+    "file": "sources/kodak-10.png",
+    "sha256": "9dfb70f5867c29ff9ed6313683f19b3d867849e40fbc0c4c54a4a89df341cf23",
+    "bytes": 593463,
+    "width": 512,
+    "height": 768
+  },
+  {
+    "id": "kodak-11",
+    "bucket": "kodak",
+    "tier": "prosumer",
+    "format": "png",
+    "tags": [
+      "test-suite",
+      "lossless",
+      "png",
+      "standard-image"
+    ],
+    "origin": {
+      "type": "direct",
+      "url": "https://r0k.us/graphics/kodak/kodak/kodim11.png",
+      "page": "https://r0k.us/graphics/kodak/"
+    },
+    "licence": {
+      "name": "Released by Kodak for unrestricted usage",
+      "url": "https://r0k.us/graphics/kodak/",
+      "author": "Eastman Kodak Company"
+    },
+    "file": "sources/kodak-11.png",
+    "sha256": "7936814b58b5387fce2e4e2488b4ec830dadd95fa9520f358ddb30990b50f2b6",
+    "bytes": 621023,
+    "width": 768,
+    "height": 512
+  },
+  {
+    "id": "kodak-12",
+    "bucket": "kodak",
+    "tier": "prosumer",
+    "format": "png",
+    "tags": [
+      "test-suite",
+      "lossless",
+      "png",
+      "standard-image"
+    ],
+    "origin": {
+      "type": "direct",
+      "url": "https://r0k.us/graphics/kodak/kodak/kodim12.png",
+      "page": "https://r0k.us/graphics/kodak/"
+    },
+    "licence": {
+      "name": "Released by Kodak for unrestricted usage",
+      "url": "https://r0k.us/graphics/kodak/",
+      "author": "Eastman Kodak Company"
+    },
+    "file": "sources/kodak-12.png",
+    "sha256": "d78c37c2f04f23761ed2367dd77e2db584ddd4c3950833fecf89f199a8126980",
+    "bytes": 531024,
+    "width": 768,
+    "height": 512
+  },
+  {
+    "id": "kodak-13",
+    "bucket": "kodak",
+    "tier": "prosumer",
+    "format": "png",
+    "tags": [
+      "test-suite",
+      "lossless",
+      "png",
+      "standard-image"
+    ],
+    "origin": {
+      "type": "direct",
+      "url": "https://r0k.us/graphics/kodak/kodak/kodim13.png",
+      "page": "https://r0k.us/graphics/kodak/"
+    },
+    "licence": {
+      "name": "Released by Kodak for unrestricted usage",
+      "url": "https://r0k.us/graphics/kodak/",
+      "author": "Eastman Kodak Company"
+    },
+    "file": "sources/kodak-13.png",
+    "sha256": "bc34a3ce58dea09dce1704c997171602de90cb34d0c8503a988b77f473d39b08",
+    "bytes": 822712,
+    "width": 768,
+    "height": 512
+  },
+  {
+    "id": "kodak-14",
+    "bucket": "kodak",
+    "tier": "prosumer",
+    "format": "png",
+    "tags": [
+      "test-suite",
+      "lossless",
+      "png",
+      "standard-image"
+    ],
+    "origin": {
+      "type": "direct",
+      "url": "https://r0k.us/graphics/kodak/kodak/kodim14.png",
+      "page": "https://r0k.us/graphics/kodak/"
+    },
+    "licence": {
+      "name": "Released by Kodak for unrestricted usage",
+      "url": "https://r0k.us/graphics/kodak/",
+      "author": "Eastman Kodak Company"
+    },
+    "file": "sources/kodak-14.png",
+    "sha256": "55a94550ff18f3246c4074fd32b77b0c74447c26b6ad274d564d999c0450ba6e",
+    "bytes": 692201,
+    "width": 768,
+    "height": 512
+  },
+  {
+    "id": "kodak-15",
+    "bucket": "kodak",
+    "tier": "prosumer",
+    "format": "png",
+    "tags": [
+      "test-suite",
+      "lossless",
+      "png",
+      "standard-image"
+    ],
+    "origin": {
+      "type": "direct",
+      "url": "https://r0k.us/graphics/kodak/kodak/kodim15.png",
+      "page": "https://r0k.us/graphics/kodak/"
+    },
+    "licence": {
+      "name": "Released by Kodak for unrestricted usage",
+      "url": "https://r0k.us/graphics/kodak/",
+      "author": "Eastman Kodak Company"
+    },
+    "file": "sources/kodak-15.png",
+    "sha256": "7538cbb80cb9103606c48b806eae57d56c885c7f90b9b3be70a41160f9cbb683",
+    "bytes": 612582,
+    "width": 768,
+    "height": 512
+  },
+  {
+    "id": "kodak-16",
+    "bucket": "kodak",
+    "tier": "prosumer",
+    "format": "png",
+    "tags": [
+      "test-suite",
+      "lossless",
+      "png",
+      "standard-image"
+    ],
+    "origin": {
+      "type": "direct",
+      "url": "https://r0k.us/graphics/kodak/kodak/kodim16.png",
+      "page": "https://r0k.us/graphics/kodak/"
+    },
+    "licence": {
+      "name": "Released by Kodak for unrestricted usage",
+      "url": "https://r0k.us/graphics/kodak/",
+      "author": "Eastman Kodak Company"
+    },
+    "file": "sources/kodak-16.png",
+    "sha256": "a89c7268ccd4718ba424a99fc4643c572cf692ca6eae887185ceb4e9f11d2e54",
+    "bytes": 534247,
+    "width": 768,
+    "height": 512
+  },
+  {
+    "id": "kodak-17",
+    "bucket": "kodak",
+    "tier": "prosumer",
+    "format": "png",
+    "tags": [
+      "test-suite",
+      "lossless",
+      "png",
+      "standard-image"
+    ],
+    "origin": {
+      "type": "direct",
+      "url": "https://r0k.us/graphics/kodak/kodak/kodim17.png",
+      "page": "https://r0k.us/graphics/kodak/"
+    },
+    "licence": {
+      "name": "Released by Kodak for unrestricted usage",
+      "url": "https://r0k.us/graphics/kodak/",
+      "author": "Eastman Kodak Company"
+    },
+    "file": "sources/kodak-17.png",
+    "sha256": "37afcc89fbdcb76d9518e04b2fc011027e2f4cd14b3b2f83cefd721641a47c5b",
+    "bytes": 602078,
+    "width": 512,
+    "height": 768
+  },
+  {
+    "id": "kodak-18",
+    "bucket": "kodak",
+    "tier": "prosumer",
+    "format": "png",
+    "tags": [
+      "test-suite",
+      "lossless",
+      "png",
+      "standard-image"
+    ],
+    "origin": {
+      "type": "direct",
+      "url": "https://r0k.us/graphics/kodak/kodak/kodim18.png",
+      "page": "https://r0k.us/graphics/kodak/"
+    },
+    "licence": {
+      "name": "Released by Kodak for unrestricted usage",
+      "url": "https://r0k.us/graphics/kodak/",
+      "author": "Eastman Kodak Company"
+    },
+    "file": "sources/kodak-18.png",
+    "sha256": "1a9258c365988961d87a0598725b609139c303ad48a5aad6c503c3b1a87849aa",
+    "bytes": 780947,
+    "width": 512,
+    "height": 768
+  },
+  {
+    "id": "kodak-19",
+    "bucket": "kodak",
+    "tier": "prosumer",
+    "format": "png",
+    "tags": [
+      "test-suite",
+      "lossless",
+      "png",
+      "standard-image"
+    ],
+    "origin": {
+      "type": "direct",
+      "url": "https://r0k.us/graphics/kodak/kodak/kodim19.png",
+      "page": "https://r0k.us/graphics/kodak/"
+    },
+    "licence": {
+      "name": "Released by Kodak for unrestricted usage",
+      "url": "https://r0k.us/graphics/kodak/",
+      "author": "Eastman Kodak Company"
+    },
+    "file": "sources/kodak-19.png",
+    "sha256": "b7450b264b1b0a411390d8931b112c27905a992520fc90569dc4b920aa32bbdc",
+    "bytes": 671476,
+    "width": 512,
+    "height": 768
+  },
+  {
+    "id": "kodak-20",
+    "bucket": "kodak",
+    "tier": "prosumer",
+    "format": "png",
+    "tags": [
+      "test-suite",
+      "lossless",
+      "png",
+      "standard-image"
+    ],
+    "origin": {
+      "type": "direct",
+      "url": "https://r0k.us/graphics/kodak/kodak/kodim20.png",
+      "page": "https://r0k.us/graphics/kodak/"
+    },
+    "licence": {
+      "name": "Released by Kodak for unrestricted usage",
+      "url": "https://r0k.us/graphics/kodak/",
+      "author": "Eastman Kodak Company"
+    },
+    "file": "sources/kodak-20.png",
+    "sha256": "3b46c71e3b92a563820ba32936be8330c586c41f938efd94be938386aae4328a",
+    "bytes": 492462,
+    "width": 768,
+    "height": 512
+  },
+  {
+    "id": "kodak-21",
+    "bucket": "kodak",
+    "tier": "prosumer",
+    "format": "png",
+    "tags": [
+      "test-suite",
+      "lossless",
+      "png",
+      "standard-image"
+    ],
+    "origin": {
+      "type": "direct",
+      "url": "https://r0k.us/graphics/kodak/kodak/kodim21.png",
+      "page": "https://r0k.us/graphics/kodak/"
+    },
+    "licence": {
+      "name": "Released by Kodak for unrestricted usage",
+      "url": "https://r0k.us/graphics/kodak/",
+      "author": "Eastman Kodak Company"
+    },
+    "file": "sources/kodak-21.png",
+    "sha256": "ac958597c82073f6bb65129c68f72b651db5b9efd82e11547d07350214bc268b",
+    "bytes": 637051,
+    "width": 768,
+    "height": 512
+  },
+  {
+    "id": "kodak-22",
+    "bucket": "kodak",
+    "tier": "prosumer",
+    "format": "png",
+    "tags": [
+      "test-suite",
+      "lossless",
+      "png",
+      "standard-image"
+    ],
+    "origin": {
+      "type": "direct",
+      "url": "https://r0k.us/graphics/kodak/kodak/kodim22.png",
+      "page": "https://r0k.us/graphics/kodak/"
+    },
+    "licence": {
+      "name": "Released by Kodak for unrestricted usage",
+      "url": "https://r0k.us/graphics/kodak/",
+      "author": "Eastman Kodak Company"
+    },
+    "file": "sources/kodak-22.png",
+    "sha256": "1cee58eb1f2d9c7ebb254d208a03c783ce6cf2c4d8c2cf45e235dd23b4ce1b29",
+    "bytes": 701970,
+    "width": 768,
+    "height": 512
+  },
+  {
+    "id": "kodak-23",
+    "bucket": "kodak",
+    "tier": "prosumer",
+    "format": "png",
+    "tags": [
+      "test-suite",
+      "lossless",
+      "png",
+      "standard-image"
+    ],
+    "origin": {
+      "type": "direct",
+      "url": "https://r0k.us/graphics/kodak/kodak/kodim23.png",
+      "page": "https://r0k.us/graphics/kodak/"
+    },
+    "licence": {
+      "name": "Released by Kodak for unrestricted usage",
+      "url": "https://r0k.us/graphics/kodak/",
+      "author": "Eastman Kodak Company"
+    },
+    "file": "sources/kodak-23.png",
+    "sha256": "e3111a2fd4da24af15d6459ef9eacfe54106b38e27b4a21821b75c3f5d2d5baf",
+    "bytes": 557596,
+    "width": 768,
+    "height": 512
+  },
+  {
+    "id": "kodak-24",
+    "bucket": "kodak",
+    "tier": "prosumer",
+    "format": "png",
+    "tags": [
+      "test-suite",
+      "lossless",
+      "png",
+      "standard-image"
+    ],
+    "origin": {
+      "type": "direct",
+      "url": "https://r0k.us/graphics/kodak/kodak/kodim24.png",
+      "page": "https://r0k.us/graphics/kodak/"
+    },
+    "licence": {
+      "name": "Released by Kodak for unrestricted usage",
+      "url": "https://r0k.us/graphics/kodak/",
+      "author": "Eastman Kodak Company"
+    },
+    "file": "sources/kodak-24.png",
+    "sha256": "1071c68372cc5a01435c2c225a5cf7d4bb803846ec08bb6b3d6721b156d7cb96",
+    "bytes": 706397,
+    "width": 768,
+    "height": 512
+  },
+  {
+    "id": "nasa-01",
+    "bucket": "nasa",
+    "tier": "professional",
+    "format": "jpeg",
+    "tags": [
+      "photo",
+      "astro",
+      "nasa",
+      "space",
+      "public-domain"
+    ],
+    "origin": {
+      "type": "nasa",
+      "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000842/GSFC_20171208_Archive_e000842~orig.jpg",
+      "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000842",
+      "nasaId": "GSFC_20171208_Archive_e000842",
+      "title": "Hubble Goes High Def to Revisit the Iconic 'Pillars of Creation'"
+    },
+    "licence": {
+      "name": "NASA media (public domain; NASA Media Usage Guidelines)",
+      "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "author": "NASA (GSFC)"
+    },
+    "file": "sources/nasa-01.jpg",
+    "sha256": "049b096fd781c11bfcda743b7150eebc86d52a25b8b1128964241dc29933ded1",
+    "bytes": 12982334,
+    "width": 3249,
+    "height": 3045
+  },
+  {
+    "id": "nasa-02",
+    "bucket": "nasa",
+    "tier": "professional",
+    "format": "jpeg",
+    "tags": [
+      "photo",
+      "space",
+      "nasa",
+      "space",
+      "public-domain"
+    ],
+    "origin": {
+      "type": "nasa",
+      "url": "https://images-assets.nasa.gov/image/art002e021278/art002e021278~orig.jpg",
+      "page": "https://images.nasa.gov/details/art002e021278",
+      "nasaId": "art002e021278",
+      "title": "A Breathtaking Earthset from Orion"
+    },
+    "licence": {
+      "name": "NASA media (public domain; NASA Media Usage Guidelines)",
+      "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "author": "NASA (JSC)"
+    },
+    "file": "sources/nasa-02.jpg",
+    "sha256": "22687d173e1fcd9a334f93a3074de1470365c314e2d25e9fbcb229f4f5fb507d",
+    "bytes": 1009521,
+    "width": 5568,
+    "height": 3712
+  },
+  {
+    "id": "nasa-03",
+    "bucket": "nasa",
+    "tier": "professional",
+    "format": "png",
+    "tags": [
+      "photo",
+      "space",
+      "nasa",
+      "space",
+      "public-domain"
+    ],
+    "origin": {
+      "type": "nasa",
+      "url": "https://images-assets.nasa.gov/image/GSFC_20171208_Archive_e000496/GSFC_20171208_Archive_e000496~orig.png",
+      "page": "https://images.nasa.gov/details/GSFC_20171208_Archive_e000496",
+      "nasaId": "GSFC_20171208_Archive_e000496",
+      "title": "NASA Releases New High-Resolution Earthrise Image"
+    },
+    "licence": {
+      "name": "NASA media (public domain; NASA Media Usage Guidelines)",
+      "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "author": "NASA (GSFC)"
+    },
+    "file": "sources/nasa-03.png",
+    "sha256": "7b26a0ce3f4e0dfa0ffbba6154ebb403ebc947b633228010eeb09ec67ebdc6b4",
+    "bytes": 561174,
+    "width": 952,
+    "height": 952
+  },
+  {
+    "id": "nasa-04",
+    "bucket": "nasa",
+    "tier": "professional",
+    "format": "jpeg",
+    "tags": [
+      "photo",
+      "astro",
+      "nasa",
+      "space",
+      "public-domain"
+    ],
+    "origin": {
+      "type": "nasa",
+      "url": "https://images-assets.nasa.gov/image/PIA03606/PIA03606~orig.jpg",
+      "page": "https://images.nasa.gov/details/PIA03606",
+      "nasaId": "PIA03606",
+      "title": "Most Detailed Image of the Crab Nebula"
+    },
+    "licence": {
+      "name": "NASA media (public domain; NASA Media Usage Guidelines)",
+      "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "author": "NASA (JPL)"
+    },
+    "file": "sources/nasa-04.jpg",
+    "sha256": "c9ff0251e925902c9aeffd9c92fefd06b97b9a99bc24c0c11ce5b60ef3a2906e",
+    "bytes": 1931304,
+    "width": 3864,
+    "height": 3864
+  },
+  {
+    "id": "nasa-05",
+    "bucket": "nasa",
+    "tier": "professional",
+    "format": "png",
+    "tags": [
+      "photo",
+      "astro",
+      "nasa",
+      "space",
+      "public-domain"
+    ],
+    "origin": {
+      "type": "nasa",
+      "url": "https://images-assets.nasa.gov/image/carina_nebula/carina_nebula~orig.png",
+      "page": "https://images.nasa.gov/details/carina_nebula",
+      "nasaId": "carina_nebula",
+      "title": "James Webb Space Telescope NIRCam Image of the “Cosmic Cliffs” in Carina Nebula"
+    },
+    "licence": {
+      "name": "NASA media (public domain; NASA Media Usage Guidelines)",
+      "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "author": "NASA (STScI (Webb))"
+    },
+    "file": "sources/nasa-05.png",
+    "sha256": "08b88392b4d093ebdfdff7de7bc5cacbdef134c9f2f503ffee2ae39b062e2bcd",
+    "bytes": 3493530,
+    "width": 2000,
+    "height": 1158
+  },
+  {
+    "id": "nasa-06",
+    "bucket": "nasa",
+    "tier": "professional",
+    "format": "jpeg",
+    "tags": [
+      "photo",
+      "space",
+      "nasa",
+      "space",
+      "public-domain"
+    ],
+    "origin": {
+      "type": "nasa",
+      "url": "https://images-assets.nasa.gov/image/PIA21647/PIA21647~orig.jpg",
+      "page": "https://images.nasa.gov/details/PIA21647",
+      "nasaId": "PIA21647",
+      "title": "Stormy Day at Jupiter"
+    },
+    "licence": {
+      "name": "NASA media (public domain; NASA Media Usage Guidelines)",
+      "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "author": "NASA (JPL)"
+    },
+    "file": "sources/nasa-06.jpg",
+    "sha256": "f54a4933550bebc713919eb37bae82f90690b6b514bc530bae2c913ab1e824ad",
+    "bytes": 431587,
+    "width": 1722,
+    "height": 4000
+  },
+  {
+    "id": "nasa-07",
+    "bucket": "nasa",
+    "tier": "professional",
+    "format": "jpeg",
+    "tags": [
+      "photo",
+      "space",
+      "nasa",
+      "space",
+      "public-domain"
+    ],
+    "origin": {
+      "type": "nasa",
+      "url": "https://images-assets.nasa.gov/image/PIA17199/PIA17199~orig.jpg",
+      "page": "https://images.nasa.gov/details/PIA17199",
+      "nasaId": "PIA17199",
+      "title": "The Edge of the Night"
+    },
+    "licence": {
+      "name": "NASA media (public domain; NASA Media Usage Guidelines)",
+      "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "author": "NASA (JPL)"
+    },
+    "file": "sources/nasa-07.jpg",
+    "sha256": "3496efe5f14e58b6c7f58f9a3d25997f4c11ffcfdfc8b9b37b1080c870db47be",
+    "bytes": 1949477,
+    "width": 4399,
+    "height": 980
+  },
+  {
+    "id": "nasa-08",
+    "bucket": "nasa",
+    "tier": "professional",
+    "format": "jpeg",
+    "tags": [
+      "photo",
+      "space",
+      "nasa",
+      "space",
+      "public-domain",
+      "over-limit"
+    ],
+    "origin": {
+      "type": "nasa",
+      "url": "https://images-assets.nasa.gov/image/PIA25406/PIA25406~orig.jpg",
+      "page": "https://images.nasa.gov/details/PIA25406",
+      "nasaId": "PIA25406",
+      "title": "Perseverance's Panorama of Potential Mars Sample Return Landing Site"
+    },
+    "licence": {
+      "name": "NASA media (public domain; NASA Media Usage Guidelines)",
+      "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "author": "NASA (JPL)"
+    },
+    "file": "sources/nasa-08.jpg",
+    "sha256": "8bf961a07fcba13f18618fd72c146905b75bb4268f5457760821999d42f46031",
+    "bytes": 5310873,
+    "width": 16287,
+    "height": 4459,
+    "expect": {
+      "refused": [
+        "dimension_too_large",
+        "too_many_pixels"
+      ]
+    }
+  },
+  {
+    "id": "nasa-09",
+    "bucket": "nasa",
+    "tier": "professional",
+    "format": "jpeg",
+    "tags": [
+      "photo",
+      "space",
+      "nasa",
+      "space",
+      "public-domain"
+    ],
+    "origin": {
+      "type": "nasa",
+      "url": "https://images-assets.nasa.gov/image/iss040e091208/iss040e091208~orig.jpg",
+      "page": "https://images.nasa.gov/details/iss040e091208",
+      "nasaId": "iss040e091208",
+      "title": "Earth Observation"
+    },
+    "licence": {
+      "name": "NASA media (public domain; NASA Media Usage Guidelines)",
+      "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "author": "NASA (JSC)"
+    },
+    "file": "sources/nasa-09.jpg",
+    "sha256": "47ebe1cff6d32be3697c57403d2add2fb1e47ebc024e13b31f864b948263f667",
+    "bytes": 1251770,
+    "width": 4256,
+    "height": 2832
+  },
+  {
+    "id": "nasa-10",
+    "bucket": "nasa",
+    "tier": "professional",
+    "format": "tiff",
+    "tags": [
+      "photo",
+      "astro",
+      "nasa",
+      "space",
+      "public-domain"
+    ],
+    "origin": {
+      "type": "nasa",
+      "url": "https://images-assets.nasa.gov/image/PIA22089/PIA22089~orig.tif",
+      "page": "https://images.nasa.gov/details/PIA22089",
+      "nasaId": "PIA22089",
+      "title": "Hubble Space Telescope,Spitzer Space Telescope"
+    },
+    "licence": {
+      "name": "NASA media (public domain; NASA Media Usage Guidelines)",
+      "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "author": "NASA (JPL)"
+    },
+    "file": "sources/nasa-10.tif",
+    "sha256": "f1a1e6f8831994d8a7542838f04c471b447759afd1a2640467d6d28956d05d24",
+    "bytes": 4840960,
+    "width": 2000,
+    "height": 1125
+  },
+  {
+    "id": "landscape-04",
+    "bucket": "landscape",
+    "tier": "professional",
+    "format": "jpeg",
+    "file": "sources/landscape-04.jpg",
+    "bytes": 5727189,
+    "sha256": "1ee035504d598e060e666dad3ea2f8bb0136f5099dd8b736981500377e5a1fa6",
+    "width": 4880,
+    "height": 2745,
+    "tags": [
+      "photo",
+      "landscape",
+      "featured"
+    ],
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:Lake Mary Mammoth September 2016.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3ALake_Mary_Mammoth_September_2016.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/01/Lake_Mary_Mammoth_September_2016.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "03518a578ab2ddb83051bfe7b7876d731a7fe8a0",
+      "timestamp": "2019-02-14T05:59:09Z"
+    },
+    "licence": {
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "author": "King of Hearts",
+      "attributionRequired": "true"
+    }
+  },
+  {
+    "id": "landscape-05",
+    "bucket": "landscape",
+    "tier": "professional",
+    "format": "jpeg",
+    "file": "sources/landscape-05.jpg",
+    "bytes": 16086482,
+    "sha256": "bd6765ec9ad1a3148015b3dedf61ced1cc1d21846db32d69a04cee6ba91e7693",
+    "width": 6000,
+    "height": 4000,
+    "tags": [
+      "photo",
+      "landscape",
+      "featured"
+    ],
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:Азау-Гитче-Чегет-Карабаши.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3A%D0%90%D0%B7%D0%B0%D1%83-%D0%93%D0%B8%D1%82%D1%87%D0%B5-%D0%A7%D0%B5%D0%B3%D0%B5%D1%82-%D0%9A%D0%B0%D1%80%D0%B0%D0%B1%D0%B0%D1%88%D0%B8.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/4b/%D0%90%D0%B7%D0%B0%D1%83-%D0%93%D0%B8%D1%82%D1%87%D0%B5-%D0%A7%D0%B5%D0%B3%D0%B5%D1%82-%D0%9A%D0%B0%D1%80%D0%B0%D0%B1%D0%B0%D1%88%D0%B8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "040d2a894ce1a7d9aef6211915190ecefea97f5f",
+      "timestamp": "2024-02-10T08:11:14Z"
+    },
+    "licence": {
+      "name": "CC BY-SA 2.0",
+      "url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "author": "Ekaterina Kuzmina",
+      "attributionRequired": "true"
+    }
+  },
+  {
+    "id": "landscape-06",
+    "bucket": "landscape",
+    "tier": "professional",
+    "format": "jpeg",
+    "file": "sources/landscape-06.jpg",
+    "bytes": 12199502,
+    "sha256": "5d0c34e90e4dcce434093de571a7d0711b74542773610aa6805881f201eaa0c7",
+    "width": 6016,
+    "height": 4016,
+    "tags": [
+      "photo",
+      "landscape",
+      "featured"
+    ],
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:Dolina Baryczy 1.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3ADolina_Baryczy_1.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/26/Dolina_Baryczy_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "0487f87a5a6464ecb2727a0c0971c1bedb37597b",
+      "timestamp": "2015-05-18T09:27:22Z"
+    },
+    "licence": {
+      "name": "CC BY-SA 3.0 pl",
+      "url": "https://creativecommons.org/licenses/by-sa/3.0/pl/deed.en",
+      "author": "Bartosz Dworski",
+      "attributionRequired": "true"
+    }
+  },
+  {
+    "id": "landscape-07",
+    "bucket": "landscape",
+    "tier": "professional",
+    "format": "jpeg",
+    "file": "sources/landscape-07.jpg",
+    "bytes": 16211118,
+    "sha256": "17e75dae501d14ac4a6590dff90b7777586208c87cf8313b14582ca6fd7d68c4",
+    "width": 5184,
+    "height": 3456,
+    "tags": [
+      "photo",
+      "landscape",
+      "featured"
+    ],
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:Panixersee (Lag da Pigniu) boven Andiast. 26-09-2025. (d.j.b.) 09.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3APanixersee_(Lag_da_Pigniu)_boven_Andiast._26-09-2025._(d.j.b.)_09.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Panixersee_%28Lag_da_Pigniu%29_boven_Andiast._26-09-2025._%28d.j.b.%29_09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "059cc1c4ebde068bc4f9fccd55d5f4be472c272c",
+      "timestamp": "2025-10-03T17:18:52Z"
+    },
+    "licence": {
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "author": "Dominicus Johannes Bergsma.",
+      "attributionRequired": "true"
+    }
+  },
+  {
+    "id": "landscape-08",
+    "bucket": "landscape",
+    "tier": "professional",
+    "format": "jpeg",
+    "file": "sources/landscape-08.jpg",
+    "bytes": 5375650,
+    "sha256": "ddff7a45be2e828b77da06ffe621fdd9c998a13334e86bf995327a286e997084",
+    "width": 4864,
+    "height": 3648,
+    "tags": [
+      "photo",
+      "landscape",
+      "featured"
+    ],
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:Quill-shaped cirrus cloud.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3AQuill-shaped_cirrus_cloud.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Quill-shaped_cirrus_cloud.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "05cd797b9e461f2e6ff76fa7bb7581ae7b3c19b8",
+      "timestamp": "2016-10-14T16:30:00Z"
+    },
+    "licence": {
+      "name": "CC0",
+      "url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "author": "W.carter",
+      "attributionRequired": "false"
+    }
+  },
+  {
+    "id": "sky-01",
+    "bucket": "sky",
+    "tier": "professional",
+    "format": "jpeg",
+    "file": "sources/sky-01.jpg",
+    "bytes": 10449644,
+    "sha256": "78a2a8edc9fb661daf0bde715a18a69f86ecf4c5ff16302477863a580b11c4a8",
+    "width": 3606,
+    "height": 4507,
+    "tags": [
+      "photo",
+      "sky",
+      "low-light",
+      "featured"
+    ],
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:The Atomium, Brussels - 54578545913.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3AThe_Atomium%2C_Brussels_-_54578545913.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/The_Atomium%2C_Brussels_-_54578545913.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "01eea1d1b12dcf68c4a8ce65c00c9bd50946c896",
+      "timestamp": "2026-08-02T17:59:57Z"
+    },
+    "licence": {
+      "name": "CC0",
+      "url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "author": "Pierre Blaché",
+      "attributionRequired": "false"
+    }
+  },
+  {
+    "id": "sky-02",
+    "bucket": "sky",
+    "tier": "professional",
+    "format": "jpeg",
+    "file": "sources/sky-02.jpg",
+    "bytes": 7599090,
+    "sha256": "5d6a6c51f251d5abc724edfbb8671fa24ee65f6467a6a826d5036bd210122c0d",
+    "width": 6484,
+    "height": 3647,
+    "tags": [
+      "photo",
+      "sky",
+      "low-light",
+      "featured"
+    ],
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:Mountains clouds Mekong and dwellings from Mount Phou Si at sunrise in Luang Prabang Laos.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3AMountains_clouds_Mekong_and_dwellings_from_Mount_Phou_Si_at_sunrise_in_Luang_Prabang_Laos.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Mountains_clouds_Mekong_and_dwellings_from_Mount_Phou_Si_at_sunrise_in_Luang_Prabang_Laos.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "0261ec04b5941a3be1b06eba30ae2795fd59dd3d",
+      "timestamp": "2023-12-01T02:48:35Z"
+    },
+    "licence": {
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "author": "Basile Morin",
+      "attributionRequired": "true"
+    }
+  },
+  {
+    "id": "sky-03",
+    "bucket": "sky",
+    "tier": "professional",
+    "format": "jpeg",
+    "file": "sources/sky-03.jpg",
+    "bytes": 9610024,
+    "sha256": "82e54e9a685fabc8c23dad62d9f1ec19a4958d2eba01fa0a0ec798ad5d362f59",
+    "width": 8390,
+    "height": 3933,
+    "tags": [
+      "photo",
+      "sky",
+      "low-light",
+      "featured"
+    ],
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:Paestum, Italia, 2023-03-26, DD 66-68 HDR.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3APaestum%2C_Italia%2C_2023-03-26%2C_DD_66-68_HDR.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Paestum%2C_Italia%2C_2023-03-26%2C_DD_66-68_HDR.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "04510eb4b4caf86475a8a0fe625bc94e8d9a4491",
+      "timestamp": "2023-10-01T14:32:52Z"
+    },
+    "licence": {
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "author": "Diego Delso",
+      "attributionRequired": "true"
+    }
+  },
+  {
+    "id": "urban-01",
+    "bucket": "urban",
+    "tier": "professional",
+    "format": "jpeg",
+    "file": "sources/urban-01.jpg",
+    "bytes": 20412429,
+    "sha256": "2886f3d317299e30df2d6cda2a40587776114d191e8cc3de8602ae3d07cb1844",
+    "width": 5999,
+    "height": 3120,
+    "tags": [
+      "photo",
+      "architecture",
+      "featured"
+    ],
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:Chaumière Saint-Philbert2.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3AChaumi%C3%A8re_Saint-Philbert2.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Chaumi%C3%A8re_Saint-Philbert2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "01a472762ea1e7159624a49a5c8a5ba1b7eaa0d3",
+      "timestamp": "2017-06-11T23:29:58Z"
+    },
+    "licence": {
+      "name": "CC0",
+      "url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "author": "Jebulon",
+      "attributionRequired": "false"
+    }
+  },
+  {
+    "id": "urban-02",
+    "bucket": "urban",
+    "tier": "professional",
+    "format": "jpeg",
+    "file": "sources/urban-02.jpg",
+    "bytes": 10143126,
+    "sha256": "1705aa4c979aeec97c89007778d8705660eb31f371597a9c387979a4a19ada47",
+    "width": 5200,
+    "height": 3500,
+    "tags": [
+      "photo",
+      "architecture",
+      "featured"
+    ],
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:Belcastel 4.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3ABelcastel_4.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Belcastel_4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "02d4a469090d91a638729612e0a56a0d5d67dbfb",
+      "timestamp": "2025-05-27T07:50:20Z"
+    },
+    "licence": {
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "author": "kallerna",
+      "attributionRequired": "true"
+    }
+  },
+  {
+    "id": "urban-03",
+    "bucket": "urban",
+    "tier": "professional",
+    "format": "jpeg",
+    "file": "sources/urban-03.jpg",
+    "bytes": 5180181,
+    "sha256": "d75211d319c2f2a7e5d4cbf157a7b0ca7916ab83a1ec473956bb79aee511d4aa",
+    "width": 4922,
+    "height": 3259,
+    "tags": [
+      "photo",
+      "architecture",
+      "featured"
+    ],
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:2019 - Urania am Abend am Donaukanal.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3A2019_-_Urania_am_Abend_am_Donaukanal.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/93/2019_-_Urania_am_Abend_am_Donaukanal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "033bdc359e8add6d32aa4c357934dcc3a5ff3ef7",
+      "timestamp": "2019-09-17T16:46:39Z"
+    },
+    "licence": {
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "author": "Moahim",
+      "attributionRequired": "true"
+    }
+  },
+  {
+    "id": "urban-04",
+    "bucket": "urban",
+    "tier": "professional",
+    "format": "jpeg",
+    "file": "sources/urban-04.jpg",
+    "bytes": 4660718,
+    "sha256": "f2718357755d105083855a0b03633bc50013b10c9c43670e208d22386740e030",
+    "width": 3643,
+    "height": 2485,
+    "tags": [
+      "photo",
+      "architecture",
+      "featured"
+    ],
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:Moscow 05-2012 Tsaritsyno 10.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3AMoscow_05-2012_Tsaritsyno_10.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/de/Moscow_05-2012_Tsaritsyno_10.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "04addaec6d463ceed707e3d544bdf20203877bf3",
+      "timestamp": "2012-09-07T21:14:36Z"
+    },
+    "licence": {
+      "name": "CC BY-SA 3.0",
+      "url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "author": "A.Savin",
+      "attributionRequired": "true"
+    }
+  },
+  {
+    "id": "urban-05",
+    "bucket": "urban",
+    "tier": "professional",
+    "format": "jpeg",
+    "file": "sources/urban-05.jpg",
+    "bytes": 5226109,
+    "sha256": "382f78cac7e97dc9b404ee2f7aef6b3a09f09787434ab8c220de6ac87cab8304",
+    "width": 4453,
+    "height": 2844,
+    "tags": [
+      "photo",
+      "architecture",
+      "featured"
+    ],
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:Wroclaw - Mlyny sw. Klary (cropped).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3AWroclaw_-_Mlyny_sw._Klary_(cropped).jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Wroclaw_-_Mlyny_sw._Klary_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "052bd1be5a6a916c5fdd16c742e595bf6b1a248e",
+      "timestamp": "2020-08-28T08:43:58Z"
+    },
+    "licence": {
+      "name": "CC BY-SA 3.0 pl",
+      "url": "https://creativecommons.org/licenses/by-sa/3.0/pl/deed.en",
+      "author": "Jar.ciurus",
+      "attributionRequired": "true"
+    }
+  },
+  {
+    "id": "phone-iphone-01",
+    "bucket": "phone-iphone",
+    "tier": "consumer",
+    "format": "jpeg",
+    "file": "sources/phone-iphone-01.jpg",
+    "bytes": 3505635,
+    "sha256": "1707724816ca3e5a596236252532b2a0b8fefad2b19491f80c4ec99d2e020a12",
+    "width": 4032,
+    "height": 3024,
+    "tags": [
+      "photo",
+      "phone",
+      "exif",
+      "orientation"
+    ],
+    "device": "Apple iPhone",
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:Aerial view of Sunshine Coast Airport.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3AAerial_view_of_Sunshine_Coast_Airport.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Aerial_view_of_Sunshine_Coast_Airport.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "003733919a4fa66587361a882755cb609a48d908",
+      "timestamp": "2024-05-06T11:59:38Z"
+    },
+    "licence": {
+      "name": "CC BY-SA 3.0 au",
+      "url": "https://creativecommons.org/licenses/by-sa/3.0/au/deed.en",
+      "author": "Bidgee",
+      "attributionRequired": "true"
+    }
+  },
+  {
+    "id": "phone-iphone-02",
+    "bucket": "phone-iphone",
+    "tier": "consumer",
+    "format": "jpeg",
+    "file": "sources/phone-iphone-02.jpg",
+    "bytes": 3454943,
+    "sha256": "be85b1ceecb102217c14ffcf2db7b39551caff1d66b49e9eb7f1d8cfd4bca172",
+    "width": 4032,
+    "height": 3024,
+    "tags": [
+      "photo",
+      "phone",
+      "exif",
+      "orientation"
+    ],
+    "device": "Apple iPhone",
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:Chick-fil-A - Tallahassee, FL - Monroe Street.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3AChick-fil-A_-_Tallahassee%2C_FL_-_Monroe_Street.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/20/Chick-fil-A_-_Tallahassee%2C_FL_-_Monroe_Street.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "0147565936bf620560366d5b892baec692ca8a04",
+      "timestamp": "2025-08-30T14:36:54Z"
+    },
+    "licence": {
+      "name": "CC0",
+      "url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "author": "Winnebaggo",
+      "attributionRequired": "false"
+    }
+  },
+  {
+    "id": "phone-iphone-03",
+    "bucket": "phone-iphone",
+    "tier": "consumer",
+    "format": "jpeg",
+    "file": "sources/phone-iphone-03.jpg",
+    "bytes": 5760511,
+    "sha256": "f084454e6af6a1204211f9b5583fb411feb008cabdab09c80590166c875cc959",
+    "width": 4032,
+    "height": 3024,
+    "tags": [
+      "photo",
+      "phone",
+      "exif",
+      "orientation"
+    ],
+    "device": "Apple iPhone",
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:-i---i- (51973868834).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3A-i---i-_(51973868834).jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/-i---i-_%2851973868834%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "01711d14c2c1ec9dae365efa8abd67141c4d9d24",
+      "timestamp": "2022-05-19T03:19:02Z"
+    },
+    "licence": {
+      "name": "CC BY 2.0",
+      "url": "https://creativecommons.org/licenses/by/2.0",
+      "author": "Carlos Pacheco from Toronto, Canada",
+      "attributionRequired": "true"
+    }
+  },
+  {
+    "id": "phone-iphone-04",
+    "bucket": "phone-iphone",
+    "tier": "consumer",
+    "format": "jpeg",
+    "file": "sources/phone-iphone-04.jpg",
+    "bytes": 5971687,
+    "sha256": "e9b661c3103ff8380e950dcaf9c4052f57b5666dbb9d3fb4219b56f869016435",
+    "width": 3024,
+    "height": 4032,
+    "tags": [
+      "photo",
+      "phone",
+      "exif",
+      "orientation"
+    ],
+    "device": "Apple iPhone",
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:Argus C3 Extra Viewfinder.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3AArgus_C3_Extra_Viewfinder.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/88/Argus_C3_Extra_Viewfinder.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "03544034019a5bd01c28ad1aad010868cdf5f273",
+      "timestamp": "2023-10-21T07:31:47Z"
+    },
+    "licence": {
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "author": "책읽는달팽",
+      "attributionRequired": "true"
+    }
+  },
+  {
+    "id": "phone-pixel-01",
+    "bucket": "phone-pixel",
+    "tier": "consumer",
+    "format": "jpeg",
+    "file": "sources/phone-pixel-01.jpg",
+    "bytes": 7862900,
+    "sha256": "b3af713e5b9e8d50a55e5baa79b2ba279976678b9ce169255b6f10ade86c0392",
+    "width": 4080,
+    "height": 3072,
+    "tags": [
+      "photo",
+      "phone",
+      "exif"
+    ],
+    "device": "Google Pixel",
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:Brampton GO Station - 20240226 - 01.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3ABrampton_GO_Station_-_20240226_-_01.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Brampton_GO_Station_-_20240226_-_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "010a70ad62d7b8fdda562d25015fa15cd7b15d48",
+      "timestamp": "2024-02-27T19:08:53Z"
+    },
+    "licence": {
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "author": "Sikander Iqbal",
+      "attributionRequired": "true"
+    }
+  },
+  {
+    "id": "phone-pixel-02",
+    "bucket": "phone-pixel",
+    "tier": "consumer",
+    "format": "jpeg",
+    "file": "sources/phone-pixel-02.jpg",
+    "bytes": 5404031,
+    "sha256": "bbe25ae9171921c14f3c05f02662c1cc780433ae60328d111649c60870b8fb31",
+    "width": 3950,
+    "height": 2963,
+    "tags": [
+      "photo",
+      "phone",
+      "exif"
+    ],
+    "device": "Google Pixel",
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:Burlington, NJ CR 645 eb past CR 644, Oct. 2026.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3ABurlington%2C_NJ_CR_645_eb_past_CR_644%2C_Oct._2026.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Burlington%2C_NJ_CR_645_eb_past_CR_644%2C_Oct._2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "021584233354d7d24258f9fca6215a7b5dfc21be",
+      "timestamp": "2026-10-11T15:03:18Z"
+    },
+    "licence": {
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "author": "Mr. Matté (if there is an issue with this image, contact me using this image's Commons talk page , my Commons user talk page , or my English Wikipedia user talk page ; I'll know about it a lot faster)",
+      "attributionRequired": "true"
+    }
+  },
+  {
+    "id": "phone-pixel-03",
+    "bucket": "phone-pixel",
+    "tier": "consumer",
+    "format": "jpeg",
+    "file": "sources/phone-pixel-03.jpg",
+    "bytes": 2756957,
+    "sha256": "7d3b52d8ff3a40ecbdb5bd5ac3296a2d1286f54a19363ecef55fe92b04d5610d",
+    "width": 4080,
+    "height": 3072,
+    "tags": [
+      "photo",
+      "phone",
+      "exif"
+    ],
+    "device": "Google Pixel",
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:Am Wilhelmsplatz 8, Herten, Germany (2024-12-12 123904465).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3AAm_Wilhelmsplatz_8%2C_Herten%2C_Germany_(2024-12-12_123904465).jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/67/Am_Wilhelmsplatz_8%2C_Herten%2C_Germany_%282024-12-12_123904465%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "034baf7165df8bdbfdc59f269ca309422884ad2b",
+      "timestamp": "2024-12-12T17:56:02Z"
+    },
+    "licence": {
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "author": "Nakonana",
+      "attributionRequired": "true"
+    }
+  },
+  {
+    "id": "phone-samsung-01",
+    "bucket": "phone-samsung",
+    "tier": "consumer",
+    "format": "jpeg",
+    "file": "sources/phone-samsung-01.jpg",
+    "bytes": 13950277,
+    "sha256": "27fd1848b4b28d1691fb782f8ba85580cca58c72e890f06c17488b5c0de834f9",
+    "width": 5000,
+    "height": 2812,
+    "tags": [
+      "photo",
+      "phone",
+      "exif"
+    ],
+    "device": "Samsung Galaxy",
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:Blake Hall Essex barn and lawn 01.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3ABlake_Hall_Essex_barn_and_lawn_01.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Blake_Hall_Essex_barn_and_lawn_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "02e0f05c108f31e052cfbdaa31c284c2ccde26ad",
+      "timestamp": "2025-06-09T16:21:16Z"
+    },
+    "licence": {
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "author": "Acabashi",
+      "attributionRequired": "true"
+    }
+  },
+  {
+    "id": "phone-samsung-02",
+    "bucket": "phone-samsung",
+    "tier": "consumer",
+    "format": "jpeg",
+    "file": "sources/phone-samsung-02.jpg",
+    "bytes": 4410736,
+    "sha256": "f9ea9832b9dd37b8b402626ce5d70960cc529461e627371957a5e305392d31fb",
+    "width": 4000,
+    "height": 3000,
+    "tags": [
+      "photo",
+      "phone",
+      "exif"
+    ],
+    "device": "Samsung Galaxy",
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:A stone kraal.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3AA_stone_kraal.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/A_stone_kraal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "1fdb59de853c1bbf0a0c736c7683508b7b4e41bb",
+      "timestamp": "2026-04-20T20:40:05Z"
+    },
+    "licence": {
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "author": "Athenosi Hlubi",
+      "attributionRequired": "true"
+    }
+  },
+  {
+    "id": "phone-samsung-03",
+    "bucket": "phone-samsung",
+    "tier": "consumer",
+    "format": "jpeg",
+    "file": "sources/phone-samsung-03.jpg",
+    "bytes": 1174098,
+    "sha256": "719313cef08e7fb25921bb2fcde4577c4694d48d6a7645bd34975ca620f94309",
+    "width": 3000,
+    "height": 4000,
+    "tags": [
+      "photo",
+      "phone",
+      "exif"
+    ],
+    "device": "Samsung Galaxy",
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:Alexis Cerritos CVFFC.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3AAlexis_Cerritos_CVFFC.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/9/98/Alexis_Cerritos_CVFFC.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "22b43d5a7c68a19cc42def9ad5e6c09f69e23cbd",
+      "timestamp": "2023-04-13T21:15:50Z"
+    },
+    "licence": {
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "author": "Davidellias",
+      "attributionRequired": "true"
+    }
+  },
+  {
+    "id": "portrait-01",
+    "bucket": "portrait",
+    "tier": "professional",
+    "format": "jpeg",
+    "file": "sources/portrait-01.jpg",
+    "bytes": 2577064,
+    "sha256": "0aa09c8f325c2625f7aef6a518ca4872a227ce6a1af1edf94d5326e45886b96e",
+    "width": 2521,
+    "height": 3307,
+    "tags": [
+      "photo",
+      "people",
+      "portrait",
+      "featured"
+    ],
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:Contorno da Torre Eiffel com o Dirigível Nº6 - 1-13651-0000-0000, Acervo do Museu Paulista da USP.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3AContorno_da_Torre_Eiffel_com_o_Dirig%C3%ADvel_N%C2%BA6_-_1-13651-0000-0000%2C_Acervo_do_Museu_Paulista_da_USP.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/de/Contorno_da_Torre_Eiffel_com_o_Dirig%C3%ADvel_N%C2%BA6_-_1-13651-0000-0000%2C_Acervo_do_Museu_Paulista_da_USP.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "00eb1fef1fe59f115dde1020626c00602fdfa265",
+      "timestamp": "2020-08-03T03:52:05Z"
+    },
+    "licence": {
+      "name": "Public domain",
+      "url": "",
+      "author": "José Rosael/Hélio Nobre/Museu Paulista da USP",
+      "attributionRequired": "false"
+    }
+  },
+  {
+    "id": "portrait-02",
+    "bucket": "portrait",
+    "tier": "professional",
+    "format": "jpeg",
+    "file": "sources/portrait-02.jpg",
+    "bytes": 10602485,
+    "sha256": "e97d4e8b463a5e03896456b8321f96765540ae98ec381fc3c3a3b814e719a5af",
+    "width": 7352,
+    "height": 4523,
+    "tags": [
+      "photo",
+      "people",
+      "portrait",
+      "featured"
+    ],
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:Slow Life in A Tea House 01 edited.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3ASlow_Life_in_A_Tea_House_01_edited.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/05/Slow_Life_in_A_Tea_House_01_edited.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "02cd27f7329a6c1c3a81e70a86272b9a8f1b3763",
+      "timestamp": "2022-07-29T11:00:34Z"
+    },
+    "licence": {
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "author": "Original: Liming Huang Derivative work: Radomianin",
+      "attributionRequired": "true"
+    }
+  },
+  {
+    "id": "portrait-03",
+    "bucket": "portrait",
+    "tier": "professional",
+    "format": "jpeg",
+    "file": "sources/portrait-03.jpg",
+    "bytes": 3989613,
+    "sha256": "4c6240eb80c8326adf2a2177b120c1bc383c37844ff91bb8889c92c8fe4f5b01",
+    "width": 3712,
+    "height": 2474,
+    "tags": [
+      "photo",
+      "people",
+      "portrait",
+      "featured"
+    ],
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:17 Years of Sekar Jepun 2014-11-01 05.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3A17_Years_of_Sekar_Jepun_2014-11-01_05.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d3/17_Years_of_Sekar_Jepun_2014-11-01_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "02fe1f3872e33ac148aa9671e0cf0c05f537acc4",
+      "timestamp": "2014-11-02T05:15:28Z"
+    },
+    "licence": {
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "author": "Crisco 1492",
+      "attributionRequired": "true"
+    }
+  },
+  {
+    "id": "portrait-04",
+    "bucket": "portrait",
+    "tier": "professional",
+    "format": "jpeg",
+    "file": "sources/portrait-04.jpg",
+    "bytes": 7794248,
+    "sha256": "ef7977fa43ca4aa3cf48a462e71d337858ae9055c67ef320b2f41889d75478c5",
+    "width": 4680,
+    "height": 3108,
+    "tags": [
+      "photo",
+      "people",
+      "portrait",
+      "featured"
+    ],
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:2015 Kłodzko, ul. Dusznicka, myjnia samochodowa 02.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3A2015_K%C5%82odzko%2C_ul._Dusznicka%2C_myjnia_samochodowa_02.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/7c/2015_K%C5%82odzko%2C_ul._Dusznicka%2C_myjnia_samochodowa_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "05b44c65e073ebaa89b1f75d594638c9edd947a9",
+      "timestamp": "2015-07-02T17:26:43Z"
+    },
+    "licence": {
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "author": "Jacek Halicki",
+      "attributionRequired": "true"
+    }
+  },
+  {
+    "id": "portrait-05",
+    "bucket": "portrait",
+    "tier": "professional",
+    "format": "jpeg",
+    "file": "sources/portrait-05.jpg",
+    "bytes": 6133342,
+    "sha256": "f1113c46699e7429719c9cb85a03e7e498e8128dfe1b39294fc88cd796d07fd8",
+    "width": 2745,
+    "height": 3552,
+    "tags": [
+      "photo",
+      "people",
+      "portrait",
+      "featured"
+    ],
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:Jill Tracy at the 4th annual Flower Piano event in San Francisco.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3AJill_Tracy_at_the_4th_annual_Flower_Piano_event_in_San_Francisco.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Jill_Tracy_at_the_4th_annual_Flower_Piano_event_in_San_Francisco.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "05dcaba2cbc9786c9f13d070c1f2e68095da02d1",
+      "timestamp": "2018-07-10T03:45:30Z"
+    },
+    "licence": {
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "author": "Frank Schulenburg",
+      "attributionRequired": "true"
+    }
+  },
+  {
+    "id": "wildlife-01",
+    "bucket": "wildlife",
+    "tier": "professional",
+    "format": "jpeg",
+    "file": "sources/wildlife-01.jpg",
+    "bytes": 1313592,
+    "sha256": "d4a49e11fd38d34e5c59ab36157b1b6a7aa6b797cbab618c736054c232045c63",
+    "width": 2944,
+    "height": 2039,
+    "tags": [
+      "photo",
+      "wildlife",
+      "featured"
+    ],
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:Colibrí Cola de Oro (Golden-tailed Sapphire Hummingbird) Bigger File.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3AColibr%C3%AD_Cola_de_Oro_(Golden-tailed_Sapphire_Hummingbird)_Bigger_File.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/41/Colibr%C3%AD_Cola_de_Oro_%28Golden-tailed_Sapphire_Hummingbird%29_Bigger_File.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "0003c72ae90e3d88f11fb395035a950224b46c7f",
+      "timestamp": "2011-11-14T12:23:57Z"
+    },
+    "licence": {
+      "name": "CC BY-SA 3.0",
+      "url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "author": "Marcial4",
+      "attributionRequired": "true"
+    }
+  },
+  {
+    "id": "wildlife-02",
+    "bucket": "wildlife",
+    "tier": "professional",
+    "format": "jpeg",
+    "file": "sources/wildlife-02.jpg",
+    "bytes": 3614168,
+    "sha256": "c6ee8bf03d33c967d0e21601371d16d0aa871a7e5b956cb29f089ef2e008c966",
+    "width": 3540,
+    "height": 1991,
+    "tags": [
+      "photo",
+      "wildlife",
+      "featured"
+    ],
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:Fluss-Seeschwalbe im Vogelschutzgebiet Federseeried (DE-7923-401) beim Fischfang03.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3AFluss-Seeschwalbe_im_Vogelschutzgebiet_Federseeried_(DE-7923-401)_beim_Fischfang03.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Fluss-Seeschwalbe_im_Vogelschutzgebiet_Federseeried_%28DE-7923-401%29_beim_Fischfang03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "0218d78815fdf4adf16710f4d345aa6da2988c8c",
+      "timestamp": "2017-05-25T11:15:48Z"
+    },
+    "licence": {
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "author": "Andreas Weith",
+      "attributionRequired": "true"
+    }
+  },
+  {
+    "id": "wildlife-03",
+    "bucket": "wildlife",
+    "tier": "professional",
+    "format": "jpeg",
+    "file": "sources/wildlife-03.jpg",
+    "bytes": 3370443,
+    "sha256": "9461b13a0e2fbfb4931a9b2a8bce545eeba4ebf5a771582e20f78315f2456683",
+    "width": 3387,
+    "height": 2017,
+    "tags": [
+      "photo",
+      "wildlife",
+      "featured"
+    ],
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:Eastern great egret in flight at Tennōji Park in Osaka, November 2016 - 1478.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3AEastern_great_egret_in_flight_at_Tenn%C5%8Dji_Park_in_Osaka%2C_November_2016_-_1478.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Eastern_great_egret_in_flight_at_Tenn%C5%8Dji_Park_in_Osaka%2C_November_2016_-_1478.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "029a82d4fcbba5a5d37f9470bed309e7148117fa",
+      "timestamp": "2016-11-13T12:47:05Z"
+    },
+    "licence": {
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "author": "Laitche",
+      "attributionRequired": "true"
+    }
+  },
+  {
+    "id": "wildlife-04",
+    "bucket": "wildlife",
+    "tier": "professional",
+    "format": "jpeg",
+    "file": "sources/wildlife-04.jpg",
+    "bytes": 6778397,
+    "sha256": "5614712ebd85825b27c9edc8514a17d41f048ed5fd0c2fd93d448f275be5ab89",
+    "width": 5032,
+    "height": 3356,
+    "tags": [
+      "photo",
+      "wildlife",
+      "featured"
+    ],
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:Male northern pintail (Anas acuta) in flight at Llano Seco-0708.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3AMale_northern_pintail_(Anas_acuta)_in_flight_at_Llano_Seco-0708.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Male_northern_pintail_%28Anas_acuta%29_in_flight_at_Llano_Seco-0708.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "037e63232e0143feb8c6aee1fccda56bf5d6d9e6",
+      "timestamp": "2021-12-05T22:52:25Z"
+    },
+    "licence": {
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "author": "Frank Schulenburg",
+      "attributionRequired": "true"
+    }
+  },
+  {
+    "id": "wildlife-05",
+    "bucket": "wildlife",
+    "tier": "professional",
+    "format": "jpeg",
+    "file": "sources/wildlife-05.jpg",
+    "bytes": 6165741,
+    "sha256": "f343f5d8d740d9c6e2920c2c88c35052920fa411599998fa24f9ad7fe1df4244",
+    "width": 4410,
+    "height": 2940,
+    "tags": [
+      "photo",
+      "wildlife",
+      "featured"
+    ],
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:Inzell 2017 Kat A1 ZBYSZEK Kunert -9513.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3AInzell_2017_Kat_A1_ZBYSZEK_Kunert_-9513.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Inzell_2017_Kat_A1_ZBYSZEK_Kunert_-9513.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "03a4b2c07d6456a681b159470f9eaa22fa0af348",
+      "timestamp": "2018-06-05T20:24:53Z"
+    },
+    "licence": {
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "author": "Isiwal",
+      "attributionRequired": "true"
+    }
+  },
+  {
+    "id": "flora-01",
+    "bucket": "flora",
+    "tier": "professional",
+    "format": "jpeg",
+    "file": "sources/flora-01.jpg",
+    "bytes": 8161673,
+    "sha256": "6f3e9eebf5ff19aec551f2728c83de480d2daca1f62755dd7e3c9de56f9da68f",
+    "width": 3618,
+    "height": 2831,
+    "tags": [
+      "photo",
+      "macro",
+      "flora",
+      "featured"
+    ],
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:Langweerderwielen (Langwarder Wielen). (d.j.b.) 18.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3ALangweerderwielen_(Langwarder_Wielen)._(d.j.b.)_18.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/Langweerderwielen_%28Langwarder_Wielen%29._%28d.j.b.%29_18.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "038e868355617dc314e2e0c97c20d2a7973b9fa1",
+      "timestamp": "2019-03-16T06:15:15Z"
+    },
+    "licence": {
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "author": "Dominicus Johannes Bergsma",
+      "attributionRequired": "true"
+    }
+  },
+  {
+    "id": "flora-02",
+    "bucket": "flora",
+    "tier": "professional",
+    "format": "jpeg",
+    "file": "sources/flora-02.jpg",
+    "bytes": 5649744,
+    "sha256": "95495c74c5803afdd4d55f07b57b54b2e65e10d9ce9483fc3a1473cc55fdd325",
+    "width": 5184,
+    "height": 3888,
+    "tags": [
+      "photo",
+      "macro",
+      "flora",
+      "featured"
+    ],
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:Citrus flower 2019-06-13 09-54-06 (C)-PSD.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3ACitrus_flower_2019-06-13_09-54-06_(C)-PSD.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Citrus_flower_2019-06-13_09-54-06_%28C%29-PSD.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "0463b67aac12ce60e6c1609727922aa98e468e3b",
+      "timestamp": "2019-08-21T22:02:41Z"
+    },
+    "licence": {
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "author": "Ermell",
+      "attributionRequired": "true"
+    }
+  },
+  {
+    "id": "flora-03",
+    "bucket": "flora",
+    "tier": "professional",
+    "format": "jpeg",
+    "file": "sources/flora-03.jpg",
+    "bytes": 9706676,
+    "sha256": "4ed291560db2f6324547ac6f07d3fbfc696a32edd6393d1de229f17152f4673c",
+    "width": 4592,
+    "height": 3448,
+    "tags": [
+      "photo",
+      "macro",
+      "flora",
+      "featured"
+    ],
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:Entzia - Espino albar 01.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3AEntzia_-_Espino_albar_01.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Entzia_-_Espino_albar_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "04db7a14f9ff63d0ce4a9b303d5b35ad17bd74e6",
+      "timestamp": "2017-02-27T19:39:13Z"
+    },
+    "licence": {
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "author": "Basotxerri",
+      "attributionRequired": "true"
+    }
+  },
+  {
+    "id": "flora-04",
+    "bucket": "flora",
+    "tier": "professional",
+    "format": "jpeg",
+    "file": "sources/flora-04.jpg",
+    "bytes": 6807725,
+    "sha256": "6c2b885fe397eba94a313d8d3c60229d58644afefcc2313606a8fd300ee53b82",
+    "width": 2708,
+    "height": 3840,
+    "tags": [
+      "photo",
+      "macro",
+      "flora",
+      "featured"
+    ],
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:Kolomenskoe in white - Dec12 - 03 snow.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3AKolomenskoe_in_white_-_Dec12_-_03_snow.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/56/Kolomenskoe_in_white_-_Dec12_-_03_snow.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "05b74d8de54bc5d49c076d8e63a1651859c26403",
+      "timestamp": "2012-12-25T17:36:37Z"
+    },
+    "licence": {
+      "name": "CC BY-SA 3.0",
+      "url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "author": "A.Savin",
+      "attributionRequired": "true"
+    }
+  },
+  {
+    "id": "astro-01",
+    "bucket": "astro",
+    "tier": "professional",
+    "format": "jpeg",
+    "file": "sources/astro-01.jpg",
+    "bytes": 2509455,
+    "sha256": "b393e622b9a19ae6d9ece37522c9fe359cab77ff7f080c083f64c02a34bfac95",
+    "width": 7416,
+    "height": 4320,
+    "tags": [
+      "photo",
+      "astronomy",
+      "low-light",
+      "featured"
+    ],
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:Black hole - Messier 87.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3ABlack_hole_-_Messier_87.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Black_hole_-_Messier_87.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "03cb2c573be33545bb840ad36183ec4990522af8",
+      "timestamp": "2019-04-17T19:58:28Z"
+    },
+    "licence": {
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0",
+      "author": "Event Horizon Telescope",
+      "attributionRequired": "true"
+    }
+  },
+  {
+    "id": "astro-02",
+    "bucket": "astro",
+    "tier": "professional",
+    "format": "jpeg",
+    "file": "sources/astro-02.jpg",
+    "bytes": 7143216,
+    "sha256": "1f6a50d14a0bf0eee3787e9074bc2e26835425faf3e37c94e02d452f0c3b4efd",
+    "width": 5600,
+    "height": 4800,
+    "tags": [
+      "photo",
+      "astronomy",
+      "low-light",
+      "featured"
+    ],
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:Artist's impression of an ultra-short-period planet.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3AArtist's_impression_of_an_ultra-short-period_planet.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Artist%27s_impression_of_an_ultra-short-period_planet.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "16eaec3125b50483ce8e294f0495047640c587ed",
+      "timestamp": "2019-01-07T17:37:40Z"
+    },
+    "licence": {
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0",
+      "author": "NASA, ESA and A. Schaller",
+      "attributionRequired": "true"
+    }
+  },
+  {
+    "id": "astro-03",
+    "bucket": "astro",
+    "tier": "professional",
+    "format": "jpeg",
+    "file": "sources/astro-03.jpg",
+    "bytes": 8757493,
+    "sha256": "5e0352abbcc63fbfc9fe7b306ab1c8b78a9f4e89e309569e0059c33c1102b47a",
+    "width": 6000,
+    "height": 4000,
+    "tags": [
+      "photo",
+      "astronomy",
+      "low-light",
+      "featured"
+    ],
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:William Herschel Telescope and Comet Tsuchinshan–ATLAS.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3AWilliam_Herschel_Telescope_and_Comet_Tsuchinshan%E2%80%93ATLAS.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/2f/William_Herschel_Telescope_and_Comet_Tsuchinshan%E2%80%93ATLAS.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "1eee16a3c693c0f2382dd4d2b1aeaa588b5944be",
+      "timestamp": "2026-01-08T13:50:43Z"
+    },
+    "licence": {
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "author": "Whyistheskyblue1",
+      "attributionRequired": "true"
+    }
+  },
+  {
+    "id": "transport-01",
+    "bucket": "transport",
+    "tier": "professional",
+    "format": "jpeg",
+    "file": "sources/transport-01.jpg",
+    "bytes": 20641698,
+    "sha256": "713b3c4adee98d6162c5e49cc9e134ec0327e44e4dbf00512fe0fab25db0be44",
+    "width": 7215,
+    "height": 4107,
+    "tags": [
+      "photo",
+      "action",
+      "vehicles",
+      "featured"
+    ],
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:Seven Seas Voyager (ship, 2003), Sète 01.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3ASeven_Seas_Voyager_(ship%2C_2003)%2C_S%C3%A8te_01.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Seven_Seas_Voyager_%28ship%2C_2003%29%2C_S%C3%A8te_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "05510047768d5f2edaf19526586051fe835e69c9",
+      "timestamp": "2015-10-25T17:31:58Z"
+    },
+    "licence": {
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0",
+      "author": "Christian Ferrer",
+      "attributionRequired": "true"
+    }
+  },
+  {
+    "id": "transport-02",
+    "bucket": "transport",
+    "tier": "professional",
+    "format": "jpeg",
+    "file": "sources/transport-02.jpg",
+    "bytes": 4082052,
+    "sha256": "02acb94ba0d12302b1b090b531c35f3fdb44f099182db73f55634f577a165f69",
+    "width": 3301,
+    "height": 2201,
+    "tags": [
+      "photo",
+      "action",
+      "vehicles",
+      "featured"
+    ],
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:40. Schwimmzonen- und Mastersmeeting Enns 2017 100m Brust Damen-9834.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3A40._Schwimmzonen-_und_Mastersmeeting_Enns_2017_100m_Brust_Damen-9834.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/ee/40._Schwimmzonen-_und_Mastersmeeting_Enns_2017_100m_Brust_Damen-9834.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "092acffa7cb10aa68b35626e3667ee6c0457a752",
+      "timestamp": "2018-12-08T21:14:12Z"
+    },
+    "licence": {
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "author": "Isiwal",
+      "attributionRequired": "true"
+    }
+  },
+  {
+    "id": "transport-03",
+    "bucket": "transport",
+    "tier": "professional",
+    "format": "jpeg",
+    "file": "sources/transport-03.jpg",
+    "bytes": 6650524,
+    "sha256": "6974168e7ee4a0e817c157fdead0d447979d40a620cf2c19f416bde797e63d28",
+    "width": 5184,
+    "height": 3456,
+    "tags": [
+      "photo",
+      "action",
+      "vehicles",
+      "featured"
+    ],
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:Horse-drawn sleighs 2012 G1.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3AHorse-drawn_sleighs_2012_G1.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Horse-drawn_sleighs_2012_G1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "09eb078ffdd1aa2ec8b68dd35c788f7b7087d279",
+      "timestamp": "2012-12-23T20:41:43Z"
+    },
+    "licence": {
+      "name": "Public domain",
+      "url": "",
+      "author": "George Chernilevsky",
+      "attributionRequired": "false"
+    }
+  },
+  {
+    "id": "transport-04",
+    "bucket": "transport",
+    "tier": "professional",
+    "format": "jpeg",
+    "file": "sources/transport-04.jpg",
+    "bytes": 14936314,
+    "sha256": "d6c592b05b4934a1dff7c34c20cdf164e98684ae42d945c1da4797a32a12bb93",
+    "width": 3761,
+    "height": 2501,
+    "tags": [
+      "photo",
+      "action",
+      "vehicles",
+      "featured"
+    ],
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:20180915 - European Rover Challenge - 1531 9129 DxO.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3A20180915_-_European_Rover_Challenge_-_1531_9129_DxO.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/4b/20180915_-_European_Rover_Challenge_-_1531_9129_DxO.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "0baf794554bd581da56eadc21e7c7ab159c686c7",
+      "timestamp": "2018-09-22T19:59:32Z"
+    },
+    "licence": {
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "author": "Jakub Hałun",
+      "attributionRequired": "true"
+    }
+  },
+  {
+    "id": "statue-01",
+    "bucket": "statue",
+    "tier": "professional",
+    "format": "jpeg",
+    "file": "sources/statue-01.jpg",
+    "bytes": 4933980,
+    "sha256": "f67d10cccd856a7a70dce24156dafe4437ab57cb8541c136a3f6e21ff10a068b",
+    "width": 3056,
+    "height": 3486,
+    "tags": [
+      "photo",
+      "sculpture",
+      "featured"
+    ],
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:Augustus Bronze X23322 NAMAthens.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3AAugustus_Bronze_X23322_NAMAthens.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Augustus_Bronze_X23322_NAMAthens.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "17843264b899ba4740cc4b341baf59a9ff0aa0d8",
+      "timestamp": "2016-01-14T16:42:13Z"
+    },
+    "licence": {
+      "name": "CC0",
+      "url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "author": "Jebulon",
+      "attributionRequired": "false"
+    }
+  },
+  {
+    "id": "statue-02",
+    "bucket": "statue",
+    "tier": "professional",
+    "format": "jpeg",
+    "file": "sources/statue-02.jpg",
+    "bytes": 4272293,
+    "sha256": "47dbfc388098aaf755a5b969454415e0c5b419eca8eb2932fe00552a36d584b0",
+    "width": 4685,
+    "height": 2637,
+    "tags": [
+      "photo",
+      "sculpture",
+      "featured"
+    ],
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:Plastic polar bear with LED lights.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3APlastic_polar_bear_with_LED_lights.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Plastic_polar_bear_with_LED_lights.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "22b46c42d4b156fe747879036a3fd763a986ac36",
+      "timestamp": "2016-11-26T22:06:07Z"
+    },
+    "licence": {
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "author": "W.carter",
+      "attributionRequired": "true"
+    }
+  },
+  {
+    "id": "urban-06",
+    "bucket": "urban",
+    "tier": "professional",
+    "format": "jpeg",
+    "file": "sources/urban-06.jpg",
+    "bytes": 8714265,
+    "sha256": "ed6924ad97e8a75a43fcbbe28f374edadb18381ae3b78066a94f069d53a90240",
+    "width": 7181,
+    "height": 3792,
+    "tags": [
+      "photo",
+      "architecture",
+      "featured"
+    ],
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:Clarendon Building, Oxford, England - May 2010.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3AClarendon_Building%2C_Oxford%2C_England_-_May_2010.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Clarendon_Building%2C_Oxford%2C_England_-_May_2010.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "05e3ed771c381de60527648625b458ffa355de7a",
+      "timestamp": "2010-06-15T06:46:31Z"
+    },
+    "licence": {
+      "name": "CC BY-SA 3.0",
+      "url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "author": "Diliff",
+      "attributionRequired": "true"
+    }
+  },
+  {
+    "id": "big-valid-01",
+    "bucket": "big-valid",
+    "tier": "professional",
+    "format": "jpeg",
+    "file": "sources/big-valid-01.jpg",
+    "bytes": 37746876,
+    "sha256": "0abc95394a530f2dc44cf560ea94d2b34168c95341a2e08cacb1a87697845c02",
+    "width": 8003,
+    "height": 5622,
+    "tags": [
+      "photo",
+      "large",
+      "limit"
+    ],
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:Skyline Frankfurt am Main 2015.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3ASkyline_Frankfurt_am_Main_2015.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Skyline_Frankfurt_am_Main_2015.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "00bba178725616a909acbc5a6c20a38e624d58dc",
+      "timestamp": "2015-10-24T16:53:48Z"
+    },
+    "licence": {
+      "name": "CC BY-SA 3.0 de",
+      "url": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+      "author": "Christian Wolf ( www.c-w-design.de )",
+      "attributionRequired": "true"
+    }
+  },
+  {
+    "id": "big-valid-02",
+    "bucket": "big-valid",
+    "tier": "professional",
+    "format": "jpeg",
+    "file": "sources/big-valid-02.jpg",
+    "bytes": 42959412,
+    "sha256": "4e521f54fe911901a1d06d80d05792fa413c17ac756d5460f4100244b58a2d1e",
+    "width": 7500,
+    "height": 5632,
+    "tags": [
+      "photo",
+      "large",
+      "limit"
+    ],
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:Jerusalem-2013(2)-Aerial-Temple Mount-(south exposure).jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3AJerusalem-2013(2)-Aerial-Temple_Mount-(south_exposure).jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/22/Jerusalem-2013%282%29-Aerial-Temple_Mount-%28south_exposure%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "15c175c34a52559b28a0f800b9e89b484e868998",
+      "timestamp": "2013-12-09T23:50:16Z"
+    },
+    "licence": {
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "author": "Godot13",
+      "attributionRequired": "true"
+    }
+  },
+  {
+    "id": "big-over-01",
+    "bucket": "big-over",
+    "tier": "professional",
+    "format": "jpeg",
+    "file": "sources/big-over-01.jpg",
+    "bytes": 15374941,
+    "sha256": "bc287d72a02528c83d9b44d77ae84da260b49a86f02edf29101fd0d746db0f01",
+    "width": 11040,
+    "height": 4600,
+    "tags": [
+      "photo",
+      "large",
+      "limit",
+      "refused"
+    ],
+    "expect": {
+      "refused": [
+        "dimension_too_large",
+        "too_many_pixels"
+      ]
+    },
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:Philadelphia from South Street Bridge July 2016 panorama 2.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3APhiladelphia_from_South_Street_Bridge_July_2016_panorama_2.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/36/Philadelphia_from_South_Street_Bridge_July_2016_panorama_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "01b9275a2fbc498a255f3ad5883acc0569c59b8f",
+      "timestamp": "2016-07-28T05:55:42Z"
+    },
+    "licence": {
+      "name": "CC BY-SA 3.0",
+      "url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "author": "King of Hearts",
+      "attributionRequired": "true"
+    }
+  },
+  {
+    "id": "big-over-02",
+    "bucket": "big-over",
+    "tier": "professional",
+    "format": "jpeg",
+    "file": "sources/big-over-02.jpg",
+    "bytes": 28838493,
+    "sha256": "3af4b7c359acaf20ac54f09ae32625b46f159253a5e1c3e227b13bd1a308814c",
+    "width": 17996,
+    "height": 4974,
+    "tags": [
+      "photo",
+      "large",
+      "limit",
+      "refused"
+    ],
+    "expect": {
+      "refused": [
+        "dimension_too_large",
+        "too_many_pixels"
+      ]
+    },
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:Cordillera de Alaska desde Tok, Alaska, Estados Unidos, 2017-08-29, DD 16-19 PAN.jpg",
+      "page": "https://commons.wikimedia.org/wiki/File%3ACordillera_de_Alaska_desde_Tok%2C_Alaska%2C_Estados_Unidos%2C_2017-08-29%2C_DD_16-19_PAN.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/82/Cordillera_de_Alaska_desde_Tok%2C_Alaska%2C_Estados_Unidos%2C_2017-08-29%2C_DD_16-19_PAN.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "036dd7f1d1a0b936299b521d204688403d30771d",
+      "timestamp": "2018-06-16T09:16:31Z"
+    },
+    "licence": {
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "author": "Diego Delso",
+      "attributionRequired": "true"
+    }
+  },
+  {
+    "id": "tiff-01",
+    "bucket": "tiff",
+    "tier": "professional",
+    "format": "tiff",
+    "file": "sources/tiff-01.tif",
+    "bytes": 8709032,
+    "sha256": "b078820757f95a8b38790fcc4724164c2c152e9c7001b51a8d7a793633c3924e",
+    "width": 3507,
+    "height": 2480,
+    "tags": [
+      "format",
+      "tiff"
+    ],
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:1929 Graf Edmund Attems-Heiligenkreuz.tif",
+      "page": "https://commons.wikimedia.org/wiki/File%3A1929_Graf_Edmund_Attems-Heiligenkreuz.tif",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e3/1929_Graf_Edmund_Attems-Heiligenkreuz.tif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "00a68ea32a4dc87433898ec5a397598c8ce4652c",
+      "timestamp": "2017-09-11T19:24:03Z"
+    },
+    "licence": {
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "author": "Attems",
+      "attributionRequired": "true"
+    }
+  },
+  {
+    "id": "tiff-02",
+    "bucket": "tiff",
+    "tier": "professional",
+    "format": "tiff",
+    "file": "sources/tiff-02.tif",
+    "bytes": 37745610,
+    "sha256": "103e3eb911fd267b7f060f9940019e7b0180638d34306a0d0222cf86fb758d7d",
+    "width": 3428,
+    "height": 4493,
+    "tags": [
+      "format",
+      "tiff"
+    ],
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:Arkansas Constitution of 1836, page 7.tif",
+      "page": "https://commons.wikimedia.org/wiki/File%3AArkansas_Constitution_of_1836%2C_page_7.tif",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Arkansas_Constitution_of_1836%2C_page_7.tif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "021003a6f65236bbcc9dc3680ef8170d99a02b2f",
+      "timestamp": "2020-10-25T16:40:42Z"
+    },
+    "licence": {
+      "name": "Public domain",
+      "url": "",
+      "author": "Arkansas Convention. (01/04/1836 - 01/30/1836)",
+      "attributionRequired": "false"
+    }
+  },
+  {
+    "id": "tiff-03",
+    "bucket": "tiff",
+    "tier": "professional",
+    "format": "tiff",
+    "file": "sources/tiff-03.tif",
+    "bytes": 12628478,
+    "sha256": "de066fb055721adcbfe3ddf51d46bcb1854770aa360f254e18ae40fba9cf73fb",
+    "width": 2592,
+    "height": 3872,
+    "tags": [
+      "format",
+      "tiff"
+    ],
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:Fryanovo 2023-08 1691862648.tif",
+      "page": "https://commons.wikimedia.org/wiki/File%3AFryanovo_2023-08_1691862648.tif",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Fryanovo_2023-08_1691862648.tif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "0261ac2874b2041a63cea5c4333cdff6ce84fb3f",
+      "timestamp": "2023-08-13T08:44:51Z"
+    },
+    "licence": {
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "author": "Artyom Svetlov",
+      "attributionRequired": "true"
+    }
+  },
+  {
+    "id": "webp-01",
+    "bucket": "webp",
+    "tier": "consumer",
+    "format": "webp",
+    "file": "sources/webp-01.webp",
+    "bytes": 48630,
+    "sha256": "f7f6ba52f46dc17db5e81b4bfc48018f93f094d801a2731519ea5dc0d312b4a8",
+    "width": 1024,
+    "height": 935,
+    "tags": [
+      "format",
+      "webp"
+    ],
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:Wikipedia-logo-v2-webp.webp",
+      "page": "https://commons.wikimedia.org/wiki/File%3AWikipedia-logo-v2-webp.webp",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Wikipedia-logo-v2-webp.webp?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "0dbd9018e39e7b113f3eb727c3a690a15a2bcafc",
+      "timestamp": "2025-06-05T20:50:20Z"
+    },
+    "licence": {
+      "name": "CC BY-SA 3.0",
+      "url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "author": "Version 1 by Nohat (concept by Paullusmagnus); Wikimedia.",
+      "attributionRequired": "true"
+    }
+  },
+  {
+    "id": "webp-02",
+    "bucket": "webp",
+    "tier": "consumer",
+    "format": "webp",
+    "file": "sources/webp-02.webp",
+    "bytes": 122194,
+    "sha256": "64fe9627590321d670d09babdf5bbbd5e1732fa710524ec135ee8f367a34d776",
+    "width": 984,
+    "height": 985,
+    "tags": [
+      "format",
+      "webp"
+    ],
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:TO THE ONE SOMETHINGNESS.webp",
+      "page": "https://commons.wikimedia.org/wiki/File%3ATO_THE_ONE_SOMETHINGNESS.webp",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c6/TO_THE_ONE_SOMETHINGNESS.webp?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "126ba43673a7b2507a2a57819196f4265001312e",
+      "timestamp": "2023-02-02T18:58:46Z"
+    },
+    "licence": {
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "author": "THE SOMETHINGNESSIAN",
+      "attributionRequired": "true"
+    }
+  },
+  {
+    "id": "webp-03",
+    "bucket": "webp",
+    "tier": "consumer",
+    "format": "webp",
+    "file": "sources/webp-03.webp",
+    "bytes": 1094430,
+    "sha256": "b0cc27dc443bb33cefaf60519e269eb5a0b8a073cc8352dd34c1d5c67ad80c8b",
+    "width": 1500,
+    "height": 2000,
+    "tags": [
+      "format",
+      "webp"
+    ],
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:Barrier guard railing.webp",
+      "page": "https://commons.wikimedia.org/wiki/File%3ABarrier_guard_railing.webp",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Barrier_guard_railing.webp?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "8374d4ea9fda88c0ba20f2a64fb0f63205c88250",
+      "timestamp": "2021-10-02T15:36:37Z"
+    },
+    "licence": {
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0",
+      "author": "Chroniz",
+      "attributionRequired": "true"
+    }
+  },
+  {
+    "id": "png-01",
+    "bucket": "png",
+    "tier": "prosumer",
+    "format": "png",
+    "file": "sources/png-01.png",
+    "bytes": 2503604,
+    "sha256": "d4a57c3232c0b2f79f34b794eecca73ee9532114176b4d36be85052851e3927e",
+    "width": 1332,
+    "height": 1924,
+    "tags": [
+      "format",
+      "png",
+      "lossless"
+    ],
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:Portrait de Charles 1er 1600-1649-Van Dyck vers1630.png",
+      "page": "https://commons.wikimedia.org/wiki/File%3APortrait_de_Charles_1er_1600-1649-Van_Dyck_vers1630.png",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/33/Portrait_de_Charles_1er_1600-1649-Van_Dyck_vers1630.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "02a8a2444a4f572573280f645ef49c1656d21161",
+      "timestamp": "2026-05-13T05:06:16Z"
+    },
+    "licence": {
+      "name": "CC0",
+      "url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "author": "Antoine van Dyck",
+      "attributionRequired": "false"
+    }
+  },
+  {
+    "id": "png-02",
+    "bucket": "png",
+    "tier": "prosumer",
+    "format": "png",
+    "file": "sources/png-02.png",
+    "bytes": 214398,
+    "sha256": "17a9b84af037980ed7b5a42d8edf6e7583d4a89faae3ac3ef9fc454b1759b814",
+    "width": 2575,
+    "height": 2140,
+    "tags": [
+      "format",
+      "png",
+      "lossless"
+    ],
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:Esch527.png",
+      "page": "https://commons.wikimedia.org/wiki/File%3AEsch527.png",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Esch527.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "0fcd488b9d9ee090322c8988c8ef166e30d11f2a",
+      "timestamp": "2024-11-15T16:03:52Z"
+    },
+    "licence": {
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "author": "Wolfgang Dusek",
+      "attributionRequired": "true"
+    }
+  },
+  {
+    "id": "png-03",
+    "bucket": "png",
+    "tier": "prosumer",
+    "format": "png",
+    "file": "sources/png-03.png",
+    "bytes": 790818,
+    "sha256": "b22d01330d2e09dd7c3ff6ca000d00cf0e9599413e6f72d0c048189bc40aa805",
+    "width": 1152,
+    "height": 2048,
+    "tags": [
+      "format",
+      "png",
+      "lossless"
+    ],
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:Ignis ardet sed non pugnat 20241226 182911 0000.png",
+      "page": "https://commons.wikimedia.org/wiki/File%3AIgnis_ardet_sed_non_pugnat_20241226_182911_0000.png",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/5/50/Ignis_ardet_sed_non_pugnat_20241226_182911_0000.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "2fbc33e73c384c8f47fed0e2519b50e3f9ccddf0",
+      "timestamp": "2024-12-26T20:33:39Z"
+    },
+    "licence": {
+      "name": "CC0",
+      "url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "author": "Jourdain De Schepper matheo",
+      "attributionRequired": "false"
+    }
+  },
+  {
+    "id": "gif-01",
+    "bucket": "gif",
+    "tier": "social",
+    "format": "gif",
+    "file": "sources/gif-01.gif",
+    "bytes": 509362,
+    "sha256": "81b880b48e63a3cdbdf5d9ed0fff389de8fda9d063712809508244a5ad69f3d4",
+    "width": 1920,
+    "height": 1280,
+    "tags": [
+      "format",
+      "gif",
+      "unsupported"
+    ],
+    "expect": {
+      "refused": [
+        "unsupported_type"
+      ]
+    },
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:16-QAM Demonstration 2.gif",
+      "page": "https://commons.wikimedia.org/wiki/File%3A16-QAM_Demonstration_2.gif",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/16-QAM_Demonstration_2.gif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "000e127e93e72d2d4ee234b3fdfee35d80c49569",
+      "timestamp": "2024-03-27T15:31:37Z"
+    },
+    "licence": {
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "author": "GB PW",
+      "attributionRequired": "true"
+    }
+  },
+  {
+    "id": "gif-02",
+    "bucket": "gif",
+    "tier": "social",
+    "format": "gif",
+    "file": "sources/gif-02.gif",
+    "bytes": 1848606,
+    "sha256": "a5d9c78ae86418c7b09c9c878a719068983351d729bb29edc17fe28a085f7bed",
+    "width": 800,
+    "height": 600,
+    "tags": [
+      "format",
+      "gif",
+      "unsupported"
+    ],
+    "expect": {
+      "refused": [
+        "unsupported_type"
+      ]
+    },
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:070821 dean ir landfall.gif",
+      "page": "https://commons.wikimedia.org/wiki/File%3A070821_dean_ir_landfall.gif",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/2/27/070821_dean_ir_landfall.gif?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "05d51cf3452d38e51eb4c436b457df34a693e2c8",
+      "timestamp": "2018-02-27T00:44:01Z"
+    },
+    "licence": {
+      "name": "Attribution",
+      "url": "",
+      "author": "CIMSS Satellite Blog",
+      "attributionRequired": ""
+    }
+  },
+  {
+    "id": "svg-01",
+    "bucket": "svg",
+    "tier": "social",
+    "format": "svg",
+    "file": "sources/svg-01.svg",
+    "bytes": 117122,
+    "sha256": "1a2a4281bcf8edd5efb911c7f8c18fa3794b6a0685bd52a473e543c90cbc1852",
+    "width": 785,
+    "height": 788,
+    "tags": [
+      "format",
+      "svg",
+      "unsupported"
+    ],
+    "expect": {
+      "refused": [
+        "unsupported_type"
+      ]
+    },
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:LogoElectPres.svg",
+      "page": "https://commons.wikimedia.org/wiki/File%3ALogoElectPres.svg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/1/11/LogoElectPres.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "001707dfc5f536d19470aa3165d595029b284e6b",
+      "timestamp": "2026-10-18T17:51:14Z"
+    },
+    "licence": {
+      "name": "CC BY 4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0",
+      "author": "Thomas Bresson",
+      "attributionRequired": "true"
+    }
+  },
+  {
+    "id": "pdf-01",
+    "bucket": "pdf",
+    "tier": "consumer",
+    "format": "pdf",
+    "file": "sources/pdf-01.pdf",
+    "bytes": 3392132,
+    "sha256": "f39f58d8dd84c1aa1c7471c380c0332f4d04327fdda31ff58f453452a1240961",
+    "width": 1275,
+    "height": 1650,
+    "tags": [
+      "format",
+      "pdf",
+      "unsupported"
+    ],
+    "expect": {
+      "refused": [
+        "unsupported_type"
+      ]
+    },
+    "origin": {
+      "type": "wikimedia-commons",
+      "title": "File:GIR WILDLIFE BEAUTIFUL BUTTERFLY.pdf",
+      "page": "https://commons.wikimedia.org/wiki/File%3AGIR_WILDLIFE_BEAUTIFUL_BUTTERFLY.pdf",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/37/GIR_WILDLIFE_BEAUTIFUL_BUTTERFLY.pdf?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "sha1": "010c7aca47dd7d8ec9632e36a4d504009bc6a333",
+      "timestamp": "2022-05-07T06:54:38Z"
+    },
+    "licence": {
+      "name": "CC BY-SA 4.0",
+      "url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "author": "Authorvaghelaarvindnalin",
+      "attributionRequired": "true"
+    }
+  }
+]

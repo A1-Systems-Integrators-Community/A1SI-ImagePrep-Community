@@ -1,0 +1,47 @@
+{
+  "name": "imageprep-engine",
+  "private": true,
+  "version": "0.0.0",
+  "description": "A1SI ImagePrep engine: the TypeScript backend (npm workspace)",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "workspaces": [
+    "*/*"
+  ],
+  "scripts": {
+    "lint": "eslint .",
+    "format": "prettier --write . && prettier --config .prettierrc.json --write ../scripts/fetch-node.mjs",
+    "format:check": "prettier --check . && prettier --config .prettierrc.json --check ../scripts/fetch-node.mjs",
+    "graph": "node tools/check-graph.mjs",
+    "typecheck": "node tools/typecheck.mjs",
+    "test": "vitest run --coverage && node tools/coverage-gate.mjs",
+    "build": "node tools/build.mjs",
+    "db:gate": "node packages/db/gate/run.mjs",
+    "contract:generate": "node packages/contract/scripts/generate.mjs",
+    "check": "npm run graph && npm run lint && npm run format:check && npm run typecheck && npm test",
+    "prepare": "node tools/modules.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.19.5",
+    "@typescript/native": "npm:typescript@^7.0.2",
+    "@vitest/coverage-v8": "~5.1.2",
+    "esbuild": "^0.28.0",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "~10.2.0",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "typescript-eslint": "~8.72.2",
+    "vite": "^8.4.6",
+    "vitest": "~5.1.2"
+  },
+  "overrides": {
+    "@typescript/old": "npm:typescript@~6.0.3",
+    "@typescript-eslint/typescript-estree@8.72.2": {
+      "minimatch": "^11.0.1"
+    }
+  }
+}

@@ -1,0 +1,731 @@
+{
+  "name": "formats",
+  "description": "Import each accepted format and each refusal, by code.",
+  "start": "development",
+  "disk": [
+    {
+      "path": "in/1/gradient.png",
+      "fixture": "fixtures/gradient.png"
+    },
+    {
+      "path": "in/2/exif_no_gps.jpg",
+      "fixture": "fixtures/exif_no_gps.jpg"
+    },
+    {
+      "path": "in/3/gradient_icc_adobergb.jpg",
+      "fixture": "fixtures/gradient_icc_adobergb.jpg"
+    },
+    {
+      "path": "in/4/test-square.png",
+      "fixture": "fixtures/test-square.png"
+    },
+    {
+      "path": "in/5/test-corrupt.jpg",
+      "fixture": "fixtures/test-corrupt.jpg"
+    },
+    {
+      "path": "in/6/test-empty.png",
+      "fixture": "fixtures/test-empty.png"
+    },
+    {
+      "path": "in/7/test-invalid.txt",
+      "fixture": "fixtures/test-invalid.txt"
+    },
+    {
+      "path": "in/8/text.png",
+      "fixture": "fixtures/test-invalid.txt"
+    }
+  ],
+  "version": 1,
+  "steps": [
+    {
+      "name": "set up an account without a password",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/local/setup/",
+        "auth": "launch",
+        "json": {
+          "password_protected": false,
+          "name": "Oracle"
+        }
+      },
+      "capture": {
+        "session": "$.session.token"
+      },
+      "ignore": [
+        "$.session.expires_at"
+      ],
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "session": {
+              "idle_minutes": null,
+              "token": "<secret:43 b64url>"
+            },
+            "recovery_code": null
+          }
+        }
+      }
+    },
+    {
+      "name": "resolve the organization",
+      "request": {
+        "path": "/api/v1/user/me/",
+        "auth": "session"
+      },
+      "capture": {
+        "org": "$.memberships[0].organization.id"
+      },
+      "pick": [
+        "$.first_name",
+        "$.memberships[0].role",
+        "$.memberships[0].organization.name"
+      ],
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.first_name": "Oracle",
+            "$.memberships[0].role": "owner",
+            "$.memberships[0].organization.name": "Oracle"
+          }
+        }
+      }
+    },
+    {
+      "name": "a PNG",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/images/import/",
+        "auth": "main",
+        "json": {
+          "paths": [
+            "{{disk}}/in/1/gradient.png"
+          ]
+        }
+      },
+      "capture": {
+        "picture1": "$.results[0].id"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "results": [
+              {
+                "index": 0,
+                "status": "ok",
+                "id": "<uuid:1>",
+                "duplicate": false
+              }
+            ],
+            "stopped": null
+          }
+        }
+      }
+    },
+    {
+      "name": "a PNG: the image",
+      "request": {
+        "path": "/api/v1/images/{{picture1}}/"
+      },
+      "pick": [
+        "$.filename",
+        "$.content_type",
+        "$.folder"
+      ],
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.filename": "gradient.png",
+            "$.content_type": "image/png",
+            "$.folder": null
+          }
+        }
+      }
+    },
+    {
+      "name": "a JPEG with EXIF",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/images/import/",
+        "auth": "main",
+        "json": {
+          "paths": [
+            "{{disk}}/in/2/exif_no_gps.jpg"
+          ]
+        }
+      },
+      "capture": {
+        "photo": "$.results[0].id"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "results": [
+              {
+                "index": 0,
+                "status": "ok",
+                "id": "<uuid:2>",
+                "duplicate": false
+              }
+            ],
+            "stopped": null
+          }
+        }
+      }
+    },
+    {
+      "name": "a JPEG with EXIF: the image",
+      "request": {
+        "path": "/api/v1/images/{{photo}}/"
+      },
+      "pick": [
+        "$.filename",
+        "$.content_type",
+        "$.folder",
+        "$.width",
+        "$.height"
+      ],
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.filename": "exif_no_gps.jpg",
+            "$.content_type": "image/jpeg",
+            "$.folder": null,
+            "$.width": 400,
+            "$.height": 300
+          }
+        }
+      }
+    },
+    {
+      "name": "a JPEG with an ICC profile",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/images/import/",
+        "auth": "main",
+        "json": {
+          "paths": [
+            "{{disk}}/in/3/gradient_icc_adobergb.jpg"
+          ]
+        }
+      },
+      "capture": {
+        "picture2": "$.results[0].id"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "results": [
+              {
+                "index": 0,
+                "status": "ok",
+                "id": "<uuid:3>",
+                "duplicate": false
+              }
+            ],
+            "stopped": null
+          }
+        }
+      }
+    },
+    {
+      "name": "a JPEG with an ICC profile: the image",
+      "request": {
+        "path": "/api/v1/images/{{picture2}}/"
+      },
+      "pick": [
+        "$.filename",
+        "$.content_type",
+        "$.folder"
+      ],
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.filename": "gradient_icc_adobergb.jpg",
+            "$.content_type": "image/jpeg",
+            "$.folder": null
+          }
+        }
+      }
+    },
+    {
+      "name": "a square PNG",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/images/import/",
+        "auth": "main",
+        "json": {
+          "paths": [
+            "{{disk}}/in/4/test-square.png"
+          ]
+        }
+      },
+      "capture": {
+        "picture3": "$.results[0].id"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "results": [
+              {
+                "index": 0,
+                "status": "ok",
+                "id": "<uuid:4>",
+                "duplicate": false
+              }
+            ],
+            "stopped": null
+          }
+        }
+      }
+    },
+    {
+      "name": "a square PNG: the image",
+      "request": {
+        "path": "/api/v1/images/{{picture3}}/"
+      },
+      "pick": [
+        "$.filename",
+        "$.content_type",
+        "$.folder"
+      ],
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.filename": "test-square.png",
+            "$.content_type": "image/png",
+            "$.folder": null
+          }
+        }
+      }
+    },
+    {
+      "name": "a corrupt JPEG",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/images/import/",
+        "auth": "main",
+        "json": {
+          "paths": [
+            "{{disk}}/in/5/test-corrupt.jpg"
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "results": [
+              {
+                "index": 0,
+                "status": "refused",
+                "code": "unsupported_type"
+              }
+            ],
+            "stopped": null
+          }
+        }
+      }
+    },
+    {
+      "name": "an empty PNG",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/images/import/",
+        "auth": "main",
+        "json": {
+          "paths": [
+            "{{disk}}/in/6/test-empty.png"
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "results": [
+              {
+                "index": 0,
+                "status": "refused",
+                "code": "unsupported_type"
+              }
+            ],
+            "stopped": null
+          }
+        }
+      }
+    },
+    {
+      "name": "a text file",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/images/import/",
+        "auth": "main",
+        "json": {
+          "paths": [
+            "{{disk}}/in/7/test-invalid.txt"
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "results": [
+              {
+                "index": 0,
+                "status": "refused",
+                "code": "unsupported_type"
+              }
+            ],
+            "stopped": null
+          }
+        }
+      }
+    },
+    {
+      "name": "a text file named .png",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/images/import/",
+        "auth": "main",
+        "json": {
+          "paths": [
+            "{{disk}}/in/8/text.png"
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "results": [
+              {
+                "index": 0,
+                "status": "refused",
+                "code": "unsupported_type"
+              }
+            ],
+            "stopped": null
+          }
+        }
+      }
+    },
+    {
+      "name": "the image list",
+      "request": {
+        "path": "/api/v1/images/",
+        "auth": "org"
+      },
+      "sort": [
+        {
+          "path": "$.results",
+          "by": "filename"
+        }
+      ],
+      "ignore": [
+        "$.results[*].thumbnail_url",
+        "$.results[*].thumbnails",
+        "$.results[*].ai_detection_score",
+        "$.results[*].ai_detection_engine",
+        "$.results[*].ai_score_updated_at",
+        "$.results[*].ai_score_details"
+      ],
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "next": null,
+            "previous": null,
+            "results": [
+              {
+                "id": "<uuid:2>",
+                "organization": 1,
+                "uploaded_by": 1,
+                "uploaded_by_username": "local-<id>",
+                "folder": null,
+                "filename": "exif_no_gps.jpg",
+                "content_type": "image/jpeg",
+                "file_url": "<origin>/api/v1/images/<uuid:2>/file/?sig=<sig>",
+                "file_size": 8994,
+                "width": 400,
+                "height": 300,
+                "tags": [],
+                "exif_data": {
+                  "Make": "Apple",
+                  "Model": "iPhone 15 Pro",
+                  "Software": "17.4.1",
+                  "DateTime": "2026:03:15 14:32:08",
+                  "ExposureTime": "1/125",
+                  "FNumber": "178/100",
+                  "ISOSpeedRatings": 100,
+                  "DateTimeOriginal": "2026:03:15 14:32:08",
+                  "DateTimeDigitized": "2026:03:15 14:32:08",
+                  "MeteringMode": 5,
+                  "FocalLength": "6900/1000",
+                  "SubSecTime": "42",
+                  "SubSecTimeOriginal": "42",
+                  "ColorSpace": 1,
+                  "WhiteBalance": 0
+                },
+                "notes": "",
+                "is_deleted": false,
+                "outputs_count": 0,
+                "created_at": "<ts:Z.6>"
+              },
+              {
+                "id": "<uuid:1>",
+                "organization": 1,
+                "uploaded_by": 1,
+                "uploaded_by_username": "local-<id>",
+                "folder": null,
+                "filename": "gradient.png",
+                "content_type": "image/png",
+                "file_url": "<origin>/api/v1/images/<uuid:1>/file/?sig=<sig>",
+                "file_size": 3754,
+                "width": 400,
+                "height": 300,
+                "tags": [],
+                "exif_data": {},
+                "notes": "",
+                "is_deleted": false,
+                "outputs_count": 0,
+                "created_at": "<ts:Z.6>"
+              },
+              {
+                "id": "<uuid:3>",
+                "organization": 1,
+                "uploaded_by": 1,
+                "uploaded_by_username": "local-<id>",
+                "folder": null,
+                "filename": "gradient_icc_adobergb.jpg",
+                "content_type": "image/jpeg",
+                "file_url": "<origin>/api/v1/images/<uuid:3>/file/?sig=<sig>",
+                "file_size": 9203,
+                "width": 400,
+                "height": 300,
+                "tags": [],
+                "exif_data": {},
+                "notes": "",
+                "is_deleted": false,
+                "outputs_count": 0,
+                "created_at": "<ts:Z.6>"
+              },
+              {
+                "id": "<uuid:4>",
+                "organization": 1,
+                "uploaded_by": 1,
+                "uploaded_by_username": "local-<id>",
+                "folder": null,
+                "filename": "test-square.png",
+                "content_type": "image/png",
+                "file_url": "<origin>/api/v1/images/<uuid:4>/file/?sig=<sig>",
+                "file_size": 8607,
+                "width": 1000,
+                "height": 1000,
+                "tags": [],
+                "exif_data": {},
+                "notes": "",
+                "is_deleted": false,
+                "outputs_count": 0,
+                "created_at": "<ts:Z.6>"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "the image detail",
+      "request": {
+        "path": "/api/v1/images/{{photo}}/",
+        "auth": "org"
+      },
+      "pick": [
+        "$.filename",
+        "$.width",
+        "$.height",
+        "$.content_type"
+      ],
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.filename": "exif_no_gps.jpg",
+            "$.width": 400,
+            "$.height": 300,
+            "$.content_type": "image/jpeg"
+          }
+        }
+      }
+    },
+    {
+      "name": "the original file",
+      "request": {
+        "path": "/api/v1/images/{{photo}}/file/",
+        "auth": "org"
+      },
+      "golden": {
+        "id": "original-exif-jpg",
+        "class": "X",
+        "exactBytes": true,
+        "metadata": true
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "image/jpeg",
+          "content-disposition": "inline; filename=\"exif_no_gps.jpg\"",
+          "cache-control": "private, max-age=3600",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "golden",
+          "id": "original-exif-jpg"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "//": "Frozen data: do not edit. The reference noise is another generator's stream seeded from seedKey, so only its distribution is compared.",
+  "seedKey": "x",
+  "cases": [
+    {
+      "id": "grain-default",
+      "input": "input.png",
+      "intensity": 25.0,
+      "size": 1.5,
+      "colour": true
+    },
+    {
+      "id": "grain-fine-bw",
+      "input": "input.png",
+      "intensity": 50.0,
+      "size": 1.0,
+      "colour": false
+    },
+    {
+      "id": "grain-coarse-colour",
+      "input": "input.png",
+      "intensity": 60.0,
+      "size": 3.0,
+      "colour": true
+    },
+    {
+      "id": "grain-coarse-bw",
+      "input": "input.png",
+      "intensity": 40.0,
+      "size": 2.5,
+      "colour": false
+    },
+    {
+      "id": "grain-strong-small",
+      "input": "input.png",
+      "intensity": 100.0,
+      "size": 0.5,
+      "colour": true
+    },
+    {
+      "id": "grain-rgba",
+      "input": "input-rgba.png",
+      "intensity": 30.0,
+      "size": 1.5,
+      "colour": true
+    },
+    {
+      "id": "grain-none",
+      "input": "input.png",
+      "intensity": 0.0,
+      "size": 1.5,
+      "colour": true
+    }
+  ],
+  "resizes": [
+    {
+      "id": "bilinear-133x93-to-200x140",
+      "width": 200,
+      "height": 140
+    },
+    {
+      "id": "bilinear-67x47-to-200x140",
+      "width": 200,
+      "height": 140
+    },
+    {
+      "id": "bilinear-odd-37x23-to-55x34",
+      "width": 55,
+      "height": 34
+    },
+    {
+      "id": "bilinear-same-size",
+      "width": 20,
+      "height": 10
+    },
+    {
+      "id": "bilinear-one-pixel",
+      "width": 7,
+      "height": 5
+    },
+    {
+      "id": "bilinear-wide-only",
+      "width": 31,
+      "height": 8
+    }
+  ]
+}

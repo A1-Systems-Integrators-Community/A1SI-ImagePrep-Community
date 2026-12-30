@@ -1,0 +1,3 @@
+Public domain: a work of the United States federal government (NASA), not subject to copyright in the United States.
+NASA's media usage guidelines ask that the image not be used to imply endorsement by NASA. The file is a test fixture
+only; it does not ship in the application.

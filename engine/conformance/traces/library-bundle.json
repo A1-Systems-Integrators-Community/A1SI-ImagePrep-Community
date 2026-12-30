@@ -1,0 +1,670 @@
+{
+  "name": "library-bundle",
+  "description": "Library export and import (main process only): the refusals, the skipped rows and a round trip.",
+  "start": "desktop",
+  "disk": [
+    {
+      "path": "there.imageprep",
+      "text": "already here"
+    },
+    {
+      "path": "library.zip",
+      "zip": [
+        {
+          "name": "manifest.json",
+          "text": "{\"format\": \"imageprep-library\", \"schema_version\": 1}"
+        }
+      ]
+    },
+    {
+      "path": "notzip.imageprep",
+      "text": "PK but not a zip"
+    },
+    {
+      "path": "table.imageprep",
+      "zip": [
+        {
+          "name": "manifest.json",
+          "text": "{\"format\": \"imageprep-library\", \"schema_version\": 1}"
+        },
+        {
+          "name": "tables/bogus.jsonl",
+          "text": "{}\n"
+        }
+      ]
+    },
+    {
+      "path": "newer.imageprep",
+      "zip": [
+        {
+          "name": "manifest.json",
+          "text": "{\"format\": \"imageprep-library\", \"schema_version\": 99}"
+        }
+      ]
+    },
+    {
+      "path": "rows.imageprep",
+      "zip": [
+        {
+          "name": "manifest.json",
+          "text": "{\"format\": \"imageprep-library\", \"schema_version\": 1}"
+        },
+        {
+          "name": "files/images/11111111-1111-4111-8111-111111111111",
+          "fixture": "fixtures/gradient.png"
+        },
+        {
+          "name": "tables/images.jsonl",
+          "text": "{\"id\": \"11111111-1111-4111-8111-111111111111\", \"sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\", \"filename\": \"a.png\"}\n{\"id\": \"22222222-2222-4222-8222-222222222222\", \"nope\": 1}\n"
+        }
+      ]
+    },
+    {
+      "path": "in/1/gradient.png",
+      "fixture": "fixtures/gradient.png"
+    }
+  ],
+  "version": 1,
+  "steps": [
+    {
+      "name": "set up an account without a password",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/local/setup/",
+        "auth": "launch",
+        "json": {
+          "password_protected": false,
+          "name": "Oracle"
+        }
+      },
+      "capture": {
+        "session": "$.session.token"
+      },
+      "ignore": [
+        "$.session.expires_at"
+      ],
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "session": {
+              "idle_minutes": null,
+              "token": "<secret:43 b64url>"
+            },
+            "recovery_code": null
+          }
+        }
+      }
+    },
+    {
+      "name": "resolve the organization",
+      "request": {
+        "path": "/api/v1/user/me/",
+        "auth": "session"
+      },
+      "capture": {
+        "org": "$.memberships[0].organization.id"
+      },
+      "pick": [
+        "$.first_name",
+        "$.memberships[0].role",
+        "$.memberships[0].organization.name"
+      ],
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.first_name": "Oracle",
+            "$.memberships[0].role": "owner",
+            "$.memberships[0].organization.name": "Oracle"
+          }
+        }
+      }
+    },
+    {
+      "name": "an image to export",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/images/import/",
+        "auth": "main",
+        "json": {
+          "paths": [
+            "{{disk}}/in/1/gradient.png"
+          ]
+        }
+      },
+      "capture": {
+        "picture1": "$.results[0].id"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "results": [
+              {
+                "index": 0,
+                "status": "ok",
+                "id": "<uuid:1>",
+                "duplicate": false
+              }
+            ],
+            "stopped": null
+          }
+        }
+      }
+    },
+    {
+      "name": "an image to export: the image",
+      "request": {
+        "path": "/api/v1/images/{{picture1}}/"
+      },
+      "pick": [
+        "$.filename",
+        "$.width",
+        "$.height"
+      ],
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.filename": "gradient.png",
+            "$.width": 400,
+            "$.height": 300
+          }
+        }
+      }
+    },
+    {
+      "name": "the renderer may not export",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/library/export/",
+        "auth": "org",
+        "json": {
+          "path": "{{disk}}/r.imageprep"
+        }
+      },
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "detail": "This route is for the app's main process only."
+          }
+        }
+      }
+    },
+    {
+      "name": "export to a relative path",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/library/export/",
+        "auth": "main",
+        "json": {
+          "path": "relative.imageprep"
+        }
+      },
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "detail": "The library bundle was refused (invalid_path).",
+            "code": "invalid_path"
+          }
+        }
+      }
+    },
+    {
+      "name": "export into a folder that is not there",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/library/export/",
+        "auth": "main",
+        "json": {
+          "path": "{{disk}}/nowhere/x.imageprep"
+        }
+      },
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "detail": "The library bundle was refused (invalid_path).",
+            "code": "invalid_path"
+          }
+        }
+      }
+    },
+    {
+      "name": "export under another suffix",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/library/export/",
+        "auth": "main",
+        "json": {
+          "path": "{{disk}}/library.tar"
+        }
+      },
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "detail": "The library bundle was refused (bad_extension).",
+            "code": "bad_extension"
+          }
+        }
+      }
+    },
+    {
+      "name": "export into the app's own folder",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/library/export/",
+        "auth": "main",
+        "json": {
+          "path": "{{data}}/x.imageprep"
+        }
+      },
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "detail": "The library bundle was refused (inside_library).",
+            "code": "inside_library"
+          }
+        }
+      }
+    },
+    {
+      "name": "export over a file",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/library/export/",
+        "auth": "main",
+        "json": {
+          "path": "{{disk}}/there.imageprep"
+        }
+      },
+      "response": {
+        "status": 409,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "detail": "The library bundle was refused (exists).",
+            "code": "exists"
+          }
+        }
+      }
+    },
+    {
+      "name": "import a relative path",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/library/import/",
+        "auth": "main",
+        "json": {
+          "path": "relative.imageprep"
+        }
+      },
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "detail": "The library bundle was refused (invalid_path).",
+            "code": "invalid_path"
+          }
+        }
+      }
+    },
+    {
+      "name": "import a file that is not there",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/library/import/",
+        "auth": "main",
+        "json": {
+          "path": "{{disk}}/missing.imageprep"
+        }
+      },
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "detail": "The library bundle was refused (not_found).",
+            "code": "not_found"
+          }
+        }
+      }
+    },
+    {
+      "name": "import another suffix",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/library/import/",
+        "auth": "main",
+        "json": {
+          "path": "{{disk}}/library.zip"
+        }
+      },
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "detail": "The library bundle was refused (bad_extension).",
+            "code": "bad_extension"
+          }
+        }
+      }
+    },
+    {
+      "name": "import what is not a ZIP",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/library/import/",
+        "auth": "main",
+        "json": {
+          "path": "{{disk}}/notzip.imageprep"
+        }
+      },
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "detail": "The library bundle was refused (invalid_archive).",
+            "code": "invalid_archive"
+          }
+        }
+      }
+    },
+    {
+      "name": "import a table the format does not have",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/library/import/",
+        "auth": "main",
+        "json": {
+          "path": "{{disk}}/table.imageprep"
+        }
+      },
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "detail": "The library bundle was refused (unknown_table).",
+            "code": "unknown_table"
+          }
+        }
+      }
+    },
+    {
+      "name": "import a newer schema",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/library/import/",
+        "auth": "main",
+        "json": {
+          "path": "{{disk}}/newer.imageprep"
+        }
+      },
+      "response": {
+        "status": 409,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "detail": "The library bundle was refused (schema_too_new).",
+            "code": "schema_too_new"
+          }
+        }
+      }
+    },
+    {
+      "name": "rows that are skipped, by code",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/library/import/",
+        "auth": "main",
+        "json": {
+          "path": "{{disk}}/rows.imageprep"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "counts": {
+              "tags": 0,
+              "folders": 0,
+              "presets": 0,
+              "batches": 0,
+              "jobs": 0,
+              "images": 0,
+              "outputs": 0,
+              "history": 0,
+              "batch_images": 0
+            },
+            "duplicates": 0,
+            "skipped": {
+              "hash_mismatch": 1,
+              "invalid_row": 1
+            },
+            "stopped": null
+          }
+        }
+      }
+    },
+    {
+      "name": "export the library",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/library/export/",
+        "auth": "main",
+        "json": {
+          "path": "{{disk}}/good.imageprep"
+        }
+      },
+      "ignore": [
+        "$.bytes"
+      ],
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "counts": {
+              "tags": 0,
+              "folders": 0,
+              "presets": 0,
+              "batches": 0,
+              "jobs": 0,
+              "images": 1,
+              "outputs": 0,
+              "history": 0,
+              "batch_images": 0
+            },
+            "missing_files": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "import it again",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/library/import/",
+        "auth": "main",
+        "json": {
+          "path": "{{disk}}/good.imageprep"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "counts": {
+              "tags": 0,
+              "folders": 0,
+              "presets": 0,
+              "batches": 0,
+              "jobs": 0,
+              "images": 0,
+              "outputs": 0,
+              "history": 0,
+              "batch_images": 0
+            },
+            "duplicates": 1,
+            "skipped": {},
+            "stopped": null
+          }
+        }
+      }
+    }
+  ]
+}

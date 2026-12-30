@@ -1,0 +1,29 @@
+{
+  "name": "@imageprep/tasks",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "dependencies": {
+    "@imageprep/contract": "*",
+    "@imageprep/db": "*",
+    "@imageprep/procs": "*",
+    "@imageprep/jobs": "*",
+    "@imageprep/library-api": "*",
+    "@imageprep/exif": "*",
+    "@imageprep/pixels": "*",
+    "@imageprep/cv": "*",
+    "@imageprep/scoring": "*",
+    "@imageprep/upscale": "*",
+    "@imageprep/storage": "*",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@imageprep/testkit": "*"
+  }
+}

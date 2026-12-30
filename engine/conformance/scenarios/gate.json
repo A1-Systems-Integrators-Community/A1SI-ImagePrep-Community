@@ -1,0 +1,197 @@
+{
+  "name": "gate",
+  "description": "The launch gate: every refusal and the cases that pass. No path is exempt.",
+  "start": "development",
+  "steps": [
+    {
+      "name": "no token",
+      "request": {
+        "path": "/health/",
+        "auth": "none"
+      }
+    },
+    {
+      "name": "a wrong token",
+      "request": {
+        "path": "/health/",
+        "auth": "none",
+        "headers": {
+          "X-ImagePrep-Launch-Token": "not-the-token-not-the-token-not-the-token"
+        }
+      }
+    },
+    {
+      "name": "a wrong Host",
+      "request": {
+        "path": "/health/",
+        "auth": "launch",
+        "headers": {
+          "Host": "evil.example"
+        }
+      }
+    },
+    {
+      "name": "a foreign Origin",
+      "request": {
+        "path": "/health/",
+        "auth": "launch",
+        "headers": {
+          "Origin": "http://evil.example"
+        }
+      }
+    },
+    {
+      "name": "the null Origin",
+      "request": {
+        "path": "/health/",
+        "auth": "launch",
+        "headers": {
+          "Origin": "null"
+        }
+      }
+    },
+    {
+      "name": "the app origin passes",
+      "request": {
+        "path": "/health/",
+        "auth": "launch",
+        "headers": {
+          "Origin": "http://localhost:3004"
+        }
+      },
+      "ignore": ["$.git_sha"]
+    },
+    {
+      "name": "no token, with the app Origin: the gate answers before CORS",
+      "request": {
+        "path": "/health/",
+        "auth": "none",
+        "headers": {
+          "Origin": "http://localhost:3004"
+        }
+      }
+    },
+    {
+      "name": "malformed JSON",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/local/setup/",
+        "auth": "launch",
+        "bodyText": {
+          "text": "{\"name\": ",
+          "type": "application/json"
+        }
+      }
+    },
+    {
+      "name": "an oversize body",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/local/setup/",
+        "auth": "launch",
+        "bodyBytes": {
+          "length": 3000000,
+          "fill": "a",
+          "type": "application/json"
+        }
+      }
+    },
+    {
+      "name": "a GET without the trailing slash",
+      "request": {
+        "path": "/health",
+        "auth": "launch"
+      }
+    },
+    {
+      "name": "a POST without the trailing slash",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/local/setup",
+        "auth": "launch",
+        "json": {
+          "password_protected": false
+        }
+      }
+    },
+    {
+      "name": "a token in the query is not read",
+      "request": {
+        "path": "/health/?launch_token=x",
+        "auth": "none"
+      }
+    },
+    {
+      "name": "a token in a cookie is not read",
+      "request": {
+        "path": "/health/",
+        "auth": "none",
+        "headers": {
+          "Cookie": "launch_token=x"
+        }
+      }
+    },
+    {
+      "name": "a preflight needs no token",
+      "request": {
+        "method": "OPTIONS",
+        "path": "/api/v1/local/status/",
+        "auth": "none",
+        "headers": {
+          "Origin": "http://localhost:3004",
+          "Access-Control-Request-Method": "GET"
+        }
+      }
+    },
+    {
+      "name": "liveness",
+      "request": {
+        "path": "/health/live/",
+        "auth": "launch"
+      },
+      "ignore": ["$.git_sha"]
+    },
+    {
+      "name": "an unknown path is refused without a token",
+      "request": {
+        "path": "/nothing/",
+        "auth": "none"
+      }
+    },
+    {
+      "name": "an unknown path with a token is a 404",
+      "request": {
+        "path": "/nothing/",
+        "auth": "launch"
+      }
+    },
+    {
+      "name": "a path without its trailing slash is refused without a token (403, not the 301)",
+      "request": {
+        "path": "/health",
+        "auth": "none"
+      }
+    },
+    {
+      "name": "a path without its trailing slash with a token is redirected",
+      "request": {
+        "path": "/health",
+        "auth": "launch"
+      }
+    },
+    {
+      "name": "a double slash is refused without a token",
+      "request": {
+        "path": "//api/v1/user/me/",
+        "auth": "none"
+      }
+    },
+    {
+      "name": "the API needs a session",
+      "request": {
+        "path": "/api/v1/images/",
+        "auth": "launch"
+      }
+    }
+  ]
+}

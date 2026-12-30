@@ -1,0 +1,20 @@
+[
+  {
+    "file": "awake.test.ts",
+    "test": "the worker’s own watchdog > holds nothing against a worker that stood still, and its budget still ends it",
+    "on": "win32",
+    "why": "it stops the process with SIGSTOP, which Windows does not have"
+  },
+  {
+    "file": "core.test.ts",
+    "test": "staging and paths a worker names > refuses a link swapped in after the check, and never copies what it points at",
+    "on": "win32",
+    "why": "a link to a file needs a right that most accounts there lack"
+  },
+  {
+    "file": "core.test.ts",
+    "test": "staging and paths a worker names > refuses a FIFO, given or swapped in, without blocking on it",
+    "on": "win32",
+    "why": "Windows keeps no pipe in a folder"
+  }
+]

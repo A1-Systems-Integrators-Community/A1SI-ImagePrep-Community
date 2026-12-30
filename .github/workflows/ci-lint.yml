@@ -1,0 +1,107 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2025-2026 A1 Systems Integrators LLC
+# SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
+#
+# Lint, typecheck and the sign-off of every commit, on each pull request into main. No secrets.
+#
+# `Backend Lint` is the engine: dependency graph, ESLint, Prettier and tsc.
+# `E2E Typecheck` is tsc over e2e/ and a listing of every spec. All are required, so this keeps no paths filter.
+name: CI Lint
+
+on:
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ci-lint-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: Backend Lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: engine
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: engine/.node-version
+          cache: npm
+          cache-dependency-path: engine/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - name: Dependency graph, lint, format and typecheck
+        run: |
+          npm run graph
+          npm run lint
+          npm run format:check
+          npm run typecheck
+
+  typecheck:
+    name: E2E Typecheck
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: e2e
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: e2e/package-lock.json
+      - run: npm ci
+      - name: tsc --noEmit
+        run: npx tsc --noEmit -p tsconfig.json
+      # Loads every spec (no browser is started) and fails unless at least one test is listed; prints the count.
+      # --reporter=list: under CI the config picks the `github` reporter, which prints no "Total:" line.
+      - name: playwright test --list
+        run: |
+          npx playwright test --list --reporter=list > list.txt
+          tail -n 1 list.txt
+          grep -Eq '^Total: [1-9][0-9]* tests? in [1-9][0-9]* files?$' list.txt
+      # The suite resets the local account, so e2e/helpers/stack.ts refuses any URL off this machine as soon as the
+      # config loads. Prove it still does.
+      - name: The suite refuses a URL off this machine
+        run: |
+          if out="$(FRONTEND_URL=https://example.invalid npx playwright test --list --reporter=list 2>&1)"; then
+            echo "::error::playwright listed tests against another host"; exit 1
+          fi
+          grep -q 'must be on this machine' <<<"$out" || { echo "::error::no stack guard message:"; echo "$out"; exit 1; }
+
+  sign-off:
+    name: Sign-off
+    # Dependabot signs off with another address than it commits with; a skipped job counts as passed
+    if: github.event.pull_request.user.login != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      # The Developer Certificate of Origin (CONTRIBUTING.md): each commit carries its author's Signed-off-by line.
+      - name: Every commit is signed off by its author
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          bad=0
+          for commit in $(git rev-list --no-merges "origin/${BASE_REF}..HEAD"); do
+            author=$(git log -1 --format='%ae' "$commit")
+            if ! git log -1 --format='%(trailers:key=Signed-off-by,valueonly)' "$commit" | grep -qiF "<${author}>"; then
+              echo "::error::$(git log -1 --format='%h %s' "$commit") has no Signed-off-by line of its author (git commit -s; CONTRIBUTING.md)"
+              bad=1
+            fi
+          done
+          exit "$bad"

@@ -1,0 +1,1189 @@
+{
+  "adobe-photo-pad": {
+    "change": {
+      "from_mode": "RGB",
+      "icc_from": "sRGB (untagged)",
+      "icc_to": "Adobe RGB (1998)",
+      "to_mode": "RGB"
+    },
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [800, 800],
+    "sourceMode": "RGB"
+  },
+  "alpha-brightness": {
+    "change": null,
+    "mode": "RGBA",
+    "orientation": 1,
+    "params": {},
+    "size": [400, 300],
+    "sourceMode": "RGBA"
+  },
+  "alpha-saturation": {
+    "change": null,
+    "mode": "RGBA",
+    "orientation": 1,
+    "params": {},
+    "size": [400, 300],
+    "sourceMode": "RGBA"
+  },
+  "alpha-vibrance": {
+    "change": null,
+    "mode": "RGBA",
+    "orientation": 1,
+    "params": {},
+    "size": [400, 300],
+    "sourceMode": "RGBA"
+  },
+  "border": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [840, 490],
+    "sourceMode": "RGB"
+  },
+  "border-alpha": {
+    "change": null,
+    "mode": "RGBA",
+    "orientation": 1,
+    "params": {},
+    "size": [414, 314],
+    "sourceMode": "RGBA"
+  },
+  "circle-crop-alpha": {
+    "change": null,
+    "mode": "RGBA",
+    "orientation": 1,
+    "params": {},
+    "size": [300, 300],
+    "sourceMode": "RGBA"
+  },
+  "circle-crop-jpeg-bg": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [450, 450],
+    "sourceMode": "RGB"
+  },
+  "circle-crop-p3-bg": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [100, 100],
+    "sourceMode": "RGB"
+  },
+  "circle-crop-png": {
+    "change": null,
+    "mode": "RGBA",
+    "orientation": 1,
+    "params": {},
+    "size": [1000, 1000],
+    "sourceMode": "RGB"
+  },
+  "clarity-down": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [800, 450],
+    "sourceMode": "RGB"
+  },
+  "clarity-up": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [800, 450],
+    "sourceMode": "RGB"
+  },
+  "colour-saturation-grey": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [800, 526],
+    "sourceMode": "RGB"
+  },
+  "colour-saturation-up": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [800, 526],
+    "sourceMode": "RGB"
+  },
+  "colour-temperature-cool": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [800, 526],
+    "sourceMode": "RGB"
+  },
+  "colour-temperature-warm": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [800, 526],
+    "sourceMode": "RGB"
+  },
+  "colour-tint-green": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [800, 526],
+    "sourceMode": "RGB"
+  },
+  "colour-tint-magenta": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [800, 526],
+    "sourceMode": "RGB"
+  },
+  "colour-vibrance-down": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [800, 526],
+    "sourceMode": "RGB"
+  },
+  "colour-vibrance-up": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [800, 526],
+    "sourceMode": "RGB"
+  },
+  "crop-1-1": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [450, 450],
+    "sourceMode": "RGB"
+  },
+  "crop-16-9": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [400, 225],
+    "sourceMode": "RGB"
+  },
+  "crop-wide-alpha": {
+    "change": null,
+    "mode": "RGBA",
+    "orientation": 1,
+    "params": {},
+    "size": [400, 133],
+    "sourceMode": "RGBA"
+  },
+  "decode-adobergb-to-p3": {
+    "change": {
+      "from_mode": "RGB",
+      "icc_from": "AdobeRGB-compatible (A1SI test fixture)",
+      "icc_to": "Display P3",
+      "to_mode": "RGB"
+    },
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [400, 300],
+    "sourceMode": "RGB"
+  },
+  "decode-avif": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [400, 300],
+    "sourceMode": "RGB"
+  },
+  "decode-cmyk-formula": {
+    "change": {
+      "from_mode": "CMYK",
+      "method": "formula",
+      "to_mode": "RGB"
+    },
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [400, 300],
+    "sourceMode": "CMYK"
+  },
+  "decode-cmyk-to-p3": {
+    "change": {
+      "from_mode": "CMYK",
+      "icc_from": "sRGB (untagged)",
+      "icc_to": "Display P3",
+      "method": "formula",
+      "to_mode": "RGB"
+    },
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [400, 300],
+    "sourceMode": "CMYK"
+  },
+  "decode-grey-jpeg": {
+    "change": {
+      "from_mode": "L",
+      "to_mode": "RGB"
+    },
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [160, 100],
+    "sourceMode": "L"
+  },
+  "decode-grey-to-p3": {
+    "change": {
+      "from_mode": "L",
+      "icc_from": "sRGB (untagged)",
+      "icc_to": "Display P3",
+      "to_mode": "RGB"
+    },
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [160, 100],
+    "sourceMode": "L"
+  },
+  "decode-grey16": {
+    "change": {
+      "bits": 8,
+      "from_mode": "I;16",
+      "method": "scaled",
+      "source_bits": 16,
+      "to_mode": "RGB"
+    },
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [160, 100],
+    "sourceMode": "I;16"
+  },
+  "decode-grey16-gradient": {
+    "change": {
+      "bits": 8,
+      "from_mode": "I;16",
+      "method": "scaled",
+      "source_bits": 16,
+      "to_mode": "RGB"
+    },
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [400, 300],
+    "sourceMode": "I;16"
+  },
+  "decode-icc-adobergb-to-srgb": {
+    "change": {
+      "from_mode": "RGB",
+      "icc_from": "AdobeRGB-compatible (A1SI test fixture)",
+      "icc_to": "sRGB",
+      "to_mode": "RGB"
+    },
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [400, 300],
+    "sourceMode": "RGB"
+  },
+  "decode-icc-srgb-kept": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [400, 300],
+    "sourceMode": "RGB"
+  },
+  "decode-jpeg": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [400, 300],
+    "sourceMode": "RGB"
+  },
+  "decode-la-png": {
+    "change": {
+      "from_mode": "LA",
+      "to_mode": "RGBA"
+    },
+    "mode": "RGBA",
+    "orientation": 1,
+    "params": {},
+    "size": [160, 100],
+    "sourceMode": "LA"
+  },
+  "decode-p3-to-adobe": {
+    "change": {
+      "from_mode": "RGB",
+      "icc_from": "Display P3 (A1SI)",
+      "icc_to": "Adobe RGB (1998)",
+      "to_mode": "RGB"
+    },
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [160, 100],
+    "sourceMode": "RGB"
+  },
+  "decode-p3-to-p3-kept": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [160, 100],
+    "sourceMode": "RGB"
+  },
+  "decode-p3-to-srgb": {
+    "change": {
+      "from_mode": "RGB",
+      "icc_from": "Display P3 (A1SI)",
+      "icc_to": "sRGB",
+      "to_mode": "RGB"
+    },
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [160, 100],
+    "sourceMode": "RGB"
+  },
+  "decode-palette-transparency": {
+    "change": {
+      "from_mode": "P",
+      "to_mode": "RGBA"
+    },
+    "mode": "RGBA",
+    "orientation": 1,
+    "params": {},
+    "size": [160, 100],
+    "sourceMode": "P"
+  },
+  "decode-png": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [400, 300],
+    "sourceMode": "RGB"
+  },
+  "decode-rgba-png": {
+    "change": null,
+    "mode": "RGBA",
+    "orientation": 1,
+    "params": {},
+    "size": [400, 300],
+    "sourceMode": "RGBA"
+  },
+  "decode-rgba-webp": {
+    "change": null,
+    "mode": "RGBA",
+    "orientation": 1,
+    "params": {},
+    "size": [400, 300],
+    "sourceMode": "RGBA"
+  },
+  "decode-srgb-to-adobe": {
+    "change": {
+      "from_mode": "RGB",
+      "icc_from": "sRGB (untagged)",
+      "icc_to": "Adobe RGB (1998)",
+      "to_mode": "RGB"
+    },
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [400, 300],
+    "sourceMode": "RGB"
+  },
+  "decode-tiff": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [400, 300],
+    "sourceMode": "RGB"
+  },
+  "decode-webp": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [400, 300],
+    "sourceMode": "RGB"
+  },
+  "encode-avif-q60": {
+    "change": null,
+    "encoded": {
+      "bytes": 1287
+    },
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {
+      "format_conversion": {
+        "format": "avif",
+        "quality": 60
+      }
+    },
+    "size": [400, 300],
+    "sourceMode": "RGB"
+  },
+  "encode-jpeg-alpha-dropped": {
+    "change": null,
+    "encoded": {
+      "bytes": 1000
+    },
+    "mode": "RGBA",
+    "orientation": 1,
+    "params": {
+      "format_conversion": {
+        "format": "jpeg",
+        "quality": 90
+      }
+    },
+    "size": [400, 300],
+    "sourceMode": "RGBA"
+  },
+  "encode-jpeg-dpi": {
+    "change": null,
+    "encoded": {
+      "bytes": 53241
+    },
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {
+      "format_conversion": {
+        "format": "jpeg",
+        "quality": 90
+      }
+    },
+    "size": [800, 450],
+    "sourceMode": "RGB"
+  },
+  "encode-jpeg-p3": {
+    "change": null,
+    "encoded": {
+      "bytes": 7758
+    },
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {
+      "format_conversion": {
+        "format": "jpeg",
+        "icc_profile": "display_p3",
+        "quality": 90
+      }
+    },
+    "size": [160, 100],
+    "sourceMode": "RGB"
+  },
+  "encode-jpeg-q85": {
+    "change": null,
+    "encoded": {
+      "bytes": 45981
+    },
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {
+      "format_conversion": {
+        "format": "jpeg",
+        "quality": 85
+      }
+    },
+    "size": [800, 450],
+    "sourceMode": "RGB"
+  },
+  "encode-jpeg-q97": {
+    "change": null,
+    "encoded": {
+      "bytes": 82054
+    },
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {
+      "format_conversion": {
+        "format": "jpeg",
+        "quality": 97
+      }
+    },
+    "size": [800, 450],
+    "sourceMode": "RGB"
+  },
+  "encode-jpeg-target-size": {
+    "change": null,
+    "encoded": {
+      "bytes": 28321
+    },
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {
+      "format_conversion": {
+        "format": "jpeg",
+        "met_target": true,
+        "quality": 68,
+        "target_bytes": 30000
+      }
+    },
+    "size": [800, 450],
+    "sourceMode": "RGB"
+  },
+  "encode-png": {
+    "change": null,
+    "encoded": {
+      "bytes": 950
+    },
+    "mode": "RGBA",
+    "orientation": 1,
+    "params": {
+      "format_conversion": {
+        "format": "png",
+        "quality": 90
+      }
+    },
+    "size": [400, 300],
+    "sourceMode": "RGBA"
+  },
+  "encode-png-adobe": {
+    "change": {
+      "from_mode": "RGB",
+      "icc_from": "sRGB (untagged)",
+      "icc_to": "Adobe RGB (1998)",
+      "to_mode": "RGB"
+    },
+    "encoded": {
+      "bytes": 17639
+    },
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {
+      "format_conversion": {
+        "format": "png",
+        "icc_profile": "adobe_rgb",
+        "quality": 90
+      }
+    },
+    "size": [400, 300],
+    "sourceMode": "RGB"
+  },
+  "encode-png-target-ignored": {
+    "change": null,
+    "encoded": {
+      "bytes": 2558
+    },
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {
+      "format_conversion": {
+        "format": "png",
+        "quality": 90
+      }
+    },
+    "size": [400, 300],
+    "sourceMode": "RGB"
+  },
+  "encode-webp-alpha": {
+    "change": null,
+    "encoded": {
+      "bytes": 458
+    },
+    "mode": "RGBA",
+    "orientation": 1,
+    "params": {
+      "format_conversion": {
+        "format": "webp",
+        "quality": 80
+      }
+    },
+    "size": [400, 300],
+    "sourceMode": "RGBA"
+  },
+  "encode-webp-q80": {
+    "change": null,
+    "encoded": {
+      "bytes": 23022
+    },
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {
+      "format_conversion": {
+        "format": "webp",
+        "quality": 80
+      }
+    },
+    "size": [800, 450],
+    "sourceMode": "RGB"
+  },
+  "encode-webp-target-size": {
+    "change": null,
+    "encoded": {
+      "bytes": 19028
+    },
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {
+      "format_conversion": {
+        "format": "webp",
+        "met_target": true,
+        "quality": 76,
+        "target_bytes": 20000
+      }
+    },
+    "size": [800, 450],
+    "sourceMode": "RGB"
+  },
+  "flip-h": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [800, 450],
+    "sourceMode": "RGB"
+  },
+  "flip-v": {
+    "change": null,
+    "mode": "RGBA",
+    "orientation": 1,
+    "params": {},
+    "size": [400, 300],
+    "sourceMode": "RGBA"
+  },
+  "orientation-1": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [160, 100],
+    "sourceMode": "RGB"
+  },
+  "orientation-2": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 2,
+    "params": {},
+    "size": [160, 100],
+    "sourceMode": "RGB"
+  },
+  "orientation-3": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 3,
+    "params": {},
+    "size": [160, 100],
+    "sourceMode": "RGB"
+  },
+  "orientation-4": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 4,
+    "params": {},
+    "size": [160, 100],
+    "sourceMode": "RGB"
+  },
+  "orientation-5": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 5,
+    "params": {},
+    "size": [100, 160],
+    "sourceMode": "RGB"
+  },
+  "orientation-6": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 6,
+    "params": {},
+    "size": [100, 160],
+    "sourceMode": "RGB"
+  },
+  "orientation-7": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 7,
+    "params": {},
+    "size": [100, 160],
+    "sourceMode": "RGB"
+  },
+  "orientation-8": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 8,
+    "params": {},
+    "size": [100, 160],
+    "sourceMode": "RGB"
+  },
+  "orientation-tiff": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [400, 300],
+    "sourceMode": "RGB"
+  },
+  "p3-photo-pipeline": {
+    "change": {
+      "from_mode": "RGB",
+      "icc_from": "sRGB (untagged)",
+      "icc_to": "Display P3",
+      "to_mode": "RGB"
+    },
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [410, 235],
+    "sourceMode": "RGB"
+  },
+  "pad-already": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [800, 450],
+    "sourceMode": "RGB"
+  },
+  "pad-letterbox": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [1200, 1200],
+    "sourceMode": "RGB"
+  },
+  "pad-pillarbox": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [3555, 2000],
+    "sourceMode": "RGB"
+  },
+  "resize-alpha": {
+    "change": null,
+    "mode": "RGBA",
+    "orientation": 1,
+    "params": {},
+    "size": [150, 112],
+    "sourceMode": "RGBA"
+  },
+  "resize-bicubic": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [400, 225],
+    "sourceMode": "RGB"
+  },
+  "resize-bilinear": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [400, 225],
+    "sourceMode": "RGB"
+  },
+  "resize-enlarge": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [900, 675],
+    "sourceMode": "RGB"
+  },
+  "resize-exact": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [321, 123],
+    "sourceMode": "RGB"
+  },
+  "resize-fill": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [300, 300],
+    "sourceMode": "RGB"
+  },
+  "resize-fill-tall": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [500, 500],
+    "sourceMode": "RGB"
+  },
+  "resize-fit-box": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [320, 180],
+    "sourceMode": "RGB"
+  },
+  "resize-fit-down-box-keeps": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {
+      "resize": {
+        "enlarged": false,
+        "kept": [800, 450]
+      }
+    },
+    "size": [800, 450],
+    "sourceMode": "RGB"
+  },
+  "resize-fit-down-keeps": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {
+      "resize": {
+        "enlarged": false,
+        "kept": [800, 450]
+      }
+    },
+    "size": [800, 450],
+    "sourceMode": "RGB"
+  },
+  "resize-fit-down-shrinks": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [640, 360],
+    "sourceMode": "RGB"
+  },
+  "resize-fit-height-only": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [375, 211],
+    "sourceMode": "RGB"
+  },
+  "resize-fit-width-only": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [333, 187],
+    "sourceMode": "RGB"
+  },
+  "resize-nearest": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [400, 225],
+    "sourceMode": "RGB"
+  },
+  "resize-p3": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [80, 50],
+    "sourceMode": "RGB"
+  },
+  "resize-percent": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [296, 166],
+    "sourceMode": "RGB"
+  },
+  "resize-tall": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [100, 500],
+    "sourceMode": "RGB"
+  },
+  "rotate-15-expand": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [890, 642],
+    "sourceMode": "RGB"
+  },
+  "rotate-20-alpha": {
+    "change": null,
+    "mode": "RGBA",
+    "orientation": 1,
+    "params": {},
+    "size": [480, 420],
+    "sourceMode": "RGBA"
+  },
+  "rotate-fixed-180": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [800, 450],
+    "sourceMode": "RGB"
+  },
+  "rotate-fixed-270": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [450, 800],
+    "sourceMode": "RGB"
+  },
+  "rotate-fixed-90": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [450, 800],
+    "sourceMode": "RGB"
+  },
+  "rotate-m30-noexpand": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [800, 450],
+    "sourceMode": "RGB"
+  },
+  "sharpen-alpha": {
+    "change": null,
+    "mode": "RGBA",
+    "orientation": 1,
+    "params": {},
+    "size": [400, 300],
+    "sourceMode": "RGBA"
+  },
+  "sharpen-default": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [800, 450],
+    "sourceMode": "RGB"
+  },
+  "sharpen-radius-big": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [800, 450],
+    "sourceMode": "RGB"
+  },
+  "sharpen-strong": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [800, 450],
+    "sourceMode": "RGB"
+  },
+  "tone-auto-contrast": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [800, 600],
+    "sourceMode": "RGB"
+  },
+  "tone-auto-levels": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [800, 600],
+    "sourceMode": "RGB"
+  },
+  "tone-auto-white-balance": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [800, 450],
+    "sourceMode": "RGB"
+  },
+  "tone-brightness-down": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [800, 450],
+    "sourceMode": "RGB"
+  },
+  "tone-brightness-up": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [800, 450],
+    "sourceMode": "RGB"
+  },
+  "tone-contrast-down": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [800, 450],
+    "sourceMode": "RGB"
+  },
+  "tone-contrast-up": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [800, 450],
+    "sourceMode": "RGB"
+  },
+  "tone-curve-brighten_shadows": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [800, 450],
+    "sourceMode": "RGB"
+  },
+  "tone-curve-darken_highlights": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [800, 450],
+    "sourceMode": "RGB"
+  },
+  "tone-curve-high_contrast": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [800, 450],
+    "sourceMode": "RGB"
+  },
+  "tone-curve-low_contrast": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [800, 450],
+    "sourceMode": "RGB"
+  },
+  "tone-curve-s_curve": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [800, 450],
+    "sourceMode": "RGB"
+  },
+  "tone-exposure-down": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [800, 450],
+    "sourceMode": "RGB"
+  },
+  "tone-exposure-up": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [800, 600],
+    "sourceMode": "RGB"
+  },
+  "tone-gamma-dark": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [800, 450],
+    "sourceMode": "RGB"
+  },
+  "tone-gamma-light": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [800, 450],
+    "sourceMode": "RGB"
+  },
+  "tone-highlights": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [800, 533],
+    "sourceMode": "RGB"
+  },
+  "tone-histogram-eq": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [800, 600],
+    "sourceMode": "RGB"
+  },
+  "tone-shadows": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [800, 600],
+    "sourceMode": "RGB"
+  },
+  "tone-shadows-highlights": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [800, 526],
+    "sourceMode": "RGB"
+  },
+  "upscale-resample-x2": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {
+      "upscale": {
+        "backend": "lanczos",
+        "reason": "the Real-ESRGAN weights are missing",
+        "reason_code": "model_missing",
+        "scale": 2
+      }
+    },
+    "size": [800, 600],
+    "sourceMode": "RGB"
+  },
+  "watermark-center-alpha": {
+    "change": null,
+    "mode": "RGBA",
+    "orientation": 1,
+    "params": {},
+    "size": [400, 300],
+    "sourceMode": "RGBA"
+  },
+  "watermark-default": {
+    "change": null,
+    "mode": "RGB",
+    "orientation": 1,
+    "params": {},
+    "size": [800, 450],
+    "sourceMode": "RGB"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "//": "Reference output of the upscale step, frozen; do not edit. The version keys below name what produced it.",
+  "torch": "2.16.0",
+  "numpy": "2.5.5",
+  "pillow": "13.0.0",
+  "tiny": {
+    "num_feat": 8,
+    "num_grow_ch": 4,
+    "num_block": 1
+  },
+  "cases": {
+    "tiny-rgb-x4": {
+      "tiles": 4,
+      "backend": "realesrgan"
+    },
+    "tiny-rgb-x3": {
+      "tiles": 4,
+      "backend": "realesrgan"
+    },
+    "tiny-rgba-x2": {
+      "tiles": 1,
+      "backend": "realesrgan"
+    },
+    "real-rgb-x4": {
+      "tiles": 4,
+      "backend": "realesrgan"
+    }
+  }
+}

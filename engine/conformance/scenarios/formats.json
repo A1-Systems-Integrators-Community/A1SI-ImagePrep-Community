@@ -1,0 +1,238 @@
+{
+  "name": "formats",
+  "description": "Import each accepted format and each refusal, by code.",
+  "start": "development",
+  "disk": [
+    {
+      "path": "in/1/gradient.png",
+      "fixture": "fixtures/gradient.png"
+    },
+    {
+      "path": "in/2/exif_no_gps.jpg",
+      "fixture": "fixtures/exif_no_gps.jpg"
+    },
+    {
+      "path": "in/3/gradient_icc_adobergb.jpg",
+      "fixture": "fixtures/gradient_icc_adobergb.jpg"
+    },
+    {
+      "path": "in/4/test-square.png",
+      "fixture": "fixtures/test-square.png"
+    },
+    {
+      "path": "in/5/test-corrupt.jpg",
+      "fixture": "fixtures/test-corrupt.jpg"
+    },
+    {
+      "path": "in/6/test-empty.png",
+      "fixture": "fixtures/test-empty.png"
+    },
+    {
+      "path": "in/7/test-invalid.txt",
+      "fixture": "fixtures/test-invalid.txt"
+    },
+    {
+      "path": "in/8/text.png",
+      "fixture": "fixtures/test-invalid.txt"
+    }
+  ],
+  "steps": [
+    {
+      "name": "set up an account without a password",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/local/setup/",
+        "auth": "launch",
+        "json": {
+          "password_protected": false,
+          "name": "Oracle"
+        }
+      },
+      "capture": {
+        "session": "$.session.token"
+      },
+      "ignore": ["$.session.expires_at"]
+    },
+    {
+      "name": "resolve the organization",
+      "request": {
+        "path": "/api/v1/user/me/",
+        "auth": "session"
+      },
+      "capture": {
+        "org": "$.memberships[0].organization.id"
+      },
+      "pick": ["$.first_name", "$.memberships[0].role", "$.memberships[0].organization.name"]
+    },
+    {
+      "name": "a PNG",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/images/import/",
+        "auth": "main",
+        "json": {
+          "paths": ["{{disk}}/in/1/gradient.png"]
+        }
+      },
+      "capture": {
+        "picture1": "$.results[0].id"
+      }
+    },
+    {
+      "name": "a PNG: the image",
+      "request": {
+        "path": "/api/v1/images/{{picture1}}/"
+      },
+      "pick": ["$.filename", "$.content_type", "$.folder"]
+    },
+    {
+      "name": "a JPEG with EXIF",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/images/import/",
+        "auth": "main",
+        "json": {
+          "paths": ["{{disk}}/in/2/exif_no_gps.jpg"]
+        }
+      },
+      "capture": {
+        "photo": "$.results[0].id"
+      }
+    },
+    {
+      "name": "a JPEG with EXIF: the image",
+      "request": {
+        "path": "/api/v1/images/{{photo}}/"
+      },
+      "pick": ["$.filename", "$.content_type", "$.folder", "$.width", "$.height"]
+    },
+    {
+      "name": "a JPEG with an ICC profile",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/images/import/",
+        "auth": "main",
+        "json": {
+          "paths": ["{{disk}}/in/3/gradient_icc_adobergb.jpg"]
+        }
+      },
+      "capture": {
+        "picture2": "$.results[0].id"
+      }
+    },
+    {
+      "name": "a JPEG with an ICC profile: the image",
+      "request": {
+        "path": "/api/v1/images/{{picture2}}/"
+      },
+      "pick": ["$.filename", "$.content_type", "$.folder"]
+    },
+    {
+      "name": "a square PNG",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/images/import/",
+        "auth": "main",
+        "json": {
+          "paths": ["{{disk}}/in/4/test-square.png"]
+        }
+      },
+      "capture": {
+        "picture3": "$.results[0].id"
+      }
+    },
+    {
+      "name": "a square PNG: the image",
+      "request": {
+        "path": "/api/v1/images/{{picture3}}/"
+      },
+      "pick": ["$.filename", "$.content_type", "$.folder"]
+    },
+    {
+      "name": "a corrupt JPEG",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/images/import/",
+        "auth": "main",
+        "json": {
+          "paths": ["{{disk}}/in/5/test-corrupt.jpg"]
+        }
+      }
+    },
+    {
+      "name": "an empty PNG",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/images/import/",
+        "auth": "main",
+        "json": {
+          "paths": ["{{disk}}/in/6/test-empty.png"]
+        }
+      }
+    },
+    {
+      "name": "a text file",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/images/import/",
+        "auth": "main",
+        "json": {
+          "paths": ["{{disk}}/in/7/test-invalid.txt"]
+        }
+      }
+    },
+    {
+      "name": "a text file named .png",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/images/import/",
+        "auth": "main",
+        "json": {
+          "paths": ["{{disk}}/in/8/text.png"]
+        }
+      }
+    },
+    {
+      "name": "the image list",
+      "request": {
+        "path": "/api/v1/images/",
+        "auth": "org"
+      },
+      "sort": [
+        {
+          "path": "$.results",
+          "by": "filename"
+        }
+      ],
+      "ignore": [
+        "$.results[*].thumbnail_url",
+        "$.results[*].thumbnails",
+        "$.results[*].ai_detection_score",
+        "$.results[*].ai_detection_engine",
+        "$.results[*].ai_score_updated_at",
+        "$.results[*].ai_score_details"
+      ]
+    },
+    {
+      "name": "the image detail",
+      "request": {
+        "path": "/api/v1/images/{{photo}}/",
+        "auth": "org"
+      },
+      "pick": ["$.filename", "$.width", "$.height", "$.content_type"]
+    },
+    {
+      "name": "the original file",
+      "request": {
+        "path": "/api/v1/images/{{photo}}/file/",
+        "auth": "org"
+      },
+      "golden": {
+        "id": "original-exif-jpg",
+        "class": "X",
+        "exactBytes": true,
+        "metadata": true
+      }
+    }
+  ]
+}

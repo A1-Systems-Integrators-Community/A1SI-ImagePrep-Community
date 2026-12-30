@@ -1,0 +1,189 @@
+{
+  "name": "presets",
+  "description": "Presets: create, list, change, refuse, use in a job, delete; and the platform presets.",
+  "start": "development",
+  "disk": [
+    {
+      "path": "in/1/test-photo.jpg",
+      "fixture": "fixtures/test-photo.jpg"
+    }
+  ],
+  "steps": [
+    {
+      "name": "set up an account without a password",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/local/setup/",
+        "auth": "launch",
+        "json": {
+          "password_protected": false,
+          "name": "Oracle"
+        }
+      },
+      "capture": {
+        "session": "$.session.token"
+      },
+      "ignore": ["$.session.expires_at"]
+    },
+    {
+      "name": "resolve the organization",
+      "request": {
+        "path": "/api/v1/user/me/",
+        "auth": "session"
+      },
+      "capture": {
+        "org": "$.memberships[0].organization.id"
+      },
+      "pick": ["$.first_name", "$.memberships[0].role", "$.memberships[0].organization.name"]
+    },
+    {
+      "name": "platform presets",
+      "request": {
+        "path": "/api/v1/platform-presets/",
+        "auth": "org"
+      },
+      "sort": [
+        {
+          "path": "$",
+          "by": "name"
+        }
+      ],
+      "ignore": ["$[*].preset_id"]
+    },
+    {
+      "name": "presets (system ones are seeded)",
+      "request": {
+        "path": "/api/v1/presets/",
+        "auth": "org"
+      }
+    },
+    {
+      "name": "create a preset",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/presets/",
+        "auth": "org",
+        "json": {
+          "name": "Blog 800",
+          "output_format": "webp",
+          "quality": 80,
+          "target_width": 800,
+          "resize_mode": "fit"
+        }
+      },
+      "capture": {
+        "preset": "$.id"
+      },
+      "pick": ["$.name", "$.output_format", "$.target_width", "$.is_system"]
+    },
+    {
+      "name": "a duplicate name",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/presets/",
+        "auth": "org",
+        "json": {
+          "name": "Blog 800",
+          "output_format": "webp",
+          "quality": 80
+        }
+      }
+    },
+    {
+      "name": "an out-of-range option",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/presets/",
+        "auth": "org",
+        "json": {
+          "name": "Bad",
+          "output_format": "webp",
+          "quality": 80,
+          "target_width": 0
+        }
+      }
+    },
+    {
+      "name": "rename the preset",
+      "request": {
+        "method": "PATCH",
+        "path": "/api/v1/presets/{{preset}}/",
+        "auth": "org",
+        "json": {
+          "name": "Blog 900",
+          "target_width": 900
+        }
+      },
+      "pick": ["$.name", "$.target_width"]
+    },
+    {
+      "name": "import a photo",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/images/import/",
+        "auth": "main",
+        "json": {
+          "paths": ["{{disk}}/in/1/test-photo.jpg"]
+        }
+      },
+      "capture": {
+        "image": "$.results[0].id"
+      }
+    },
+    {
+      "name": "import a photo: the image",
+      "request": {
+        "path": "/api/v1/images/{{image}}/"
+      },
+      "pick": ["$.width"]
+    },
+    {
+      "name": "a job from the preset",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/jobs/",
+        "auth": "org",
+        "json": {
+          "image_ids": ["{{image}}"],
+          "preset_id": "{{preset}}"
+        }
+      },
+      "capture": {
+        "job": "$.id"
+      },
+      "pick": [
+        "$.options_snapshot.target_width",
+        "$.options_snapshot.output_format",
+        "$.preset_name"
+      ]
+    },
+    {
+      "name": "wait for the job",
+      "request": {
+        "path": "/api/v1/jobs/{{job}}/",
+        "auth": "org"
+      },
+      "poll": {
+        "path": "$.status",
+        "until": ["completed", "failed", "partial", "cancelled"]
+      },
+      "pick": ["$.status", "$.total_images", "$.completed_images", "$.failed_images"]
+    },
+    {
+      "name": "delete the preset",
+      "request": {
+        "method": "DELETE",
+        "path": "/api/v1/presets/{{preset}}/",
+        "auth": "org"
+      }
+    },
+    {
+      "name": "the job keeps its snapshot",
+      "request": {
+        "path": "/api/v1/jobs/{{job}}/",
+        "auth": "org"
+      },
+      "pick": ["$.options_snapshot.target_width"]
+    }
+  ]
+}

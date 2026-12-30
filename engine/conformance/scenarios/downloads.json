@@ -1,0 +1,183 @@
+{
+  "name": "downloads",
+  "description": "Downloads: an original, a job and a batch ZIP (member names), and the refusals.",
+  "start": "development",
+  "normalise": {
+    "rules": [
+      {
+        "pattern": "job-[0-9a-f]{8}_",
+        "replace": "job-<short>_"
+      }
+    ]
+  },
+  "disk": [
+    {
+      "path": "in/1/test-photo.jpg",
+      "fixture": "fixtures/test-photo.jpg"
+    },
+    {
+      "path": "in/2/test-square.png",
+      "fixture": "fixtures/test-square.png"
+    }
+  ],
+  "steps": [
+    {
+      "name": "set up an account without a password",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/local/setup/",
+        "auth": "launch",
+        "json": {
+          "password_protected": false,
+          "name": "Oracle"
+        }
+      },
+      "capture": {
+        "session": "$.session.token"
+      },
+      "ignore": ["$.session.expires_at"]
+    },
+    {
+      "name": "resolve the organization",
+      "request": {
+        "path": "/api/v1/user/me/",
+        "auth": "session"
+      },
+      "capture": {
+        "org": "$.memberships[0].organization.id"
+      },
+      "pick": ["$.first_name", "$.memberships[0].role", "$.memberships[0].organization.name"]
+    },
+    {
+      "name": "import the photo",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/images/import/",
+        "auth": "main",
+        "json": {
+          "paths": ["{{disk}}/in/1/test-photo.jpg"]
+        }
+      },
+      "capture": {
+        "image": "$.results[0].id"
+      }
+    },
+    {
+      "name": "import the photo: the image",
+      "request": {
+        "path": "/api/v1/images/{{image}}/"
+      },
+      "pick": ["$.filename", "$.content_type", "$.folder", "$.width", "$.height"]
+    },
+    {
+      "name": "import the square",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/images/import/",
+        "auth": "main",
+        "json": {
+          "paths": ["{{disk}}/in/2/test-square.png"]
+        }
+      },
+      "capture": {
+        "image2": "$.results[0].id"
+      }
+    },
+    {
+      "name": "import the square: the image",
+      "request": {
+        "path": "/api/v1/images/{{image2}}/"
+      },
+      "pick": ["$.filename", "$.content_type", "$.folder", "$.width", "$.height"]
+    },
+    {
+      "name": "download the original",
+      "request": {
+        "path": "/api/v1/images/{{image}}/download/",
+        "auth": "org"
+      }
+    },
+    {
+      "name": "create a batch",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/batches/",
+        "auth": "org",
+        "json": {
+          "name": "Pack"
+        }
+      },
+      "capture": {
+        "batch": "$.id"
+      }
+    },
+    {
+      "name": "add both",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/batches/{{batch}}/images/",
+        "auth": "org",
+        "json": {
+          "image_ids": ["{{image}}", "{{image2}}"]
+        }
+      }
+    },
+    {
+      "name": "process the batch",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/jobs/",
+        "auth": "org",
+        "json": {
+          "batch_id": "{{batch}}",
+          "output_format": "webp",
+          "quality": 80,
+          "target_width": 300
+        }
+      },
+      "capture": {
+        "job": "$.id"
+      }
+    },
+    {
+      "name": "wait for the job",
+      "request": {
+        "path": "/api/v1/jobs/{{job}}/",
+        "auth": "org"
+      },
+      "poll": {
+        "path": "$.status",
+        "until": ["completed", "failed", "partial", "cancelled"]
+      },
+      "pick": ["$.status", "$.total_images", "$.completed_images", "$.failed_images"]
+    },
+    {
+      "name": "the job ZIP",
+      "request": {
+        "path": "/api/v1/jobs/{{job}}/download/",
+        "auth": "org"
+      }
+    },
+    {
+      "name": "the batch ZIP",
+      "request": {
+        "path": "/api/v1/batches/{{batch}}/download/",
+        "auth": "org"
+      }
+    },
+    {
+      "name": "download variants",
+      "request": {
+        "path": "/api/v1/images/{{image}}/download-variants/",
+        "auth": "org"
+      }
+    },
+    {
+      "name": "an unknown image download",
+      "request": {
+        "path": "/api/v1/images/00000000-0000-4000-8000-000000000000/download/",
+        "auth": "org"
+      }
+    }
+  ]
+}

@@ -1,0 +1,879 @@
+{
+  "//": "Which golden covers each compose_pipeline step (step names from compose/order.json, frozen data). `make engine-conformance` fails for a step with no entry, an entry whose case or test file does not exist, and an exemption without a reason. A golden is {data, id[, key]} (a case id in a recorded JSON file; key names the object inside it) or {test} (a test that replays reference vectors). `suites` maps each data file to the Vitest file that runs its cases.",
+  "suites": {
+    "engine/conformance/pixels/cases.json": ["engine/packages/pixels/test/golden.test.ts"],
+    "engine/conformance/cv/cases.json": ["engine/packages/cv/test/golden.test.ts"],
+    "engine/packages/scoring/test/golden/manifest.json": [
+      "engine/packages/scoring/test/deconvolution.test.ts"
+    ],
+    "engine/conformance/grain/cases.json": ["engine/packages/pixels/test/grain-golden.test.ts"]
+  },
+  "order": {
+    "data": "engine/conformance/compose/order.json",
+    "test": "engine/packages/pixels/test/compose-order.test.ts"
+  },
+  "steps": {
+    "aspect_ratio_pad": {
+      "goldens": [
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "pad-letterbox"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "pad-pillarbox"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "pad-already"
+        }
+      ]
+    },
+    "auto_contrast": {
+      "goldens": [
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "tone-auto-contrast"
+        }
+      ]
+    },
+    "auto_levels": {
+      "goldens": [
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "tone-auto-levels"
+        }
+      ]
+    },
+    "auto_orient": {
+      "goldens": [
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "orientation-1"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "orientation-2"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "orientation-3"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "orientation-4"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "orientation-5"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "orientation-6"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "orientation-7"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "orientation-8"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "orientation-tiff"
+        }
+      ]
+    },
+    "auto_trim": {
+      "goldens": [
+        {
+          "data": "engine/conformance/cv/cases.json",
+          "id": "auto-trim"
+        },
+        {
+          "data": "engine/conformance/cv/cases.json",
+          "id": "auto-trim-rgba"
+        }
+      ]
+    },
+    "auto_white_balance": {
+      "goldens": [
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "tone-auto-white-balance"
+        }
+      ]
+    },
+    "background_removal": {
+      "exempt": "No job or preset option accepts it (docs/reference/processing.md): the reference returns the input unchanged, so there is no reference output to compare. The jobs API drops the options."
+    },
+    "background_replacement": {
+      "exempt": "No job or preset option accepts it (docs/reference/processing.md): the reference returns the input unchanged, so there is no reference output to compare. The jobs API drops the options."
+    },
+    "binarize": {
+      "goldens": [
+        {
+          "data": "engine/conformance/cv/cases.json",
+          "id": "binarize-otsu"
+        },
+        {
+          "data": "engine/conformance/cv/cases.json",
+          "id": "binarize-adaptive"
+        },
+        {
+          "data": "engine/conformance/cv/cases.json",
+          "id": "binarize-sauvola"
+        }
+      ]
+    },
+    "border": {
+      "goldens": [
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "border"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "border-alpha"
+        }
+      ]
+    },
+    "brightness": {
+      "goldens": [
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "tone-brightness-up"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "tone-brightness-down"
+        }
+      ]
+    },
+    "circle_crop": {
+      "goldens": [
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "circle-crop-png"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "circle-crop-jpeg-bg"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "circle-crop-alpha"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "circle-crop-p3-bg"
+        }
+      ]
+    },
+    "clarity": {
+      "goldens": [
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "clarity-up"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "clarity-down"
+        }
+      ]
+    },
+    "color_temperature": {
+      "goldens": [
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "colour-temperature-warm"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "colour-temperature-cool"
+        }
+      ]
+    },
+    "content_dewarp": {
+      "goldens": [
+        {
+          "data": "engine/conformance/cv/cases.json",
+          "id": "dewarp"
+        },
+        {
+          "data": "engine/conformance/cv/cases.json",
+          "id": "dewarp-rgba"
+        },
+        {
+          "data": "engine/conformance/cv/cases.json",
+          "id": "dewarp-flat"
+        }
+      ]
+    },
+    "contrast": {
+      "goldens": [
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "tone-contrast-up"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "tone-contrast-down"
+        }
+      ]
+    },
+    "crop": {
+      "goldens": [
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "crop-16-9"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "crop-1-1"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "crop-wide-alpha"
+        }
+      ]
+    },
+    "deconvolution_sharpen": {
+      "goldens": [
+        {
+          "data": "engine/packages/scoring/test/golden/manifest.json",
+          "key": "steps",
+          "id": "deconv_wiener_s2_rgba"
+        },
+        {
+          "data": "engine/packages/scoring/test/golden/manifest.json",
+          "key": "steps",
+          "id": "deconv_wiener_s2"
+        },
+        {
+          "data": "engine/packages/scoring/test/golden/manifest.json",
+          "key": "steps",
+          "id": "deconv_rl_s2"
+        },
+        {
+          "data": "engine/packages/scoring/test/golden/manifest.json",
+          "key": "steps",
+          "id": "deconv_rl_s4_tiled"
+        },
+        {
+          "data": "engine/packages/scoring/test/golden/manifest.json",
+          "key": "steps",
+          "id": "deconv_wiener_s6_tiled"
+        },
+        {
+          "data": "engine/packages/scoring/test/golden/manifest.json",
+          "key": "steps",
+          "id": "deconv_rl_s45_fft"
+        }
+      ]
+    },
+    "dehaze": {
+      "goldens": [
+        {
+          "data": "engine/conformance/cv/cases.json",
+          "id": "dehaze"
+        },
+        {
+          "data": "engine/conformance/cv/cases.json",
+          "id": "dehaze-strong"
+        }
+      ]
+    },
+    "denoise_bilateral": {
+      "goldens": [
+        {
+          "data": "engine/conformance/cv/cases.json",
+          "id": "denoise-bilateral"
+        },
+        {
+          "data": "engine/conformance/cv/cases.json",
+          "id": "denoise-bilateral-low"
+        }
+      ]
+    },
+    "denoise_gaussian": {
+      "goldens": [
+        {
+          "data": "engine/conformance/cv/cases.json",
+          "id": "denoise-gaussian"
+        }
+      ]
+    },
+    "denoise_median": {
+      "goldens": [
+        {
+          "data": "engine/conformance/cv/cases.json",
+          "id": "denoise-median"
+        },
+        {
+          "data": "engine/conformance/cv/cases.json",
+          "id": "denoise-median-max"
+        }
+      ]
+    },
+    "denoise_nlm": {
+      "goldens": [
+        {
+          "data": "engine/conformance/cv/cases.json",
+          "id": "denoise-nlm"
+        }
+      ]
+    },
+    "denoise_tv": {
+      "goldens": [
+        {
+          "data": "engine/conformance/cv/cases.json",
+          "id": "denoise-tv"
+        }
+      ]
+    },
+    "denoise_wavelet": {
+      "goldens": [
+        {
+          "data": "engine/conformance/cv/cases.json",
+          "id": "denoise-wavelet"
+        }
+      ]
+    },
+    "descreen": {
+      "goldens": [
+        {
+          "data": "engine/conformance/cv/cases.json",
+          "id": "descreen"
+        }
+      ]
+    },
+    "deskew": {
+      "goldens": [
+        {
+          "data": "engine/conformance/cv/cases.json",
+          "id": "deskew"
+        },
+        {
+          "data": "engine/conformance/cv/cases.json",
+          "id": "deskew-rgba"
+        },
+        {
+          "data": "engine/conformance/cv/cases.json",
+          "id": "deskew-photo"
+        }
+      ]
+    },
+    "despeckle": {
+      "goldens": [
+        {
+          "data": "engine/conformance/cv/cases.json",
+          "id": "despeckle-light"
+        },
+        {
+          "data": "engine/conformance/cv/cases.json",
+          "id": "despeckle-strong"
+        }
+      ]
+    },
+    "dust_scratch_removal": {
+      "goldens": [
+        {
+          "data": "engine/conformance/cv/cases.json",
+          "id": "dust-scratch"
+        },
+        {
+          "data": "engine/conformance/cv/cases.json",
+          "id": "dust-scratch-wide"
+        }
+      ]
+    },
+    "exposure": {
+      "goldens": [
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "tone-exposure-up"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "tone-exposure-down"
+        }
+      ]
+    },
+    "face_aware_crop": {
+      "goldens": [
+        {
+          "data": "engine/conformance/cv/cases.json",
+          "id": "face-aware-crop"
+        }
+      ]
+    },
+    "film_grain": {
+      "goldens": [
+        {
+          "data": "engine/conformance/grain/cases.json",
+          "id": "grain-default"
+        },
+        {
+          "data": "engine/conformance/grain/cases.json",
+          "id": "grain-fine-bw"
+        },
+        {
+          "data": "engine/conformance/grain/cases.json",
+          "id": "grain-coarse-colour"
+        },
+        {
+          "data": "engine/conformance/grain/cases.json",
+          "id": "grain-coarse-bw"
+        },
+        {
+          "data": "engine/conformance/grain/cases.json",
+          "id": "grain-strong-small"
+        },
+        {
+          "data": "engine/conformance/grain/cases.json",
+          "id": "grain-rgba"
+        },
+        {
+          "data": "engine/conformance/grain/cases.json",
+          "id": "grain-none"
+        }
+      ]
+    },
+    "flip_horizontal": {
+      "goldens": [
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "flip-h"
+        }
+      ]
+    },
+    "flip_vertical": {
+      "goldens": [
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "flip-v"
+        }
+      ]
+    },
+    "format_conversion": {
+      "goldens": [
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "encode-jpeg-q85"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "encode-jpeg-q97"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "encode-png"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "encode-webp-q80"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "encode-webp-alpha"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "encode-avif-q60"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "encode-jpeg-alpha-dropped"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "encode-jpeg-target-size"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "encode-webp-target-size"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "encode-png-target-ignored"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "encode-jpeg-p3"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "encode-png-adobe"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "encode-jpeg-dpi"
+        }
+      ]
+    },
+    "gamma": {
+      "goldens": [
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "tone-gamma-dark"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "tone-gamma-light"
+        }
+      ]
+    },
+    "histogram_equalization": {
+      "goldens": [
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "tone-histogram-eq"
+        }
+      ]
+    },
+    "invert_negative": {
+      "goldens": [
+        {
+          "data": "engine/conformance/cv/cases.json",
+          "id": "invert-negative"
+        }
+      ]
+    },
+    "lens_ca_removal": {
+      "goldens": [
+        {
+          "data": "engine/conformance/cv/cases.json",
+          "id": "lens-ca"
+        }
+      ]
+    },
+    "lens_distortion_correction": {
+      "goldens": [
+        {
+          "data": "engine/conformance/cv/cases.json",
+          "id": "lens-distortion"
+        },
+        {
+          "data": "engine/conformance/cv/cases.json",
+          "id": "lens-distortion-pincushion"
+        },
+        {
+          "data": "engine/conformance/cv/cases.json",
+          "id": "lens-distortion-rgba"
+        },
+        {
+          "data": "engine/conformance/cv/cases.json",
+          "id": "lens-distortion-zero"
+        }
+      ]
+    },
+    "lens_vignette_correction": {
+      "goldens": [
+        {
+          "data": "engine/conformance/cv/cases.json",
+          "id": "lens-vignette"
+        }
+      ]
+    },
+    "moire_removal": {
+      "goldens": [
+        {
+          "data": "engine/conformance/cv/cases.json",
+          "id": "moire"
+        }
+      ]
+    },
+    "purple_fringe_removal": {
+      "goldens": [
+        {
+          "data": "engine/conformance/cv/cases.json",
+          "id": "purple-fringe"
+        }
+      ]
+    },
+    "quality_validation": {
+      "goldens": [
+        {
+          "test": "engine/packages/scoring/test/quality.test.ts"
+        }
+      ]
+    },
+    "red_eye_removal": {
+      "goldens": [
+        {
+          "data": "engine/conformance/cv/cases.json",
+          "id": "red-eye"
+        },
+        {
+          "data": "engine/conformance/cv/cases.json",
+          "id": "red-eye-group"
+        },
+        {
+          "data": "engine/conformance/cv/cases.json",
+          "id": "red-eye-threequarter"
+        },
+        {
+          "data": "engine/conformance/cv/cases.json",
+          "id": "red-eye-none"
+        }
+      ]
+    },
+    "remove_color_cast": {
+      "goldens": [
+        {
+          "data": "engine/conformance/cv/cases.json",
+          "id": "color-cast-auto"
+        },
+        {
+          "data": "engine/conformance/cv/cases.json",
+          "id": "color-cast-warm"
+        },
+        {
+          "data": "engine/conformance/cv/cases.json",
+          "id": "color-cast-cool"
+        }
+      ]
+    },
+    "resize": {
+      "goldens": [
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "resize-fit-box"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "resize-fit-width-only"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "resize-fit-height-only"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "resize-fit-down-shrinks"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "resize-fit-down-keeps"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "resize-fit-down-box-keeps"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "resize-fill"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "resize-exact"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "resize-percent"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "resize-bicubic"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "resize-bilinear"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "resize-nearest"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "resize-enlarge"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "resize-fill-tall"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "resize-alpha"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "resize-p3"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "resize-tall"
+        }
+      ]
+    },
+    "restore_faded": {
+      "goldens": [
+        {
+          "data": "engine/conformance/cv/cases.json",
+          "id": "restore-faded"
+        },
+        {
+          "data": "engine/conformance/cv/cases.json",
+          "id": "restore-faded-light"
+        }
+      ]
+    },
+    "rotate_arbitrary": {
+      "goldens": [
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "rotate-15-expand"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "rotate-m30-noexpand"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "rotate-20-alpha"
+        }
+      ]
+    },
+    "rotate_fixed": {
+      "goldens": [
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "rotate-fixed-90"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "rotate-fixed-180"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "rotate-fixed-270"
+        }
+      ]
+    },
+    "saturation": {
+      "goldens": [
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "colour-saturation-up"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "colour-saturation-grey"
+        }
+      ]
+    },
+    "set_dpi": {
+      "goldens": [
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "encode-jpeg-dpi"
+        }
+      ]
+    },
+    "shadows_highlights": {
+      "goldens": [
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "tone-shadows"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "tone-highlights"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "tone-shadows-highlights"
+        }
+      ]
+    },
+    "text_watermark": {
+      "goldens": [
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "watermark-default"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "watermark-center-alpha"
+        }
+      ]
+    },
+    "tint": {
+      "goldens": [
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "colour-tint-magenta"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "colour-tint-green"
+        }
+      ]
+    },
+    "tone_curve": {
+      "goldens": [
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "tone-curve-s_curve"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "tone-curve-brighten_shadows"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "tone-curve-darken_highlights"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "tone-curve-high_contrast"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "tone-curve-low_contrast"
+        }
+      ]
+    },
+    "unsharp_mask": {
+      "goldens": [
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "sharpen-default"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "sharpen-strong"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "sharpen-radius-big"
+        }
+      ]
+    },
+    "upscale": {
+      "goldens": [
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "upscale-resample-x2"
+        },
+        {
+          "test": "engine/packages/upscale/test/reference.test.ts"
+        }
+      ]
+    },
+    "vibrance": {
+      "goldens": [
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "colour-vibrance-up"
+        },
+        {
+          "data": "engine/conformance/pixels/cases.json",
+          "id": "colour-vibrance-down"
+        }
+      ]
+    }
+  }
+}

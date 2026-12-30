@@ -1,0 +1,130 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2025-2026 A1 Systems Integrators LLC
+# SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
+#
+# The TypeScript engine (engine/): dependency graph, lint, format, typecheck, tests and the per-package coverage gate
+# (`npm run check`, which `make engine-check` runs), on the pinned Node (engine/.node-version) on macOS and Windows
+# (Linux is ci-backend.yml's). No secrets.
+#
+# Started by hand: before a release, and for a change that touches processes, files or paths.
+name: CI Engine
+
+on:
+  workflow_dispatch:
+    inputs:
+      gate_seconds:
+        description: "How long the node:sqlite gate writes and reads (a full run is 300)"
+        default: "300"
+
+concurrency:
+  group: ci-engine-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Engine Checks (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        # No Linux leg: ci-backend.yml runs the same suite there
+        os: [macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: engine
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: engine/.node-version
+          cache: npm
+          cache-dependency-path: engine/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      # The upscale model: built from the pinned checkpoint (67 MB, SHA-256 checked) and cached by the source that pins it.
+      - uses: actions/cache@v4
+        with:
+          path: models
+          key: upscale-model-${{ hashFiles('engine/packages/upscale/src/model.ts', 'engine/packages/upscale/src/onnx.ts', 'engine/packages/upscale/src/pth.ts') }}
+      - run: node tools/upscale-model.mjs
+      - run: npm run check
+      - run: npm run build
+
+  # The conformance report: every trace against the built sidecar, the coverage, a golden for every step the recorded
+  # pipeline builds, and the end-to-end suite's size and runner. It fails only on a failure.
+  conformance:
+    name: Conformance report (ubuntu-latest)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: engine/.node-version
+          cache: npm
+          cache-dependency-path: |
+            engine/package-lock.json
+            e2e/package-lock.json
+      - run: npm ci --no-audit --no-fund
+        working-directory: engine
+      # e2e/ is installed only so `playwright test --list` can count the suite; nothing runs.
+      - run: npm ci --no-audit --no-fund
+        working-directory: e2e
+      - uses: actions/cache@v4
+        with:
+          path: models
+          key: upscale-model-${{ hashFiles('engine/packages/upscale/src/model.ts', 'engine/packages/upscale/src/onnx.ts', 'engine/packages/upscale/src/pth.ts') }}
+      - run: node engine/tools/upscale-model.mjs
+      - run: npm --prefix engine run build
+      - name: Report
+        run: |
+          set -o pipefail
+          node engine/tools/conformance.mjs report --target ts | tee "$RUNNER_TEMP/conformance.txt"
+      # Written even when the report fails, which is when it is wanted.
+      - name: Report in the job summary
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/conformance.txt" ]; then
+            { echo '```'; cat "$RUNNER_TEMP/conformance.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+  # The node:sqlite gate: two processes write and read one database file; zero
+  # "database is locked" is the pass. Every run is by hand (workflow_dispatch) and lasts `gate_seconds`, 300 by default.
+  sqlite-gate:
+    name: node:sqlite gate (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: engine
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: engine/.node-version
+          cache: npm
+          cache-dependency-path: engine/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm run db:gate -- --seconds "$GATE_SECONDS" --workers 2 --json gate-result.json
+        shell: bash
+        env:
+          GATE_SECONDS: ${{ inputs.gate_seconds || '60' }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sqlite-gate-${{ matrix.os }}
+          path: engine/gate-result.json
+          if-no-files-found: ignore

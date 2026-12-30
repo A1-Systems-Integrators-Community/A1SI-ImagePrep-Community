@@ -1,0 +1,23 @@
+# Code owners: what the build trusts, and what the repository says about its own licence. A change to any of them needs the
+# owner's review.
+#
+# The owner handle is added when the repository is on GitHub: append `@<owner>` to each pattern below, then turn on
+# "Require review from Code Owners" in the branch ruleset. Until then these lines name the paths and own nothing.
+
+# What the build installs and runs
+/engine/package.json
+/engine/package-lock.json
+/engine/node.lock.json
+/engine/.node-version
+/scripts/fetch-node.mjs
+
+# Secret scanning and the repository's own settings
+/.gitleaks.toml
+/.gitleaksignore
+/.github/
+
+# The licence, the notices and the name
+/LICENSE
+/NOTICE
+/TRADEMARK.md
+/REUSE.toml

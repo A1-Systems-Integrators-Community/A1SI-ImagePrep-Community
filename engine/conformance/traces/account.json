@@ -1,0 +1,409 @@
+{
+  "name": "account",
+  "description": "The local account: setup refusals, a password, lock, wrong unlock, unlock, status, activity.",
+  "start": "development",
+  "version": 1,
+  "steps": [
+    {
+      "name": "no account",
+      "request": {
+        "path": "/api/v1/local/status/",
+        "auth": "launch"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "exists": false,
+            "password_protected": false,
+            "retry_after": 0,
+            "secrets_in_file": false
+          }
+        }
+      }
+    },
+    {
+      "name": "unlock with no account",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/local/unlock/",
+        "auth": "launch",
+        "json": {}
+      },
+      "response": {
+        "status": 409,
+        "headers": {
+          "content-type": "application/json",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "detail": "Set up the account first.",
+            "code": "no_account"
+          }
+        }
+      }
+    },
+    {
+      "name": "setup with no body",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/local/setup/",
+        "auth": "launch",
+        "json": {}
+      },
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "password_protected": [
+              "This field is required."
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "a weak password is refused",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/local/setup/",
+        "auth": "launch",
+        "json": {
+          "password_protected": true,
+          "password": "abc",
+          "name": "Oracle"
+        }
+      },
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "detail": "This password is too short. It must contain at least 8 characters. This password is too common.",
+            "code": "weak_password",
+            "errors": [
+              "This password is too short. It must contain at least 8 characters.",
+              "This password is too common."
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "set up with a password",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/local/setup/",
+        "auth": "launch",
+        "json": {
+          "password_protected": true,
+          "password": "correct horse battery staple 42",
+          "name": "Oracle"
+        }
+      },
+      "capture": {
+        "session": "$.session.token"
+      },
+      "ignore": [
+        "$.session.expires_at"
+      ],
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "session": {
+              "idle_minutes": 15,
+              "token": "<secret:43 b64url>"
+            },
+            "recovery_code": "<secret:29 b64url>"
+          }
+        }
+      }
+    },
+    {
+      "name": "a second setup is refused",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/local/setup/",
+        "auth": "launch",
+        "json": {
+          "password_protected": false,
+          "name": "Other"
+        }
+      },
+      "response": {
+        "status": 409,
+        "headers": {
+          "content-type": "application/json",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "detail": "The account is already set up.",
+            "code": "account_exists"
+          }
+        }
+      }
+    },
+    {
+      "name": "status with an account",
+      "request": {
+        "path": "/api/v1/local/status/",
+        "auth": "launch"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "exists": true,
+            "password_protected": true,
+            "retry_after": 0,
+            "secrets_in_file": false
+          }
+        }
+      }
+    },
+    {
+      "name": "the session works",
+      "request": {
+        "path": "/api/v1/user/me/",
+        "auth": "session"
+      },
+      "pick": [
+        "$.first_name"
+      ],
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.first_name": "Oracle"
+          }
+        }
+      }
+    },
+    {
+      "name": "activity is recorded",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/local/activity/",
+        "auth": "session",
+        "json": {}
+      },
+      "response": {
+        "status": 204,
+        "headers": {
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "none"
+        }
+      }
+    },
+    {
+      "name": "settings",
+      "request": {
+        "path": "/api/v1/local/settings/",
+        "auth": "session"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "password_protected": true,
+            "idle_minutes": 15
+          }
+        }
+      }
+    },
+    {
+      "name": "lock",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/local/lock/",
+        "auth": "session",
+        "json": {}
+      },
+      "response": {
+        "status": 204,
+        "headers": {
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "none"
+        }
+      }
+    },
+    {
+      "name": "the old session is refused",
+      "request": {
+        "path": "/api/v1/user/me/",
+        "auth": "session"
+      },
+      "response": {
+        "status": 401,
+        "headers": {
+          "content-type": "application/json",
+          "www-authenticate": "Bearer",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "detail": "Your session has ended. Unlock again.",
+            "code": "session_expired"
+          }
+        }
+      }
+    },
+    {
+      "name": "a wrong password",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/local/unlock/",
+        "auth": "launch",
+        "json": {
+          "password": "wrong wrong wrong wrong"
+        }
+      },
+      "ignore": [
+        "$.retry_after"
+      ],
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "detail": "That password isn't right.",
+            "code": "wrong_password"
+          }
+        }
+      }
+    },
+    {
+      "name": "the right password unlocks",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/local/unlock/",
+        "auth": "launch",
+        "json": {
+          "password": "correct horse battery staple 42"
+        }
+      },
+      "ignore": [
+        "$.retry_after"
+      ],
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "session": {
+              "expires_at": "<ts:+00:00.6>",
+              "idle_minutes": 15,
+              "token": "<secret:43 b64url>"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

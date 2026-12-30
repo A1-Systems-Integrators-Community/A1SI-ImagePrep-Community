@@ -1,0 +1,60 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2025-2026 A1 Systems Integrators LLC
+# SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
+#
+# Known-vulnerability audit of the dependencies: npm audit (high and critical) on frontend/, desktop/, engine/ and e2e/.
+# No secrets.
+#
+# Version bumps and advisories come from Dependabot (.github/dependabot.yml).
+name: Dependency Audit
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: dependency-audit-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  npm-audit:
+    name: Audit ${{ matrix.label }} Dependencies
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - dir: frontend
+            label: Frontend
+          - dir: desktop
+            label: Desktop
+          - dir: engine
+            label: Engine
+          - dir: e2e
+            label: E2E
+    defaults:
+      run:
+        working-directory: ${{ matrix.dir }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false # the audits only read files; no token left in .git/config
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      # npm audit reads package-lock.json; nothing is installed. It fails on high and critical advisories and lists
+      # every severity.
+      - name: npm audit --audit-level=high
+        run: |
+          set +e
+          npm audit --audit-level=high > npm-audit.txt
+          status=$?
+          set -e
+          { echo "### npm audit: ${{ matrix.dir }}"; echo; echo '```'; cat npm-audit.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          cat npm-audit.txt
+          exit "$status"

@@ -1,0 +1,283 @@
+{
+  "name": "library-bundle",
+  "description": "Library export and import (main process only): the refusals, the skipped rows and a round trip.",
+  "start": "desktop",
+  "disk": [
+    {
+      "path": "there.imageprep",
+      "text": "already here"
+    },
+    {
+      "path": "library.zip",
+      "zip": [
+        {
+          "name": "manifest.json",
+          "text": "{\"format\": \"imageprep-library\", \"schema_version\": 1}"
+        }
+      ]
+    },
+    {
+      "path": "notzip.imageprep",
+      "text": "PK but not a zip"
+    },
+    {
+      "path": "table.imageprep",
+      "zip": [
+        {
+          "name": "manifest.json",
+          "text": "{\"format\": \"imageprep-library\", \"schema_version\": 1}"
+        },
+        {
+          "name": "tables/bogus.jsonl",
+          "text": "{}\n"
+        }
+      ]
+    },
+    {
+      "path": "newer.imageprep",
+      "zip": [
+        {
+          "name": "manifest.json",
+          "text": "{\"format\": \"imageprep-library\", \"schema_version\": 99}"
+        }
+      ]
+    },
+    {
+      "path": "rows.imageprep",
+      "zip": [
+        {
+          "name": "manifest.json",
+          "text": "{\"format\": \"imageprep-library\", \"schema_version\": 1}"
+        },
+        {
+          "name": "files/images/11111111-1111-4111-8111-111111111111",
+          "fixture": "fixtures/gradient.png"
+        },
+        {
+          "name": "tables/images.jsonl",
+          "text": "{\"id\": \"11111111-1111-4111-8111-111111111111\", \"sha256\": \"0000000000000000000000000000000000000000000000000000000000000000\", \"filename\": \"a.png\"}\n{\"id\": \"22222222-2222-4222-8222-222222222222\", \"nope\": 1}\n"
+        }
+      ]
+    },
+    {
+      "path": "in/1/gradient.png",
+      "fixture": "fixtures/gradient.png"
+    }
+  ],
+  "steps": [
+    {
+      "name": "set up an account without a password",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/local/setup/",
+        "auth": "launch",
+        "json": {
+          "password_protected": false,
+          "name": "Oracle"
+        }
+      },
+      "capture": {
+        "session": "$.session.token"
+      },
+      "ignore": ["$.session.expires_at"]
+    },
+    {
+      "name": "resolve the organization",
+      "request": {
+        "path": "/api/v1/user/me/",
+        "auth": "session"
+      },
+      "capture": {
+        "org": "$.memberships[0].organization.id"
+      },
+      "pick": ["$.first_name", "$.memberships[0].role", "$.memberships[0].organization.name"]
+    },
+    {
+      "name": "an image to export",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/images/import/",
+        "auth": "main",
+        "json": {
+          "paths": ["{{disk}}/in/1/gradient.png"]
+        }
+      },
+      "capture": {
+        "picture1": "$.results[0].id"
+      }
+    },
+    {
+      "name": "an image to export: the image",
+      "request": {
+        "path": "/api/v1/images/{{picture1}}/"
+      },
+      "pick": ["$.filename", "$.width", "$.height"]
+    },
+    {
+      "name": "the renderer may not export",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/library/export/",
+        "auth": "org",
+        "json": {
+          "path": "{{disk}}/r.imageprep"
+        }
+      }
+    },
+    {
+      "name": "export to a relative path",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/library/export/",
+        "auth": "main",
+        "json": {
+          "path": "relative.imageprep"
+        }
+      }
+    },
+    {
+      "name": "export into a folder that is not there",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/library/export/",
+        "auth": "main",
+        "json": {
+          "path": "{{disk}}/nowhere/x.imageprep"
+        }
+      }
+    },
+    {
+      "name": "export under another suffix",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/library/export/",
+        "auth": "main",
+        "json": {
+          "path": "{{disk}}/library.tar"
+        }
+      }
+    },
+    {
+      "name": "export into the app's own folder",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/library/export/",
+        "auth": "main",
+        "json": {
+          "path": "{{data}}/x.imageprep"
+        }
+      }
+    },
+    {
+      "name": "export over a file",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/library/export/",
+        "auth": "main",
+        "json": {
+          "path": "{{disk}}/there.imageprep"
+        }
+      }
+    },
+    {
+      "name": "import a relative path",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/library/import/",
+        "auth": "main",
+        "json": {
+          "path": "relative.imageprep"
+        }
+      }
+    },
+    {
+      "name": "import a file that is not there",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/library/import/",
+        "auth": "main",
+        "json": {
+          "path": "{{disk}}/missing.imageprep"
+        }
+      }
+    },
+    {
+      "name": "import another suffix",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/library/import/",
+        "auth": "main",
+        "json": {
+          "path": "{{disk}}/library.zip"
+        }
+      }
+    },
+    {
+      "name": "import what is not a ZIP",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/library/import/",
+        "auth": "main",
+        "json": {
+          "path": "{{disk}}/notzip.imageprep"
+        }
+      }
+    },
+    {
+      "name": "import a table the format does not have",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/library/import/",
+        "auth": "main",
+        "json": {
+          "path": "{{disk}}/table.imageprep"
+        }
+      }
+    },
+    {
+      "name": "import a newer schema",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/library/import/",
+        "auth": "main",
+        "json": {
+          "path": "{{disk}}/newer.imageprep"
+        }
+      }
+    },
+    {
+      "name": "rows that are skipped, by code",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/library/import/",
+        "auth": "main",
+        "json": {
+          "path": "{{disk}}/rows.imageprep"
+        }
+      }
+    },
+    {
+      "name": "export the library",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/library/export/",
+        "auth": "main",
+        "json": {
+          "path": "{{disk}}/good.imageprep"
+        }
+      },
+      "ignore": ["$.bytes"]
+    },
+    {
+      "name": "import it again",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/library/import/",
+        "auth": "main",
+        "json": {
+          "path": "{{disk}}/good.imageprep"
+        }
+      }
+    }
+  ]
+}

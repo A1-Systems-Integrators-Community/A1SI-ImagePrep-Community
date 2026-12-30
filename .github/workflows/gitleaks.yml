@@ -1,0 +1,83 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2025-2026 A1 Systems Integrators LLC
+# SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
+#
+# Secret Detection, a required check: gitleaks over the commits a change brings, never over other branches.
+#
+#   pull_request   the PR's own commits, origin/<base>..<PR head>: exactly what the PR would add to the base branch
+#   push to main   main's whole history (HEAD after the merge)
+#
+# Every branch, unmerged ones included, is scanned by secret-scan-nightly.yml, which files an issue and blocks nothing.
+#
+# Merge commits are read with --remerge-diff: without it git log shows them no diff, so a secret added while resolving
+# a conflict, or a file added in the merge itself, would pass. A PR may not add gitleaks'
+# inline allow marker anywhere in its range (scripts/ci/refuse-inline-allow.sh): a reviewed false positive goes
+# in .gitleaksignore instead, by fingerprint.
+#
+# The gitleaks CLI: pinned version, checksum-verified. Config: .gitleaks.toml. Reviewed false positives: .gitleaksignore (by
+# fingerprint, which names the commit). The same PR scan locally, from the PR branch:
+# `gitleaks git --log-opts="--full-history --remerge-diff origin/main..HEAD" .`.
+name: Gitleaks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  GITLEAKS_VERSION: 8.30.1
+  GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+
+jobs:
+  gitleaks:
+    name: Secret Detection
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # The PR's head commit itself, not GitHub's merge commit, with full history so origin/<base> and the whole range
+      # are local. The scan only reads, so no token stays in .git/config.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install gitleaks
+        run: |
+          curl -sSfL -o gitleaks.tar.gz \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  gitleaks.tar.gz" | sha256sum -c -
+          tar -xzf gitleaks.tar.gz gitleaks
+          sudo install gitleaks /usr/local/bin/gitleaks
+          rm gitleaks gitleaks.tar.gz
+      - name: Choose the commits to scan
+        id: range
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          if [ "$EVENT" = pull_request ]; then
+            range="origin/${BASE_REF}..HEAD"
+          else
+            range="HEAD"
+          fi
+          echo "range=${range}" >> "$GITHUB_OUTPUT"
+          echo "Scanning $(git rev-list --count "${range}") commits: ${range}"
+          git log --oneline "${range}" | head -n 50
+      # Only on a PR: main's history is what already passed this check, PR by PR.
+      - name: Refuse an inline allow marker
+        if: github.event_name == 'pull_request'
+        env:
+          RANGE: ${{ steps.range.outputs.range }}
+        run: |
+          if ! bash scripts/ci/refuse-inline-allow.sh "${RANGE}"; then
+            echo "::error::These commits add gitleaks' inline allow marker (commit and file above). Remove it; a reviewed false positive goes in .gitleaksignore by fingerprint."
+            exit 1
+          fi
+      - name: Scan
+        env:
+          RANGE: ${{ steps.range.outputs.range }}
+        run: gitleaks git --no-banner --redact --verbose --log-opts="--full-history --remerge-diff ${RANGE}" .

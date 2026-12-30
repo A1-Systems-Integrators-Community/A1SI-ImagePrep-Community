@@ -1,0 +1,66 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2025-2026 A1 Systems Integrators LLC
+# SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
+#
+# Frontend lint, typecheck, tests and the dev server. No secrets. The production bundle is ci-build.yml's.
+name: CI Frontend
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-frontend-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  lint-and-test:
+    name: Frontend Checks
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - name: ESLint
+        run: npx eslint .
+      - name: Prettier check
+        run: npx prettier --check "src/**/*.{ts,tsx,css,json}"
+      - name: TypeScript check
+        # Fails unless `tsc` is TypeScript 7 (@typescript/native; TypeScript 6 installs a tsc too), then checks src
+        # and vite.config.ts.
+        run: npm run typecheck
+      - name: Vitest
+        run: npx vitest run --coverage
+      - name: Vite dev server transforms the app
+        # The dev server pre-bundled react-dom/client (Rolldown's optimizer), plugin-react added Fast Refresh to the
+        # page and to a component, and the `@` alias was resolved. No backend here, so the /api proxy is not exercised.
+        run: |
+          npx vite --host 127.0.0.1 --port 4100 --strictPort > vite-dev.log 2>&1 &
+          fetch() { for _ in $(seq 1 60); do curl -fsS "$1" -o "$2" && return 0; sleep 1; done; return 1; }
+          check() {
+            fetch http://127.0.0.1:4100/ dev.html || return 1
+            grep -q '/@react-refresh' dev.html || { echo "dev.html: no /@react-refresh"; return 1; }
+            fetch http://127.0.0.1:4100/src/main.tsx main.js || return 1
+            grep -q '/node_modules/.vite/deps/react-dom_client.js' main.js \
+              || { echo "main.tsx: react-dom/client not pre-bundled"; return 1; }
+            fetch http://127.0.0.1:4100/src/components/Layout.tsx layout.js || return 1
+            grep -q 'RefreshReg' layout.js || { echo "Layout.tsx: no Fast Refresh"; return 1; }
+            if grep -q 'from "@/' layout.js; then echo 'Layout.tsx: an unresolved "@/" import'; return 1; fi
+          }
+          if ! check; then
+            cat vite-dev.log
+            exit 1
+          fi

@@ -1,0 +1,141 @@
+{
+  "name": "import-paths",
+  "description": "Import by path (main process only): every per-path refusal and the two request refusals.",
+  "start": "desktop",
+  "disk": [
+    {
+      "path": "photo.png",
+      "fixture": "fixtures/gradient.png"
+    },
+    {
+      "path": "link.png",
+      "symlink": "photo.png"
+    },
+    {
+      "path": "dir",
+      "dir": true
+    },
+    {
+      "path": "pipe",
+      "fifo": true
+    },
+    {
+      "path": "locked.png",
+      "fixture": "fixtures/gradient.png",
+      "mode": 0
+    },
+    {
+      "path": "big.jpg",
+      "bytes": 52428801
+    },
+    {
+      "path": "notes.png",
+      "text": "not an image"
+    },
+    {
+      "path": "placed.png",
+      "fixture": "fixtures/gradient.png",
+      "inData": true
+    }
+  ],
+  "steps": [
+    {
+      "name": "set up an account without a password",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/local/setup/",
+        "auth": "launch",
+        "json": {
+          "password_protected": false,
+          "name": "Oracle"
+        }
+      },
+      "capture": {
+        "session": "$.session.token"
+      },
+      "ignore": ["$.session.expires_at"]
+    },
+    {
+      "name": "resolve the organization",
+      "request": {
+        "path": "/api/v1/user/me/",
+        "auth": "session"
+      },
+      "capture": {
+        "org": "$.memberships[0].organization.id"
+      },
+      "pick": ["$.first_name", "$.memberships[0].role", "$.memberships[0].organization.name"]
+    },
+    {
+      "name": "the renderer may not import by path",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/images/import/",
+        "auth": "org",
+        "json": {
+          "paths": ["{{disk}}/photo.png"]
+        }
+      }
+    },
+    {
+      "name": "one result a path",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/images/import/",
+        "auth": "main",
+        "json": {
+          "paths": [
+            "{{disk}}/photo.png",
+            "relative.png",
+            "{{disk}}/dir/../photo.png",
+            "{{disk}}/missing.png",
+            "{{disk}}/link.png",
+            "{{disk}}/dir",
+            "{{disk}}/pipe",
+            "{{data}}/placed.png",
+            "{{disk}}/locked.png",
+            "{{disk}}/big.jpg",
+            "{{disk}}/notes.png",
+            "{{disk}}/photo.png"
+          ]
+        }
+      },
+      "ignore": ["$.results[*].id"]
+    },
+    {
+      "name": "a folder that is not there",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/images/import/",
+        "auth": "main",
+        "json": {
+          "paths": ["{{disk}}/photo.png"],
+          "folder_id": "00000000-0000-4000-8000-000000000000"
+        }
+      }
+    },
+    {
+      "name": "a tag that is not there",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/images/import/",
+        "auth": "main",
+        "json": {
+          "paths": ["{{disk}}/photo.png"],
+          "tag_ids": [999999]
+        }
+      }
+    },
+    {
+      "name": "no paths",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/images/import/",
+        "auth": "main",
+        "json": {
+          "paths": []
+        }
+      }
+    }
+  ]
+}

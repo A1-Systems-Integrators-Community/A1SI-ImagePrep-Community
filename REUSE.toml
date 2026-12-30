@@ -1,0 +1,146 @@
+version = 1
+SPDX-PackageName = "A1SI ImagePrep"
+SPDX-PackageSupplier = "A1 Systems Integrators LLC <support@a1si.com>"
+SPDX-PackageDownloadLocation = "https://a1si.com/"
+
+# Every source file carries its own three-line SPDX header (scripts/lib/spdx-header.mjs; `make spdx-check`). This file
+# covers what cannot hold a comment: data, images, fonts, models, lockfiles, dotfiles and third-party files. The last
+# annotation that matches a file wins, so the broad rules come first and the exceptions after them.
+
+# -- Ours -----------------------------------------------------------------------------------------------------------
+[[annotations]]
+path = [
+  "LICENSE",
+  "NOTICE",
+  "REUSE.toml",
+  ".gitignore",
+  ".gitattributes",
+  ".gitleaks.toml",
+  ".gitleaksignore",
+  ".github/CODEOWNERS",
+  "**/.gitignore",
+  "**/.gitattributes",
+  "**/.prettierignore",
+  "**/.node-version",
+  "**/*.json",
+  "**/*.md",
+  "**/*.txt",
+  "**/*.png",
+  "**/*.jpg",
+  "**/*.webp",
+  "**/*.avif",
+  "**/*.tiff",
+  "**/*.ico",
+  "**/*.icns",
+  "**/*.svg",
+  "**/*.icc",
+  "**/*.plist",
+  "**/*.zip",
+  "**/*.pth",
+]
+SPDX-FileCopyrightText = "2025-2026 A1 Systems Integrators LLC"
+SPDX-FileContributor = "Ronald Redmer <rredmer@a1si.com>"
+SPDX-License-Identifier = "Apache-2.0"
+
+# -- Third parties --------------------------------------------------------------------------------------------------
+
+# Licence texts and notices of the software the application builds on, kept unmodified.
+[[annotations]]
+path = ["engine/notices/**"]
+SPDX-FileCopyrightText = "the authors of the components the texts describe"
+SPDX-License-Identifier = "LicenseRef-Third-Party-Licence-Text"
+
+# Django's list of common passwords, encoded in the file.
+[[annotations]]
+path = ["engine/packages/auth/src/common-passwords.ts"]
+SPDX-FileCopyrightText = "Django Software Foundation and individual contributors"
+SPDX-License-Identifier = "BSD-3-Clause"
+
+# The YuNet face detector and the DejaVu Sans font.
+[[annotations]]
+path = ["engine/packages/cv/assets/**"]
+SPDX-FileCopyrightText = "2020 Shiqi Yu"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = ["engine/packages/pixels/assets/**"]
+SPDX-FileCopyrightText = "2003 Bitstream, Inc.; Tavmjong Bah; the DejaVu authors"
+SPDX-License-Identifier = "Bitstream-Vera"
+
+# The licence as the installers show it.
+[[annotations]]
+path = ["desktop/build/terms.txt"]
+SPDX-FileCopyrightText = "2025-2026 A1 Systems Integrators LLC"
+SPDX-License-Identifier = "Apache-2.0"
+
+# The Contributor Covenant 2.1, adapted only in its contact method.
+[[annotations]]
+path = ["CODE_OF_CONDUCT.md"]
+SPDX-FileCopyrightText = "the Contributor Covenant authors"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# -- Test photographs from elsewhere (engine/conformance/fixtures/SOURCES.md has each source) -----------------------
+# Fixtures only; none ships in the application. The scoring corpus holds the same images with a `real_` prefix.
+
+# Pictures made from those photographs (small copies, crops, painted pupils) and the outputs recorded from them. The
+# folders also hold pictures we drew ourselves; the three sources are named for all of them rather than file by file.
+[[annotations]]
+path = [
+  "engine/conformance/cv/**/*.png",
+  "engine/conformance/grain/**/*.png",
+  "engine/conformance/pixels/**/*.png",
+  "engine/conformance/fixtures/cv/*.png",
+  "engine/conformance/fixtures/pixels/*.jpg",
+  "engine/conformance/fixtures/pixels/*.png",
+  "engine/packages/scoring/test/golden/*.png",
+  "engine/packages/upscale/test/fixtures/*.png",
+]
+SPDX-FileCopyrightText = [
+  "2025-2026 A1 Systems Integrators LLC",
+  "Eastman Kodak Company (source photographs)",
+  "NASA (source photographs)",
+]
+SPDX-License-Identifier = "Apache-2.0 AND LicenseRef-Kodak-Image-Suite AND LicenseRef-US-Government-Public-Domain"
+
+# The photographs themselves
+[[annotations]]
+path = [
+  "**/hazy_landscape.jpg",
+  "**/real_hazy_landscape.jpg",
+  "**/underexposed.jpg",
+  "**/real_underexposed.jpg",
+  "**/color_cast_warm.jpg",
+  "**/real_color_cast_warm.jpg",
+  "**/overexposed_bright.jpg",
+  "**/real_overexposed_bright.jpg",
+  "**/noisy_lowlight.jpg",
+  "**/real_noisy_lowlight.jpg",
+  "**/faded_vintage.jpg",
+  "**/real_faded_vintage.jpg",
+  "**/moire_feathers.jpg",
+  "**/real_moire_feathers.jpg",
+  "**/vignetted_lens.jpg",
+  "**/real_vignetted_lens.jpg",
+]
+SPDX-FileCopyrightText = "Eastman Kodak Company; 2025-2026 A1 Systems Integrators LLC"
+SPDX-License-Identifier = "LicenseRef-Kodak-Image-Suite"
+
+[[annotations]]
+path = [
+  "**/portrait_1.jpg",
+  "**/real_portrait_1.jpg",
+  "**/portrait_2.jpg",
+  "**/real_portrait_2.jpg",
+  "**/portrait_3.jpg",
+  "**/real_portrait_3.jpg",
+  "**/portrait_4.jpg",
+  "**/real_portrait_4.jpg",
+  "**/portrait_5.jpg",
+  "**/real_portrait_5.jpg",
+  "**/group_scene.jpg",
+  "**/real_group_scene.jpg",
+  "**/face_portrait_nasa.jpg",
+  "**/real_face_portrait_nasa.jpg",
+]
+SPDX-FileCopyrightText = "NASA"
+SPDX-License-Identifier = "LicenseRef-US-Government-Public-Domain"

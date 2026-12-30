@@ -1,0 +1,54 @@
+{
+  "name": "imageprep-desktop",
+  "productName": "A1SI ImagePrep",
+  "desktopName": "a1si-imageprep.desktop",
+  "private": true,
+  "version": "0.1.0",
+  "description": "A1SI ImagePrep desktop shell (Electron)",
+  "author": "A1 Systems Integrators LLC <support@a1si.com>",
+  "homepage": "https://a1si.com",
+  "main": "dist/main.js",
+  "engines": {
+    "node": ">=22.14.0"
+  },
+  "scripts": {
+    "prepare": "node tools/modules.mjs",
+    "build": "node tools/modules.mjs && node -e \"fs.rmSync('dist',{recursive:true,force:true})\" && tsc -p tsconfig.build.json",
+    "start": "electron .",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "node tools/modules.mjs && node ../scripts/require-tsc7.mjs && tsc -p tsconfig.json",
+    "test": "vitest run",
+    "smoke": "node tools/modules.mjs && node -e \"fs.rmSync('dist-smoke',{recursive:true,force:true})\" && tsc -p tsconfig.smoke.json && electron dist-smoke/test/smoke/smoke-main.js && electron dist-smoke/test/smoke/smoke-offline.js && electron dist-smoke/test/smoke/smoke-profiles.js",
+    "smoke:engine": "node tools/modules.mjs && node -e \"fs.rmSync('dist-smoke',{recursive:true,force:true})\" && tsc -p tsconfig.smoke.json && electron dist-smoke/test/smoke/smoke-words.js && electron dist-smoke/test/smoke/smoke-engine.js && npm run build && electron dist-smoke/test/smoke/smoke-switch.js && electron dist-smoke/test/smoke/smoke-open.js",
+    "shots": "node tools/modules.mjs && node -e \"fs.rmSync('dist-smoke',{recursive:true,force:true})\" && tsc -p tsconfig.smoke.json && electron dist-smoke/test/smoke/shots.js"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.19.5",
+    "@typescript/native": "npm:typescript@^7.0.2",
+    "@vitest/coverage-v8": "~5.1.2",
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "~10.2.0",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "typescript-eslint": "~8.72.2",
+    "vite": "^8.4.6",
+    "vitest": "~5.1.2"
+  },
+  "overrides": {
+    "@typescript/old": "npm:typescript@~6.0.3",
+    "@typescript-eslint/typescript-estree@8.72.2": {
+      "minimatch": "^11.0.1"
+    },
+    "@electron/windows-sign": "1.0.0",
+    "tar": "^8.1.5",
+    "minimatch@^9.0.0": "^11.0.11",
+    "minimatch@^10.0.0": "^11.0.11",
+    "semver@~7.7.0": "^7.8.6"
+  }
+}

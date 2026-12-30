@@ -1,0 +1,6163 @@
+{
+  "components": {
+    "schemas": {
+      "Batch": {
+        "description": "A batch, as listed, created and updated.",
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "created_by": {
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          },
+          "created_by_username": {
+            "readOnly": true,
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "image_count": {
+            "description": "Denormalized count of images in the batch",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "name": {
+            "maxLength": 255,
+            "type": "string"
+          },
+          "organization": {
+            "readOnly": true,
+            "type": "integer"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "created_at",
+          "created_by",
+          "created_by_username",
+          "id",
+          "image_count",
+          "name",
+          "organization",
+          "updated_at"
+        ],
+        "type": "object"
+      },
+      "BatchDetail": {
+        "description": "A batch with its images.",
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "created_by": {
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          },
+          "created_by_username": {
+            "readOnly": true,
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "image_count": {
+            "description": "Denormalized count of images in the batch",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "images": {
+            "description": "Return first batch images as a preview (use paginated endpoint for full list).",
+            "items": {
+              "additionalProperties": {},
+              "type": "object"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "name": {
+            "maxLength": 255,
+            "type": "string"
+          },
+          "organization": {
+            "readOnly": true,
+            "type": "integer"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "created_at",
+          "created_by",
+          "created_by_username",
+          "id",
+          "image_count",
+          "images",
+          "name",
+          "organization",
+          "updated_at"
+        ],
+        "type": "object"
+      },
+      "BatchRequest": {
+        "description": "A batch, as listed, created and updated.",
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 255,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
+      },
+      "DeconvolutionMethodEnum": {
+        "description": "* `wiener` - wiener\n* `rl` - rl",
+        "enum": [
+          "wiener",
+          "rl"
+        ],
+        "type": "string"
+      },
+      "Folder": {
+        "description": "A folder.",
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "image_count": {
+            "readOnly": true,
+            "type": "integer"
+          },
+          "name": {
+            "maxLength": 255,
+            "type": "string"
+          },
+          "parent": {
+            "format": "uuid",
+            "nullable": true,
+            "type": "string"
+          },
+          "subfolder_count": {
+            "readOnly": true,
+            "type": "integer"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "created_at",
+          "id",
+          "image_count",
+          "name",
+          "subfolder_count",
+          "updated_at"
+        ],
+        "type": "object"
+      },
+      "FolderRequest": {
+        "description": "A folder.",
+        "properties": {
+          "name": {
+            "maxLength": 255,
+            "minLength": 1,
+            "type": "string"
+          },
+          "parent": {
+            "format": "uuid",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
+      },
+      "Image": {
+        "description": "An image, with its tags and output count.",
+        "properties": {
+          "ai_detection_engine": {
+            "readOnly": true,
+            "type": "string"
+          },
+          "ai_detection_score": {
+            "description": "0.0 = natural, 1.0 = AI-generated",
+            "format": "double",
+            "nullable": true,
+            "readOnly": true,
+            "type": "number"
+          },
+          "ai_score_details": {
+            "description": "Per-test scoring breakdown: [{key, label, score, weight}, ...]",
+            "readOnly": true
+          },
+          "ai_score_updated_at": {
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "content_type": {
+            "readOnly": true,
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "exif_data": {},
+          "file_size": {
+            "description": "File size in bytes",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "file_url": {
+            "description": "Return a browser-accessible URL for the image file.\n\nReturns an absolute URL at the sidecar's origin so <img src> works from the app's page (the shell and the\nVite dev proxy forward it with the launch token). The file is served from the local library, and the URL\ncarries a signed ?sig=... since <img> doesn't send Authorization headers.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "filename": {
+            "readOnly": true,
+            "type": "string"
+          },
+          "folder": {
+            "format": "uuid",
+            "nullable": true,
+            "type": "string"
+          },
+          "height": {
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          },
+          "id": {
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "is_deleted": {
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "organization": {
+            "readOnly": true,
+            "type": "integer"
+          },
+          "outputs_count": {
+            "description": "Return the number of processed output variants (the upload thumbnails don't count).",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "purge_at": {
+            "description": "Only on a deleted one: when the purge may erase it.",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "tags": {
+            "items": {
+              "$ref": "#/components/schemas/Tag"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "thumbnail_url": {
+            "description": "What a grid or list shows: the largest upload thumbnail (WebP, upright). Before thumbnails exist, the original, or null where a browser can't draw it (a TIFF).",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "thumbnails": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "description": "Upload thumbnails by bounding box: \"96\", \"200\", \"400\" mean the image fits inside that many pixels square, not that it is that wide (a 3:4 portrait's \"400\" is 300 x 400; a smaller original is never upscaled). Null where a size isn't made yet; no fallback to the original.",
+            "readOnly": true,
+            "type": "object"
+          },
+          "uploaded_by": {
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          },
+          "uploaded_by_username": {
+            "readOnly": true,
+            "type": "string"
+          },
+          "width": {
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "ai_detection_engine",
+          "ai_detection_score",
+          "ai_score_details",
+          "ai_score_updated_at",
+          "content_type",
+          "created_at",
+          "file_size",
+          "file_url",
+          "filename",
+          "height",
+          "id",
+          "is_deleted",
+          "organization",
+          "outputs_count",
+          "tags",
+          "thumbnail_url",
+          "thumbnails",
+          "uploaded_by",
+          "uploaded_by_username",
+          "width"
+        ],
+        "type": "object"
+      },
+      "ImageDetail": {
+        "description": "An image with its processing history.",
+        "properties": {
+          "ai_detection_engine": {
+            "readOnly": true,
+            "type": "string"
+          },
+          "ai_detection_score": {
+            "description": "0.0 = natural, 1.0 = AI-generated",
+            "format": "double",
+            "nullable": true,
+            "readOnly": true,
+            "type": "number"
+          },
+          "ai_score_details": {
+            "description": "Per-test scoring breakdown: [{key, label, score, weight}, ...]",
+            "readOnly": true
+          },
+          "ai_score_updated_at": {
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "content_type": {
+            "readOnly": true,
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "exif_data": {},
+          "file_size": {
+            "description": "File size in bytes",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "file_url": {
+            "description": "Return a browser-accessible URL for the image file.\n\nReturns an absolute URL at the sidecar's origin so <img src> works from the app's page (the shell and the\nVite dev proxy forward it with the launch token). The file is served from the local library, and the URL\ncarries a signed ?sig=... since <img> doesn't send Authorization headers.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "filename": {
+            "readOnly": true,
+            "type": "string"
+          },
+          "folder": {
+            "format": "uuid",
+            "nullable": true,
+            "type": "string"
+          },
+          "height": {
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          },
+          "id": {
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "is_deleted": {
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "organization": {
+            "readOnly": true,
+            "type": "integer"
+          },
+          "outputs": {
+            "items": {
+              "$ref": "#/components/schemas/OutputImage"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "outputs_count": {
+            "description": "Return the number of processed output variants (the upload thumbnails don't count).",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "processing_history": {
+            "description": "Return processing history for this image.",
+            "items": {
+              "additionalProperties": {},
+              "type": "object"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "tags": {
+            "items": {
+              "$ref": "#/components/schemas/Tag"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "thumbnail_url": {
+            "description": "What a grid or list shows: the largest upload thumbnail (WebP, upright). Before thumbnails exist, the original, or null where a browser can't draw it (a TIFF).",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "thumbnails": {
+            "additionalProperties": {
+              "nullable": true,
+              "type": "string"
+            },
+            "description": "Upload thumbnails by bounding box: \"96\", \"200\", \"400\" mean the image fits inside that many pixels square, not that it is that wide (a 3:4 portrait's \"400\" is 300 x 400; a smaller original is never upscaled). Null where a size isn't made yet; no fallback to the original.",
+            "readOnly": true,
+            "type": "object"
+          },
+          "uploaded_by": {
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          },
+          "uploaded_by_username": {
+            "readOnly": true,
+            "type": "string"
+          },
+          "width": {
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "ai_detection_engine",
+          "ai_detection_score",
+          "ai_score_details",
+          "ai_score_updated_at",
+          "content_type",
+          "created_at",
+          "file_size",
+          "file_url",
+          "filename",
+          "height",
+          "id",
+          "is_deleted",
+          "organization",
+          "outputs",
+          "outputs_count",
+          "processing_history",
+          "tags",
+          "thumbnail_url",
+          "thumbnails",
+          "uploaded_by",
+          "uploaded_by_username",
+          "width"
+        ],
+        "type": "object"
+      },
+      "ImageRequest": {
+        "description": "An image, with its tags and output count.",
+        "properties": {
+          "exif_data": {},
+          "folder": {
+            "format": "uuid",
+            "nullable": true,
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ImageUpdate": {
+        "description": "A partial update of image metadata (tags, notes, filename).",
+        "properties": {
+          "filename": {
+            "maxLength": 255,
+            "type": "string"
+          },
+          "folder_id": {
+            "format": "uuid",
+            "nullable": true,
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "tag_ids": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "LibraryBusy": {
+        "properties": {
+          "busy": {
+            "type": "boolean"
+          },
+          "progress": {
+            "nullable": true,
+            "type": "number"
+          }
+        },
+        "required": [
+          "busy",
+          "progress"
+        ],
+        "type": "object"
+      },
+      "LibraryTransfer": {
+        "description": "How far one running import or export has got: counts only, no path or file name.",
+        "properties": {
+          "cancelling": {
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "done": {
+            "description": "Files finished; while total is null, the pictures found so far.",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "total": {
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "cancelling",
+          "done",
+          "total"
+        ],
+        "type": "object"
+      },
+      "NullEnum": {
+        "enum": [
+          null
+        ]
+      },
+      "OutputFormatEnum": {
+        "description": "* `jpeg` - jpeg\n* `png` - png\n* `webp` - webp\n* `avif` - avif",
+        "enum": [
+          "jpeg",
+          "png",
+          "webp",
+          "avif"
+        ],
+        "type": "string"
+      },
+      "OutputImage": {
+        "description": "A processed output image.",
+        "properties": {
+          "ai_detection_engine": {
+            "readOnly": true,
+            "type": "string"
+          },
+          "ai_detection_score": {
+            "description": "0.0 = natural, 1.0 = AI-generated",
+            "format": "double",
+            "nullable": true,
+            "readOnly": true,
+            "type": "number"
+          },
+          "ai_score_details": {
+            "description": "Per-test scoring breakdown for the output image",
+            "readOnly": true
+          },
+          "created_at": {
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "exif_data": {
+            "readOnly": true
+          },
+          "file_size": {
+            "description": "File size in bytes",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "file_url": {
+            "description": "Return a browser-accessible URL for the output image file.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "format": {
+            "description": "Output format (jpeg, png, webp, etc.)",
+            "readOnly": true,
+            "type": "string"
+          },
+          "height": {
+            "readOnly": true,
+            "type": "integer"
+          },
+          "id": {
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "job": {
+            "format": "uuid",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "preset_label": {
+            "readOnly": true,
+            "type": "string"
+          },
+          "quality": {
+            "description": "Compression quality (1-100)",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          },
+          "quality_metrics": {
+            "description": "Quality validation results: ssim, psnr, noise levels, pass/fail",
+            "readOnly": true
+          },
+          "source": {
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "width": {
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "ai_detection_engine",
+          "ai_detection_score",
+          "ai_score_details",
+          "created_at",
+          "exif_data",
+          "file_size",
+          "file_url",
+          "format",
+          "height",
+          "id",
+          "job",
+          "preset_label",
+          "quality",
+          "quality_metrics",
+          "source",
+          "width"
+        ],
+        "type": "object"
+      },
+      "PaginatedBatchList": {
+        "properties": {
+          "count": {
+            "description": "With include_count=true only.",
+            "type": "integer"
+          },
+          "next": {
+            "example": "http://api.example.org/accounts/?cursor=cD00ODY%3D\"",
+            "format": "uri",
+            "nullable": true,
+            "type": "string"
+          },
+          "previous": {
+            "example": "http://api.example.org/accounts/?cursor=cj0xJnA9NDg3",
+            "format": "uri",
+            "nullable": true,
+            "type": "string"
+          },
+          "results": {
+            "items": {
+              "$ref": "#/components/schemas/Batch"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "PaginatedImageList": {
+        "properties": {
+          "count": {
+            "description": "With include_count=true only.",
+            "type": "integer"
+          },
+          "next": {
+            "example": "http://api.example.org/accounts/?cursor=cD00ODY%3D\"",
+            "format": "uri",
+            "nullable": true,
+            "type": "string"
+          },
+          "previous": {
+            "example": "http://api.example.org/accounts/?cursor=cj0xJnA9NDg3",
+            "format": "uri",
+            "nullable": true,
+            "type": "string"
+          },
+          "results": {
+            "items": {
+              "$ref": "#/components/schemas/Image"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "PaginatedProcessingJobList": {
+        "properties": {
+          "next": {
+            "example": "http://api.example.org/accounts/?cursor=cD00ODY%3D\"",
+            "format": "uri",
+            "nullable": true,
+            "type": "string"
+          },
+          "previous": {
+            "example": "http://api.example.org/accounts/?cursor=cj0xJnA9NDg3",
+            "format": "uri",
+            "nullable": true,
+            "type": "string"
+          },
+          "results": {
+            "items": {
+              "$ref": "#/components/schemas/ProcessingJob"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "results"
+        ],
+        "type": "object"
+      },
+      "PatchedBatchRequest": {
+        "description": "A batch, as listed, created and updated.",
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 255,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "PatchedFolderRequest": {
+        "description": "A folder.",
+        "properties": {
+          "name": {
+            "maxLength": 255,
+            "minLength": 1,
+            "type": "string"
+          },
+          "parent": {
+            "format": "uuid",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "PatchedImageUpdateRequest": {
+        "description": "A partial update of image metadata (tags, notes, filename).",
+        "properties": {
+          "filename": {
+            "maxLength": 255,
+            "minLength": 1,
+            "type": "string"
+          },
+          "folder_id": {
+            "format": "uuid",
+            "nullable": true,
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "tag_ids": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "PatchedProcessingJobRequest": {
+        "description": "A processing job with its progress.\n\nIncludes the computed progress_percent field and the created_by username.",
+        "properties": {
+          "name": {
+            "description": "User-assigned name for this processing job",
+            "maxLength": 255,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "PatchedProcessingPresetRequest": {
+        "description": "A processing preset with every processing option.\n\nSystem presets are read-only. It refuses what an inline job refuses (``OUTPUT_FORMATS``,\n``OPTION_RANGES`` and the shared validators), so a saved preset can always be sent as a job.",
+        "properties": {
+          "aspect_ratio_pad": {
+            "description": "Target aspect ratio for padding e.g. '16:9', '1:1'",
+            "maxLength": 10,
+            "type": "string"
+          },
+          "aspect_ratio_pad_color": {
+            "maxLength": 7,
+            "type": "string"
+          },
+          "auto_contrast": {
+            "description": "Auto-stretch luminance only",
+            "type": "boolean"
+          },
+          "auto_levels": {
+            "description": "Auto-stretch histogram per-channel",
+            "type": "boolean"
+          },
+          "auto_orient": {
+            "description": "Auto-rotate from EXIF orientation tag",
+            "type": "boolean"
+          },
+          "auto_trim": {
+            "description": "Remove scanner borders",
+            "type": "boolean"
+          },
+          "auto_trim_fuzz": {
+            "description": "0-100 color tolerance",
+            "format": "int64",
+            "maximum": 9223372036854775807,
+            "minimum": -9223372036854775808,
+            "nullable": true,
+            "type": "integer"
+          },
+          "auto_white_balance": {
+            "description": "Gray-world white balance",
+            "type": "boolean"
+          },
+          "binarize": {
+            "description": "Convert to B&W for documents",
+            "type": "boolean"
+          },
+          "binarize_block_size": {
+            "description": "Block size for adaptive (odd, 3-99)",
+            "format": "int64",
+            "maximum": 9223372036854775807,
+            "minimum": -9223372036854775808,
+            "nullable": true,
+            "type": "integer"
+          },
+          "binarize_method": {
+            "description": "otsu, adaptive, or sauvola",
+            "maxLength": 20,
+            "type": "string"
+          },
+          "border_color": {
+            "description": "Hex color",
+            "maxLength": 7,
+            "type": "string"
+          },
+          "border_width": {
+            "description": "Border width in pixels",
+            "maximum": 500,
+            "minimum": 0,
+            "nullable": true,
+            "type": "integer"
+          },
+          "brightness": {
+            "description": "-100 to +100",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "circle_crop": {
+            "description": "Crop to the centred circle, transparent outside (JPEG: filled with circle_crop_background)",
+            "type": "boolean"
+          },
+          "circle_crop_background": {
+            "description": "Hex colour outside the circle for formats without transparency (JPEG); blank is white",
+            "maxLength": 7,
+            "type": "string"
+          },
+          "clarity": {
+            "description": "-100 to +100 local contrast",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "color_cast_target": {
+            "description": "auto, warm, cool",
+            "maxLength": 10,
+            "type": "string"
+          },
+          "color_profile": {
+            "description": "Target ICC profile: srgb, display_p3, adobe_rgb",
+            "maxLength": 20,
+            "type": "string"
+          },
+          "color_temperature": {
+            "description": "-100 (cool) to +100 (warm)",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "content_dewarp": {
+            "description": "Correct book spine curvature",
+            "type": "boolean"
+          },
+          "content_dewarp_strength": {
+            "description": "0-100",
+            "format": "double",
+            "maximum": 100,
+            "minimum": 0,
+            "nullable": true,
+            "type": "number"
+          },
+          "contrast_adjust": {
+            "description": "-100 to +100",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "crop_aspect_ratio": {
+            "description": "Ratio for crop_mode 'aspect_ratio', e.g. '16:9': the largest centred crop with that ratio",
+            "maxLength": 9,
+            "type": "string"
+          },
+          "crop_mode": {
+            "$ref": "#/components/schemas/ProcessingPresetCropModeEnum"
+          },
+          "deconvolution_method": {
+            "description": "wiener or rl (Richardson-Lucy)",
+            "maxLength": 10,
+            "type": "string"
+          },
+          "deconvolution_sharpen": {
+            "type": "boolean"
+          },
+          "deconvolution_sigma": {
+            "description": "PSF sigma 0.5-10.0",
+            "format": "double",
+            "maximum": 10.0,
+            "minimum": 0.5,
+            "nullable": true,
+            "type": "number"
+          },
+          "dehaze": {
+            "type": "boolean"
+          },
+          "dehaze_strength": {
+            "description": "0-100",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "denoise_method": {
+            "description": "bilateral, nlm, gaussian, median, wavelet, tv",
+            "maxLength": 20,
+            "type": "string"
+          },
+          "denoise_strength": {
+            "description": "0-100",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "descreen": {
+            "type": "boolean"
+          },
+          "descreen_strength": {
+            "description": "0-100",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "deskew": {
+            "description": "Auto-straighten tilted images",
+            "type": "boolean"
+          },
+          "despeckle": {
+            "type": "boolean"
+          },
+          "despeckle_strength": {
+            "description": "0-100",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "dpi": {
+            "description": "DPI/PPI metadata value",
+            "maximum": 4800,
+            "minimum": 1,
+            "nullable": true,
+            "type": "integer"
+          },
+          "dust_scratch_radius": {
+            "description": "1-10",
+            "format": "int64",
+            "maximum": 9223372036854775807,
+            "minimum": -9223372036854775808,
+            "nullable": true,
+            "type": "integer"
+          },
+          "dust_scratch_removal": {
+            "type": "boolean"
+          },
+          "dust_scratch_threshold": {
+            "description": "0-255",
+            "format": "int64",
+            "maximum": 9223372036854775807,
+            "minimum": -9223372036854775808,
+            "nullable": true,
+            "type": "integer"
+          },
+          "exposure_ev": {
+            "description": "-5.0 to +5.0 EV stops",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "film_grain": {
+            "type": "boolean"
+          },
+          "film_grain_color": {
+            "description": "Color grain (True) or B&W grain (False)",
+            "type": "boolean"
+          },
+          "film_grain_intensity": {
+            "description": "0-100",
+            "format": "double",
+            "maximum": 100,
+            "minimum": 0,
+            "nullable": true,
+            "type": "number"
+          },
+          "film_grain_size": {
+            "description": "0.5-5.0 grain cluster size",
+            "format": "double",
+            "maximum": 5.0,
+            "minimum": 0.5,
+            "nullable": true,
+            "type": "number"
+          },
+          "flip_horizontal": {
+            "type": "boolean"
+          },
+          "flip_vertical": {
+            "type": "boolean"
+          },
+          "gamma": {
+            "description": "0.1 to 10.0, 1.0=no change",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "highlights": {
+            "description": "-100 to +100, negative recovers highlights",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "histogram_equalization": {
+            "type": "boolean"
+          },
+          "invert_negative": {
+            "description": "Invert color negative for film scanning",
+            "type": "boolean"
+          },
+          "lens_ca_removal": {
+            "description": "Remove chromatic aberration",
+            "type": "boolean"
+          },
+          "lens_ca_strength": {
+            "description": "0-100",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "lens_distortion_correction": {
+            "type": "boolean"
+          },
+          "lens_distortion_k1": {
+            "description": "Primary radial distortion coefficient",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "lens_distortion_k2": {
+            "description": "Secondary radial distortion coefficient",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "lens_vignette_correction": {
+            "type": "boolean"
+          },
+          "lens_vignette_strength": {
+            "description": "0-100",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "moire_removal": {
+            "type": "boolean"
+          },
+          "moire_strength": {
+            "description": "0-100",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "name": {
+            "maxLength": 255,
+            "minLength": 1,
+            "type": "string"
+          },
+          "optimize_file_size": {
+            "description": "Search the JPEG/WebP/AVIF quality (at most `quality`) to fit optimize_target_bytes",
+            "type": "boolean"
+          },
+          "optimize_target_bytes": {
+            "description": "Target file size in bytes",
+            "maximum": 50000000,
+            "minimum": 1024,
+            "nullable": true,
+            "type": "integer"
+          },
+          "output_format": {
+            "$ref": "#/components/schemas/OutputFormatEnum"
+          },
+          "purple_fringe_removal": {
+            "type": "boolean"
+          },
+          "purple_fringe_strength": {
+            "description": "0-100",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "quality": {
+            "description": "Compression quality (1-100)",
+            "format": "int64",
+            "maximum": 9223372036854775807,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "quality_min_psnr": {
+            "description": "Minimum PSNR threshold in dB (default 20.0)",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "quality_min_ssim": {
+            "description": "Minimum SSIM threshold (0.0-1.0, default 0.65)",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "quality_validation": {
+            "description": "Run quality validation (SSIM/PSNR) after processing",
+            "type": "boolean"
+          },
+          "red_eye_removal": {
+            "type": "boolean"
+          },
+          "remove_color_cast": {
+            "type": "boolean"
+          },
+          "resampling": {
+            "$ref": "#/components/schemas/ProcessingPresetResamplingEnum"
+          },
+          "resize_mode": {
+            "$ref": "#/components/schemas/ResizeMode542Enum"
+          },
+          "restore_faded": {
+            "type": "boolean"
+          },
+          "restore_faded_strength": {
+            "description": "0-100",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "rotation_angle": {
+            "description": "Arbitrary rotation degrees",
+            "format": "double",
+            "maximum": 360,
+            "minimum": -360,
+            "nullable": true,
+            "type": "number"
+          },
+          "rotation_expand": {
+            "description": "Expand canvas on arbitrary rotation",
+            "type": "boolean"
+          },
+          "rotation_fill_color": {
+            "description": "RGB fill color for rotation background e.g. [0,0,0]"
+          },
+          "rotation_fixed": {
+            "description": "Fixed rotation: '90', '180', '270', or empty",
+            "maxLength": 5,
+            "type": "string"
+          },
+          "saturation_adjust": {
+            "description": "-100 to +100",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "shadows": {
+            "description": "-100 to +100, positive lifts shadows",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "sharpen_amount": {
+            "description": "0-500, 100=normal",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "sharpen_radius": {
+            "description": "0.1-100 pixels",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "sharpen_threshold": {
+            "description": "0-255 edge threshold",
+            "format": "int64",
+            "maximum": 9223372036854775807,
+            "minimum": -9223372036854775808,
+            "nullable": true,
+            "type": "integer"
+          },
+          "target_height": {
+            "maximum": 8192,
+            "minimum": 1,
+            "nullable": true,
+            "type": "integer"
+          },
+          "target_width": {
+            "maximum": 8192,
+            "minimum": 1,
+            "nullable": true,
+            "type": "integer"
+          },
+          "tint_adjust": {
+            "description": "-100 (green) to +100 (magenta)",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "tone_curve_preset": {
+            "description": "Named preset: s_curve, brighten_shadows, darken_highlights, high_contrast, low_contrast",
+            "maxLength": 30,
+            "type": "string"
+          },
+          "upscale_scale": {
+            "description": "Super-resolution scale factor (2, 3, or 4). Null = disabled.",
+            "format": "int64",
+            "maximum": 9223372036854775807,
+            "minimum": -9223372036854775808,
+            "nullable": true,
+            "type": "integer"
+          },
+          "vibrance": {
+            "description": "-100 to +100",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "watermark_color": {
+            "description": "Hex color",
+            "maxLength": 7,
+            "type": "string"
+          },
+          "watermark_opacity": {
+            "description": "0.0-1.0",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "watermark_position": {
+            "description": "center, top_left, top_right, bottom_left, bottom_right, top_center, bottom_center",
+            "maxLength": 20,
+            "type": "string"
+          },
+          "watermark_text": {
+            "maxLength": 200,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "PatchedTagRequest": {
+        "description": "A tag.",
+        "properties": {
+          "color": {
+            "description": "Hex color for tag display (e.g. #FF5733)",
+            "maxLength": 7,
+            "minLength": 1,
+            "pattern": "^#[0-9A-Fa-f]{6}$",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ProcessingJob": {
+        "description": "A processing job with its progress.\n\nIncludes the computed progress_percent field and the created_by username.",
+        "properties": {
+          "batch": {
+            "format": "uuid",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "completed_at": {
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "completed_images": {
+            "readOnly": true,
+            "type": "integer"
+          },
+          "created_at": {
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "created_by": {
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          },
+          "created_by_username": {
+            "readOnly": true,
+            "type": "string"
+          },
+          "error_summary": {
+            "description": "List of per-image error details",
+            "readOnly": true
+          },
+          "failed_images": {
+            "readOnly": true,
+            "type": "integer"
+          },
+          "id": {
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "image_eta_seconds": {
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          },
+          "image_progress": {
+            "format": "double",
+            "readOnly": true,
+            "type": "number"
+          },
+          "name": {
+            "description": "User-assigned name for this processing job",
+            "maxLength": 255,
+            "type": "string"
+          },
+          "options_snapshot": {
+            "description": "Frozen preset configuration at job creation",
+            "readOnly": true
+          },
+          "organization": {
+            "readOnly": true,
+            "type": "integer"
+          },
+          "preset": {
+            "format": "uuid",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "preset_name": {
+            "readOnly": true,
+            "type": "string"
+          },
+          "progress_percent": {
+            "format": "double",
+            "readOnly": true,
+            "type": "number"
+          },
+          "stage": {
+            "readOnly": true,
+            "type": "string"
+          },
+          "started_at": {
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ProcessingJobStatusEnum"
+              }
+            ],
+            "readOnly": true
+          },
+          "total_images": {
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "batch",
+          "completed_at",
+          "completed_images",
+          "created_at",
+          "created_by",
+          "created_by_username",
+          "error_summary",
+          "failed_images",
+          "id",
+          "image_eta_seconds",
+          "image_progress",
+          "options_snapshot",
+          "organization",
+          "preset",
+          "preset_name",
+          "progress_percent",
+          "stage",
+          "started_at",
+          "status",
+          "total_images"
+        ],
+        "type": "object"
+      },
+      "ProcessingJobCreate": {
+        "description": "A new processing job.\n\nAccepts either a preset_id OR inline options, plus either image_ids\nor batch_id. Creates the job with a frozen options_snapshot and\nqueues the processing task.\n\nWhen preset_id is provided, the preset's values are frozen into\nthe snapshot. When options are provided inline, the snapshot is\nbuilt directly from those values (no preset is created).",
+        "properties": {
+          "aspect_ratio_pad": {
+            "default": "",
+            "type": "string"
+          },
+          "aspect_ratio_pad_color": {
+            "default": "#000000",
+            "maxLength": 7,
+            "type": "string"
+          },
+          "auto_contrast": {
+            "default": false,
+            "type": "boolean"
+          },
+          "auto_levels": {
+            "default": false,
+            "type": "boolean"
+          },
+          "auto_orient": {
+            "default": false,
+            "type": "boolean"
+          },
+          "auto_trim": {
+            "default": false,
+            "type": "boolean"
+          },
+          "auto_trim_fuzz": {
+            "nullable": true,
+            "type": "integer"
+          },
+          "auto_white_balance": {
+            "default": false,
+            "type": "boolean"
+          },
+          "batch_id": {
+            "description": "Batch UUID -- process all images in the batch. Mutually exclusive with image_ids.",
+            "format": "uuid",
+            "nullable": true,
+            "type": "string"
+          },
+          "binarize": {
+            "default": false,
+            "type": "boolean"
+          },
+          "binarize_block_size": {
+            "nullable": true,
+            "type": "integer"
+          },
+          "binarize_method": {
+            "default": "otsu",
+            "type": "string"
+          },
+          "border_color": {
+            "default": "#000000",
+            "type": "string"
+          },
+          "border_width": {
+            "maximum": 500,
+            "minimum": 0,
+            "nullable": true,
+            "type": "integer"
+          },
+          "brightness": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "circle_crop": {
+            "default": false,
+            "type": "boolean"
+          },
+          "circle_crop_background": {
+            "default": "",
+            "maxLength": 7,
+            "type": "string"
+          },
+          "clarity": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "color_cast_target": {
+            "default": "auto",
+            "type": "string"
+          },
+          "color_profile": {
+            "default": "",
+            "type": "string"
+          },
+          "color_temperature": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "content_dewarp": {
+            "default": false,
+            "type": "boolean"
+          },
+          "content_dewarp_strength": {
+            "format": "double",
+            "maximum": 100,
+            "minimum": 0,
+            "nullable": true,
+            "type": "number"
+          },
+          "contrast_adjust": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "crop_aspect_ratio": {
+            "default": "",
+            "maxLength": 9,
+            "type": "string"
+          },
+          "crop_mode": {
+            "nullable": true,
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ProcessingJobCreateCropModeEnum"
+              },
+              {
+                "$ref": "#/components/schemas/NullEnum"
+              }
+            ]
+          },
+          "deconvolution_method": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DeconvolutionMethodEnum"
+              }
+            ],
+            "default": "wiener"
+          },
+          "deconvolution_sharpen": {
+            "default": false,
+            "type": "boolean"
+          },
+          "deconvolution_sigma": {
+            "format": "double",
+            "maximum": 10,
+            "minimum": 0.5,
+            "nullable": true,
+            "type": "number"
+          },
+          "dehaze": {
+            "default": false,
+            "type": "boolean"
+          },
+          "dehaze_strength": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "denoise_method": {
+            "default": "",
+            "type": "string"
+          },
+          "denoise_strength": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "descreen": {
+            "default": false,
+            "type": "boolean"
+          },
+          "descreen_strength": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "deskew": {
+            "default": false,
+            "type": "boolean"
+          },
+          "despeckle": {
+            "default": false,
+            "type": "boolean"
+          },
+          "despeckle_strength": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "dpi": {
+            "maximum": 4800,
+            "minimum": 1,
+            "nullable": true,
+            "type": "integer"
+          },
+          "dust_scratch_radius": {
+            "nullable": true,
+            "type": "integer"
+          },
+          "dust_scratch_removal": {
+            "default": false,
+            "type": "boolean"
+          },
+          "dust_scratch_threshold": {
+            "nullable": true,
+            "type": "integer"
+          },
+          "exposure_ev": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "film_grain": {
+            "default": false,
+            "type": "boolean"
+          },
+          "film_grain_color": {
+            "default": true,
+            "type": "boolean"
+          },
+          "film_grain_intensity": {
+            "format": "double",
+            "maximum": 100,
+            "minimum": 0,
+            "nullable": true,
+            "type": "number"
+          },
+          "film_grain_size": {
+            "format": "double",
+            "maximum": 5,
+            "minimum": 0.5,
+            "nullable": true,
+            "type": "number"
+          },
+          "flip_horizontal": {
+            "default": false,
+            "type": "boolean"
+          },
+          "flip_vertical": {
+            "default": false,
+            "type": "boolean"
+          },
+          "gamma": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "highlights": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "histogram_equalization": {
+            "default": false,
+            "type": "boolean"
+          },
+          "image_ids": {
+            "description": "List of image UUIDs to process. Mutually exclusive with batch_id.",
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "invert_negative": {
+            "default": false,
+            "type": "boolean"
+          },
+          "lens_ca_removal": {
+            "default": false,
+            "type": "boolean"
+          },
+          "lens_ca_strength": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "lens_distortion_correction": {
+            "default": false,
+            "type": "boolean"
+          },
+          "lens_distortion_k1": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "lens_distortion_k2": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "lens_vignette_correction": {
+            "default": false,
+            "type": "boolean"
+          },
+          "lens_vignette_strength": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "moire_removal": {
+            "default": false,
+            "type": "boolean"
+          },
+          "moire_strength": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "optimize_file_size": {
+            "default": false,
+            "type": "boolean"
+          },
+          "optimize_target_bytes": {
+            "maximum": 50000000,
+            "minimum": 1024,
+            "nullable": true,
+            "type": "integer"
+          },
+          "output_format": {
+            "$ref": "#/components/schemas/OutputFormatEnum"
+          },
+          "preset_id": {
+            "format": "uuid",
+            "nullable": true,
+            "type": "string"
+          },
+          "purple_fringe_removal": {
+            "default": false,
+            "type": "boolean"
+          },
+          "purple_fringe_strength": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "quality": {
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "quality_min_psnr": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "quality_min_ssim": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "quality_validation": {
+            "default": false,
+            "type": "boolean"
+          },
+          "red_eye_removal": {
+            "default": false,
+            "type": "boolean"
+          },
+          "remove_color_cast": {
+            "default": false,
+            "type": "boolean"
+          },
+          "resampling": {
+            "$ref": "#/components/schemas/ProcessingJobCreateResamplingEnum"
+          },
+          "resize_mode": {
+            "$ref": "#/components/schemas/ProcessingJobCreateResizeModeEnum"
+          },
+          "restore_faded": {
+            "default": false,
+            "type": "boolean"
+          },
+          "restore_faded_strength": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "rotation_angle": {
+            "format": "double",
+            "maximum": 360,
+            "minimum": -360,
+            "nullable": true,
+            "type": "number"
+          },
+          "rotation_expand": {
+            "default": true,
+            "type": "boolean"
+          },
+          "rotation_fill_color": {},
+          "rotation_fixed": {
+            "default": "",
+            "type": "string"
+          },
+          "saturation_adjust": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "shadows": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "sharpen_amount": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "sharpen_radius": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "sharpen_threshold": {
+            "nullable": true,
+            "type": "integer"
+          },
+          "target_height": {
+            "maximum": 8192,
+            "minimum": 1,
+            "nullable": true,
+            "type": "integer"
+          },
+          "target_width": {
+            "maximum": 8192,
+            "minimum": 1,
+            "nullable": true,
+            "type": "integer"
+          },
+          "tint_adjust": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "tone_curve_preset": {
+            "default": "",
+            "type": "string"
+          },
+          "upscale_scale": {
+            "nullable": true,
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/UpscaleScaleEnum"
+              },
+              {
+                "$ref": "#/components/schemas/NullEnum"
+              }
+            ]
+          },
+          "vibrance": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "watermark_color": {
+            "default": "#ffffff",
+            "type": "string"
+          },
+          "watermark_opacity": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "watermark_position": {
+            "default": "bottom_right",
+            "type": "string"
+          },
+          "watermark_text": {
+            "default": "",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ProcessingJobCreateCropModeEnum": {
+        "description": "* `none` - none\n* `aspect_ratio` - aspect_ratio",
+        "enum": [
+          "none",
+          "aspect_ratio"
+        ],
+        "type": "string"
+      },
+      "ProcessingJobCreateRequest": {
+        "description": "A new processing job.\n\nAccepts either a preset_id OR inline options, plus either image_ids\nor batch_id. Creates the job with a frozen options_snapshot and\nqueues the processing task.\n\nWhen preset_id is provided, the preset's values are frozen into\nthe snapshot. When options are provided inline, the snapshot is\nbuilt directly from those values (no preset is created).",
+        "properties": {
+          "aspect_ratio_pad": {
+            "default": "",
+            "type": "string"
+          },
+          "aspect_ratio_pad_color": {
+            "default": "#000000",
+            "maxLength": 7,
+            "type": "string"
+          },
+          "auto_contrast": {
+            "default": false,
+            "type": "boolean"
+          },
+          "auto_levels": {
+            "default": false,
+            "type": "boolean"
+          },
+          "auto_orient": {
+            "default": false,
+            "type": "boolean"
+          },
+          "auto_trim": {
+            "default": false,
+            "type": "boolean"
+          },
+          "auto_trim_fuzz": {
+            "nullable": true,
+            "type": "integer"
+          },
+          "auto_white_balance": {
+            "default": false,
+            "type": "boolean"
+          },
+          "batch_id": {
+            "description": "Batch UUID -- process all images in the batch. Mutually exclusive with image_ids.",
+            "format": "uuid",
+            "nullable": true,
+            "type": "string"
+          },
+          "binarize": {
+            "default": false,
+            "type": "boolean"
+          },
+          "binarize_block_size": {
+            "nullable": true,
+            "type": "integer"
+          },
+          "binarize_method": {
+            "default": "otsu",
+            "type": "string"
+          },
+          "border_color": {
+            "default": "#000000",
+            "type": "string"
+          },
+          "border_width": {
+            "maximum": 500,
+            "minimum": 0,
+            "nullable": true,
+            "type": "integer"
+          },
+          "brightness": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "circle_crop": {
+            "default": false,
+            "type": "boolean"
+          },
+          "circle_crop_background": {
+            "default": "",
+            "maxLength": 7,
+            "type": "string"
+          },
+          "clarity": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "color_cast_target": {
+            "default": "auto",
+            "type": "string"
+          },
+          "color_profile": {
+            "default": "",
+            "type": "string"
+          },
+          "color_temperature": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "content_dewarp": {
+            "default": false,
+            "type": "boolean"
+          },
+          "content_dewarp_strength": {
+            "format": "double",
+            "maximum": 100,
+            "minimum": 0,
+            "nullable": true,
+            "type": "number"
+          },
+          "contrast_adjust": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "crop_aspect_ratio": {
+            "default": "",
+            "maxLength": 9,
+            "type": "string"
+          },
+          "crop_mode": {
+            "nullable": true,
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ProcessingJobCreateCropModeEnum"
+              },
+              {
+                "$ref": "#/components/schemas/NullEnum"
+              }
+            ]
+          },
+          "deconvolution_method": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/DeconvolutionMethodEnum"
+              }
+            ],
+            "default": "wiener"
+          },
+          "deconvolution_sharpen": {
+            "default": false,
+            "type": "boolean"
+          },
+          "deconvolution_sigma": {
+            "format": "double",
+            "maximum": 10,
+            "minimum": 0.5,
+            "nullable": true,
+            "type": "number"
+          },
+          "dehaze": {
+            "default": false,
+            "type": "boolean"
+          },
+          "dehaze_strength": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "denoise_method": {
+            "default": "",
+            "type": "string"
+          },
+          "denoise_strength": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "descreen": {
+            "default": false,
+            "type": "boolean"
+          },
+          "descreen_strength": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "deskew": {
+            "default": false,
+            "type": "boolean"
+          },
+          "despeckle": {
+            "default": false,
+            "type": "boolean"
+          },
+          "despeckle_strength": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "dpi": {
+            "maximum": 4800,
+            "minimum": 1,
+            "nullable": true,
+            "type": "integer"
+          },
+          "dust_scratch_radius": {
+            "nullable": true,
+            "type": "integer"
+          },
+          "dust_scratch_removal": {
+            "default": false,
+            "type": "boolean"
+          },
+          "dust_scratch_threshold": {
+            "nullable": true,
+            "type": "integer"
+          },
+          "exposure_ev": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "film_grain": {
+            "default": false,
+            "type": "boolean"
+          },
+          "film_grain_color": {
+            "default": true,
+            "type": "boolean"
+          },
+          "film_grain_intensity": {
+            "format": "double",
+            "maximum": 100,
+            "minimum": 0,
+            "nullable": true,
+            "type": "number"
+          },
+          "film_grain_size": {
+            "format": "double",
+            "maximum": 5,
+            "minimum": 0.5,
+            "nullable": true,
+            "type": "number"
+          },
+          "flip_horizontal": {
+            "default": false,
+            "type": "boolean"
+          },
+          "flip_vertical": {
+            "default": false,
+            "type": "boolean"
+          },
+          "gamma": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "highlights": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "histogram_equalization": {
+            "default": false,
+            "type": "boolean"
+          },
+          "image_ids": {
+            "description": "List of image UUIDs to process. Mutually exclusive with batch_id.",
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "invert_negative": {
+            "default": false,
+            "type": "boolean"
+          },
+          "lens_ca_removal": {
+            "default": false,
+            "type": "boolean"
+          },
+          "lens_ca_strength": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "lens_distortion_correction": {
+            "default": false,
+            "type": "boolean"
+          },
+          "lens_distortion_k1": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "lens_distortion_k2": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "lens_vignette_correction": {
+            "default": false,
+            "type": "boolean"
+          },
+          "lens_vignette_strength": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "moire_removal": {
+            "default": false,
+            "type": "boolean"
+          },
+          "moire_strength": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "optimize_file_size": {
+            "default": false,
+            "type": "boolean"
+          },
+          "optimize_target_bytes": {
+            "maximum": 50000000,
+            "minimum": 1024,
+            "nullable": true,
+            "type": "integer"
+          },
+          "output_format": {
+            "$ref": "#/components/schemas/OutputFormatEnum"
+          },
+          "preset_id": {
+            "format": "uuid",
+            "nullable": true,
+            "type": "string"
+          },
+          "purple_fringe_removal": {
+            "default": false,
+            "type": "boolean"
+          },
+          "purple_fringe_strength": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "quality": {
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "quality_min_psnr": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "quality_min_ssim": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "quality_validation": {
+            "default": false,
+            "type": "boolean"
+          },
+          "red_eye_removal": {
+            "default": false,
+            "type": "boolean"
+          },
+          "remove_color_cast": {
+            "default": false,
+            "type": "boolean"
+          },
+          "resampling": {
+            "$ref": "#/components/schemas/ProcessingJobCreateResamplingEnum"
+          },
+          "resize_mode": {
+            "$ref": "#/components/schemas/ProcessingJobCreateResizeModeEnum"
+          },
+          "restore_faded": {
+            "default": false,
+            "type": "boolean"
+          },
+          "restore_faded_strength": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "rotation_angle": {
+            "format": "double",
+            "maximum": 360,
+            "minimum": -360,
+            "nullable": true,
+            "type": "number"
+          },
+          "rotation_expand": {
+            "default": true,
+            "type": "boolean"
+          },
+          "rotation_fill_color": {},
+          "rotation_fixed": {
+            "default": "",
+            "type": "string"
+          },
+          "saturation_adjust": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "shadows": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "sharpen_amount": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "sharpen_radius": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "sharpen_threshold": {
+            "nullable": true,
+            "type": "integer"
+          },
+          "target_height": {
+            "maximum": 8192,
+            "minimum": 1,
+            "nullable": true,
+            "type": "integer"
+          },
+          "target_width": {
+            "maximum": 8192,
+            "minimum": 1,
+            "nullable": true,
+            "type": "integer"
+          },
+          "tint_adjust": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "tone_curve_preset": {
+            "default": "",
+            "type": "string"
+          },
+          "upscale_scale": {
+            "nullable": true,
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/UpscaleScaleEnum"
+              },
+              {
+                "$ref": "#/components/schemas/NullEnum"
+              }
+            ]
+          },
+          "vibrance": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "watermark_color": {
+            "default": "#ffffff",
+            "type": "string"
+          },
+          "watermark_opacity": {
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "watermark_position": {
+            "default": "bottom_right",
+            "type": "string"
+          },
+          "watermark_text": {
+            "default": "",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ProcessingJobCreateResamplingEnum": {
+        "description": "* `lanczos` - lanczos\n* `bicubic` - bicubic\n* `bilinear` - bilinear\n* `nearest` - nearest",
+        "enum": [
+          "lanczos",
+          "bicubic",
+          "bilinear",
+          "nearest"
+        ],
+        "type": "string"
+      },
+      "ProcessingJobCreateResizeModeEnum": {
+        "description": "* `fit` - fit\n* `fit_down` - fit_down\n* `fill` - fill\n* `exact` - exact\n* `percent` - percent",
+        "enum": [
+          "fit",
+          "fit_down",
+          "fill",
+          "exact",
+          "percent"
+        ],
+        "type": "string"
+      },
+      "ProcessingJobRequest": {
+        "description": "A processing job with its progress.\n\nIncludes the computed progress_percent field and the created_by username.",
+        "properties": {
+          "name": {
+            "description": "User-assigned name for this processing job",
+            "maxLength": 255,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ProcessingJobStatusEnum": {
+        "description": "* `pending` - Pending\n* `running` - Running\n* `completed` - Completed\n* `failed` - Failed\n* `cancelled` - Cancelled\n* `partial` - Partial",
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "cancelled",
+          "partial"
+        ],
+        "type": "string"
+      },
+      "ProcessingPreset": {
+        "description": "A processing preset with every processing option.\n\nSystem presets are read-only. It refuses what an inline job refuses (``OUTPUT_FORMATS``,\n``OPTION_RANGES`` and the shared validators), so a saved preset can always be sent as a job.",
+        "properties": {
+          "aspect_ratio_pad": {
+            "description": "Target aspect ratio for padding e.g. '16:9', '1:1'",
+            "maxLength": 10,
+            "type": "string"
+          },
+          "aspect_ratio_pad_color": {
+            "maxLength": 7,
+            "type": "string"
+          },
+          "auto_contrast": {
+            "description": "Auto-stretch luminance only",
+            "type": "boolean"
+          },
+          "auto_levels": {
+            "description": "Auto-stretch histogram per-channel",
+            "type": "boolean"
+          },
+          "auto_orient": {
+            "description": "Auto-rotate from EXIF orientation tag",
+            "type": "boolean"
+          },
+          "auto_trim": {
+            "description": "Remove scanner borders",
+            "type": "boolean"
+          },
+          "auto_trim_fuzz": {
+            "description": "0-100 color tolerance",
+            "format": "int64",
+            "maximum": 9223372036854775807,
+            "minimum": -9223372036854775808,
+            "nullable": true,
+            "type": "integer"
+          },
+          "auto_white_balance": {
+            "description": "Gray-world white balance",
+            "type": "boolean"
+          },
+          "binarize": {
+            "description": "Convert to B&W for documents",
+            "type": "boolean"
+          },
+          "binarize_block_size": {
+            "description": "Block size for adaptive (odd, 3-99)",
+            "format": "int64",
+            "maximum": 9223372036854775807,
+            "minimum": -9223372036854775808,
+            "nullable": true,
+            "type": "integer"
+          },
+          "binarize_method": {
+            "description": "otsu, adaptive, or sauvola",
+            "maxLength": 20,
+            "type": "string"
+          },
+          "border_color": {
+            "description": "Hex color",
+            "maxLength": 7,
+            "type": "string"
+          },
+          "border_width": {
+            "description": "Border width in pixels",
+            "maximum": 500,
+            "minimum": 0,
+            "nullable": true,
+            "type": "integer"
+          },
+          "brightness": {
+            "description": "-100 to +100",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "category": {
+            "description": "Platform size preset category, or blank",
+            "readOnly": true,
+            "type": "string"
+          },
+          "circle_crop": {
+            "description": "Crop to the centred circle, transparent outside (JPEG: filled with circle_crop_background)",
+            "type": "boolean"
+          },
+          "circle_crop_background": {
+            "description": "Hex colour outside the circle for formats without transparency (JPEG); blank is white",
+            "maxLength": 7,
+            "type": "string"
+          },
+          "clarity": {
+            "description": "-100 to +100 local contrast",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "color_cast_target": {
+            "description": "auto, warm, cool",
+            "maxLength": 10,
+            "type": "string"
+          },
+          "color_profile": {
+            "description": "Target ICC profile: srgb, display_p3, adobe_rgb",
+            "maxLength": 20,
+            "type": "string"
+          },
+          "color_temperature": {
+            "description": "-100 (cool) to +100 (warm)",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "content_dewarp": {
+            "description": "Correct book spine curvature",
+            "type": "boolean"
+          },
+          "content_dewarp_strength": {
+            "description": "0-100",
+            "format": "double",
+            "maximum": 100,
+            "minimum": 0,
+            "nullable": true,
+            "type": "number"
+          },
+          "contrast_adjust": {
+            "description": "-100 to +100",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "created_at": {
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "crop_aspect_ratio": {
+            "description": "Ratio for crop_mode 'aspect_ratio', e.g. '16:9': the largest centred crop with that ratio",
+            "maxLength": 9,
+            "type": "string"
+          },
+          "crop_mode": {
+            "$ref": "#/components/schemas/ProcessingPresetCropModeEnum"
+          },
+          "deconvolution_method": {
+            "description": "wiener or rl (Richardson-Lucy)",
+            "maxLength": 10,
+            "type": "string"
+          },
+          "deconvolution_sharpen": {
+            "type": "boolean"
+          },
+          "deconvolution_sigma": {
+            "description": "PSF sigma 0.5-10.0",
+            "format": "double",
+            "maximum": 10.0,
+            "minimum": 0.5,
+            "nullable": true,
+            "type": "number"
+          },
+          "dehaze": {
+            "type": "boolean"
+          },
+          "dehaze_strength": {
+            "description": "0-100",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "denoise_method": {
+            "description": "bilateral, nlm, gaussian, median, wavelet, tv",
+            "maxLength": 20,
+            "type": "string"
+          },
+          "denoise_strength": {
+            "description": "0-100",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "descreen": {
+            "type": "boolean"
+          },
+          "descreen_strength": {
+            "description": "0-100",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "deskew": {
+            "description": "Auto-straighten tilted images",
+            "type": "boolean"
+          },
+          "despeckle": {
+            "type": "boolean"
+          },
+          "despeckle_strength": {
+            "description": "0-100",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "dpi": {
+            "description": "DPI/PPI metadata value",
+            "maximum": 4800,
+            "minimum": 1,
+            "nullable": true,
+            "type": "integer"
+          },
+          "dust_scratch_radius": {
+            "description": "1-10",
+            "format": "int64",
+            "maximum": 9223372036854775807,
+            "minimum": -9223372036854775808,
+            "nullable": true,
+            "type": "integer"
+          },
+          "dust_scratch_removal": {
+            "type": "boolean"
+          },
+          "dust_scratch_threshold": {
+            "description": "0-255",
+            "format": "int64",
+            "maximum": 9223372036854775807,
+            "minimum": -9223372036854775808,
+            "nullable": true,
+            "type": "integer"
+          },
+          "exposure_ev": {
+            "description": "-5.0 to +5.0 EV stops",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "film_grain": {
+            "type": "boolean"
+          },
+          "film_grain_color": {
+            "description": "Color grain (True) or B&W grain (False)",
+            "type": "boolean"
+          },
+          "film_grain_intensity": {
+            "description": "0-100",
+            "format": "double",
+            "maximum": 100,
+            "minimum": 0,
+            "nullable": true,
+            "type": "number"
+          },
+          "film_grain_size": {
+            "description": "0.5-5.0 grain cluster size",
+            "format": "double",
+            "maximum": 5.0,
+            "minimum": 0.5,
+            "nullable": true,
+            "type": "number"
+          },
+          "flip_horizontal": {
+            "type": "boolean"
+          },
+          "flip_vertical": {
+            "type": "boolean"
+          },
+          "gamma": {
+            "description": "0.1 to 10.0, 1.0=no change",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "highlights": {
+            "description": "-100 to +100, negative recovers highlights",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "histogram_equalization": {
+            "type": "boolean"
+          },
+          "id": {
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "invert_negative": {
+            "description": "Invert color negative for film scanning",
+            "type": "boolean"
+          },
+          "is_system": {
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "lens_ca_removal": {
+            "description": "Remove chromatic aberration",
+            "type": "boolean"
+          },
+          "lens_ca_strength": {
+            "description": "0-100",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "lens_distortion_correction": {
+            "type": "boolean"
+          },
+          "lens_distortion_k1": {
+            "description": "Primary radial distortion coefficient",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "lens_distortion_k2": {
+            "description": "Secondary radial distortion coefficient",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "lens_vignette_correction": {
+            "type": "boolean"
+          },
+          "lens_vignette_strength": {
+            "description": "0-100",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "moire_removal": {
+            "type": "boolean"
+          },
+          "moire_strength": {
+            "description": "0-100",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "name": {
+            "maxLength": 255,
+            "type": "string"
+          },
+          "optimize_file_size": {
+            "description": "Search the JPEG/WebP/AVIF quality (at most `quality`) to fit optimize_target_bytes",
+            "type": "boolean"
+          },
+          "optimize_target_bytes": {
+            "description": "Target file size in bytes",
+            "maximum": 50000000,
+            "minimum": 1024,
+            "nullable": true,
+            "type": "integer"
+          },
+          "organization": {
+            "description": "Null for system presets",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          },
+          "output_format": {
+            "$ref": "#/components/schemas/OutputFormatEnum"
+          },
+          "platform": {
+            "description": "The platform a size preset is for, e.g. linkedin, ios",
+            "readOnly": true,
+            "type": "string"
+          },
+          "purple_fringe_removal": {
+            "type": "boolean"
+          },
+          "purple_fringe_strength": {
+            "description": "0-100",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "quality": {
+            "description": "Compression quality (1-100)",
+            "format": "int64",
+            "maximum": 9223372036854775807,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "quality_min_psnr": {
+            "description": "Minimum PSNR threshold in dB (default 20.0)",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "quality_min_ssim": {
+            "description": "Minimum SSIM threshold (0.0-1.0, default 0.65)",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "quality_validation": {
+            "description": "Run quality validation (SSIM/PSNR) after processing",
+            "type": "boolean"
+          },
+          "red_eye_removal": {
+            "type": "boolean"
+          },
+          "remove_color_cast": {
+            "type": "boolean"
+          },
+          "resampling": {
+            "$ref": "#/components/schemas/ProcessingPresetResamplingEnum"
+          },
+          "resize_mode": {
+            "$ref": "#/components/schemas/ResizeMode542Enum"
+          },
+          "restore_faded": {
+            "type": "boolean"
+          },
+          "restore_faded_strength": {
+            "description": "0-100",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "rotation_angle": {
+            "description": "Arbitrary rotation degrees",
+            "format": "double",
+            "maximum": 360,
+            "minimum": -360,
+            "nullable": true,
+            "type": "number"
+          },
+          "rotation_expand": {
+            "description": "Expand canvas on arbitrary rotation",
+            "type": "boolean"
+          },
+          "rotation_fill_color": {
+            "description": "RGB fill color for rotation background e.g. [0,0,0]"
+          },
+          "rotation_fixed": {
+            "description": "Fixed rotation: '90', '180', '270', or empty",
+            "maxLength": 5,
+            "type": "string"
+          },
+          "saturation_adjust": {
+            "description": "-100 to +100",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "shadows": {
+            "description": "-100 to +100, positive lifts shadows",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "sharpen_amount": {
+            "description": "0-500, 100=normal",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "sharpen_radius": {
+            "description": "0.1-100 pixels",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "sharpen_threshold": {
+            "description": "0-255 edge threshold",
+            "format": "int64",
+            "maximum": 9223372036854775807,
+            "minimum": -9223372036854775808,
+            "nullable": true,
+            "type": "integer"
+          },
+          "target_height": {
+            "maximum": 8192,
+            "minimum": 1,
+            "nullable": true,
+            "type": "integer"
+          },
+          "target_width": {
+            "maximum": 8192,
+            "minimum": 1,
+            "nullable": true,
+            "type": "integer"
+          },
+          "tint_adjust": {
+            "description": "-100 (green) to +100 (magenta)",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "tone_curve_preset": {
+            "description": "Named preset: s_curve, brighten_shadows, darken_highlights, high_contrast, low_contrast",
+            "maxLength": 30,
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "upscale_scale": {
+            "description": "Super-resolution scale factor (2, 3, or 4). Null = disabled.",
+            "format": "int64",
+            "maximum": 9223372036854775807,
+            "minimum": -9223372036854775808,
+            "nullable": true,
+            "type": "integer"
+          },
+          "vibrance": {
+            "description": "-100 to +100",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "watermark_color": {
+            "description": "Hex color",
+            "maxLength": 7,
+            "type": "string"
+          },
+          "watermark_opacity": {
+            "description": "0.0-1.0",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "watermark_position": {
+            "description": "center, top_left, top_right, bottom_left, bottom_right, top_center, bottom_center",
+            "maxLength": 20,
+            "type": "string"
+          },
+          "watermark_text": {
+            "maxLength": 200,
+            "type": "string"
+          }
+        },
+        "required": [
+          "category",
+          "created_at",
+          "id",
+          "is_system",
+          "name",
+          "organization",
+          "platform",
+          "updated_at"
+        ],
+        "type": "object"
+      },
+      "ProcessingPresetCropModeEnum": {
+        "description": "* `none` - None\n* `aspect_ratio` - Aspect Ratio",
+        "enum": [
+          "none",
+          "aspect_ratio"
+        ],
+        "type": "string"
+      },
+      "ProcessingPresetList": {
+        "description": "A preset in the preset list: a summary with fewer fields.\n\nThe frontend fetches the full preset via GET /presets/{id}/ when the\nuser loads one, so the list only needs enough for display (Manage Presets\nshows the format and quality).",
+        "properties": {
+          "category": {
+            "description": "Platform size preset category, or blank",
+            "readOnly": true,
+            "type": "string"
+          },
+          "circle_crop": {
+            "description": "Crop to the centred circle, transparent outside (JPEG: filled with circle_crop_background)",
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "created_at": {
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "is_system": {
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "name": {
+            "readOnly": true,
+            "type": "string"
+          },
+          "output_format": {
+            "description": "Output format: jpeg, png, webp, avif",
+            "readOnly": true,
+            "type": "string"
+          },
+          "platform": {
+            "description": "The platform a size preset is for, e.g. linkedin, ios",
+            "readOnly": true,
+            "type": "string"
+          },
+          "quality": {
+            "description": "Compression quality (1-100)",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "resize_mode": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ResizeMode542Enum"
+              }
+            ],
+            "readOnly": true
+          },
+          "target_height": {
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          },
+          "target_width": {
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "category",
+          "circle_crop",
+          "created_at",
+          "id",
+          "is_system",
+          "name",
+          "output_format",
+          "platform",
+          "quality",
+          "resize_mode",
+          "target_height",
+          "target_width"
+        ],
+        "type": "object"
+      },
+      "ProcessingPresetRequest": {
+        "description": "A processing preset with every processing option.\n\nSystem presets are read-only. It refuses what an inline job refuses (``OUTPUT_FORMATS``,\n``OPTION_RANGES`` and the shared validators), so a saved preset can always be sent as a job.",
+        "properties": {
+          "aspect_ratio_pad": {
+            "description": "Target aspect ratio for padding e.g. '16:9', '1:1'",
+            "maxLength": 10,
+            "type": "string"
+          },
+          "aspect_ratio_pad_color": {
+            "maxLength": 7,
+            "type": "string"
+          },
+          "auto_contrast": {
+            "description": "Auto-stretch luminance only",
+            "type": "boolean"
+          },
+          "auto_levels": {
+            "description": "Auto-stretch histogram per-channel",
+            "type": "boolean"
+          },
+          "auto_orient": {
+            "description": "Auto-rotate from EXIF orientation tag",
+            "type": "boolean"
+          },
+          "auto_trim": {
+            "description": "Remove scanner borders",
+            "type": "boolean"
+          },
+          "auto_trim_fuzz": {
+            "description": "0-100 color tolerance",
+            "format": "int64",
+            "maximum": 9223372036854775807,
+            "minimum": -9223372036854775808,
+            "nullable": true,
+            "type": "integer"
+          },
+          "auto_white_balance": {
+            "description": "Gray-world white balance",
+            "type": "boolean"
+          },
+          "binarize": {
+            "description": "Convert to B&W for documents",
+            "type": "boolean"
+          },
+          "binarize_block_size": {
+            "description": "Block size for adaptive (odd, 3-99)",
+            "format": "int64",
+            "maximum": 9223372036854775807,
+            "minimum": -9223372036854775808,
+            "nullable": true,
+            "type": "integer"
+          },
+          "binarize_method": {
+            "description": "otsu, adaptive, or sauvola",
+            "maxLength": 20,
+            "type": "string"
+          },
+          "border_color": {
+            "description": "Hex color",
+            "maxLength": 7,
+            "type": "string"
+          },
+          "border_width": {
+            "description": "Border width in pixels",
+            "maximum": 500,
+            "minimum": 0,
+            "nullable": true,
+            "type": "integer"
+          },
+          "brightness": {
+            "description": "-100 to +100",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "circle_crop": {
+            "description": "Crop to the centred circle, transparent outside (JPEG: filled with circle_crop_background)",
+            "type": "boolean"
+          },
+          "circle_crop_background": {
+            "description": "Hex colour outside the circle for formats without transparency (JPEG); blank is white",
+            "maxLength": 7,
+            "type": "string"
+          },
+          "clarity": {
+            "description": "-100 to +100 local contrast",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "color_cast_target": {
+            "description": "auto, warm, cool",
+            "maxLength": 10,
+            "type": "string"
+          },
+          "color_profile": {
+            "description": "Target ICC profile: srgb, display_p3, adobe_rgb",
+            "maxLength": 20,
+            "type": "string"
+          },
+          "color_temperature": {
+            "description": "-100 (cool) to +100 (warm)",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "content_dewarp": {
+            "description": "Correct book spine curvature",
+            "type": "boolean"
+          },
+          "content_dewarp_strength": {
+            "description": "0-100",
+            "format": "double",
+            "maximum": 100,
+            "minimum": 0,
+            "nullable": true,
+            "type": "number"
+          },
+          "contrast_adjust": {
+            "description": "-100 to +100",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "crop_aspect_ratio": {
+            "description": "Ratio for crop_mode 'aspect_ratio', e.g. '16:9': the largest centred crop with that ratio",
+            "maxLength": 9,
+            "type": "string"
+          },
+          "crop_mode": {
+            "$ref": "#/components/schemas/ProcessingPresetCropModeEnum"
+          },
+          "deconvolution_method": {
+            "description": "wiener or rl (Richardson-Lucy)",
+            "maxLength": 10,
+            "type": "string"
+          },
+          "deconvolution_sharpen": {
+            "type": "boolean"
+          },
+          "deconvolution_sigma": {
+            "description": "PSF sigma 0.5-10.0",
+            "format": "double",
+            "maximum": 10.0,
+            "minimum": 0.5,
+            "nullable": true,
+            "type": "number"
+          },
+          "dehaze": {
+            "type": "boolean"
+          },
+          "dehaze_strength": {
+            "description": "0-100",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "denoise_method": {
+            "description": "bilateral, nlm, gaussian, median, wavelet, tv",
+            "maxLength": 20,
+            "type": "string"
+          },
+          "denoise_strength": {
+            "description": "0-100",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "descreen": {
+            "type": "boolean"
+          },
+          "descreen_strength": {
+            "description": "0-100",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "deskew": {
+            "description": "Auto-straighten tilted images",
+            "type": "boolean"
+          },
+          "despeckle": {
+            "type": "boolean"
+          },
+          "despeckle_strength": {
+            "description": "0-100",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "dpi": {
+            "description": "DPI/PPI metadata value",
+            "maximum": 4800,
+            "minimum": 1,
+            "nullable": true,
+            "type": "integer"
+          },
+          "dust_scratch_radius": {
+            "description": "1-10",
+            "format": "int64",
+            "maximum": 9223372036854775807,
+            "minimum": -9223372036854775808,
+            "nullable": true,
+            "type": "integer"
+          },
+          "dust_scratch_removal": {
+            "type": "boolean"
+          },
+          "dust_scratch_threshold": {
+            "description": "0-255",
+            "format": "int64",
+            "maximum": 9223372036854775807,
+            "minimum": -9223372036854775808,
+            "nullable": true,
+            "type": "integer"
+          },
+          "exposure_ev": {
+            "description": "-5.0 to +5.0 EV stops",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "film_grain": {
+            "type": "boolean"
+          },
+          "film_grain_color": {
+            "description": "Color grain (True) or B&W grain (False)",
+            "type": "boolean"
+          },
+          "film_grain_intensity": {
+            "description": "0-100",
+            "format": "double",
+            "maximum": 100,
+            "minimum": 0,
+            "nullable": true,
+            "type": "number"
+          },
+          "film_grain_size": {
+            "description": "0.5-5.0 grain cluster size",
+            "format": "double",
+            "maximum": 5.0,
+            "minimum": 0.5,
+            "nullable": true,
+            "type": "number"
+          },
+          "flip_horizontal": {
+            "type": "boolean"
+          },
+          "flip_vertical": {
+            "type": "boolean"
+          },
+          "gamma": {
+            "description": "0.1 to 10.0, 1.0=no change",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "highlights": {
+            "description": "-100 to +100, negative recovers highlights",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "histogram_equalization": {
+            "type": "boolean"
+          },
+          "invert_negative": {
+            "description": "Invert color negative for film scanning",
+            "type": "boolean"
+          },
+          "lens_ca_removal": {
+            "description": "Remove chromatic aberration",
+            "type": "boolean"
+          },
+          "lens_ca_strength": {
+            "description": "0-100",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "lens_distortion_correction": {
+            "type": "boolean"
+          },
+          "lens_distortion_k1": {
+            "description": "Primary radial distortion coefficient",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "lens_distortion_k2": {
+            "description": "Secondary radial distortion coefficient",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "lens_vignette_correction": {
+            "type": "boolean"
+          },
+          "lens_vignette_strength": {
+            "description": "0-100",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "moire_removal": {
+            "type": "boolean"
+          },
+          "moire_strength": {
+            "description": "0-100",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "name": {
+            "maxLength": 255,
+            "minLength": 1,
+            "type": "string"
+          },
+          "optimize_file_size": {
+            "description": "Search the JPEG/WebP/AVIF quality (at most `quality`) to fit optimize_target_bytes",
+            "type": "boolean"
+          },
+          "optimize_target_bytes": {
+            "description": "Target file size in bytes",
+            "maximum": 50000000,
+            "minimum": 1024,
+            "nullable": true,
+            "type": "integer"
+          },
+          "output_format": {
+            "$ref": "#/components/schemas/OutputFormatEnum"
+          },
+          "purple_fringe_removal": {
+            "type": "boolean"
+          },
+          "purple_fringe_strength": {
+            "description": "0-100",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "quality": {
+            "description": "Compression quality (1-100)",
+            "format": "int64",
+            "maximum": 9223372036854775807,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "quality_min_psnr": {
+            "description": "Minimum PSNR threshold in dB (default 20.0)",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "quality_min_ssim": {
+            "description": "Minimum SSIM threshold (0.0-1.0, default 0.65)",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "quality_validation": {
+            "description": "Run quality validation (SSIM/PSNR) after processing",
+            "type": "boolean"
+          },
+          "red_eye_removal": {
+            "type": "boolean"
+          },
+          "remove_color_cast": {
+            "type": "boolean"
+          },
+          "resampling": {
+            "$ref": "#/components/schemas/ProcessingPresetResamplingEnum"
+          },
+          "resize_mode": {
+            "$ref": "#/components/schemas/ResizeMode542Enum"
+          },
+          "restore_faded": {
+            "type": "boolean"
+          },
+          "restore_faded_strength": {
+            "description": "0-100",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "rotation_angle": {
+            "description": "Arbitrary rotation degrees",
+            "format": "double",
+            "maximum": 360,
+            "minimum": -360,
+            "nullable": true,
+            "type": "number"
+          },
+          "rotation_expand": {
+            "description": "Expand canvas on arbitrary rotation",
+            "type": "boolean"
+          },
+          "rotation_fill_color": {
+            "description": "RGB fill color for rotation background e.g. [0,0,0]"
+          },
+          "rotation_fixed": {
+            "description": "Fixed rotation: '90', '180', '270', or empty",
+            "maxLength": 5,
+            "type": "string"
+          },
+          "saturation_adjust": {
+            "description": "-100 to +100",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "shadows": {
+            "description": "-100 to +100, positive lifts shadows",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "sharpen_amount": {
+            "description": "0-500, 100=normal",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "sharpen_radius": {
+            "description": "0.1-100 pixels",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "sharpen_threshold": {
+            "description": "0-255 edge threshold",
+            "format": "int64",
+            "maximum": 9223372036854775807,
+            "minimum": -9223372036854775808,
+            "nullable": true,
+            "type": "integer"
+          },
+          "target_height": {
+            "maximum": 8192,
+            "minimum": 1,
+            "nullable": true,
+            "type": "integer"
+          },
+          "target_width": {
+            "maximum": 8192,
+            "minimum": 1,
+            "nullable": true,
+            "type": "integer"
+          },
+          "tint_adjust": {
+            "description": "-100 (green) to +100 (magenta)",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "tone_curve_preset": {
+            "description": "Named preset: s_curve, brighten_shadows, darken_highlights, high_contrast, low_contrast",
+            "maxLength": 30,
+            "type": "string"
+          },
+          "upscale_scale": {
+            "description": "Super-resolution scale factor (2, 3, or 4). Null = disabled.",
+            "format": "int64",
+            "maximum": 9223372036854775807,
+            "minimum": -9223372036854775808,
+            "nullable": true,
+            "type": "integer"
+          },
+          "vibrance": {
+            "description": "-100 to +100",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "watermark_color": {
+            "description": "Hex color",
+            "maxLength": 7,
+            "type": "string"
+          },
+          "watermark_opacity": {
+            "description": "0.0-1.0",
+            "format": "double",
+            "nullable": true,
+            "type": "number"
+          },
+          "watermark_position": {
+            "description": "center, top_left, top_right, bottom_left, bottom_right, top_center, bottom_center",
+            "maxLength": 20,
+            "type": "string"
+          },
+          "watermark_text": {
+            "maxLength": 200,
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
+      },
+      "ProcessingPresetResamplingEnum": {
+        "description": "* `lanczos` - Lanczos\n* `bicubic` - Bicubic\n* `bilinear` - Bilinear\n* `nearest` - Nearest",
+        "enum": [
+          "lanczos",
+          "bicubic",
+          "bilinear",
+          "nearest"
+        ],
+        "type": "string"
+      },
+      "ResizeMode542Enum": {
+        "description": "* `fit` - Fit\n* `fit_down` - Fit, never enlarge\n* `fill` - Fill\n* `exact` - Exact\n* `percent` - Percent",
+        "enum": [
+          "fit",
+          "fit_down",
+          "fill",
+          "exact",
+          "percent"
+        ],
+        "type": "string"
+      },
+      "Tag": {
+        "description": "A tag.",
+        "properties": {
+          "color": {
+            "description": "Hex color for tag display (e.g. #FF5733)",
+            "maxLength": 7,
+            "pattern": "^#[0-9A-Fa-f]{6}$",
+            "type": "string"
+          },
+          "id": {
+            "readOnly": true,
+            "type": "integer"
+          },
+          "name": {
+            "maxLength": 100,
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ],
+        "type": "object"
+      },
+      "TagRequest": {
+        "description": "A tag.",
+        "properties": {
+          "color": {
+            "description": "Hex color for tag display (e.g. #FF5733)",
+            "maxLength": 7,
+            "minLength": 1,
+            "pattern": "^#[0-9A-Fa-f]{6}$",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
+      },
+      "UpscaleScaleEnum": {
+        "description": "* `2` - 2\n* `3` - 3\n* `4` - 4",
+        "enum": [
+          2,
+          3,
+          4
+        ],
+        "type": "integer"
+      }
+    }
+  },
+  "info": {
+    "description": "A1SI ImagePrep -- local image processing REST API",
+    "title": "ImagePrep API",
+    "version": "1.0.0"
+  },
+  "openapi": "3.0.3",
+  "paths": {
+    "/api/v1/batches/": {
+      "get": {
+        "description": "Create, read, update and delete batches.\n\nCreating a batch adds no images.\n\nGET on the collection: the current organization's batches, paginated.\nPOST: create a batch.\nGET on a batch: the batch with its images.\nPATCH: update the name or description.\nDELETE: delete the batch (images are NOT deleted).\nThe images sub-resource adds images to a batch and removes them from it.",
+        "operationId": "v1_batches_list",
+        "parameters": [
+          {
+            "description": "The pagination cursor value.",
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Text in the batch's name or description.",
+            "in": "query",
+            "name": "search",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The batch was made at or after this instant.",
+            "in": "query",
+            "name": "created_after",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The batch was made at or before this instant.",
+            "in": "query",
+            "name": "created_before",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The batch holds a picture of this type that matches the other picture filters too.",
+            "in": "query",
+            "name": "content_type",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "`true` or `false`, a picture filter.",
+            "in": "query",
+            "name": "has_ai_score",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The least AI score, a picture filter.",
+            "in": "query",
+            "name": "ai_score_min",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "description": "The greatest AI score, a picture filter.",
+            "in": "query",
+            "name": "ai_score_max",
+            "required": false,
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "description": "Comma-separated tag ids, a picture filter: any of them.",
+            "in": "query",
+            "name": "tags",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "`true` adds `count`, the length of the whole list as filtered.",
+            "in": "query",
+            "name": "include_count",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedBatchList"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      },
+      "post": {
+        "description": "Create, read, update and delete batches.\n\nCreating a batch adds no images.\n\nGET on the collection: the current organization's batches, paginated.\nPOST: create a batch.\nGET on a batch: the batch with its images.\nPATCH: update the name or description.\nDELETE: delete the batch (images are NOT deleted).\nThe images sub-resource adds images to a batch and removes them from it.",
+        "operationId": "v1_batches_create",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BatchRequest"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/BatchRequest"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/BatchRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Batch"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      }
+    },
+    "/api/v1/batches/{batch_id}/download/": {
+      "get": {
+        "description": "GET /batches/{batch_id}/download/ -- stream a ZIP of all images in a batch.\n\nThe ZIP is streamed without loading all files into memory.\nIncludes originals in an 'originals/' folder and processed variants\nin a 'processed/{source_filename}/' folder structure. Two images with one filename get\n``originals/photo.jpg`` and ``originals/photo (2).jpg``, and their variants the folder of the same name.",
+        "operationId": "v1_batches_download_retrieve",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "batch_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "No response body"
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      }
+    },
+    "/api/v1/batches/{batch_id}/download/{platform}/": {
+      "get": {
+        "description": "GET /batches/{batch_id}/download/{platform}/ -- ZIP of batch images resized for a platform.\n\nReturns output images that match the specified platform's dimension presets.\nFalls back to originals if no matching outputs exist.",
+        "operationId": "v1_batches_download_retrieve_2",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "batch_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "platform",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "No response body"
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      }
+    },
+    "/api/v1/batches/{batch_id}/score/": {
+      "post": {
+        "description": "POST /batches/{batch_id}/score/ -- dispatch AI-detection scoring for all images in a batch.\n\nQueues a task that queues individual scoring tasks for every\nnon-deleted image in the batch.",
+        "operationId": "v1_batches_score_create",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "batch_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "No response body"
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      }
+    },
+    "/api/v1/batches/{id}/": {
+      "delete": {
+        "description": "Create, read, update and delete batches.\n\nCreating a batch adds no images.\n\nGET on the collection: the current organization's batches, paginated.\nPOST: create a batch.\nGET on a batch: the batch with its images.\nPATCH: update the name or description.\nDELETE: delete the batch (images are NOT deleted).\nThe images sub-resource adds images to a batch and removes them from it.",
+        "operationId": "v1_batches_destroy",
+        "parameters": [
+          {
+            "description": "A UUID string identifying this batch.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No response body"
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      },
+      "get": {
+        "description": "Create, read, update and delete batches.\n\nCreating a batch adds no images.\n\nGET on the collection: the current organization's batches, paginated.\nPOST: create a batch.\nGET on a batch: the batch with its images.\nPATCH: update the name or description.\nDELETE: delete the batch (images are NOT deleted).\nThe images sub-resource adds images to a batch and removes them from it.",
+        "operationId": "v1_batches_retrieve",
+        "parameters": [
+          {
+            "description": "A UUID string identifying this batch.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BatchDetail"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      },
+      "patch": {
+        "description": "Create, read, update and delete batches.\n\nCreating a batch adds no images.\n\nGET on the collection: the current organization's batches, paginated.\nPOST: create a batch.\nGET on a batch: the batch with its images.\nPATCH: update the name or description.\nDELETE: delete the batch (images are NOT deleted).\nThe images sub-resource adds images to a batch and removes them from it.",
+        "operationId": "v1_batches_partial_update",
+        "parameters": [
+          {
+            "description": "A UUID string identifying this batch.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchedBatchRequest"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchedBatchRequest"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchedBatchRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Batch"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      }
+    },
+    "/api/v1/batches/{id}/duplicate/": {
+      "post": {
+        "description": "POST /batches/{id}/duplicate/ -- create a copy of this batch.\n\nCopies the batch name (with \" (copy)\" suffix), description, and all\nimage memberships. Does not duplicate the actual image files.",
+        "operationId": "v1_batches_duplicate_create",
+        "parameters": [
+          {
+            "description": "A UUID string identifying this batch.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BatchRequest"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/BatchRequest"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/BatchRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Batch"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      }
+    },
+    "/api/v1/batches/{id}/images/": {
+      "delete": {
+        "description": "Remove images from the batch.",
+        "operationId": "v1_batches_images_destroy",
+        "parameters": [
+          {
+            "description": "A UUID string identifying this batch.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No response body"
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      },
+      "get": {
+        "description": "GET: List images in the batch.\nPOST: Add images to the batch.",
+        "operationId": "v1_batches_images_retrieve",
+        "parameters": [
+          {
+            "description": "A UUID string identifying this batch.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Batch"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      },
+      "post": {
+        "description": "GET: List images in the batch.\nPOST: Add images to the batch.",
+        "operationId": "v1_batches_images_create",
+        "parameters": [
+          {
+            "description": "A UUID string identifying this batch.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BatchRequest"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/BatchRequest"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/BatchRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Batch"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      }
+    },
+    "/api/v1/batches/{id}/runs/": {
+      "get": {
+        "description": "GET /batches/{id}/runs/ -- list processing runs for this batch (most recent 50).",
+        "operationId": "v1_batches_runs_retrieve",
+        "parameters": [
+          {
+            "description": "A UUID string identifying this batch.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Batch"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      }
+    },
+    "/api/v1/folders/": {
+      "get": {
+        "description": "Create, read, update and delete image folders.",
+        "operationId": "v1_folders_list",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/Folder"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      },
+      "post": {
+        "description": "Create, read, update and delete image folders.",
+        "operationId": "v1_folders_create",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FolderRequest"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/FolderRequest"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/FolderRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Folder"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      }
+    },
+    "/api/v1/folders/bulk-copy/": {
+      "post": {
+        "description": "POST /folders/bulk-copy/ -- copy multiple folders to a new parent.",
+        "operationId": "v1_folders_bulk_copy_create",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FolderRequest"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/FolderRequest"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/FolderRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Folder"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      }
+    },
+    "/api/v1/folders/bulk-move/": {
+      "post": {
+        "description": "POST /folders/bulk-move/ -- move multiple folders to a new parent.",
+        "operationId": "v1_folders_bulk_move_create",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FolderRequest"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/FolderRequest"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/FolderRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Folder"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      }
+    },
+    "/api/v1/folders/{id}/": {
+      "delete": {
+        "description": "Create, read, update and delete image folders.",
+        "operationId": "v1_folders_destroy",
+        "parameters": [
+          {
+            "description": "A UUID string identifying this folder.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No response body"
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      },
+      "get": {
+        "description": "Create, read, update and delete image folders.",
+        "operationId": "v1_folders_retrieve",
+        "parameters": [
+          {
+            "description": "A UUID string identifying this folder.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Folder"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      },
+      "patch": {
+        "description": "Create, read, update and delete image folders.",
+        "operationId": "v1_folders_partial_update",
+        "parameters": [
+          {
+            "description": "A UUID string identifying this folder.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchedFolderRequest"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchedFolderRequest"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchedFolderRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Folder"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      }
+    },
+    "/api/v1/folders/{id}/duplicate/": {
+      "post": {
+        "description": "POST /folders/{id}/duplicate/ -- create a copy of this folder.",
+        "operationId": "v1_folders_duplicate_create",
+        "parameters": [
+          {
+            "description": "A UUID string identifying this folder.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FolderRequest"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/FolderRequest"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/FolderRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Folder"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      }
+    },
+    "/api/v1/folders/{id}/move/": {
+      "post": {
+        "description": "POST /folders/{id}/move/ -- move folder to new parent.",
+        "operationId": "v1_folders_move_create",
+        "parameters": [
+          {
+            "description": "A UUID string identifying this folder.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FolderRequest"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/FolderRequest"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/FolderRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Folder"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      }
+    },
+    "/api/v1/images/": {
+      "get": {
+        "description": "Create, read, update and delete images.\n\nGET on the collection: the non-deleted images, paginated and filterable.\nGET on an image: full detail with outputs and processing history.\nPATCH: update tags and notes.\nDELETE: soft delete.",
+        "operationId": "v1_images_list",
+        "parameters": [
+          {
+            "description": "The pagination cursor value.",
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "`true` adds `count`, the length of the whole list as filtered.",
+            "in": "query",
+            "name": "include_count",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "`true` lists what was deleted less than 30 days ago and can be restored; each then has `purge_at`.",
+            "in": "query",
+            "name": "is_deleted",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedImageList"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      }
+    },
+    "/api/v1/images/bulk-delete/": {
+      "post": {
+        "description": "POST /images/bulk-delete/ -- soft-delete multiple images at once.\n\nBody: {\"image_ids\": [\"uuid1\", \"uuid2\", ...]}",
+        "operationId": "v1_images_bulk_delete_create",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ImageRequest"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/ImageRequest"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/ImageRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Image"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      }
+    },
+    "/api/v1/images/bulk-move/": {
+      "post": {
+        "description": "POST /images/bulk-move/ -- move images to a folder.\nBody: {\"image_ids\": [...], \"folder_id\": \"uuid\" | null}",
+        "operationId": "v1_images_bulk_move_create",
+        "responses": {
+          "200": {
+            "description": "No response body"
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      }
+    },
+    "/api/v1/images/bulk-restore/": {
+      "post": {
+        "description": "POST /images/bulk-restore/ ``{\"image_ids\": [...]}`` (1 to 500): bring back pictures deleted less than 30 days ago.\n\n200 ``{\"detail\", \"restored_count\"}``. An id that is another organization's, not deleted or past its 30 days is left out of the count.",
+        "operationId": "v1_images_bulk_restore_create",
+        "responses": {
+          "200": {
+            "description": "No response body"
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      }
+    },
+    "/api/v1/images/bulk-tag/": {
+      "post": {
+        "description": "POST /images/bulk-tag/ -- assign tags to multiple images at once.\n\nBody: {\"image_ids\": [\"uuid1\", \"uuid2\", ...], \"tag_ids\": [1, 2, ...]}",
+        "operationId": "v1_images_bulk_tag_create",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ImageRequest"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/ImageRequest"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/ImageRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Image"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      }
+    },
+    "/api/v1/images/import-folder/": {
+      "post": {
+        "description": "POST /images/import-folder/ ``{\"path\": \"<absolute folder>\", \"folder_id\"?, \"tag_ids\"?, \"transfer\"?: {\"id\"}}``: import the image files under a folder. Main process only.\n\nNo link below the folder is followed; hidden files and folders, system folders, macOS packages and the data folder are left out, and a picture whose content the destination folder already holds is not imported again (``already_present``). 200 ``{\"found\", \"imported\", \"duplicates\", \"already_present\", \"refused\": [{\"name\", \"code\"}] (at most 100), \"refused_total\", \"skipped\": {reason: count}, \"stopped\": null|\"insufficient_space\"|\"cancelled\"|\"folder_not_found\"}`` (the last: the destination folder was deleted while it ran). 400 ``folder_too_large`` (10,000 files or 100,000 entries), ``not_a_folder``, ``inside_library``, ``invalid_path``, ``unreadable``; 404 ``not_found``, ``folder_not_found``, ``tag_not_found``.",
+        "operationId": "v1_images_import_folder_create",
+        "responses": {
+          "200": {
+            "description": "No response body"
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      }
+    },
+    "/api/v1/images/import/": {
+      "post": {
+        "description": "POST /images/import/ ``{\"paths\": [...] (1-10000), \"folder_id\"?, \"tag_ids\"?, \"transfer\"?: {\"id\"}}``: copy files into the library. ``transfer`` names the operation (progress and cancel). The body may be 16 MiB. A picture whose content the destination folder already holds is not imported again.\n\n200 ``{\"results\", \"stopped\": null|\"cancelled\"|\"folder_not_found\"}`` (the destination folder was deleted while it ran), one result per path tried, in order: ``{\"index\", \"status\": \"ok\", \"id\", \"duplicate\"}`` or ``{\"index\",\n\"status\": \"present\", \"id\"}`` (the picture already there) or ``{\"index\", \"status\": \"refused\", \"code\"}``. The answer and the log (one JSON line per path) never hold a path or a name.",
+        "operationId": "v1_images_import_create",
+        "responses": {
+          "200": {
+            "description": "No response body"
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      }
+    },
+    "/api/v1/images/{id}/": {
+      "delete": {
+        "description": "Create, read, update and delete images.\n\nGET on the collection: the non-deleted images, paginated and filterable.\nGET on an image: full detail with outputs and processing history.\nPATCH: update tags and notes.\nDELETE: soft delete.",
+        "operationId": "v1_images_destroy",
+        "parameters": [
+          {
+            "description": "A UUID string identifying this image.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No response body"
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      },
+      "get": {
+        "description": "Create, read, update and delete images.\n\nGET on the collection: the non-deleted images, paginated and filterable.\nGET on an image: full detail with outputs and processing history.\nPATCH: update tags and notes.\nDELETE: soft delete.",
+        "operationId": "v1_images_retrieve",
+        "parameters": [
+          {
+            "description": "A UUID string identifying this image.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImageDetail"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      },
+      "patch": {
+        "description": "Update image metadata (notes, tags, filename).",
+        "operationId": "v1_images_partial_update",
+        "parameters": [
+          {
+            "description": "A UUID string identifying this image.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchedImageUpdateRequest"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchedImageUpdateRequest"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchedImageUpdateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImageUpdate"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      }
+    },
+    "/api/v1/images/{id}/batches/": {
+      "get": {
+        "description": "GET /images/{id}/batches/ -- list batches containing this image.",
+        "operationId": "v1_images_batches_retrieve",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "No response body"
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      }
+    },
+    "/api/v1/images/{id}/download-variants/": {
+      "get": {
+        "description": "GET /images/{id}/download-variants/ -- stream a ZIP of all processed variants.\n\nThe ZIP is streamed without loading all files into memory.\nEach output is named ``<image>_<label>_<width>x<height>.<format>``, unique in the ZIP.",
+        "operationId": "v1_images_download_variants_retrieve",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "No response body"
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      }
+    },
+    "/api/v1/images/{id}/download/": {
+      "get": {
+        "description": "GET /images/{id}/download/ -- the original file, as an attachment.",
+        "operationId": "v1_images_download_retrieve",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "No response body"
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      }
+    },
+    "/api/v1/images/{id}/file/": {
+      "get": {
+        "description": "GET /images/{id}/file/ -- serve the source image file.\n\nAuthentication: a signed ``?sig=`` link, or the Authorization header.",
+        "operationId": "v1_images_file_retrieve",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "No response body"
+          }
+        },
+        "security": [
+          {}
+        ],
+        "tags": [
+          "v1"
+        ]
+      }
+    },
+    "/api/v1/images/{id}/history/": {
+      "get": {
+        "description": "Return processing history for the given image.",
+        "operationId": "v1_images_history_retrieve",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "No response body"
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      }
+    },
+    "/api/v1/images/{id}/outputs/": {
+      "get": {
+        "description": "Return the processing-job outputs of the given source image.",
+        "operationId": "v1_images_outputs_retrieve",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "No response body"
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      }
+    },
+    "/api/v1/images/{id}/outputs/{output_id}/file/": {
+      "get": {
+        "description": "GET /images/{id}/outputs/{output_id}/file/ -- serve a processed output image.\n\nAuthentication: a signed ``?sig=`` link, or the Authorization header.\nServes every kind of output, the upload thumbnails included; only the lists leave thumbnails out.",
+        "operationId": "v1_images_outputs_file_retrieve",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "output_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "No response body"
+          }
+        },
+        "security": [
+          {}
+        ],
+        "tags": [
+          "v1"
+        ]
+      }
+    },
+    "/api/v1/images/{id}/score/": {
+      "post": {
+        "description": "POST /images/{id}/score/ -- run AI-detection scoring for a single image.\n\nReads the image, runs heuristic checks (EXIF presence,\nJPEG artifact analysis, noise uniformity), and updates the\nimage's ai_detection_score synchronously.",
+        "operationId": "v1_images_score_create",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "No response body"
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      }
+    },
+    "/api/v1/jobs/": {
+      "get": {
+        "description": "Processing jobs.\n\nSupports list (org-scoped), create (queues its task),\nretrieve (with progress), and cancel (custom action).\n\nCompleted jobs cannot be deleted (audit trail).",
+        "operationId": "v1_jobs_list",
+        "parameters": [
+          {
+            "description": "The pagination cursor value.",
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedProcessingJobList"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      },
+      "post": {
+        "description": "Create a new processing job and queue its task.",
+        "operationId": "v1_jobs_create",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProcessingJobCreateRequest"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/ProcessingJobCreateRequest"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/ProcessingJobCreateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProcessingJobCreate"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      }
+    },
+    "/api/v1/jobs/bulk-delete/": {
+      "post": {
+        "description": "POST /jobs/bulk-delete/ -- delete multiple terminal jobs at once.",
+        "operationId": "v1_jobs_bulk_delete_create",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProcessingJobRequest"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/ProcessingJobRequest"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/ProcessingJobRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProcessingJob"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      }
+    },
+    "/api/v1/jobs/estimate/": {
+      "get": {
+        "description": "GET /jobs/estimate/?width=&height=&scale= -- what an upscale of that input will use and take on this machine.\n\n``width`` and ``height`` are the size the upscale step receives (after the job's resize); ``scale`` is 2, 3\nor 4. The answer is an estimate (``is_estimate``): ``seconds`` with a range, ``calibrated`` false until this\nmachine has been measured (the first call queues the measurement and answers ``calibrating`` true), and the\nbackend with the reason when it would be Lanczos. 400 ``invalid_size``, ``unsupported_scale`` or\n``output_too_large``.",
+        "operationId": "v1_jobs_estimate_retrieve",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProcessingJob"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      }
+    },
+    "/api/v1/jobs/{id}/": {
+      "delete": {
+        "description": "Processing jobs.\n\nSupports list (org-scoped), create (queues its task),\nretrieve (with progress), and cancel (custom action).\n\nCompleted jobs cannot be deleted (audit trail).",
+        "operationId": "v1_jobs_destroy",
+        "parameters": [
+          {
+            "description": "A UUID string identifying this processing job.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No response body"
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      },
+      "get": {
+        "description": "Processing jobs.\n\nSupports list (org-scoped), create (queues its task),\nretrieve (with progress), and cancel (custom action).\n\nCompleted jobs cannot be deleted (audit trail).",
+        "operationId": "v1_jobs_retrieve",
+        "parameters": [
+          {
+            "description": "A UUID string identifying this processing job.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProcessingJob"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      },
+      "patch": {
+        "description": "PATCH /jobs/{id}/ -- update job name.",
+        "operationId": "v1_jobs_partial_update",
+        "parameters": [
+          {
+            "description": "A UUID string identifying this processing job.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchedProcessingJobRequest"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchedProcessingJobRequest"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchedProcessingJobRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProcessingJob"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      }
+    },
+    "/api/v1/jobs/{id}/cancel/": {
+      "post": {
+        "description": "POST /jobs/{id}/cancel/ -- cancel a pending or running job.\n\nThe job becomes ``cancelled`` at once (400 ``job_not_cancellable`` when it is already over). A running\nimage stops at its next upscale tile or step (``TaskCancelled``), keeps nothing, and gets one ``cancelled``\nhistory row; queued images are skipped. A worker still running ``CANCEL_GRACE_MS`` later is killed by\nthe supervisor. Outputs of images that had already finished stay.",
+        "operationId": "v1_jobs_cancel_create",
+        "parameters": [
+          {
+            "description": "A UUID string identifying this processing job.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProcessingJobRequest"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/ProcessingJobRequest"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/ProcessingJobRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProcessingJob"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      }
+    },
+    "/api/v1/jobs/{id}/download/": {
+      "get": {
+        "description": "GET /jobs/{id}/download/ -- stream a ZIP of all output images for this job.",
+        "operationId": "v1_jobs_download_retrieve",
+        "parameters": [
+          {
+            "description": "A UUID string identifying this processing job.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProcessingJob"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      }
+    },
+    "/api/v1/library/busy/": {
+      "get": {
+        "description": "GET /library/busy/ -- whether work someone asked for is queued or running (the queue's own scheduled runs don't count), and ``progress``, the share of the jobs' pictures that is done (0 to 1; null with no job). The shell asks before it quits on a closed window, and for its mark on the taskbar. Main process only, by the main token alone (no session: it answers after a lock).",
+        "operationId": "v1_library_busy_retrieve",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LibraryBusy"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      }
+    },
+    "/api/v1/library/export/": {
+      "post": {
+        "description": "POST /library/export/ ``{\"path\": \"<absolute, new, ends .imageprep>\", \"transfer\"?: {\"id\"}}``: write this organization's library. 409 ``cancelled`` when it was stopped: no file is left.",
+        "operationId": "v1_library_export_create",
+        "responses": {
+          "200": {
+            "description": "No response body"
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      }
+    },
+    "/api/v1/library/import/": {
+      "post": {
+        "description": "POST /library/import/ ``{\"path\": \"<an .imageprep file>\", \"transfer\"?: {\"id\"}}``: read a bundle into this organization's library. 200 ``{\"counts\", \"duplicates\", \"skipped\", \"stopped\": null|\"cancelled\"}``.",
+        "operationId": "v1_library_import_create",
+        "responses": {
+          "200": {
+            "description": "No response body"
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      }
+    },
+    "/api/v1/library/transfers/{id}/": {
+      "get": {
+        "description": "GET /library/transfers/{id}/ -- how far the running import or export of that id has got. Main process only, by the main token alone (no session: it answers after a lock). 404 when none of that id is running.",
+        "operationId": "v1_library_transfers_retrieve",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LibraryTransfer"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      }
+    },
+    "/api/v1/library/transfers/{id}/cancel/": {
+      "post": {
+        "description": "POST /library/transfers/{id}/cancel/ -- stop the import or export of that id (204), running or about to be: it stops between files, an import keeps what it finished and an export leaves no file. Main process only, by the main token alone.",
+        "operationId": "v1_library_transfers_cancel_create",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No response body"
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      }
+    },
+    "/api/v1/local/activity/": {
+      "post": {
+        "description": "The app saw real input (sent at most once a minute): move the idle timeout.",
+        "operationId": "v1_local_activity_create",
+        "responses": {
+          "200": {
+            "description": "No response body"
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      }
+    },
+    "/api/v1/local/lock/": {
+      "post": {
+        "operationId": "v1_local_lock_create",
+        "responses": {
+          "200": {
+            "description": "No response body"
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      }
+    },
+    "/api/v1/local/password/": {
+      "post": {
+        "operationId": "v1_local_password_create",
+        "responses": {
+          "200": {
+            "description": "No response body"
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      }
+    },
+    "/api/v1/local/recover/": {
+      "post": {
+        "operationId": "v1_local_recover_create",
+        "responses": {
+          "200": {
+            "description": "No response body"
+          }
+        },
+        "security": [
+          {}
+        ],
+        "tags": [
+          "v1"
+        ]
+      }
+    },
+    "/api/v1/local/recovery-code/": {
+      "post": {
+        "operationId": "v1_local_recovery_code_create",
+        "responses": {
+          "200": {
+            "description": "No response body"
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      }
+    },
+    "/api/v1/local/settings/": {
+      "get": {
+        "operationId": "v1_local_settings_retrieve",
+        "responses": {
+          "200": {
+            "description": "No response body"
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      },
+      "post": {
+        "operationId": "v1_local_settings_create",
+        "responses": {
+          "200": {
+            "description": "No response body"
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      }
+    },
+    "/api/v1/local/setup/": {
+      "post": {
+        "operationId": "v1_local_setup_create",
+        "responses": {
+          "200": {
+            "description": "No response body"
+          }
+        },
+        "security": [
+          {}
+        ],
+        "tags": [
+          "v1"
+        ]
+      }
+    },
+    "/api/v1/local/status/": {
+      "get": {
+        "operationId": "v1_local_status_retrieve",
+        "responses": {
+          "200": {
+            "description": "No response body"
+          }
+        },
+        "security": [
+          {}
+        ],
+        "tags": [
+          "v1"
+        ]
+      }
+    },
+    "/api/v1/local/unlock/": {
+      "post": {
+        "operationId": "v1_local_unlock_create",
+        "responses": {
+          "200": {
+            "description": "No response body"
+          }
+        },
+        "security": [
+          {}
+        ],
+        "tags": [
+          "v1"
+        ]
+      }
+    },
+    "/api/v1/platform-presets/": {
+      "get": {
+        "description": "GET /platform-presets/ -- the platform size presets -- size, category,\noutput format, circle crop, upload limit, notes and source of each, with ``preset_id``, the system preset\nseeded from it (null until the seed has run), which a job can use as ``preset_id``.",
+        "operationId": "v1_platform_presets_retrieve",
+        "responses": {
+          "200": {
+            "description": "No response body"
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      }
+    },
+    "/api/v1/presets/": {
+      "get": {
+        "description": "Create, read, update and delete processing presets.\n\nList includes both system presets (shared) and org-specific custom presets.\nSystem presets are read-only -- create/update/delete operations are\nrejected for system presets.",
+        "operationId": "v1_presets_list",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ProcessingPresetList"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      },
+      "post": {
+        "description": "Create, read, update and delete processing presets.\n\nList includes both system presets (shared) and org-specific custom presets.\nSystem presets are read-only -- create/update/delete operations are\nrejected for system presets.",
+        "operationId": "v1_presets_create",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProcessingPresetRequest"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/ProcessingPresetRequest"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/ProcessingPresetRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProcessingPreset"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      }
+    },
+    "/api/v1/presets/{id}/": {
+      "delete": {
+        "description": "Reject deletion of system presets.",
+        "operationId": "v1_presets_destroy",
+        "parameters": [
+          {
+            "description": "A UUID string identifying this processing preset.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No response body"
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      },
+      "get": {
+        "description": "Create, read, update and delete processing presets.\n\nList includes both system presets (shared) and org-specific custom presets.\nSystem presets are read-only -- create/update/delete operations are\nrejected for system presets.",
+        "operationId": "v1_presets_retrieve",
+        "parameters": [
+          {
+            "description": "A UUID string identifying this processing preset.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProcessingPreset"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      },
+      "patch": {
+        "description": "Reject partial updates to system presets.",
+        "operationId": "v1_presets_partial_update",
+        "parameters": [
+          {
+            "description": "A UUID string identifying this processing preset.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchedProcessingPresetRequest"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchedProcessingPresetRequest"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchedProcessingPresetRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProcessingPreset"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      },
+      "put": {
+        "description": "Reject updates to system presets.",
+        "operationId": "v1_presets_update",
+        "parameters": [
+          {
+            "description": "A UUID string identifying this processing preset.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProcessingPresetRequest"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/ProcessingPresetRequest"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/ProcessingPresetRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProcessingPreset"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      }
+    },
+    "/api/v1/tags/": {
+      "get": {
+        "description": "Create, read, update and delete organization-scoped tags.",
+        "operationId": "v1_tags_list",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/Tag"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      },
+      "post": {
+        "description": "Create, read, update and delete organization-scoped tags.",
+        "operationId": "v1_tags_create",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TagRequest"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/TagRequest"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/TagRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Tag"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      }
+    },
+    "/api/v1/tags/{id}/": {
+      "delete": {
+        "description": "Create, read, update and delete organization-scoped tags.",
+        "operationId": "v1_tags_destroy",
+        "parameters": [
+          {
+            "description": "A unique integer value identifying this tag.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No response body"
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      },
+      "get": {
+        "description": "Create, read, update and delete organization-scoped tags.",
+        "operationId": "v1_tags_retrieve",
+        "parameters": [
+          {
+            "description": "A unique integer value identifying this tag.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Tag"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      },
+      "patch": {
+        "description": "Create, read, update and delete organization-scoped tags.",
+        "operationId": "v1_tags_partial_update",
+        "parameters": [
+          {
+            "description": "A unique integer value identifying this tag.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchedTagRequest"
+              }
+            },
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchedTagRequest"
+              }
+            },
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchedTagRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Tag"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      }
+    },
+    "/api/v1/user/me/": {
+      "get": {
+        "description": "Return the current user's profile with organization memberships.",
+        "operationId": "v1_user_me_retrieve",
+        "responses": {
+          "200": {
+            "description": "No response body"
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      },
+      "patch": {
+        "description": "Update the current user's editable profile fields.",
+        "operationId": "v1_user_me_partial_update",
+        "responses": {
+          "200": {
+            "description": "No response body"
+          }
+        },
+        "tags": [
+          "v1"
+        ]
+      }
+    },
+    "/health/": {
+      "get": {
+        "description": "Readiness probe -- checks the database.\n\nReturns 503 naming the dependency that is down. Neither the body nor the log carries the error's text (it can name\npaths); the log names the exception's class.",
+        "operationId": "health_retrieve",
+        "responses": {
+          "200": {
+            "description": "No response body"
+          }
+        },
+        "security": [
+          {}
+        ],
+        "tags": [
+          "health"
+        ]
+      }
+    },
+    "/health/live/": {
+      "get": {
+        "description": "Liveness probe -- always returns 200.",
+        "operationId": "health_live_retrieve",
+        "responses": {
+          "200": {
+            "description": "No response body"
+          }
+        },
+        "security": [
+          {}
+        ],
+        "tags": [
+          "health"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+[
+  {
+    "file": "opened.test.ts",
+    "test": "a look at the file > follows no link",
+    "on": "win32",
+    "why": "a link to a file needs a right that most accounts there lack"
+  },
+  {
+    "file": "supervisor.test.ts",
+    "test": "supervisor > replaces one whose address was cleared away at once: it answers nobody any more",
+    "on": "win32",
+    "why": "the address is a pipe there, not a file that can be cleared away"
+  }
+]

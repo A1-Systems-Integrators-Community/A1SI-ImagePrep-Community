@@ -1,0 +1,5 @@
+{
+  "//": "For `make engine-conformance`. traces: a trace that fails today because its routes are not built, with the task that builds them and the steps that fail today (any other failing step, a listed step that passes, or a trace that no longer fails or exists is a failure of the report); the report shows it as pending, and fails when such a trace passes (delete the entry). conformance: who records a scenario for an error code with no trace and no check.",
+  "conformance": "the maintainers",
+  "traces": {}
+}

@@ -1,0 +1,2432 @@
+[
+  {
+    "id": "social-ig-landscape-01",
+    "from": "landscape-01",
+    "op": "social",
+    "params": {
+      "style": "ig"
+    },
+    "tier": "social",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "social",
+      "social-ig"
+    ]
+  },
+  {
+    "id": "social-wa-landscape-01",
+    "from": "landscape-01",
+    "op": "social",
+    "params": {
+      "style": "wa"
+    },
+    "tier": "social",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "social",
+      "social-wa"
+    ]
+  },
+  {
+    "id": "social-gen3-landscape-01",
+    "from": "landscape-01",
+    "op": "social",
+    "params": {
+      "style": "gen3"
+    },
+    "tier": "social",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "social",
+      "social-gen3"
+    ]
+  },
+  {
+    "id": "social-ig-urban-01",
+    "from": "urban-01",
+    "op": "social",
+    "params": {
+      "style": "ig"
+    },
+    "tier": "social",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "social",
+      "social-ig"
+    ]
+  },
+  {
+    "id": "social-wa-urban-01",
+    "from": "urban-01",
+    "op": "social",
+    "params": {
+      "style": "wa"
+    },
+    "tier": "social",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "social",
+      "social-wa"
+    ]
+  },
+  {
+    "id": "social-gen3-urban-01",
+    "from": "urban-01",
+    "op": "social",
+    "params": {
+      "style": "gen3"
+    },
+    "tier": "social",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "social",
+      "social-gen3"
+    ]
+  },
+  {
+    "id": "social-ig-portrait-01",
+    "from": "portrait-01",
+    "op": "social",
+    "params": {
+      "style": "ig"
+    },
+    "tier": "social",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "social",
+      "social-ig"
+    ]
+  },
+  {
+    "id": "social-wa-portrait-01",
+    "from": "portrait-01",
+    "op": "social",
+    "params": {
+      "style": "wa"
+    },
+    "tier": "social",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "social",
+      "social-wa"
+    ]
+  },
+  {
+    "id": "social-gen3-portrait-01",
+    "from": "portrait-01",
+    "op": "social",
+    "params": {
+      "style": "gen3"
+    },
+    "tier": "social",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "social",
+      "social-gen3"
+    ]
+  },
+  {
+    "id": "social-ig-wildlife-01",
+    "from": "wildlife-01",
+    "op": "social",
+    "params": {
+      "style": "ig"
+    },
+    "tier": "social",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "social",
+      "social-ig"
+    ]
+  },
+  {
+    "id": "social-wa-wildlife-01",
+    "from": "wildlife-01",
+    "op": "social",
+    "params": {
+      "style": "wa"
+    },
+    "tier": "social",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "social",
+      "social-wa"
+    ]
+  },
+  {
+    "id": "social-gen3-wildlife-01",
+    "from": "wildlife-01",
+    "op": "social",
+    "params": {
+      "style": "gen3"
+    },
+    "tier": "social",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "social",
+      "social-gen3"
+    ]
+  },
+  {
+    "id": "social-ig-flora-01",
+    "from": "flora-01",
+    "op": "social",
+    "params": {
+      "style": "ig"
+    },
+    "tier": "social",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "social",
+      "social-ig"
+    ]
+  },
+  {
+    "id": "social-wa-flora-01",
+    "from": "flora-01",
+    "op": "social",
+    "params": {
+      "style": "wa"
+    },
+    "tier": "social",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "social",
+      "social-wa"
+    ]
+  },
+  {
+    "id": "social-gen3-flora-01",
+    "from": "flora-01",
+    "op": "social",
+    "params": {
+      "style": "gen3"
+    },
+    "tier": "social",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "social",
+      "social-gen3"
+    ]
+  },
+  {
+    "id": "social-ig-sky-01",
+    "from": "sky-01",
+    "op": "social",
+    "params": {
+      "style": "ig"
+    },
+    "tier": "social",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "social",
+      "social-ig"
+    ]
+  },
+  {
+    "id": "social-wa-sky-01",
+    "from": "sky-01",
+    "op": "social",
+    "params": {
+      "style": "wa"
+    },
+    "tier": "social",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "social",
+      "social-wa"
+    ]
+  },
+  {
+    "id": "social-gen3-sky-01",
+    "from": "sky-01",
+    "op": "social",
+    "params": {
+      "style": "gen3"
+    },
+    "tier": "social",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "social",
+      "social-gen3"
+    ]
+  },
+  {
+    "id": "social-ig-transport-01",
+    "from": "transport-01",
+    "op": "social",
+    "params": {
+      "style": "ig"
+    },
+    "tier": "social",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "social",
+      "social-ig"
+    ]
+  },
+  {
+    "id": "social-wa-transport-01",
+    "from": "transport-01",
+    "op": "social",
+    "params": {
+      "style": "wa"
+    },
+    "tier": "social",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "social",
+      "social-wa"
+    ]
+  },
+  {
+    "id": "social-gen3-transport-01",
+    "from": "transport-01",
+    "op": "social",
+    "params": {
+      "style": "gen3"
+    },
+    "tier": "social",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "social",
+      "social-gen3"
+    ]
+  },
+  {
+    "id": "social-ig-astro-01",
+    "from": "astro-01",
+    "op": "social",
+    "params": {
+      "style": "ig"
+    },
+    "tier": "social",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "social",
+      "social-ig"
+    ]
+  },
+  {
+    "id": "social-wa-astro-01",
+    "from": "astro-01",
+    "op": "social",
+    "params": {
+      "style": "wa"
+    },
+    "tier": "social",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "social",
+      "social-wa"
+    ]
+  },
+  {
+    "id": "social-gen3-astro-01",
+    "from": "astro-01",
+    "op": "social",
+    "params": {
+      "style": "gen3"
+    },
+    "tier": "social",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "social",
+      "social-gen3"
+    ]
+  },
+  {
+    "id": "social-ig-statue-01",
+    "from": "statue-01",
+    "op": "social",
+    "params": {
+      "style": "ig"
+    },
+    "tier": "social",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "social",
+      "social-ig"
+    ]
+  },
+  {
+    "id": "social-wa-statue-01",
+    "from": "statue-01",
+    "op": "social",
+    "params": {
+      "style": "wa"
+    },
+    "tier": "social",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "social",
+      "social-wa"
+    ]
+  },
+  {
+    "id": "social-gen3-statue-01",
+    "from": "statue-01",
+    "op": "social",
+    "params": {
+      "style": "gen3"
+    },
+    "tier": "social",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "social",
+      "social-gen3"
+    ]
+  },
+  {
+    "id": "social-ig-landscape-02",
+    "from": "landscape-02",
+    "op": "social",
+    "params": {
+      "style": "ig"
+    },
+    "tier": "social",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "social",
+      "social-ig"
+    ]
+  },
+  {
+    "id": "social-wa-landscape-02",
+    "from": "landscape-02",
+    "op": "social",
+    "params": {
+      "style": "wa"
+    },
+    "tier": "social",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "social",
+      "social-wa"
+    ]
+  },
+  {
+    "id": "social-gen3-landscape-02",
+    "from": "landscape-02",
+    "op": "social",
+    "params": {
+      "style": "gen3"
+    },
+    "tier": "social",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "social",
+      "social-gen3"
+    ]
+  },
+  {
+    "id": "social-ig-urban-02",
+    "from": "urban-02",
+    "op": "social",
+    "params": {
+      "style": "ig"
+    },
+    "tier": "social",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "social",
+      "social-ig"
+    ]
+  },
+  {
+    "id": "social-wa-urban-02",
+    "from": "urban-02",
+    "op": "social",
+    "params": {
+      "style": "wa"
+    },
+    "tier": "social",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "social",
+      "social-wa"
+    ]
+  },
+  {
+    "id": "social-gen3-urban-02",
+    "from": "urban-02",
+    "op": "social",
+    "params": {
+      "style": "gen3"
+    },
+    "tier": "social",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "social",
+      "social-gen3"
+    ]
+  },
+  {
+    "id": "social-ig-portrait-02",
+    "from": "portrait-02",
+    "op": "social",
+    "params": {
+      "style": "ig"
+    },
+    "tier": "social",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "social",
+      "social-ig"
+    ]
+  },
+  {
+    "id": "social-wa-portrait-02",
+    "from": "portrait-02",
+    "op": "social",
+    "params": {
+      "style": "wa"
+    },
+    "tier": "social",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "social",
+      "social-wa"
+    ]
+  },
+  {
+    "id": "social-gen3-portrait-02",
+    "from": "portrait-02",
+    "op": "social",
+    "params": {
+      "style": "gen3"
+    },
+    "tier": "social",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "social",
+      "social-gen3"
+    ]
+  },
+  {
+    "id": "social-fb-landscape-01",
+    "from": "landscape-01",
+    "op": "social",
+    "params": {
+      "style": "fb"
+    },
+    "tier": "social",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "social",
+      "progressive"
+    ]
+  },
+  {
+    "id": "social-thumb-landscape-01",
+    "from": "landscape-01",
+    "op": "social",
+    "params": {
+      "style": "thumb"
+    },
+    "tier": "social",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "social",
+      "thumbnail"
+    ]
+  },
+  {
+    "id": "social-webp-landscape-01",
+    "from": "landscape-01",
+    "op": "social",
+    "params": {
+      "style": "webp"
+    },
+    "tier": "social",
+    "format": "webp",
+    "ext": "webp",
+    "tags": [
+      "photo",
+      "social",
+      "webp"
+    ]
+  },
+  {
+    "id": "social-fb-urban-01",
+    "from": "urban-01",
+    "op": "social",
+    "params": {
+      "style": "fb"
+    },
+    "tier": "social",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "social",
+      "progressive"
+    ]
+  },
+  {
+    "id": "social-thumb-urban-01",
+    "from": "urban-01",
+    "op": "social",
+    "params": {
+      "style": "thumb"
+    },
+    "tier": "social",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "social",
+      "thumbnail"
+    ]
+  },
+  {
+    "id": "social-webp-urban-01",
+    "from": "urban-01",
+    "op": "social",
+    "params": {
+      "style": "webp"
+    },
+    "tier": "social",
+    "format": "webp",
+    "ext": "webp",
+    "tags": [
+      "photo",
+      "social",
+      "webp"
+    ]
+  },
+  {
+    "id": "social-fb-portrait-01",
+    "from": "portrait-01",
+    "op": "social",
+    "params": {
+      "style": "fb"
+    },
+    "tier": "social",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "social",
+      "progressive"
+    ]
+  },
+  {
+    "id": "social-thumb-portrait-01",
+    "from": "portrait-01",
+    "op": "social",
+    "params": {
+      "style": "thumb"
+    },
+    "tier": "social",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "social",
+      "thumbnail"
+    ]
+  },
+  {
+    "id": "social-webp-portrait-01",
+    "from": "portrait-01",
+    "op": "social",
+    "params": {
+      "style": "webp"
+    },
+    "tier": "social",
+    "format": "webp",
+    "ext": "webp",
+    "tags": [
+      "photo",
+      "social",
+      "webp"
+    ]
+  },
+  {
+    "id": "social-fb-wildlife-01",
+    "from": "wildlife-01",
+    "op": "social",
+    "params": {
+      "style": "fb"
+    },
+    "tier": "social",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "social",
+      "progressive"
+    ]
+  },
+  {
+    "id": "social-thumb-wildlife-01",
+    "from": "wildlife-01",
+    "op": "social",
+    "params": {
+      "style": "thumb"
+    },
+    "tier": "social",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "social",
+      "thumbnail"
+    ]
+  },
+  {
+    "id": "social-webp-wildlife-01",
+    "from": "wildlife-01",
+    "op": "social",
+    "params": {
+      "style": "webp"
+    },
+    "tier": "social",
+    "format": "webp",
+    "ext": "webp",
+    "tags": [
+      "photo",
+      "social",
+      "webp"
+    ]
+  },
+  {
+    "id": "social-fb-flora-01",
+    "from": "flora-01",
+    "op": "social",
+    "params": {
+      "style": "fb"
+    },
+    "tier": "social",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "social",
+      "progressive"
+    ]
+  },
+  {
+    "id": "social-thumb-flora-01",
+    "from": "flora-01",
+    "op": "social",
+    "params": {
+      "style": "thumb"
+    },
+    "tier": "social",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "social",
+      "thumbnail"
+    ]
+  },
+  {
+    "id": "social-webp-flora-01",
+    "from": "flora-01",
+    "op": "social",
+    "params": {
+      "style": "webp"
+    },
+    "tier": "social",
+    "format": "webp",
+    "ext": "webp",
+    "tags": [
+      "photo",
+      "social",
+      "webp"
+    ]
+  },
+  {
+    "id": "social-fb-sky-01",
+    "from": "sky-01",
+    "op": "social",
+    "params": {
+      "style": "fb"
+    },
+    "tier": "social",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "social",
+      "progressive"
+    ]
+  },
+  {
+    "id": "social-thumb-sky-01",
+    "from": "sky-01",
+    "op": "social",
+    "params": {
+      "style": "thumb"
+    },
+    "tier": "social",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "social",
+      "thumbnail"
+    ]
+  },
+  {
+    "id": "social-webp-sky-01",
+    "from": "sky-01",
+    "op": "social",
+    "params": {
+      "style": "webp"
+    },
+    "tier": "social",
+    "format": "webp",
+    "ext": "webp",
+    "tags": [
+      "photo",
+      "social",
+      "webp"
+    ]
+  },
+  {
+    "id": "phone-iphone-p3-landscape-01",
+    "from": "landscape-01",
+    "op": "phone",
+    "params": {
+      "profile": "iphone-p3"
+    },
+    "tier": "consumer",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "phone",
+      "display-p3",
+      "exif",
+      "gps"
+    ],
+    "expect": {
+      "hasGps": true,
+      "hasIcc": true
+    }
+  },
+  {
+    "id": "phone-pixel-landscape-01",
+    "from": "landscape-01",
+    "op": "phone",
+    "params": {
+      "profile": "pixel-srgb"
+    },
+    "tier": "consumer",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "phone",
+      "exif",
+      "gps"
+    ],
+    "expect": {
+      "hasGps": true
+    }
+  },
+  {
+    "id": "phone-iphone-p3-urban-01",
+    "from": "urban-01",
+    "op": "phone",
+    "params": {
+      "profile": "iphone-p3"
+    },
+    "tier": "consumer",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "phone",
+      "display-p3",
+      "exif",
+      "gps"
+    ],
+    "expect": {
+      "hasGps": true,
+      "hasIcc": true
+    }
+  },
+  {
+    "id": "phone-pixel-urban-01",
+    "from": "urban-01",
+    "op": "phone",
+    "params": {
+      "profile": "pixel-srgb"
+    },
+    "tier": "consumer",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "phone",
+      "exif",
+      "gps"
+    ],
+    "expect": {
+      "hasGps": true
+    }
+  },
+  {
+    "id": "phone-iphone-p3-portrait-01",
+    "from": "portrait-01",
+    "op": "phone",
+    "params": {
+      "profile": "iphone-p3"
+    },
+    "tier": "consumer",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "phone",
+      "display-p3",
+      "exif",
+      "gps"
+    ],
+    "expect": {
+      "hasGps": true,
+      "hasIcc": true
+    }
+  },
+  {
+    "id": "phone-iphone-p3-wildlife-01",
+    "from": "wildlife-01",
+    "op": "phone",
+    "params": {
+      "profile": "iphone-p3"
+    },
+    "tier": "consumer",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "phone",
+      "display-p3",
+      "exif",
+      "gps"
+    ],
+    "expect": {
+      "hasGps": true,
+      "hasIcc": true
+    }
+  },
+  {
+    "id": "phone-portrait-o6-urban-01",
+    "from": "urban-01",
+    "op": "phone",
+    "params": {
+      "profile": "portrait-o6"
+    },
+    "tier": "consumer",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "phone",
+      "portrait",
+      "orientation",
+      "exif",
+      "gps"
+    ],
+    "expect": {
+      "orientation": 6,
+      "hasGps": true
+    }
+  },
+  {
+    "id": "orient-1-landscape-01",
+    "from": "landscape-01",
+    "op": "phone",
+    "params": {
+      "profile": "orient",
+      "orientation": 1
+    },
+    "tier": "consumer",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "orientation",
+      "orientation-1"
+    ],
+    "expect": {
+      "orientation": 1
+    }
+  },
+  {
+    "id": "orient-2-landscape-01",
+    "from": "landscape-01",
+    "op": "phone",
+    "params": {
+      "profile": "orient",
+      "orientation": 2
+    },
+    "tier": "consumer",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "orientation",
+      "orientation-2"
+    ],
+    "expect": {
+      "orientation": 2
+    }
+  },
+  {
+    "id": "orient-3-landscape-01",
+    "from": "landscape-01",
+    "op": "phone",
+    "params": {
+      "profile": "orient",
+      "orientation": 3
+    },
+    "tier": "consumer",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "orientation",
+      "orientation-3"
+    ],
+    "expect": {
+      "orientation": 3
+    }
+  },
+  {
+    "id": "orient-4-landscape-01",
+    "from": "landscape-01",
+    "op": "phone",
+    "params": {
+      "profile": "orient",
+      "orientation": 4
+    },
+    "tier": "consumer",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "orientation",
+      "orientation-4"
+    ],
+    "expect": {
+      "orientation": 4
+    }
+  },
+  {
+    "id": "orient-5-landscape-01",
+    "from": "landscape-01",
+    "op": "phone",
+    "params": {
+      "profile": "orient",
+      "orientation": 5
+    },
+    "tier": "consumer",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "orientation",
+      "orientation-5"
+    ],
+    "expect": {
+      "orientation": 5
+    }
+  },
+  {
+    "id": "orient-6-landscape-01",
+    "from": "landscape-01",
+    "op": "phone",
+    "params": {
+      "profile": "orient",
+      "orientation": 6
+    },
+    "tier": "consumer",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "orientation",
+      "orientation-6"
+    ],
+    "expect": {
+      "orientation": 6
+    }
+  },
+  {
+    "id": "orient-7-landscape-01",
+    "from": "landscape-01",
+    "op": "phone",
+    "params": {
+      "profile": "orient",
+      "orientation": 7
+    },
+    "tier": "consumer",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "orientation",
+      "orientation-7"
+    ],
+    "expect": {
+      "orientation": 7
+    }
+  },
+  {
+    "id": "orient-8-landscape-01",
+    "from": "landscape-01",
+    "op": "phone",
+    "params": {
+      "profile": "orient",
+      "orientation": 8
+    },
+    "tier": "consumer",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "photo",
+      "orientation",
+      "orientation-8"
+    ],
+    "expect": {
+      "orientation": 8
+    }
+  },
+  {
+    "id": "fmt-png-rgb-landscape-01",
+    "from": "landscape-01",
+    "op": "format",
+    "params": {
+      "variant": "png-rgb"
+    },
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "format",
+      "png-rgb"
+    ]
+  },
+  {
+    "id": "fmt-png-rgba-portrait-01",
+    "from": "portrait-01",
+    "op": "format",
+    "params": {
+      "variant": "png-rgba"
+    },
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "format",
+      "png-rgba",
+      "alpha"
+    ]
+  },
+  {
+    "id": "fmt-png-gray-flora-01",
+    "from": "flora-01",
+    "op": "format",
+    "params": {
+      "variant": "png-gray"
+    },
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "format",
+      "png-gray",
+      "colour-mode"
+    ]
+  },
+  {
+    "id": "fmt-png-gray16-landscape-01",
+    "from": "landscape-01",
+    "op": "format",
+    "params": {
+      "variant": "png-gray16"
+    },
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "format",
+      "png-gray16",
+      "colour-mode"
+    ]
+  },
+  {
+    "id": "fmt-png-rgb16-portrait-01",
+    "from": "portrait-01",
+    "op": "format",
+    "params": {
+      "variant": "png-rgb16"
+    },
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "format",
+      "png-rgb16",
+      "colour-mode"
+    ]
+  },
+  {
+    "id": "fmt-png-palette-flora-01",
+    "from": "flora-01",
+    "op": "format",
+    "params": {
+      "variant": "png-palette"
+    },
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "format",
+      "png-palette",
+      "alpha"
+    ]
+  },
+  {
+    "id": "fmt-png-interlaced-landscape-01",
+    "from": "landscape-01",
+    "op": "format",
+    "params": {
+      "variant": "png-interlaced"
+    },
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "format",
+      "png-interlaced"
+    ]
+  },
+  {
+    "id": "fmt-webp-q50-portrait-01",
+    "from": "portrait-01",
+    "op": "format",
+    "params": {
+      "variant": "webp-q50"
+    },
+    "tier": "prosumer",
+    "format": "webp",
+    "ext": "webp",
+    "tags": [
+      "format",
+      "webp-q50"
+    ]
+  },
+  {
+    "id": "fmt-webp-lossless-flora-01",
+    "from": "flora-01",
+    "op": "format",
+    "params": {
+      "variant": "webp-lossless"
+    },
+    "tier": "prosumer",
+    "format": "webp",
+    "ext": "webp",
+    "tags": [
+      "format",
+      "webp-lossless"
+    ]
+  },
+  {
+    "id": "fmt-webp-alpha-landscape-01",
+    "from": "landscape-01",
+    "op": "format",
+    "params": {
+      "variant": "webp-alpha"
+    },
+    "tier": "prosumer",
+    "format": "webp",
+    "ext": "webp",
+    "tags": [
+      "format",
+      "webp-alpha",
+      "alpha"
+    ]
+  },
+  {
+    "id": "fmt-avif-q50-portrait-01",
+    "from": "portrait-01",
+    "op": "format",
+    "params": {
+      "variant": "avif-q50"
+    },
+    "tier": "prosumer",
+    "format": "avif",
+    "ext": "avif",
+    "tags": [
+      "format",
+      "avif-q50"
+    ]
+  },
+  {
+    "id": "fmt-avif-q80-flora-01",
+    "from": "flora-01",
+    "op": "format",
+    "params": {
+      "variant": "avif-q80"
+    },
+    "tier": "prosumer",
+    "format": "avif",
+    "ext": "avif",
+    "tags": [
+      "format",
+      "avif-q80"
+    ]
+  },
+  {
+    "id": "fmt-avif-lossless-landscape-01",
+    "from": "landscape-01",
+    "op": "format",
+    "params": {
+      "variant": "avif-lossless"
+    },
+    "tier": "prosumer",
+    "format": "avif",
+    "ext": "avif",
+    "tags": [
+      "format",
+      "avif-lossless"
+    ]
+  },
+  {
+    "id": "fmt-avif-alpha-portrait-01",
+    "from": "portrait-01",
+    "op": "format",
+    "params": {
+      "variant": "avif-alpha"
+    },
+    "tier": "prosumer",
+    "format": "avif",
+    "ext": "avif",
+    "tags": [
+      "format",
+      "avif-alpha",
+      "alpha"
+    ]
+  },
+  {
+    "id": "fmt-tiff-lzw-flora-01",
+    "from": "flora-01",
+    "op": "format",
+    "params": {
+      "variant": "tiff-lzw"
+    },
+    "tier": "prosumer",
+    "format": "tiff",
+    "ext": "tif",
+    "tags": [
+      "format",
+      "tiff-lzw"
+    ]
+  },
+  {
+    "id": "fmt-tiff-deflate-landscape-01",
+    "from": "landscape-01",
+    "op": "format",
+    "params": {
+      "variant": "tiff-deflate"
+    },
+    "tier": "prosumer",
+    "format": "tiff",
+    "ext": "tif",
+    "tags": [
+      "format",
+      "tiff-deflate"
+    ]
+  },
+  {
+    "id": "fmt-tiff-none-16bit-portrait-01",
+    "from": "portrait-01",
+    "op": "format",
+    "params": {
+      "variant": "tiff-none-16bit"
+    },
+    "tier": "prosumer",
+    "format": "tiff",
+    "ext": "tif",
+    "tags": [
+      "format",
+      "tiff-none-16bit",
+      "colour-mode"
+    ]
+  },
+  {
+    "id": "fmt-tiff-cmyk-flora-01",
+    "from": "flora-01",
+    "op": "format",
+    "params": {
+      "variant": "tiff-cmyk"
+    },
+    "tier": "prosumer",
+    "format": "tiff",
+    "ext": "tif",
+    "tags": [
+      "format",
+      "tiff-cmyk",
+      "colour-mode"
+    ]
+  },
+  {
+    "id": "fmt-tiff-gray-landscape-01",
+    "from": "landscape-01",
+    "op": "format",
+    "params": {
+      "variant": "tiff-gray"
+    },
+    "tier": "prosumer",
+    "format": "tiff",
+    "ext": "tif",
+    "tags": [
+      "format",
+      "tiff-gray",
+      "colour-mode"
+    ]
+  },
+  {
+    "id": "fmt-jpeg-progressive-portrait-01",
+    "from": "portrait-01",
+    "op": "format",
+    "params": {
+      "variant": "jpeg-progressive"
+    },
+    "tier": "prosumer",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "format",
+      "jpeg-progressive"
+    ]
+  },
+  {
+    "id": "fmt-jpeg-444-q98-flora-01",
+    "from": "flora-01",
+    "op": "format",
+    "params": {
+      "variant": "jpeg-444-q98"
+    },
+    "tier": "prosumer",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "format",
+      "jpeg-444-q98"
+    ]
+  },
+  {
+    "id": "fmt-jpeg-gray-landscape-01",
+    "from": "landscape-01",
+    "op": "format",
+    "params": {
+      "variant": "jpeg-gray"
+    },
+    "tier": "prosumer",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "format",
+      "jpeg-gray",
+      "colour-mode"
+    ]
+  },
+  {
+    "id": "fmt-jpeg-cmyk-portrait-01",
+    "from": "portrait-01",
+    "op": "format",
+    "params": {
+      "variant": "jpeg-cmyk"
+    },
+    "tier": "prosumer",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "format",
+      "jpeg-cmyk",
+      "colour-mode"
+    ]
+  },
+  {
+    "id": "fmt-jpeg-p3-flora-01",
+    "from": "flora-01",
+    "op": "format",
+    "params": {
+      "variant": "jpeg-p3"
+    },
+    "tier": "prosumer",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "format",
+      "jpeg-p3"
+    ]
+  },
+  {
+    "id": "fmt-jpeg-q10-landscape-01",
+    "from": "landscape-01",
+    "op": "format",
+    "params": {
+      "variant": "jpeg-q10"
+    },
+    "tier": "social",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "format",
+      "jpeg-q10"
+    ]
+  },
+  {
+    "id": "fmt-jpeg-q30-444-portrait-01",
+    "from": "portrait-01",
+    "op": "format",
+    "params": {
+      "variant": "jpeg-q30-444"
+    },
+    "tier": "prosumer",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "format",
+      "jpeg-q30-444"
+    ]
+  },
+  {
+    "id": "refused-gif-landscape-01",
+    "from": "landscape-01",
+    "op": "format",
+    "params": {
+      "variant": "gif"
+    },
+    "tier": "social",
+    "format": "gif",
+    "ext": "gif",
+    "tags": [
+      "format",
+      "gif",
+      "unsupported"
+    ],
+    "expect": {
+      "refused": [
+        "unsupported_type"
+      ]
+    }
+  },
+  {
+    "id": "refused-bmp-landscape-01",
+    "from": "landscape-01",
+    "op": "format",
+    "params": {
+      "variant": "bmp"
+    },
+    "tier": "consumer",
+    "format": "bmp",
+    "ext": "bmp",
+    "tags": [
+      "format",
+      "bmp",
+      "unsupported"
+    ],
+    "expect": {
+      "refused": [
+        "unsupported_type"
+      ]
+    }
+  },
+  {
+    "id": "ref-landscape-01",
+    "from": "landscape-01",
+    "op": "reference",
+    "params": {},
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "reference"
+    ]
+  },
+  {
+    "id": "defect-noise-landscape-01",
+    "from": "landscape-01",
+    "reference": "ref-landscape-01",
+    "op": "defect",
+    "params": {
+      "kind": "noise",
+      "sigma": 18
+    },
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "defect",
+      "noise"
+    ]
+  },
+  {
+    "id": "defect-blur-landscape-01",
+    "from": "landscape-01",
+    "reference": "ref-landscape-01",
+    "op": "defect",
+    "params": {
+      "kind": "blur",
+      "sigma": 2.2
+    },
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "defect",
+      "blur"
+    ]
+  },
+  {
+    "id": "defect-dark-landscape-01",
+    "from": "landscape-01",
+    "reference": "ref-landscape-01",
+    "op": "defect",
+    "params": {
+      "kind": "dark"
+    },
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "defect",
+      "dark"
+    ]
+  },
+  {
+    "id": "defect-bright-landscape-01",
+    "from": "landscape-01",
+    "reference": "ref-landscape-01",
+    "op": "defect",
+    "params": {
+      "kind": "bright"
+    },
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "defect",
+      "bright"
+    ]
+  },
+  {
+    "id": "defect-faded-landscape-01",
+    "from": "landscape-01",
+    "reference": "ref-landscape-01",
+    "op": "defect",
+    "params": {
+      "kind": "faded"
+    },
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "defect",
+      "faded"
+    ]
+  },
+  {
+    "id": "defect-hazy-landscape-01",
+    "from": "landscape-01",
+    "reference": "ref-landscape-01",
+    "op": "defect",
+    "params": {
+      "kind": "hazy"
+    },
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "defect",
+      "hazy"
+    ]
+  },
+  {
+    "id": "defect-cast-landscape-01",
+    "from": "landscape-01",
+    "reference": "ref-landscape-01",
+    "op": "defect",
+    "params": {
+      "kind": "cast"
+    },
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "defect",
+      "cast"
+    ]
+  },
+  {
+    "id": "defect-border-landscape-01",
+    "from": "landscape-01",
+    "reference": "ref-landscape-01",
+    "op": "defect",
+    "params": {
+      "kind": "border"
+    },
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "defect",
+      "border"
+    ]
+  },
+  {
+    "id": "defect-negative-landscape-01",
+    "from": "landscape-01",
+    "reference": "ref-landscape-01",
+    "op": "defect",
+    "params": {
+      "kind": "negative"
+    },
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "defect",
+      "negative"
+    ]
+  },
+  {
+    "id": "defect-vignette-landscape-01",
+    "from": "landscape-01",
+    "reference": "ref-landscape-01",
+    "op": "defect",
+    "params": {
+      "kind": "vignette"
+    },
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "defect",
+      "vignette"
+    ]
+  },
+  {
+    "id": "ref-urban-01",
+    "from": "urban-01",
+    "op": "reference",
+    "params": {},
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "reference"
+    ]
+  },
+  {
+    "id": "defect-noise-urban-01",
+    "from": "urban-01",
+    "reference": "ref-urban-01",
+    "op": "defect",
+    "params": {
+      "kind": "noise",
+      "sigma": 18
+    },
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "defect",
+      "noise"
+    ]
+  },
+  {
+    "id": "defect-blur-urban-01",
+    "from": "urban-01",
+    "reference": "ref-urban-01",
+    "op": "defect",
+    "params": {
+      "kind": "blur",
+      "sigma": 2.2
+    },
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "defect",
+      "blur"
+    ]
+  },
+  {
+    "id": "defect-dark-urban-01",
+    "from": "urban-01",
+    "reference": "ref-urban-01",
+    "op": "defect",
+    "params": {
+      "kind": "dark"
+    },
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "defect",
+      "dark"
+    ]
+  },
+  {
+    "id": "defect-bright-urban-01",
+    "from": "urban-01",
+    "reference": "ref-urban-01",
+    "op": "defect",
+    "params": {
+      "kind": "bright"
+    },
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "defect",
+      "bright"
+    ]
+  },
+  {
+    "id": "defect-faded-urban-01",
+    "from": "urban-01",
+    "reference": "ref-urban-01",
+    "op": "defect",
+    "params": {
+      "kind": "faded"
+    },
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "defect",
+      "faded"
+    ]
+  },
+  {
+    "id": "defect-hazy-urban-01",
+    "from": "urban-01",
+    "reference": "ref-urban-01",
+    "op": "defect",
+    "params": {
+      "kind": "hazy"
+    },
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "defect",
+      "hazy"
+    ]
+  },
+  {
+    "id": "defect-cast-urban-01",
+    "from": "urban-01",
+    "reference": "ref-urban-01",
+    "op": "defect",
+    "params": {
+      "kind": "cast"
+    },
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "defect",
+      "cast"
+    ]
+  },
+  {
+    "id": "defect-border-urban-01",
+    "from": "urban-01",
+    "reference": "ref-urban-01",
+    "op": "defect",
+    "params": {
+      "kind": "border"
+    },
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "defect",
+      "border"
+    ]
+  },
+  {
+    "id": "defect-negative-urban-01",
+    "from": "urban-01",
+    "reference": "ref-urban-01",
+    "op": "defect",
+    "params": {
+      "kind": "negative"
+    },
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "defect",
+      "negative"
+    ]
+  },
+  {
+    "id": "defect-vignette-urban-01",
+    "from": "urban-01",
+    "reference": "ref-urban-01",
+    "op": "defect",
+    "params": {
+      "kind": "vignette"
+    },
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "defect",
+      "vignette"
+    ]
+  },
+  {
+    "id": "ref-portrait-01",
+    "from": "portrait-01",
+    "op": "reference",
+    "params": {},
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "reference"
+    ]
+  },
+  {
+    "id": "defect-noise-portrait-01",
+    "from": "portrait-01",
+    "reference": "ref-portrait-01",
+    "op": "defect",
+    "params": {
+      "kind": "noise",
+      "sigma": 18
+    },
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "defect",
+      "noise"
+    ]
+  },
+  {
+    "id": "defect-blur-portrait-01",
+    "from": "portrait-01",
+    "reference": "ref-portrait-01",
+    "op": "defect",
+    "params": {
+      "kind": "blur",
+      "sigma": 2.2
+    },
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "defect",
+      "blur"
+    ]
+  },
+  {
+    "id": "defect-dark-portrait-01",
+    "from": "portrait-01",
+    "reference": "ref-portrait-01",
+    "op": "defect",
+    "params": {
+      "kind": "dark"
+    },
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "defect",
+      "dark"
+    ]
+  },
+  {
+    "id": "defect-cast-portrait-01",
+    "from": "portrait-01",
+    "reference": "ref-portrait-01",
+    "op": "defect",
+    "params": {
+      "kind": "cast"
+    },
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "defect",
+      "cast"
+    ]
+  },
+  {
+    "id": "ref-wildlife-01",
+    "from": "wildlife-01",
+    "op": "reference",
+    "params": {},
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "reference"
+    ]
+  },
+  {
+    "id": "defect-noise-wildlife-01",
+    "from": "wildlife-01",
+    "reference": "ref-wildlife-01",
+    "op": "defect",
+    "params": {
+      "kind": "noise",
+      "sigma": 18
+    },
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "defect",
+      "noise"
+    ]
+  },
+  {
+    "id": "defect-blur-wildlife-01",
+    "from": "wildlife-01",
+    "reference": "ref-wildlife-01",
+    "op": "defect",
+    "params": {
+      "kind": "blur",
+      "sigma": 2.2
+    },
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "defect",
+      "blur"
+    ]
+  },
+  {
+    "id": "defect-dark-wildlife-01",
+    "from": "wildlife-01",
+    "reference": "ref-wildlife-01",
+    "op": "defect",
+    "params": {
+      "kind": "dark"
+    },
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "defect",
+      "dark"
+    ]
+  },
+  {
+    "id": "defect-cast-wildlife-01",
+    "from": "wildlife-01",
+    "reference": "ref-wildlife-01",
+    "op": "defect",
+    "params": {
+      "kind": "cast"
+    },
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "defect",
+      "cast"
+    ]
+  },
+  {
+    "id": "doc-page-clean",
+    "op": "doc",
+    "params": {
+      "kind": "clean"
+    },
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "document",
+      "text",
+      "synthetic",
+      "reference"
+    ]
+  },
+  {
+    "id": "doc-page-skew",
+    "reference": "doc-page-clean",
+    "op": "doc",
+    "params": {
+      "kind": "skew",
+      "degrees": 2.5
+    },
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "document",
+      "text",
+      "synthetic",
+      "skew"
+    ],
+    "expect": {
+      "skewDegrees": 2.5
+    }
+  },
+  {
+    "id": "doc-page-scan",
+    "reference": "doc-page-clean",
+    "op": "doc",
+    "params": {
+      "kind": "scan"
+    },
+    "tier": "social",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "document",
+      "text",
+      "synthetic",
+      "scan"
+    ]
+  },
+  {
+    "id": "edge-wide-9000x120",
+    "op": "edge",
+    "params": {
+      "size": [
+        9000,
+        120
+      ],
+      "format": "png"
+    },
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "edge",
+      "aspect"
+    ]
+  },
+  {
+    "id": "edge-tall-120x9000",
+    "op": "edge",
+    "params": {
+      "size": [
+        120,
+        9000
+      ],
+      "format": "png"
+    },
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "edge",
+      "aspect"
+    ]
+  },
+  {
+    "id": "edge-tiny-16x16",
+    "op": "edge",
+    "params": {
+      "size": [
+        16,
+        16
+      ],
+      "format": "png"
+    },
+    "tier": "social",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "edge",
+      "tiny"
+    ]
+  },
+  {
+    "id": "edge-max-7000x7000",
+    "op": "edge",
+    "params": {
+      "size": [
+        7000,
+        7000
+      ],
+      "format": "png"
+    },
+    "tier": "professional",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "edge",
+      "limit",
+      "large"
+    ],
+    "expect": {
+      "maxPixels": true
+    }
+  },
+  {
+    "id": "refused-over-pixels-7500x7500",
+    "op": "edge",
+    "params": {
+      "size": [
+        7500,
+        7500
+      ],
+      "format": "png"
+    },
+    "tier": "professional",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "edge",
+      "limit",
+      "refused"
+    ],
+    "expect": {
+      "refused": [
+        "too_many_pixels"
+      ]
+    }
+  },
+  {
+    "id": "refused-over-side-10001x64",
+    "op": "edge",
+    "params": {
+      "size": [
+        10001,
+        64
+      ],
+      "format": "png"
+    },
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "edge",
+      "limit",
+      "refused"
+    ],
+    "expect": {
+      "refused": [
+        "dimension_too_large"
+      ]
+    }
+  },
+  {
+    "id": "refused-zero-byte",
+    "op": "negative",
+    "params": {
+      "kind": "zero-byte"
+    },
+    "tier": "social",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "negative",
+      "zero-byte"
+    ],
+    "expect": {
+      "refused": [
+        "unsupported_type"
+      ]
+    }
+  },
+  {
+    "id": "refused-text-as-image",
+    "op": "negative",
+    "params": {
+      "kind": "text-as-image"
+    },
+    "tier": "social",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "negative",
+      "text-as-image"
+    ],
+    "expect": {
+      "refused": [
+        "unsupported_type"
+      ]
+    }
+  },
+  {
+    "id": "edge-png-as-jpg",
+    "from": "ref-landscape-01",
+    "op": "negative",
+    "params": {
+      "kind": "png-as-jpg"
+    },
+    "tier": "social",
+    "format": "png",
+    "ext": "jpg",
+    "tags": [
+      "negative",
+      "png-as-jpg"
+    ],
+    "expect": {
+      "observe": true
+    }
+  },
+  {
+    "id": "refused-heic-stub",
+    "op": "negative",
+    "params": {
+      "kind": "heic-stub"
+    },
+    "tier": "social",
+    "format": "heic",
+    "ext": "heic",
+    "tags": [
+      "negative",
+      "heic-stub"
+    ],
+    "expect": {
+      "refused": [
+        "unsupported_type"
+      ]
+    }
+  },
+  {
+    "id": "damaged-truncated-jpeg",
+    "from": "landscape-01",
+    "op": "negative",
+    "params": {
+      "kind": "truncated-jpeg"
+    },
+    "tier": "social",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "negative",
+      "truncated-jpeg"
+    ],
+    "expect": {
+      "damaged": true
+    }
+  },
+  {
+    "id": "damaged-corrupt-png",
+    "from": "ref-landscape-01",
+    "op": "negative",
+    "params": {
+      "kind": "corrupt-png"
+    },
+    "tier": "social",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "negative",
+      "corrupt-png"
+    ],
+    "expect": {
+      "damaged": true
+    }
+  },
+  {
+    "id": "edge-jpeg-plus-zip",
+    "from": "landscape-01",
+    "op": "negative",
+    "params": {
+      "kind": "jpeg-plus-zip"
+    },
+    "tier": "consumer",
+    "format": "jpeg",
+    "ext": "jpg",
+    "tags": [
+      "negative",
+      "polyglot"
+    ],
+    "expect": {
+      "observe": true
+    }
+  }
+]

@@ -1,0 +1,7 @@
+# Gitleaks configuration for A1SI ImagePrep. It extends the default rules.
+#
+# No path allowlist: an entry here is a regex that hides every matching path on every branch. A reviewed false
+# positive goes in .gitleaksignore, by fingerprint (one finding in one commit).
+
+[extend]
+useDefault = true

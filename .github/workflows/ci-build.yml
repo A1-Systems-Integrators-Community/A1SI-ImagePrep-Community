@@ -1,0 +1,121 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2025-2026 A1 Systems Integrators LLC
+# SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
+#
+# What the desktop app is built from: the engine bundles, starts on a fresh data folder and serves nothing without the
+# launch token; the frontend bundle builds, holds no launch-token string and renders. No secrets: the token is made in
+# the job. Nothing is published.
+name: CI Build
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-build-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build-backend:
+    name: Engine Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: engine/.node-version
+          cache: npm
+          cache-dependency-path: engine/package-lock.json
+      - run: npm ci --no-audit --no-fund
+        working-directory: engine
+      - run: npm run build
+        working-directory: engine
+      - name: The engine starts on a fresh data folder and serves nothing without the launch token
+        run: |
+          data="$RUNNER_TEMP/imageprep-data"
+          side() { node "engine/dist/$1.mjs" --data-dir "$data" "${@:2}"; }
+          # A shell start with no handshake, and the development launcher with no token file, both refuse to start.
+          code=0; side sidecar </dev/null >no-handshake.log 2>&1 || code=$?
+          [ "$code" = 2 ] || { echo "::error::no handshake exited $code, not 2"; cat no-handshake.log; exit 1; }
+          code=0; IMAGEPREP_ENV=development side sidecar-dev --dev-test-port 8013 >no-token.log 2>&1 || code=$?
+          [ "$code" = 2 ] || { echo "::error::no token exited $code, not 2"; cat no-token.log; exit 1; }
+          # The development launcher is refused to any other process, and the engine that ships has none.
+          code=0; side sidecar-dev --dev-test-port 8013 >not-dev.log 2>&1 || code=$?
+          [ "$code" = 64 ] || { echo "::error::--dev-test-port outside development exited $code, not 64"; exit 1; }
+          code=0; IMAGEPREP_ENV=development side sidecar --dev-test-port 8013 >shipped.log 2>&1 || code=$?
+          [ "$code" = 64 ] || { echo "::error::the shipped engine took --dev-test-port ($code, not 64)"; exit 1; }
+          token=$(openssl rand -hex 32)
+          (umask 077; printf '%s' "$token" > "$RUNNER_TEMP/launch-token")
+          IMAGEPREP_ENV=development IMAGEPREP_LAUNCH_TOKEN_FILE="$RUNNER_TEMP/launch-token" \
+            node engine/dist/sidecar-dev.mjs --data-dir "$data" --dev-test-port 8013 > server.log 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          url=http://127.0.0.1:8013/health/
+          status() { curl -s -o body.txt -w '%{http_code}' --max-time 5 "$@" "$url" || true; }
+          code=000
+          for _ in $(seq 1 60); do
+            code=$(status -H "X-ImagePrep-Launch-Token: $token")
+            [ "$code" = 200 ] && break
+            sleep 1
+          done
+          [ "$code" = 200 ] || { echo "with the token: $code"; cat server.log; exit 1; }
+          grep -q '"status":"ok"' body.txt
+          expect_refused() {
+            what=$1; shift
+            code=$(status "$@")
+            [ "$code" = 403 ] || { echo "::error::$what answered $code, not 403"; exit 1; }
+            echo "refused: $what"
+          }
+          expect_refused "no token"
+          expect_refused "a wrong token" -H "X-ImagePrep-Launch-Token: $(openssl rand -hex 32)"
+          expect_refused "another Host" -H "X-ImagePrep-Launch-Token: $token" -H "Host: example.invalid"
+          expect_refused "another Origin" -H "X-ImagePrep-Launch-Token: $token" -H "Origin: http://example.invalid"
+
+  build-frontend:
+    name: Frontend Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run build
+      - name: The bundle is whole, has no inline script and names no launch token
+        # The shell adds the token to requests; the page never holds it.
+        run: |
+          grep -q '<div id="root"></div>' dist/index.html
+          if grep -o '<script[^>]*>' dist/index.html | grep -v 'src='; then
+            echo "::error::index.html has an inline script, which the app's CSP blocks"; exit 1
+          fi
+          files=$(grep -oE '(src|href)="/[^"]+"' dist/index.html | sed -E 's/^(src|href)="//; s/"$//')
+          test -n "$files"
+          for file in $files; do test -f "dist$file" || { echo "::error::index.html names $file"; exit 1; }; done
+          if grep -rEl 'IMAGEPREP_LAUNCH|X-ImagePrep-Launch-Token' dist; then
+            echo "::error::the bundle names the launch token"; exit 1
+          fi
+      - name: It renders in headless Chrome
+        # A chunk-order error leaves #root empty. No backend here.
+        run: |
+          npx vite preview --host 127.0.0.1 --port 4101 --strictPort > preview.log 2>&1 &
+          for _ in $(seq 1 60); do curl -fsS -o /dev/null http://127.0.0.1:4101/ && break; sleep 1; done
+          google-chrome --headless=new --no-sandbox --disable-gpu --virtual-time-budget=10000 \
+            --dump-dom http://127.0.0.1:4101/ > dom.html
+          grep -qE '<div id="root"><[a-z]' dom.html || { cat preview.log; head -c 2000 dom.html; exit 1; }

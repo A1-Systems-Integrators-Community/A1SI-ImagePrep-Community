@@ -1,0 +1,103 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2025-2026 A1 Systems Integrators LLC
+# SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
+#
+# Dependabot version updates: a weekly PR per ecosystem into main, minor and patch bumps grouped, and every major on
+# its own PR (no group takes majors). dependency-audit.yml (npm audit) runs weekly.
+version: 2
+
+updates:
+  # The scripts tests' pins (make test-scripts and ci-scripts.yml install them).
+  - package-ecosystem: pip
+    directory: /scripts/tests
+    schedule:
+      interval: weekly
+      day: monday
+    commit-message:
+      prefix: chore
+      include: scope
+
+  - package-ecosystem: npm
+    directory: /frontend
+    schedule:
+      interval: weekly
+      day: monday
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      frontend-minor-and-patch:
+        update-types: [minor, patch]
+    # typescript-eslint 8.73.0 and later declare an optional peer on @typescript/native at TypeScript 7.1 beta or a
+    # nightly; the repo pins 7.0.2, so npm nests a nightly four times and Dependabot's lock file never records
+    # it. Updates stay on LTS and stable releases. The range also
+    # holds 9.x, and an ignore suppresses security updates for the package too: read any typescript-eslint advisory and
+    # bump by hand. Drop this entry when TypeScript 7.1 is final and @typescript/native moves to it.
+    ignore:
+      - dependency-name: typescript-eslint
+        versions: [">=8.73.0"]
+
+  - package-ecosystem: npm
+    directory: /e2e
+    schedule:
+      interval: weekly
+      day: monday
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      e2e-minor-and-patch:
+        update-types: [minor, patch]
+
+  # The desktop shell. The typescript-eslint hold is the frontend's (above). @types/node follows the Node inside the
+  # pinned Electron, not CI's, so its majors move with Electron's. package.json's overrides (tar, @electron/windows-sign, minimatch, semver)
+  # are bumped by hand.
+  - package-ecosystem: npm
+    directory: /desktop
+    schedule:
+      interval: weekly
+      day: monday
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      desktop-minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      - dependency-name: typescript-eslint
+        versions: [">=8.73.0"]
+      - dependency-name: "@types/node"
+        update-types: [version-update:semver-major]
+
+  # The engine (engine/, the TypeScript backend): one workspace and lockfile. The typescript-eslint hold is the
+  # frontend's. @types/node stays on Node 24, the pinned LTS (engine/.node-version); Node itself is bumped by hand with
+  # scripts/fetch-node.mjs --update.
+  - package-ecosystem: npm
+    directory: /engine
+    schedule:
+      interval: weekly
+      day: monday
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      engine-minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      - dependency-name: typescript-eslint
+        versions: [">=8.73.0"]
+      - dependency-name: "@types/node"
+        update-types: [version-update:semver-major]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      github-actions:
+        patterns: ["*"]
+        update-types: [minor, patch]

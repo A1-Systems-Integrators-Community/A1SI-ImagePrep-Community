@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "goldens": [
+    {
+      "id": "flip-gradient-png",
+      "class": "X",
+      "scenario": "proof",
+      "file": "proof/flip-gradient-png.png",
+      "bytes": 2668,
+      "sha256": "265811638b3e2d8f31334aeaad4c58432060b9ac3e4b7ddac01fb36063260450"
+    },
+    {
+      "id": "jobs-adjust-png",
+      "class": "P",
+      "scenario": "jobs",
+      "file": "jobs/jobs-adjust-png.png",
+      "bytes": 151839,
+      "sha256": "d1b68545877303012b73ff59aad483aca0d44d336e38b4a8dd8c63dab8e413b6"
+    },
+    {
+      "id": "jobs-crop-square-png",
+      "class": "X",
+      "scenario": "jobs",
+      "file": "jobs/jobs-crop-square-png.png",
+      "bytes": 105041,
+      "sha256": "613f2ca97051345aac7989570216e2fd3d4babe3ca6d093d606a35eade6877b3"
+    },
+    {
+      "id": "jobs-flip-png",
+      "class": "X",
+      "scenario": "jobs",
+      "file": "jobs/jobs-flip-png.png",
+      "bytes": 136193,
+      "sha256": "1730cf716eb413ac6448bd53c5128d38937aadebfc80740b9068f9d5483e7fa0"
+    },
+    {
+      "id": "jobs-resize320-png",
+      "class": "P",
+      "tolerance": {
+        "ssim": 0.998
+      },
+      "accepted": "A-T01",
+      "scenario": "jobs",
+      "file": "jobs/jobs-resize320-png.png",
+      "bytes": 52876,
+      "sha256": "6723d90026dd51c3cd59e79a827e2873be50626841506f2d972739ffc9ca7d93"
+    },
+    {
+      "id": "jobs-rotate90-png",
+      "class": "X",
+      "scenario": "jobs",
+      "file": "jobs/jobs-rotate90-png.png",
+      "bytes": 128719,
+      "sha256": "9d93a058c48a6b391d8b5656bba95291c4cbd7e5afee55f17083fd83f8a7d7e4"
+    },
+    {
+      "id": "original-exif-jpg",
+      "class": "X",
+      "exactBytes": true,
+      "metadata": true,
+      "scenario": "uploads",
+      "file": "uploads/original-exif-jpg.jpg",
+      "bytes": 8994,
+      "sha256": "298b125deaafc00d80cd3ee7ebe9bb66a252ff58503c44bf4e9e35b228fdfe72"
+    }
+  ]
+}

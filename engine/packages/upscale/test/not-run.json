@@ -1,0 +1,20 @@
+[
+  {
+    "file": "reference.test.ts",
+    "test": "against the reference output > Real-ESRGAN x4plus itself > on the CPU: within one level of the reference",
+    "on": "small",
+    "why": "the network needs over a gigabyte of memory"
+  },
+  {
+    "file": "reference.test.ts",
+    "test": "against the reference output > Real-ESRGAN x4plus itself > U-05: shown at one size, the tiles give the picture the network makes in one piece",
+    "on": "small",
+    "why": "the network needs over a gigabyte of memory"
+  },
+  {
+    "file": "reference.test.ts",
+    "test": "against the reference output > Real-ESRGAN x4plus itself > U-01: on this computer's accelerator the difference stays inside its accepted bound",
+    "on": "small",
+    "why": "the network needs over a gigabyte of memory"
+  }
+]

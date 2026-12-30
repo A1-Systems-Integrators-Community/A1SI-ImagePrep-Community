@@ -1,0 +1,51 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2025-2026 A1 Systems Integrators LLC
+# SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
+#
+# The engine's tests: the engine (engine/) on Linux, on the pinned Node. No secrets.
+#
+# `Backend Tests` checks the TypeScript engine; its lint and typecheck are ci-lint.yml's, the build ci-build.yml's.
+# ci-engine.yml runs the suite on macOS and Windows; Linux is only here.
+name: CI Backend
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-backend-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Backend Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: engine
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: engine/.node-version
+          cache: npm
+          cache-dependency-path: engine/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      # The upscale model: built from the pinned checkpoint (67 MB, SHA-256 checked) and cached by the source that
+      # pins it.
+      - uses: actions/cache@v4
+        with:
+          path: models
+          key: upscale-model-${{ hashFiles('engine/packages/upscale/src/model.ts', 'engine/packages/upscale/src/onnx.ts', 'engine/packages/upscale/src/pth.ts') }}
+      - run: node tools/upscale-model.mjs
+      - name: Tests with the per-package coverage gate
+        run: npm test

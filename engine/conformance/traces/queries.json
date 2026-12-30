@@ -1,0 +1,1364 @@
+{
+  "name": "queries",
+  "description": "Query strings: cursors as they are decoded, and a name given twice (the last one counts).",
+  "start": "development",
+  "disk": [
+    {
+      "path": "in/1/gradient.png",
+      "fixture": "fixtures/gradient.png"
+    }
+  ],
+  "version": 1,
+  "steps": [
+    {
+      "name": "set up an account without a password",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/local/setup/",
+        "auth": "launch",
+        "json": {
+          "password_protected": false,
+          "name": "Oracle"
+        }
+      },
+      "capture": {
+        "session": "$.session.token"
+      },
+      "ignore": [
+        "$.session.expires_at"
+      ],
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "session": {
+              "idle_minutes": null,
+              "token": "<secret:43 b64url>"
+            },
+            "recovery_code": null
+          }
+        }
+      }
+    },
+    {
+      "name": "resolve the organization",
+      "request": {
+        "path": "/api/v1/user/me/",
+        "auth": "session"
+      },
+      "capture": {
+        "org": "$.memberships[0].organization.id"
+      },
+      "pick": [
+        "$.first_name",
+        "$.memberships[0].role",
+        "$.memberships[0].organization.name"
+      ],
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.first_name": "Oracle",
+            "$.memberships[0].role": "owner",
+            "$.memberships[0].organization.name": "Oracle"
+          }
+        }
+      }
+    },
+    {
+      "name": "an image",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/images/import/",
+        "auth": "main",
+        "json": {
+          "paths": [
+            "{{disk}}/in/1/gradient.png"
+          ]
+        }
+      },
+      "capture": {
+        "picture1": "$.results[0].id"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "results": [
+              {
+                "index": 0,
+                "status": "ok",
+                "id": "<uuid:1>",
+                "duplicate": false
+              }
+            ],
+            "stopped": null
+          }
+        }
+      }
+    },
+    {
+      "name": "an image: the image",
+      "request": {
+        "path": "/api/v1/images/{{picture1}}/"
+      },
+      "pick": [
+        "$.filename",
+        "$.width",
+        "$.height"
+      ],
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.filename": "gradient.png",
+            "$.width": 400,
+            "$.height": 300
+          }
+        }
+      }
+    },
+    {
+      "name": "a tag",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/tags/",
+        "auth": "org",
+        "json": {
+          "name": "sea"
+        }
+      },
+      "capture": {
+        "tag": "$.id"
+      },
+      "pick": [
+        "$.name"
+      ],
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.name": "sea"
+          }
+        }
+      }
+    },
+    {
+      "name": "images, a cursor of ''",
+      "request": {
+        "path": "/api/v1/images/?cursor=",
+        "auth": "org"
+      },
+      "pick": [
+        "$.detail",
+        "$.results[0].filename",
+        "$.results[1].filename"
+      ],
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.detail": "<absent>",
+            "$.results[0].filename": "gradient.png",
+            "$.results[1].filename": "<absent>"
+          }
+        }
+      }
+    },
+    {
+      "name": "images, a cursor of 'o=0'",
+      "request": {
+        "path": "/api/v1/images/?cursor=bz0w",
+        "auth": "org"
+      },
+      "pick": [
+        "$.detail",
+        "$.results[0].filename",
+        "$.results[1].filename"
+      ],
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.detail": "<absent>",
+            "$.results[0].filename": "gradient.png",
+            "$.results[1].filename": "<absent>"
+          }
+        }
+      }
+    },
+    {
+      "name": "images, a cursor of 'o=-1'",
+      "request": {
+        "path": "/api/v1/images/?cursor=bz0tMQ%3D%3D",
+        "auth": "org"
+      },
+      "pick": [
+        "$.detail",
+        "$.results[0].filename",
+        "$.results[1].filename"
+      ],
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.detail": "Invalid cursor",
+            "$.results[0].filename": "<absent>",
+            "$.results[1].filename": "<absent>"
+          }
+        }
+      }
+    },
+    {
+      "name": "images, a cursor of 'o=x'",
+      "request": {
+        "path": "/api/v1/images/?cursor=bz14",
+        "auth": "org"
+      },
+      "pick": [
+        "$.detail",
+        "$.results[0].filename",
+        "$.results[1].filename"
+      ],
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.detail": "Invalid cursor",
+            "$.results[0].filename": "<absent>",
+            "$.results[1].filename": "<absent>"
+          }
+        }
+      }
+    },
+    {
+      "name": "images, a cursor of 'o=1e3'",
+      "request": {
+        "path": "/api/v1/images/?cursor=bz0xZTM%3D",
+        "auth": "org"
+      },
+      "pick": [
+        "$.detail",
+        "$.results[0].filename",
+        "$.results[1].filename"
+      ],
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.detail": "Invalid cursor",
+            "$.results[0].filename": "<absent>",
+            "$.results[1].filename": "<absent>"
+          }
+        }
+      }
+    },
+    {
+      "name": "images, a cursor of 'o= 1 '",
+      "request": {
+        "path": "/api/v1/images/?cursor=bz0gMSA%3D",
+        "auth": "org"
+      },
+      "pick": [
+        "$.detail",
+        "$.results[0].filename",
+        "$.results[1].filename"
+      ],
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.detail": "<absent>",
+            "$.results[0].filename": "<absent>",
+            "$.results[1].filename": "<absent>"
+          }
+        }
+      }
+    },
+    {
+      "name": "images, a cursor of 'o=99999'",
+      "request": {
+        "path": "/api/v1/images/?cursor=bz05OTk5OQ%3D%3D",
+        "auth": "org"
+      },
+      "pick": [
+        "$.detail",
+        "$.results[0].filename",
+        "$.results[1].filename"
+      ],
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.detail": "<absent>",
+            "$.results[0].filename": "<absent>",
+            "$.results[1].filename": "<absent>"
+          }
+        }
+      }
+    },
+    {
+      "name": "images, a cursor of 'r=1'",
+      "request": {
+        "path": "/api/v1/images/?cursor=cj0x",
+        "auth": "org"
+      },
+      "pick": [
+        "$.detail",
+        "$.results[0].filename",
+        "$.results[1].filename"
+      ],
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.detail": "<absent>",
+            "$.results[0].filename": "gradient.png",
+            "$.results[1].filename": "<absent>"
+          }
+        }
+      }
+    },
+    {
+      "name": "images, a cursor of 'r=x'",
+      "request": {
+        "path": "/api/v1/images/?cursor=cj14",
+        "auth": "org"
+      },
+      "pick": [
+        "$.detail",
+        "$.results[0].filename",
+        "$.results[1].filename"
+      ],
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.detail": "Invalid cursor",
+            "$.results[0].filename": "<absent>",
+            "$.results[1].filename": "<absent>"
+          }
+        }
+      }
+    },
+    {
+      "name": "images, a cursor of 'r=2'",
+      "request": {
+        "path": "/api/v1/images/?cursor=cj0y",
+        "auth": "org"
+      },
+      "pick": [
+        "$.detail",
+        "$.results[0].filename",
+        "$.results[1].filename"
+      ],
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.detail": "<absent>",
+            "$.results[0].filename": "gradient.png",
+            "$.results[1].filename": "<absent>"
+          }
+        }
+      }
+    },
+    {
+      "name": "images, a cursor of 'r='",
+      "request": {
+        "path": "/api/v1/images/?cursor=cj0%3D",
+        "auth": "org"
+      },
+      "pick": [
+        "$.detail",
+        "$.results[0].filename",
+        "$.results[1].filename"
+      ],
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.detail": "Invalid cursor",
+            "$.results[0].filename": "<absent>",
+            "$.results[1].filename": "<absent>"
+          }
+        }
+      }
+    },
+    {
+      "name": "images, a cursor of 'p=2026-01-01'",
+      "request": {
+        "path": "/api/v1/images/?cursor=cD0yMDI2LTAxLTAx",
+        "auth": "org"
+      },
+      "pick": [
+        "$.detail",
+        "$.results[0].filename",
+        "$.results[1].filename"
+      ],
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.detail": "<absent>",
+            "$.results[0].filename": "<absent>",
+            "$.results[1].filename": "<absent>"
+          }
+        }
+      }
+    },
+    {
+      "name": "images, a cursor of 'q=1'",
+      "request": {
+        "path": "/api/v1/images/?cursor=cT0x",
+        "auth": "org"
+      },
+      "pick": [
+        "$.detail",
+        "$.results[0].filename",
+        "$.results[1].filename"
+      ],
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.detail": "<absent>",
+            "$.results[0].filename": "gradient.png",
+            "$.results[1].filename": "<absent>"
+          }
+        }
+      }
+    },
+    {
+      "name": "images, a cursor of 'o=1&o=x'",
+      "request": {
+        "path": "/api/v1/images/?cursor=bz0xJm89eA%3D%3D",
+        "auth": "org"
+      },
+      "pick": [
+        "$.detail",
+        "$.results[0].filename",
+        "$.results[1].filename"
+      ],
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.detail": "<absent>",
+            "$.results[0].filename": "<absent>",
+            "$.results[1].filename": "<absent>"
+          }
+        }
+      }
+    },
+    {
+      "name": "images, the raw cursor 'bz0w'",
+      "request": {
+        "path": "/api/v1/images/?cursor=bz0w",
+        "auth": "org"
+      },
+      "pick": [
+        "$.detail",
+        "$.results[0].filename",
+        "$.results[1].filename"
+      ],
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.detail": "<absent>",
+            "$.results[0].filename": "gradient.png",
+            "$.results[1].filename": "<absent>"
+          }
+        }
+      }
+    },
+    {
+      "name": "images, the raw cursor 'bz0wx'",
+      "request": {
+        "path": "/api/v1/images/?cursor=bz0wx",
+        "auth": "org"
+      },
+      "pick": [
+        "$.detail",
+        "$.results[0].filename",
+        "$.results[1].filename"
+      ],
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.detail": "Invalid cursor",
+            "$.results[0].filename": "<absent>",
+            "$.results[1].filename": "<absent>"
+          }
+        }
+      }
+    },
+    {
+      "name": "images, the raw cursor 'bz0'",
+      "request": {
+        "path": "/api/v1/images/?cursor=bz0",
+        "auth": "org"
+      },
+      "pick": [
+        "$.detail",
+        "$.results[0].filename",
+        "$.results[1].filename"
+      ],
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.detail": "Invalid cursor",
+            "$.results[0].filename": "<absent>",
+            "$.results[1].filename": "<absent>"
+          }
+        }
+      }
+    },
+    {
+      "name": "images, the raw cursor 'bz0w='",
+      "request": {
+        "path": "/api/v1/images/?cursor=bz0w%3D",
+        "auth": "org"
+      },
+      "pick": [
+        "$.detail",
+        "$.results[0].filename",
+        "$.results[1].filename"
+      ],
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.detail": "<absent>",
+            "$.results[0].filename": "gradient.png",
+            "$.results[1].filename": "<absent>"
+          }
+        }
+      }
+    },
+    {
+      "name": "images, the raw cursor 'bz0w===='",
+      "request": {
+        "path": "/api/v1/images/?cursor=bz0w%3D%3D%3D%3D",
+        "auth": "org"
+      },
+      "pick": [
+        "$.detail",
+        "$.results[0].filename",
+        "$.results[1].filename"
+      ],
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.detail": "<absent>",
+            "$.results[0].filename": "gradient.png",
+            "$.results[1].filename": "<absent>"
+          }
+        }
+      }
+    },
+    {
+      "name": "images, the raw cursor '!!bz0w!!'",
+      "request": {
+        "path": "/api/v1/images/?cursor=%21%21bz0w%21%21",
+        "auth": "org"
+      },
+      "pick": [
+        "$.detail",
+        "$.results[0].filename",
+        "$.results[1].filename"
+      ],
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.detail": "<absent>",
+            "$.results[0].filename": "gradient.png",
+            "$.results[1].filename": "<absent>"
+          }
+        }
+      }
+    },
+    {
+      "name": "images, the raw cursor '===='",
+      "request": {
+        "path": "/api/v1/images/?cursor=%3D%3D%3D%3D",
+        "auth": "org"
+      },
+      "pick": [
+        "$.detail",
+        "$.results[0].filename",
+        "$.results[1].filename"
+      ],
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.detail": "<absent>",
+            "$.results[0].filename": "gradient.png",
+            "$.results[1].filename": "<absent>"
+          }
+        }
+      }
+    },
+    {
+      "name": "images, the raw cursor 'a'",
+      "request": {
+        "path": "/api/v1/images/?cursor=a",
+        "auth": "org"
+      },
+      "pick": [
+        "$.detail",
+        "$.results[0].filename",
+        "$.results[1].filename"
+      ],
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.detail": "Invalid cursor",
+            "$.results[0].filename": "<absent>",
+            "$.results[1].filename": "<absent>"
+          }
+        }
+      }
+    },
+    {
+      "name": "images, the raw cursor 'abcd'",
+      "request": {
+        "path": "/api/v1/images/?cursor=abcd",
+        "auth": "org"
+      },
+      "pick": [
+        "$.detail",
+        "$.results[0].filename",
+        "$.results[1].filename"
+      ],
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.detail": "Invalid cursor",
+            "$.results[0].filename": "<absent>",
+            "$.results[1].filename": "<absent>"
+          }
+        }
+      }
+    },
+    {
+      "name": "images, the raw cursor 'bz=0w'",
+      "request": {
+        "path": "/api/v1/images/?cursor=bz%3D0w",
+        "auth": "org"
+      },
+      "pick": [
+        "$.detail",
+        "$.results[0].filename",
+        "$.results[1].filename"
+      ],
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.detail": "<absent>",
+            "$.results[0].filename": "gradient.png",
+            "$.results[1].filename": "<absent>"
+          }
+        }
+      }
+    },
+    {
+      "name": "images, the raw cursor 'bz0w=junk'",
+      "request": {
+        "path": "/api/v1/images/?cursor=bz0w%3Djunk",
+        "auth": "org"
+      },
+      "pick": [
+        "$.detail",
+        "$.results[0].filename",
+        "$.results[1].filename"
+      ],
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.detail": "Invalid cursor",
+            "$.results[0].filename": "<absent>",
+            "$.results[1].filename": "<absent>"
+          }
+        }
+      }
+    },
+    {
+      "name": "images, the raw cursor ' bz0w '",
+      "request": {
+        "path": "/api/v1/images/?cursor=%20bz0w%20",
+        "auth": "org"
+      },
+      "pick": [
+        "$.detail",
+        "$.results[0].filename",
+        "$.results[1].filename"
+      ],
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.detail": "<absent>",
+            "$.results[0].filename": "gradient.png",
+            "$.results[1].filename": "<absent>"
+          }
+        }
+      }
+    },
+    {
+      "name": "images, the raw cursor 'bz0-_'",
+      "request": {
+        "path": "/api/v1/images/?cursor=bz0-_",
+        "auth": "org"
+      },
+      "pick": [
+        "$.detail",
+        "$.results[0].filename",
+        "$.results[1].filename"
+      ],
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.detail": "Invalid cursor",
+            "$.results[0].filename": "<absent>",
+            "$.results[1].filename": "<absent>"
+          }
+        }
+      }
+    },
+    {
+      "name": "images, the raw cursor '💥'",
+      "request": {
+        "path": "/api/v1/images/?cursor=%F0%9F%92%A5",
+        "auth": "org"
+      },
+      "pick": [
+        "$.detail",
+        "$.results[0].filename",
+        "$.results[1].filename"
+      ],
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.detail": "Invalid cursor",
+            "$.results[0].filename": "<absent>",
+            "$.results[1].filename": "<absent>"
+          }
+        }
+      }
+    },
+    {
+      "name": "images, the raw cursor '8193'",
+      "request": {
+        "path": "/api/v1/images/?cursor=8193",
+        "auth": "org"
+      },
+      "pick": [
+        "$.detail",
+        "$.results[0].filename",
+        "$.results[1].filename"
+      ],
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.detail": "Invalid cursor",
+            "$.results[0].filename": "<absent>",
+            "$.results[1].filename": "<absent>"
+          }
+        }
+      }
+    },
+    {
+      "name": "an empty cursor",
+      "request": {
+        "path": "/api/v1/images/?cursor=",
+        "auth": "org"
+      },
+      "pick": [
+        "$.detail",
+        "$.results[0].filename",
+        "$.results[1].filename"
+      ],
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.detail": "<absent>",
+            "$.results[0].filename": "gradient.png",
+            "$.results[1].filename": "<absent>"
+          }
+        }
+      }
+    },
+    {
+      "name": "two cursors, the last counts",
+      "request": {
+        "path": "/api/v1/images/?cursor=abcd&cursor=bz0w",
+        "auth": "org"
+      },
+      "pick": [
+        "$.detail",
+        "$.results[0].filename",
+        "$.results[1].filename"
+      ],
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.detail": "<absent>",
+            "$.results[0].filename": "gradient.png",
+            "$.results[1].filename": "<absent>"
+          }
+        }
+      }
+    },
+    {
+      "name": "two cursors, the last is bad",
+      "request": {
+        "path": "/api/v1/images/?cursor=bz0w&cursor=abcd",
+        "auth": "org"
+      },
+      "pick": [
+        "$.detail",
+        "$.results[0].filename",
+        "$.results[1].filename"
+      ],
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.detail": "Invalid cursor",
+            "$.results[0].filename": "<absent>",
+            "$.results[1].filename": "<absent>"
+          }
+        }
+      }
+    },
+    {
+      "name": "tags twice, the last counts",
+      "request": {
+        "path": "/api/v1/images/?tags=999&tags={{tag}}",
+        "auth": "org"
+      },
+      "pick": [
+        "$.detail",
+        "$.results[0].filename",
+        "$.results[1].filename"
+      ],
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.detail": "<absent>",
+            "$.results[0].filename": "<absent>",
+            "$.results[1].filename": "<absent>"
+          }
+        }
+      }
+    },
+    {
+      "name": "a tag that is text",
+      "request": {
+        "path": "/api/v1/images/?tags=abc",
+        "auth": "org"
+      },
+      "pick": [
+        "$.detail",
+        "$.results[0].filename",
+        "$.results[1].filename"
+      ],
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.detail": "<absent>",
+            "$.results[0].filename": "gradient.png",
+            "$.results[1].filename": "<absent>"
+          }
+        }
+      }
+    },
+    {
+      "name": "a search twice",
+      "request": {
+        "path": "/api/v1/images/?search=nothing&search=grad",
+        "auth": "org"
+      },
+      "pick": [
+        "$.detail",
+        "$.results[0].filename",
+        "$.results[1].filename"
+      ],
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.detail": "<absent>",
+            "$.results[0].filename": "gradient.png",
+            "$.results[1].filename": "<absent>"
+          }
+        }
+      }
+    },
+    {
+      "name": "a content type twice",
+      "request": {
+        "path": "/api/v1/images/?content_type=image%2Fjpeg&content_type=image%2Fpng",
+        "auth": "org"
+      },
+      "pick": [
+        "$.detail",
+        "$.results[0].filename",
+        "$.results[1].filename"
+      ],
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.detail": "<absent>",
+            "$.results[0].filename": "gradient.png",
+            "$.results[1].filename": "<absent>"
+          }
+        }
+      }
+    },
+    {
+      "name": "batches, a cursor that is not one",
+      "request": {
+        "path": "/api/v1/batches/?cursor=abcd",
+        "auth": "org"
+      },
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "detail": "Invalid cursor"
+          }
+        }
+      }
+    },
+    {
+      "name": "batches, two cursors",
+      "request": {
+        "path": "/api/v1/batches/?cursor=abcd&cursor=bz0w",
+        "auth": "org"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "next": null,
+            "previous": null,
+            "results": []
+          }
+        }
+      }
+    },
+    {
+      "name": "jobs, a cursor that is not one",
+      "request": {
+        "path": "/api/v1/jobs/?cursor=abcd",
+        "auth": "org"
+      },
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "detail": "Invalid cursor"
+          }
+        }
+      }
+    },
+    {
+      "name": "jobs, two cursors",
+      "request": {
+        "path": "/api/v1/jobs/?cursor=abcd&cursor=bz0w",
+        "auth": "org"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "next": null,
+            "previous": null,
+            "results": []
+          }
+        }
+      }
+    }
+  ]
+}

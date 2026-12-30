@@ -1,0 +1,105 @@
+{
+  "//": "The workspace's dependency graph and each package's coverage status. tools/check-graph.mjs ties every package.json and tsconfig.json to it; tools/coverage-gate.mjs reads the status: `building` gates at 90% lines, `ready` at 95%. `dev` marks a package nothing but tests may depend on.",
+  "packages": {
+    "contract": {
+      "deps": [],
+      "status": "ready"
+    },
+    "db": {
+      "deps": [],
+      "status": "ready"
+    },
+    "procs": {
+      "deps": ["contract"],
+      "status": "ready"
+    },
+    "exif": {
+      "deps": ["contract"],
+      "status": "ready"
+    },
+    "pixels": {
+      "deps": ["contract", "exif"],
+      "status": "ready"
+    },
+    "cv": {
+      "deps": ["pixels", "scoring"],
+      "status": "ready"
+    },
+    "scoring": {
+      "deps": ["pixels", "exif"],
+      "status": "ready"
+    },
+    "upscale": {
+      "deps": ["pixels", "procs"],
+      "status": "ready"
+    },
+    "storage": {
+      "deps": ["contract", "db"],
+      "status": "ready"
+    },
+    "auth": {
+      "deps": ["contract", "db"],
+      "status": "ready"
+    },
+    "jobs": {
+      "deps": ["contract", "db", "procs"],
+      "status": "ready"
+    },
+    "http": {
+      "deps": ["contract", "db", "auth"],
+      "status": "ready"
+    },
+    "library-api": {
+      "deps": ["contract", "db", "auth", "http", "storage"],
+      "status": "ready"
+    },
+    "jobs-api": {
+      "deps": ["contract", "db", "auth", "http", "storage", "library-api", "jobs", "pixels"],
+      "status": "ready"
+    },
+    "tasks": {
+      "deps": [
+        "contract",
+        "db",
+        "procs",
+        "jobs",
+        "library-api",
+        "exif",
+        "pixels",
+        "cv",
+        "scoring",
+        "upscale",
+        "storage"
+      ],
+      "status": "ready"
+    },
+    "modules": {
+      "deps": ["db", "jobs", "storage", "jobs-api", "library-api", "tasks"],
+      "status": "ready"
+    },
+    "sidecar": {
+      "deps": [
+        "contract",
+        "db",
+        "procs",
+        "exif",
+        "pixels",
+        "upscale",
+        "storage",
+        "auth",
+        "jobs",
+        "http",
+        "library-api",
+        "jobs-api",
+        "tasks",
+        "modules"
+      ],
+      "status": "ready"
+    },
+    "testkit": {
+      "deps": ["contract", "sidecar"],
+      "status": "ready",
+      "dev": true
+    }
+  }
+}

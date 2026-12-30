@@ -1,0 +1,889 @@
+{
+  "name": "library",
+  "description": "Folders, tags, batches and image membership: create, read, change, move, delete, and the refusals.",
+  "start": "development",
+  "disk": [
+    {
+      "path": "in/1/gradient.png",
+      "fixture": "fixtures/gradient.png"
+    }
+  ],
+  "version": 1,
+  "steps": [
+    {
+      "name": "set up an account without a password",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/local/setup/",
+        "auth": "launch",
+        "json": {
+          "password_protected": false,
+          "name": "Oracle"
+        }
+      },
+      "capture": {
+        "session": "$.session.token"
+      },
+      "ignore": [
+        "$.session.expires_at"
+      ],
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "session": {
+              "idle_minutes": null,
+              "token": "<secret:43 b64url>"
+            },
+            "recovery_code": null
+          }
+        }
+      }
+    },
+    {
+      "name": "resolve the organization",
+      "request": {
+        "path": "/api/v1/user/me/",
+        "auth": "session"
+      },
+      "capture": {
+        "org": "$.memberships[0].organization.id"
+      },
+      "pick": [
+        "$.first_name",
+        "$.memberships[0].role",
+        "$.memberships[0].organization.name"
+      ],
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.first_name": "Oracle",
+            "$.memberships[0].role": "owner",
+            "$.memberships[0].organization.name": "Oracle"
+          }
+        }
+      }
+    },
+    {
+      "name": "empty folder list",
+      "request": {
+        "path": "/api/v1/folders/",
+        "auth": "org"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": []
+        }
+      }
+    },
+    {
+      "name": "create a folder",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/folders/",
+        "auth": "org",
+        "json": {
+          "name": "Holidays"
+        }
+      },
+      "capture": {
+        "folder": "$.id"
+      },
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "id": "<uuid:1>",
+            "name": "Holidays",
+            "parent": null,
+            "image_count": 0,
+            "subfolder_count": 0,
+            "created_at": "<ts:Z.6>",
+            "updated_at": "<ts:Z.6>"
+          }
+        }
+      }
+    },
+    {
+      "name": "a blank folder name is refused",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/folders/",
+        "auth": "org",
+        "json": {
+          "name": ""
+        }
+      },
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "name": [
+              "This field may not be blank."
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "a nested folder",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/folders/",
+        "auth": "org",
+        "json": {
+          "name": "Beach",
+          "parent": "{{folder}}"
+        }
+      },
+      "capture": {
+        "child": "$.id"
+      },
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "id": "<uuid:2>",
+            "name": "Beach",
+            "parent": "<uuid:1>",
+            "image_count": 0,
+            "subfolder_count": 0,
+            "created_at": "<ts:Z.6>",
+            "updated_at": "<ts:Z.6>"
+          }
+        }
+      }
+    },
+    {
+      "name": "rename a folder",
+      "request": {
+        "method": "PATCH",
+        "path": "/api/v1/folders/{{folder}}/",
+        "auth": "org",
+        "json": {
+          "name": "Trips"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "id": "<uuid:1>",
+            "name": "Trips",
+            "parent": null,
+            "image_count": 0,
+            "subfolder_count": 1,
+            "created_at": "<ts:Z.6>",
+            "updated_at": "<ts:Z.6>"
+          }
+        }
+      }
+    },
+    {
+      "name": "folders",
+      "request": {
+        "path": "/api/v1/folders/",
+        "auth": "org"
+      },
+      "sort": [
+        {
+          "path": "$",
+          "by": "name"
+        }
+      ],
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": [
+            {
+              "id": "<uuid:2>",
+              "name": "Beach",
+              "parent": "<uuid:1>",
+              "image_count": 0,
+              "subfolder_count": 0,
+              "created_at": "<ts:Z.6>",
+              "updated_at": "<ts:Z.6>"
+            },
+            {
+              "id": "<uuid:1>",
+              "name": "Trips",
+              "parent": null,
+              "image_count": 0,
+              "subfolder_count": 1,
+              "created_at": "<ts:Z.6>",
+              "updated_at": "<ts:Z.6>"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "create a tag",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/tags/",
+        "auth": "org",
+        "json": {
+          "name": "sunset",
+          "color": "#FF8800"
+        }
+      },
+      "capture": {
+        "tag": "$.id"
+      },
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "id": 1,
+            "name": "sunset",
+            "color": "#FF8800"
+          }
+        }
+      }
+    },
+    {
+      "name": "a bad colour is refused",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/tags/",
+        "auth": "org",
+        "json": {
+          "name": "dusk",
+          "color": "red"
+        }
+      },
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "color": [
+              "Must be a valid hex color (e.g. #FF5733)"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "tags",
+      "request": {
+        "path": "/api/v1/tags/",
+        "auth": "org"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": [
+            {
+              "id": 1,
+              "name": "sunset",
+              "color": "#FF8800"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "import an image",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/images/import/",
+        "auth": "main",
+        "json": {
+          "paths": [
+            "{{disk}}/in/1/gradient.png"
+          ]
+        }
+      },
+      "capture": {
+        "image": "$.results[0].id"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "results": [
+              {
+                "index": 0,
+                "status": "ok",
+                "id": "<uuid:3>",
+                "duplicate": false
+              }
+            ],
+            "stopped": null
+          }
+        }
+      }
+    },
+    {
+      "name": "import an image: the image",
+      "request": {
+        "path": "/api/v1/images/{{image}}/"
+      },
+      "pick": [
+        "$.filename",
+        "$.content_type",
+        "$.folder"
+      ],
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.filename": "gradient.png",
+            "$.content_type": "image/png",
+            "$.folder": null
+          }
+        }
+      }
+    },
+    {
+      "name": "tag and move the image",
+      "request": {
+        "method": "PATCH",
+        "path": "/api/v1/images/{{image}}/",
+        "auth": "org",
+        "json": {
+          "tag_ids": [
+            "{{tag}}"
+          ],
+          "folder": "{{child}}"
+        }
+      },
+      "pick": [
+        "$.folder",
+        "$.tags"
+      ],
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.folder": null,
+            "$.tags": [
+              {
+                "id": 1,
+                "name": "sunset",
+                "color": "#FF8800"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "filter by folder",
+      "request": {
+        "path": "/api/v1/images/?folder={{child}}",
+        "auth": "org"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "next": null,
+            "previous": null,
+            "results": []
+          }
+        }
+      }
+    },
+    {
+      "name": "bulk move to the root",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/images/bulk-move/",
+        "auth": "org",
+        "json": {
+          "image_ids": [
+            "{{image}}"
+          ],
+          "folder": null
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "moved": 1,
+            "folder_id": null
+          }
+        }
+      }
+    },
+    {
+      "name": "create a batch",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/batches/",
+        "auth": "org",
+        "json": {
+          "name": "Summer"
+        }
+      },
+      "capture": {
+        "batch": "$.id"
+      },
+      "pick": [
+        "$.name",
+        "$.image_count"
+      ],
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.name": "Summer",
+            "$.image_count": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "add the image to the batch",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/batches/{{batch}}/images/",
+        "auth": "org",
+        "json": {
+          "image_ids": [
+            "{{image}}"
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "added": 1,
+            "image_count": 1
+          }
+        }
+      }
+    },
+    {
+      "name": "add an unknown image",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/batches/{{batch}}/images/",
+        "auth": "org",
+        "json": {
+          "image_ids": [
+            "00000000-0000-4000-8000-000000000000"
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "added": 0,
+            "image_count": 1
+          }
+        }
+      }
+    },
+    {
+      "name": "the batch images",
+      "request": {
+        "path": "/api/v1/batches/{{batch}}/images/",
+        "auth": "org"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "next": null,
+            "previous": null,
+            "results": [
+              {
+                "id": 1,
+                "image": {
+                  "id": "<uuid:3>",
+                  "organization": 1,
+                  "uploaded_by": 1,
+                  "uploaded_by_username": "local-<id>",
+                  "folder": null,
+                  "filename": "gradient.png",
+                  "content_type": "image/png",
+                  "file_url": "<origin>/api/v1/images/<uuid:3>/file/?sig=<sig>",
+                  "thumbnail_url": "<origin>/api/v1/images/<uuid:3>/file/?sig=<sig>",
+                  "thumbnails": {
+                    "96": null,
+                    "200": null,
+                    "400": null
+                  },
+                  "file_size": 3754,
+                  "width": 400,
+                  "height": 300,
+                  "ai_detection_score": null,
+                  "ai_detection_engine": "",
+                  "ai_score_updated_at": null,
+                  "ai_score_details": [],
+                  "tags": [
+                    {
+                      "id": 1,
+                      "name": "sunset",
+                      "color": "#FF8800"
+                    }
+                  ],
+                  "exif_data": {},
+                  "notes": "",
+                  "is_deleted": false,
+                  "outputs_count": 0,
+                  "created_at": "<ts:Z.6>"
+                },
+                "order": 0,
+                "added_at": "<ts:Z.6>"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "the image is in one batch",
+      "request": {
+        "path": "/api/v1/images/{{image}}/batches/",
+        "auth": "org"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": [
+            {
+              "id": "<uuid:4>",
+              "organization": 1,
+              "created_by": 1,
+              "created_by_username": "local-<id>",
+              "name": "Summer",
+              "description": "",
+              "image_count": 1,
+              "created_at": "<ts:Z.6>",
+              "updated_at": "<ts:Z.6>"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "an unknown batch",
+      "request": {
+        "path": "/api/v1/batches/00000000-0000-4000-8000-000000000000/",
+        "auth": "org"
+      },
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "detail": "No Batch matches the given query."
+          }
+        }
+      }
+    },
+    {
+      "name": "a malformed id",
+      "request": {
+        "path": "/api/v1/images/not-an-id/",
+        "auth": "org"
+      },
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "detail": "Not found."
+          }
+        }
+      }
+    },
+    {
+      "name": "delete the batch",
+      "request": {
+        "method": "DELETE",
+        "path": "/api/v1/batches/{{batch}}/",
+        "auth": "org"
+      },
+      "response": {
+        "status": 204,
+        "headers": {
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "none"
+        }
+      }
+    },
+    {
+      "name": "delete the image (soft)",
+      "request": {
+        "method": "DELETE",
+        "path": "/api/v1/images/{{image}}/",
+        "auth": "org"
+      },
+      "response": {
+        "status": 204,
+        "headers": {
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "none"
+        }
+      }
+    },
+    {
+      "name": "the image is gone from the list",
+      "request": {
+        "path": "/api/v1/images/",
+        "auth": "org"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "next": null,
+            "previous": null,
+            "results": []
+          }
+        }
+      }
+    },
+    {
+      "name": "delete the folder",
+      "request": {
+        "method": "DELETE",
+        "path": "/api/v1/folders/{{folder}}/",
+        "auth": "org"
+      },
+      "response": {
+        "status": 204,
+        "headers": {
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "none"
+        }
+      }
+    },
+    {
+      "name": "delete the tag",
+      "request": {
+        "method": "DELETE",
+        "path": "/api/v1/tags/{{tag}}/",
+        "auth": "org"
+      },
+      "response": {
+        "status": 204,
+        "headers": {
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "none"
+        }
+      }
+    }
+  ]
+}

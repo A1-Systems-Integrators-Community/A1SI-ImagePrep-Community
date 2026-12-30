@@ -1,0 +1,166 @@
+{
+  "name": "proof",
+  "description": "The harness proof: the launch gate, the local account, one import, a flip job and its output (golden, class X). The stub engine serves it.",
+  "stub": true,
+  "start": "development",
+  "disk": [
+    {
+      "path": "in/1/gradient.png",
+      "fixture": "fixtures/gradient.png"
+    }
+  ],
+  "steps": [
+    {
+      "name": "health with the launch token",
+      "request": {
+        "path": "/health/",
+        "auth": "launch"
+      },
+      "ignore": ["$.git_sha"]
+    },
+    {
+      "name": "health without a token is refused",
+      "request": {
+        "path": "/health/",
+        "auth": "none"
+      }
+    },
+    {
+      "name": "a foreign Origin is refused",
+      "request": {
+        "path": "/health/",
+        "auth": "launch",
+        "headers": {
+          "Origin": "http://evil.example"
+        }
+      }
+    },
+    {
+      "name": "no account yet",
+      "request": {
+        "path": "/api/v1/local/status/",
+        "auth": "launch"
+      }
+    },
+    {
+      "name": "set up an account without a password",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/local/setup/",
+        "auth": "launch",
+        "json": {
+          "password_protected": false,
+          "name": "Oracle"
+        }
+      },
+      "capture": {
+        "session": "$.session.token"
+      },
+      "ignore": ["$.session.expires_at"]
+    },
+    {
+      "name": "who am I",
+      "request": {
+        "path": "/api/v1/user/me/",
+        "auth": "session"
+      },
+      "capture": {
+        "org": "$.memberships[0].organization.id"
+      },
+      "pick": [
+        "$.first_name",
+        "$.memberships[0].role",
+        "$.memberships[0].organization.name",
+        "$.memberships[0].organization.slug"
+      ]
+    },
+    {
+      "name": "import a PNG",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/images/import/",
+        "auth": "main",
+        "json": {
+          "paths": ["{{disk}}/in/1/gradient.png"]
+        }
+      },
+      "capture": {
+        "image": "$.results[0].id"
+      }
+    },
+    {
+      "name": "import a PNG: the image",
+      "request": {
+        "path": "/api/v1/images/{{image}}/"
+      },
+      "pick": ["$.id", "$.filename", "$.content_type"]
+    },
+    {
+      "name": "a job without output options is refused",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/jobs/",
+        "auth": "org",
+        "json": {
+          "image_ids": ["{{image}}"]
+        }
+      }
+    },
+    {
+      "name": "flip it horizontally",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/jobs/",
+        "auth": "org",
+        "json": {
+          "image_ids": ["{{image}}"],
+          "output_format": "png",
+          "quality": 90,
+          "flip_horizontal": true
+        }
+      },
+      "capture": {
+        "job": "$.id"
+      },
+      "pick": [
+        "$.options_snapshot.output_format",
+        "$.options_snapshot.quality",
+        "$.options_snapshot.flip_horizontal"
+      ]
+    },
+    {
+      "name": "wait for the job",
+      "request": {
+        "path": "/api/v1/jobs/{{job}}/",
+        "auth": "org"
+      },
+      "poll": {
+        "path": "$.status",
+        "until": ["completed", "failed", "partial", "cancelled"]
+      },
+      "pick": ["$.status", "$.total_images", "$.completed_images", "$.failed_images"]
+    },
+    {
+      "name": "the image's outputs",
+      "request": {
+        "path": "/api/v1/images/{{image}}/outputs/",
+        "auth": "org"
+      },
+      "capture": {
+        "output": "$[0].id"
+      },
+      "pick": ["$[0].format", "$[0].width", "$[0].height"]
+    },
+    {
+      "name": "the flipped output",
+      "request": {
+        "path": "/api/v1/images/{{image}}/outputs/{{output}}/file/",
+        "auth": "org"
+      },
+      "golden": {
+        "id": "flip-gradient-png",
+        "class": "X"
+      }
+    }
+  ]
+}

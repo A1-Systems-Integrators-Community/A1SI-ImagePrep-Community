@@ -1,0 +1,43 @@
+{
+  "steps": {
+    "deconv_wiener_s2_rgba": {
+      "rgba": true,
+      "sigma": 2,
+      "method": "wiener",
+      "tile": 512
+    },
+    "deconv_wiener_s2": {
+      "rgba": false,
+      "sigma": 2,
+      "method": "wiener",
+      "tile": 512
+    },
+    "deconv_rl_s2": {
+      "rgba": false,
+      "sigma": 2,
+      "method": "rl",
+      "iterations": 10,
+      "tile": 512
+    },
+    "deconv_rl_s4_tiled": {
+      "rgba": false,
+      "sigma": 4,
+      "method": "rl",
+      "iterations": 40,
+      "tile": 64
+    },
+    "deconv_wiener_s6_tiled": {
+      "rgba": false,
+      "sigma": 6,
+      "method": "wiener",
+      "tile": 64
+    },
+    "deconv_rl_s45_fft": {
+      "rgba": false,
+      "sigma": 4.5,
+      "method": "rl",
+      "iterations": 5,
+      "tile": 128
+    }
+  }
+}

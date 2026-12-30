@@ -1,0 +1,1489 @@
+{
+  "//": "The ordered steps compose_pipeline gives for each option set. Frozen data: do not edit.",
+  "steps": [
+    "aspect_ratio_pad",
+    "auto_contrast",
+    "auto_levels",
+    "auto_orient",
+    "auto_trim",
+    "auto_white_balance",
+    "background_removal",
+    "background_replacement",
+    "binarize",
+    "border",
+    "brightness",
+    "circle_crop",
+    "clarity",
+    "color_temperature",
+    "content_dewarp",
+    "contrast",
+    "crop",
+    "deconvolution_sharpen",
+    "dehaze",
+    "denoise_bilateral",
+    "denoise_gaussian",
+    "denoise_median",
+    "denoise_nlm",
+    "denoise_tv",
+    "denoise_wavelet",
+    "descreen",
+    "deskew",
+    "despeckle",
+    "dust_scratch_removal",
+    "exposure",
+    "face_aware_crop",
+    "film_grain",
+    "flip_horizontal",
+    "flip_vertical",
+    "format_conversion",
+    "gamma",
+    "histogram_equalization",
+    "invert_negative",
+    "lens_ca_removal",
+    "lens_distortion_correction",
+    "lens_vignette_correction",
+    "moire_removal",
+    "purple_fringe_removal",
+    "quality_validation",
+    "red_eye_removal",
+    "remove_color_cast",
+    "resize",
+    "restore_faded",
+    "rotate_arbitrary",
+    "rotate_fixed",
+    "saturation",
+    "set_dpi",
+    "shadows_highlights",
+    "text_watermark",
+    "tint",
+    "tone_curve",
+    "unsharp_mask",
+    "upscale",
+    "vibrance"
+  ],
+  "cases": [
+    {
+      "id": "none",
+      "options": {},
+      "steps": [
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "auto_orient",
+      "options": {
+        "auto_orient": true
+      },
+      "steps": [
+        {
+          "name": "auto_orient",
+          "category": "orientation"
+        },
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "rotate_fixed",
+      "options": {
+        "rotation_fixed": 90
+      },
+      "steps": [
+        {
+          "name": "rotate_fixed",
+          "category": "orientation"
+        },
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "rotate_arbitrary",
+      "options": {
+        "rotation_angle": 15
+      },
+      "steps": [
+        {
+          "name": "rotate_arbitrary",
+          "category": "orientation"
+        },
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "flip_horizontal",
+      "options": {
+        "flip_horizontal": true
+      },
+      "steps": [
+        {
+          "name": "flip_horizontal",
+          "category": "orientation"
+        },
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "flip_vertical",
+      "options": {
+        "flip_vertical": true
+      },
+      "steps": [
+        {
+          "name": "flip_vertical",
+          "category": "orientation"
+        },
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "deskew",
+      "options": {
+        "deskew": true
+      },
+      "steps": [
+        {
+          "name": "deskew",
+          "category": "orientation"
+        },
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "crop",
+      "options": {
+        "crop_mode": "aspect_ratio",
+        "crop_aspect_ratio": "16:9"
+      },
+      "steps": [
+        {
+          "name": "crop",
+          "category": "resize"
+        },
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "face_aware_crop",
+      "options": {
+        "crop_mode": "face_aware"
+      },
+      "steps": [
+        {
+          "name": "face_aware_crop",
+          "category": "resize"
+        },
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "resize",
+      "options": {
+        "target_width": 100
+      },
+      "steps": [
+        {
+          "name": "resize",
+          "category": "resize"
+        },
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "upscale",
+      "options": {
+        "upscale_scale": 2
+      },
+      "steps": [
+        {
+          "name": "upscale",
+          "category": "resize"
+        },
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "circle_crop",
+      "options": {
+        "circle_crop": true
+      },
+      "steps": [
+        {
+          "name": "circle_crop",
+          "category": "canvas"
+        },
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "border",
+      "options": {
+        "border_width": 3
+      },
+      "steps": [
+        {
+          "name": "border",
+          "category": "canvas"
+        },
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "aspect_ratio_pad",
+      "options": {
+        "aspect_ratio_pad": "1:1"
+      },
+      "steps": [
+        {
+          "name": "aspect_ratio_pad",
+          "category": "canvas"
+        },
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "auto_levels",
+      "options": {
+        "auto_levels": true
+      },
+      "steps": [
+        {
+          "name": "auto_levels",
+          "category": "adjustments"
+        },
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "auto_contrast",
+      "options": {
+        "auto_contrast": true
+      },
+      "steps": [
+        {
+          "name": "auto_contrast",
+          "category": "adjustments"
+        },
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "auto_white_balance",
+      "options": {
+        "auto_white_balance": true
+      },
+      "steps": [
+        {
+          "name": "auto_white_balance",
+          "category": "adjustments"
+        },
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "brightness",
+      "options": {
+        "brightness": 10
+      },
+      "steps": [
+        {
+          "name": "brightness",
+          "category": "adjustments"
+        },
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "contrast",
+      "options": {
+        "contrast_adjust": 10
+      },
+      "steps": [
+        {
+          "name": "contrast",
+          "category": "adjustments"
+        },
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "exposure",
+      "options": {
+        "exposure_ev": 1
+      },
+      "steps": [
+        {
+          "name": "exposure",
+          "category": "adjustments"
+        },
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "gamma",
+      "options": {
+        "gamma": 1.5
+      },
+      "steps": [
+        {
+          "name": "gamma",
+          "category": "adjustments"
+        },
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "shadows_highlights_shadows",
+      "options": {
+        "shadows": 10
+      },
+      "steps": [
+        {
+          "name": "shadows_highlights",
+          "category": "adjustments"
+        },
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "shadows_highlights_highlights",
+      "options": {
+        "highlights": 10
+      },
+      "steps": [
+        {
+          "name": "shadows_highlights",
+          "category": "adjustments"
+        },
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "tone_curve",
+      "options": {
+        "tone_curve_preset": "s_curve"
+      },
+      "steps": [
+        {
+          "name": "tone_curve",
+          "category": "adjustments"
+        },
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "color_temperature",
+      "options": {
+        "color_temperature": 10
+      },
+      "steps": [
+        {
+          "name": "color_temperature",
+          "category": "color"
+        },
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "tint",
+      "options": {
+        "tint_adjust": 10
+      },
+      "steps": [
+        {
+          "name": "tint",
+          "category": "color"
+        },
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "vibrance",
+      "options": {
+        "vibrance": 10
+      },
+      "steps": [
+        {
+          "name": "vibrance",
+          "category": "color"
+        },
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "saturation",
+      "options": {
+        "saturation_adjust": 10
+      },
+      "steps": [
+        {
+          "name": "saturation",
+          "category": "color"
+        },
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "histogram_equalization",
+      "options": {
+        "histogram_equalization": true
+      },
+      "steps": [
+        {
+          "name": "histogram_equalization",
+          "category": "adjustments"
+        },
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "denoise_bilateral",
+      "options": {
+        "denoise_method": "bilateral"
+      },
+      "steps": [
+        {
+          "name": "denoise_bilateral",
+          "category": "denoise"
+        },
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "denoise_nlm",
+      "options": {
+        "denoise_method": "nlm"
+      },
+      "steps": [
+        {
+          "name": "denoise_nlm",
+          "category": "denoise"
+        },
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "denoise_gaussian",
+      "options": {
+        "denoise_method": "gaussian"
+      },
+      "steps": [
+        {
+          "name": "denoise_gaussian",
+          "category": "denoise"
+        },
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "denoise_median",
+      "options": {
+        "denoise_method": "median"
+      },
+      "steps": [
+        {
+          "name": "denoise_median",
+          "category": "denoise"
+        },
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "denoise_wavelet",
+      "options": {
+        "denoise_method": "wavelet"
+      },
+      "steps": [
+        {
+          "name": "denoise_wavelet",
+          "category": "denoise"
+        },
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "denoise_tv",
+      "options": {
+        "denoise_method": "tv"
+      },
+      "steps": [
+        {
+          "name": "denoise_tv",
+          "category": "denoise"
+        },
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "unsharp_mask",
+      "options": {
+        "sharpen_amount": 50
+      },
+      "steps": [
+        {
+          "name": "unsharp_mask",
+          "category": "sharpen"
+        },
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "clarity",
+      "options": {
+        "clarity": 10
+      },
+      "steps": [
+        {
+          "name": "clarity",
+          "category": "sharpen"
+        },
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "dehaze",
+      "options": {
+        "dehaze": true
+      },
+      "steps": [
+        {
+          "name": "dehaze",
+          "category": "lens"
+        },
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "lens_ca_removal",
+      "options": {
+        "lens_ca_removal": true
+      },
+      "steps": [
+        {
+          "name": "lens_ca_removal",
+          "category": "lens"
+        },
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "lens_vignette_correction",
+      "options": {
+        "lens_vignette_correction": true
+      },
+      "steps": [
+        {
+          "name": "lens_vignette_correction",
+          "category": "lens"
+        },
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "lens_distortion_correction",
+      "options": {
+        "lens_distortion_correction": true
+      },
+      "steps": [
+        {
+          "name": "lens_distortion_correction",
+          "category": "lens"
+        },
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "purple_fringe_removal",
+      "options": {
+        "purple_fringe_removal": true
+      },
+      "steps": [
+        {
+          "name": "purple_fringe_removal",
+          "category": "lens"
+        },
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "despeckle",
+      "options": {
+        "despeckle": true
+      },
+      "steps": [
+        {
+          "name": "despeckle",
+          "category": "scan"
+        },
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "dust_scratch_removal",
+      "options": {
+        "dust_scratch_removal": true
+      },
+      "steps": [
+        {
+          "name": "dust_scratch_removal",
+          "category": "scan"
+        },
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "moire_removal",
+      "options": {
+        "moire_removal": true
+      },
+      "steps": [
+        {
+          "name": "moire_removal",
+          "category": "scan"
+        },
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "descreen",
+      "options": {
+        "descreen": true
+      },
+      "steps": [
+        {
+          "name": "descreen",
+          "category": "scan"
+        },
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "auto_trim",
+      "options": {
+        "auto_trim": true
+      },
+      "steps": [
+        {
+          "name": "auto_trim",
+          "category": "scan"
+        },
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "remove_color_cast",
+      "options": {
+        "remove_color_cast": true
+      },
+      "steps": [
+        {
+          "name": "remove_color_cast",
+          "category": "scan"
+        },
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "restore_faded",
+      "options": {
+        "restore_faded": true
+      },
+      "steps": [
+        {
+          "name": "restore_faded",
+          "category": "scan"
+        },
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "binarize",
+      "options": {
+        "binarize": true
+      },
+      "steps": [
+        {
+          "name": "binarize",
+          "category": "scan"
+        },
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "invert_negative",
+      "options": {
+        "invert_negative": true
+      },
+      "steps": [
+        {
+          "name": "invert_negative",
+          "category": "scan"
+        },
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "text_watermark",
+      "options": {
+        "watermark_text": "x"
+      },
+      "steps": [
+        {
+          "name": "text_watermark",
+          "category": "watermark"
+        },
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "background_replacement",
+      "options": {
+        "background_replacement": true
+      },
+      "steps": [
+        {
+          "name": "background_replacement",
+          "category": "background"
+        },
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "background_removal",
+      "options": {
+        "background_removal": true
+      },
+      "steps": [
+        {
+          "name": "background_removal",
+          "category": "background"
+        },
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "film_grain",
+      "options": {
+        "film_grain": true
+      },
+      "steps": [
+        {
+          "name": "film_grain",
+          "category": "effects"
+        },
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "red_eye_removal",
+      "options": {
+        "red_eye_removal": true
+      },
+      "steps": [
+        {
+          "name": "red_eye_removal",
+          "category": "corrections"
+        },
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "deconvolution_sharpen",
+      "options": {
+        "deconvolution_sharpen": true
+      },
+      "steps": [
+        {
+          "name": "deconvolution_sharpen",
+          "category": "sharpen"
+        },
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "content_dewarp",
+      "options": {
+        "content_dewarp": true
+      },
+      "steps": [
+        {
+          "name": "content_dewarp",
+          "category": "scan"
+        },
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "set_dpi",
+      "options": {
+        "dpi": 300
+      },
+      "steps": [
+        {
+          "name": "set_dpi",
+          "category": "output"
+        },
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "quality_validation",
+      "options": {
+        "quality_validation": true
+      },
+      "steps": [
+        {
+          "name": "quality_validation",
+          "category": "output"
+        },
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "format_png",
+      "options": {
+        "output_format": "png"
+      },
+      "steps": [
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "zero_options",
+      "options": {
+        "brightness": 0,
+        "rotation_angle": 0,
+        "gamma": 1.0,
+        "border_width": 0,
+        "clarity": 0
+      },
+      "steps": [
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "null_options",
+      "options": {
+        "brightness": null,
+        "gamma": null,
+        "denoise_strength": null,
+        "target_width": null
+      },
+      "steps": [
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "crop_without_ratio",
+      "options": {
+        "crop_mode": "aspect_ratio"
+      },
+      "steps": [
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "crop_mode_none",
+      "options": {
+        "crop_mode": "none"
+      },
+      "steps": [
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "background_both",
+      "options": {
+        "background_replacement": true,
+        "background_removal": true
+      },
+      "steps": [
+        {
+          "name": "background_replacement",
+          "category": "background"
+        },
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "upscale_scale_5",
+      "options": {
+        "upscale_scale": 5
+      },
+      "steps": [
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "geometry_then_tone",
+      "options": {
+        "target_height": 80,
+        "rotation_fixed": 180,
+        "flip_vertical": true,
+        "crop_mode": "aspect_ratio",
+        "crop_aspect_ratio": "1:1",
+        "brightness": 5,
+        "saturation_adjust": -5,
+        "upscale_scale": 4
+      },
+      "steps": [
+        {
+          "name": "rotate_fixed",
+          "category": "orientation"
+        },
+        {
+          "name": "flip_vertical",
+          "category": "orientation"
+        },
+        {
+          "name": "crop",
+          "category": "resize"
+        },
+        {
+          "name": "resize",
+          "category": "resize"
+        },
+        {
+          "name": "upscale",
+          "category": "resize"
+        },
+        {
+          "name": "brightness",
+          "category": "adjustments"
+        },
+        {
+          "name": "saturation",
+          "category": "color"
+        },
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "scan_and_effects",
+      "options": {
+        "binarize": true,
+        "invert_negative": true,
+        "despeckle": true,
+        "film_grain": true,
+        "red_eye_removal": true,
+        "content_dewarp": true,
+        "deskew": true,
+        "watermark_text": "t",
+        "dpi": 72
+      },
+      "steps": [
+        {
+          "name": "deskew",
+          "category": "orientation"
+        },
+        {
+          "name": "despeckle",
+          "category": "scan"
+        },
+        {
+          "name": "binarize",
+          "category": "scan"
+        },
+        {
+          "name": "invert_negative",
+          "category": "scan"
+        },
+        {
+          "name": "text_watermark",
+          "category": "watermark"
+        },
+        {
+          "name": "film_grain",
+          "category": "effects"
+        },
+        {
+          "name": "red_eye_removal",
+          "category": "corrections"
+        },
+        {
+          "name": "content_dewarp",
+          "category": "scan"
+        },
+        {
+          "name": "set_dpi",
+          "category": "output"
+        },
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    },
+    {
+      "id": "everything",
+      "options": {
+        "auto_orient": true,
+        "rotation_fixed": 90,
+        "rotation_angle": 15,
+        "flip_horizontal": true,
+        "flip_vertical": true,
+        "deskew": true,
+        "crop_mode": "aspect_ratio",
+        "crop_aspect_ratio": "16:9",
+        "target_width": 100,
+        "upscale_scale": 2,
+        "circle_crop": true,
+        "border_width": 3,
+        "aspect_ratio_pad": "1:1",
+        "auto_levels": true,
+        "auto_contrast": true,
+        "auto_white_balance": true,
+        "brightness": 10,
+        "contrast_adjust": 10,
+        "exposure_ev": 1,
+        "gamma": 1.5,
+        "shadows": 10,
+        "highlights": 10,
+        "tone_curve_preset": "s_curve",
+        "color_temperature": 10,
+        "tint_adjust": 10,
+        "vibrance": 10,
+        "saturation_adjust": 10,
+        "histogram_equalization": true,
+        "denoise_method": "tv",
+        "sharpen_amount": 50,
+        "clarity": 10,
+        "dehaze": true,
+        "lens_ca_removal": true,
+        "lens_vignette_correction": true,
+        "lens_distortion_correction": true,
+        "purple_fringe_removal": true,
+        "despeckle": true,
+        "dust_scratch_removal": true,
+        "moire_removal": true,
+        "descreen": true,
+        "auto_trim": true,
+        "remove_color_cast": true,
+        "restore_faded": true,
+        "binarize": true,
+        "invert_negative": true,
+        "watermark_text": "x",
+        "background_replacement": true,
+        "background_removal": true,
+        "film_grain": true,
+        "red_eye_removal": true,
+        "deconvolution_sharpen": true,
+        "content_dewarp": true,
+        "dpi": 300,
+        "quality_validation": true
+      },
+      "steps": [
+        {
+          "name": "auto_orient",
+          "category": "orientation"
+        },
+        {
+          "name": "rotate_fixed",
+          "category": "orientation"
+        },
+        {
+          "name": "rotate_arbitrary",
+          "category": "orientation"
+        },
+        {
+          "name": "flip_horizontal",
+          "category": "orientation"
+        },
+        {
+          "name": "flip_vertical",
+          "category": "orientation"
+        },
+        {
+          "name": "deskew",
+          "category": "orientation"
+        },
+        {
+          "name": "crop",
+          "category": "resize"
+        },
+        {
+          "name": "resize",
+          "category": "resize"
+        },
+        {
+          "name": "upscale",
+          "category": "resize"
+        },
+        {
+          "name": "circle_crop",
+          "category": "canvas"
+        },
+        {
+          "name": "border",
+          "category": "canvas"
+        },
+        {
+          "name": "aspect_ratio_pad",
+          "category": "canvas"
+        },
+        {
+          "name": "auto_levels",
+          "category": "adjustments"
+        },
+        {
+          "name": "auto_contrast",
+          "category": "adjustments"
+        },
+        {
+          "name": "auto_white_balance",
+          "category": "adjustments"
+        },
+        {
+          "name": "brightness",
+          "category": "adjustments"
+        },
+        {
+          "name": "contrast",
+          "category": "adjustments"
+        },
+        {
+          "name": "exposure",
+          "category": "adjustments"
+        },
+        {
+          "name": "gamma",
+          "category": "adjustments"
+        },
+        {
+          "name": "shadows_highlights",
+          "category": "adjustments"
+        },
+        {
+          "name": "tone_curve",
+          "category": "adjustments"
+        },
+        {
+          "name": "color_temperature",
+          "category": "color"
+        },
+        {
+          "name": "tint",
+          "category": "color"
+        },
+        {
+          "name": "vibrance",
+          "category": "color"
+        },
+        {
+          "name": "saturation",
+          "category": "color"
+        },
+        {
+          "name": "histogram_equalization",
+          "category": "adjustments"
+        },
+        {
+          "name": "denoise_tv",
+          "category": "denoise"
+        },
+        {
+          "name": "unsharp_mask",
+          "category": "sharpen"
+        },
+        {
+          "name": "clarity",
+          "category": "sharpen"
+        },
+        {
+          "name": "dehaze",
+          "category": "lens"
+        },
+        {
+          "name": "lens_ca_removal",
+          "category": "lens"
+        },
+        {
+          "name": "lens_vignette_correction",
+          "category": "lens"
+        },
+        {
+          "name": "lens_distortion_correction",
+          "category": "lens"
+        },
+        {
+          "name": "purple_fringe_removal",
+          "category": "lens"
+        },
+        {
+          "name": "despeckle",
+          "category": "scan"
+        },
+        {
+          "name": "dust_scratch_removal",
+          "category": "scan"
+        },
+        {
+          "name": "moire_removal",
+          "category": "scan"
+        },
+        {
+          "name": "descreen",
+          "category": "scan"
+        },
+        {
+          "name": "auto_trim",
+          "category": "scan"
+        },
+        {
+          "name": "remove_color_cast",
+          "category": "scan"
+        },
+        {
+          "name": "restore_faded",
+          "category": "scan"
+        },
+        {
+          "name": "binarize",
+          "category": "scan"
+        },
+        {
+          "name": "invert_negative",
+          "category": "scan"
+        },
+        {
+          "name": "text_watermark",
+          "category": "watermark"
+        },
+        {
+          "name": "background_replacement",
+          "category": "background"
+        },
+        {
+          "name": "film_grain",
+          "category": "effects"
+        },
+        {
+          "name": "red_eye_removal",
+          "category": "corrections"
+        },
+        {
+          "name": "deconvolution_sharpen",
+          "category": "sharpen"
+        },
+        {
+          "name": "content_dewarp",
+          "category": "scan"
+        },
+        {
+          "name": "set_dpi",
+          "category": "output"
+        },
+        {
+          "name": "quality_validation",
+          "category": "output"
+        },
+        {
+          "name": "format_conversion",
+          "category": "output"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,555 @@
+{
+  "//": "Known, decided differences between the engine and the recorded behaviour (docs/reference/testing.md, \"Conformance classes\"). Each entry names a trace step and the difference paths (prefixes of headers.*, status, body) it covers, with its reason, owner and decision. A difference not listed here fails the replay; an entry that covers nothing fails too, so delete it when the engine is fixed. engine/packages/testkit/src/store.ts checkAccepted() enforces the schema.",
+  "accepted": [
+    {
+      "id": "A-01",
+      "trace": "gate",
+      "step": "no token",
+      "paths": [
+        "headers.x-content-type-options",
+        "headers.x-frame-options",
+        "headers.referrer-policy",
+        "headers.cross-origin-opener-policy"
+      ],
+      "reason": "The engine's onSend adds the security headers to the gate's 403; the recorded gate 403 carries none. Fix: the gate's refusal carries only Cache-Control: no-store; delete this entry.",
+      "owner": "packages/http/src/app.ts",
+      "decision": "first version"
+    },
+    {
+      "id": "A-02",
+      "trace": "gate",
+      "step": "a wrong token",
+      "paths": [
+        "headers.x-content-type-options",
+        "headers.x-frame-options",
+        "headers.referrer-policy",
+        "headers.cross-origin-opener-policy"
+      ],
+      "reason": "The engine's onSend adds the security headers to the gate's 403; the recorded gate 403 carries none. Fix: the gate's refusal carries only Cache-Control: no-store; delete this entry.",
+      "owner": "packages/http/src/app.ts",
+      "decision": "first version"
+    },
+    {
+      "id": "A-03",
+      "trace": "gate",
+      "step": "a wrong Host",
+      "paths": [
+        "headers.x-content-type-options",
+        "headers.x-frame-options",
+        "headers.referrer-policy",
+        "headers.cross-origin-opener-policy"
+      ],
+      "reason": "The engine's onSend adds the security headers to the gate's 403; the recorded gate 403 carries none. Fix: the gate's refusal carries only Cache-Control: no-store; delete this entry.",
+      "owner": "packages/http/src/app.ts",
+      "decision": "first version"
+    },
+    {
+      "id": "A-04",
+      "trace": "gate",
+      "step": "a foreign Origin",
+      "paths": [
+        "headers.x-content-type-options",
+        "headers.x-frame-options",
+        "headers.referrer-policy",
+        "headers.cross-origin-opener-policy"
+      ],
+      "reason": "The engine's onSend adds the security headers to the gate's 403; the recorded gate 403 carries none. Fix: the gate's refusal carries only Cache-Control: no-store; delete this entry.",
+      "owner": "packages/http/src/app.ts",
+      "decision": "first version"
+    },
+    {
+      "id": "A-05",
+      "trace": "gate",
+      "step": "the null Origin",
+      "paths": [
+        "headers.x-content-type-options",
+        "headers.x-frame-options",
+        "headers.referrer-policy",
+        "headers.cross-origin-opener-policy"
+      ],
+      "reason": "The engine's onSend adds the security headers to the gate's 403; the recorded gate 403 carries none. Fix: the gate's refusal carries only Cache-Control: no-store; delete this entry.",
+      "owner": "packages/http/src/app.ts",
+      "decision": "first version"
+    },
+    {
+      "id": "A-06",
+      "trace": "gate",
+      "step": "a token in the query is not read",
+      "paths": [
+        "headers.x-content-type-options",
+        "headers.x-frame-options",
+        "headers.referrer-policy",
+        "headers.cross-origin-opener-policy"
+      ],
+      "reason": "The engine's onSend adds the security headers to the gate's 403; the recorded gate 403 carries none. Fix: the gate's refusal carries only Cache-Control: no-store; delete this entry.",
+      "owner": "packages/http/src/app.ts",
+      "decision": "first version"
+    },
+    {
+      "id": "A-07",
+      "trace": "gate",
+      "step": "a token in a cookie is not read",
+      "paths": [
+        "headers.x-content-type-options",
+        "headers.x-frame-options",
+        "headers.referrer-policy",
+        "headers.cross-origin-opener-policy"
+      ],
+      "reason": "The engine's onSend adds the security headers to the gate's 403; the recorded gate 403 carries none. Fix: the gate's refusal carries only Cache-Control: no-store; delete this entry.",
+      "owner": "packages/http/src/app.ts",
+      "decision": "first version"
+    },
+    {
+      "id": "A-08",
+      "trace": "gate",
+      "step": "an unknown path is refused without a token",
+      "paths": [
+        "headers.x-content-type-options",
+        "headers.x-frame-options",
+        "headers.referrer-policy",
+        "headers.cross-origin-opener-policy"
+      ],
+      "reason": "The engine's onSend adds the security headers to the gate's 403; the recorded gate 403 carries none. Fix: the gate's refusal carries only Cache-Control: no-store; delete this entry.",
+      "owner": "packages/http/src/app.ts",
+      "decision": "first version"
+    },
+    {
+      "id": "A-09",
+      "trace": "gate",
+      "step": "no token, with the app Origin: the gate answers before CORS",
+      "paths": [
+        "headers.x-content-type-options",
+        "headers.x-frame-options",
+        "headers.referrer-policy",
+        "headers.cross-origin-opener-policy",
+        "headers.access-control-allow-origin",
+        "headers.access-control-expose-headers"
+      ],
+      "reason": "The recorded gate 403 has no CORS headers; the engine's onSend adds them (and the security headers) to the gate's 403. Fix in app.ts; delete this entry.",
+      "owner": "packages/http/src/app.ts",
+      "decision": "first version"
+    },
+    {
+      "id": "A-10",
+      "trace": "gate",
+      "step": "a preflight needs no token",
+      "paths": [
+        "headers.x-content-type-options",
+        "headers.x-frame-options",
+        "headers.referrer-policy",
+        "headers.cross-origin-opener-policy",
+        "headers.access-control-expose-headers"
+      ],
+      "reason": "The engine's preflight answer lacks Access-Control-Expose-Headers: Content-Disposition and adds the security headers the recorded one does not carry on a preflight. Fix in app.ts; delete this entry.",
+      "owner": "packages/http/src/app.ts",
+      "decision": "first version"
+    },
+    {
+      "id": "A-11",
+      "trace": "gate",
+      "step": "malformed JSON",
+      "paths": ["body"],
+      "reason": "The JSON parse error text: the recorded one appends the parser position (\"line 1 column 10 (char 9)\"), the engine says \"Expecting value.\". Accepted: the position helps nobody, the code and status match. If the frontend never shows it, keep this entry as the decision.",
+      "owner": "packages/http/src/app.ts",
+      "decision": "first version"
+    },
+    {
+      "id": "A-12",
+      "trace": "gate",
+      "step": "an oversize body",
+      "paths": ["headers.content-type", "headers.content-length", "headers.cache-control", "body"],
+      "reason": "Over the body limit the recorded answer is a 400 with an HTML page; the engine answers 400 with the {detail} JSON envelope, so only the content type, length, cache-control and body differ (the status equals). The engine first reads and discards the rest of the body, up to 64 MiB and 10 s, then cuts the connection. Accepted: the JSON envelope is the contract for every error.",
+      "owner": "packages/http/src/app.ts",
+      "decision": "first version"
+    },
+    {
+      "id": "A-13",
+      "trace": "gate",
+      "step": "a GET without the trailing slash",
+      "paths": ["headers.x-frame-options"],
+      "reason": "The trailing-slash redirect carries X-Frame-Options in the engine; the recorded one has none. Fix with the security-header rule in app.ts; delete this entry.",
+      "owner": "packages/http/src/app.ts",
+      "decision": "first version"
+    },
+    {
+      "id": "A-14",
+      "trace": "gate",
+      "step": "a POST without the trailing slash",
+      "paths": [
+        "status",
+        "headers.location",
+        "headers.content-type",
+        "headers.x-frame-options",
+        "body"
+      ],
+      "reason": "The recorded behaviour 301-redirects any method to the trailing slash; the engine redirects GET and HEAD only and answers 404 for the rest. Accepted: no client sends a slashless POST (the frontend builds its URLs with the slash).",
+      "owner": "packages/http/src/app.ts",
+      "decision": "first version"
+    },
+    {
+      "id": "A-15",
+      "trace": "gate",
+      "step": "an unknown path with a token is a 404",
+      "paths": ["headers.content-type", "body"],
+      "reason": "The recorded answer to an unknown path is an HTML 404 page; the engine answers {detail, code} JSON. Accepted: the JSON envelope is the contract for every error.",
+      "owner": "packages/http/src/app.ts",
+      "decision": "first version"
+    },
+    {
+      "id": "A-17",
+      "trace": "gate",
+      "step": "a path without its trailing slash is refused without a token (403, not the 301)",
+      "paths": [
+        "headers.x-content-type-options",
+        "headers.x-frame-options",
+        "headers.referrer-policy",
+        "headers.cross-origin-opener-policy"
+      ],
+      "reason": "The engine's onSend adds the security headers to the gate's 403; the recorded gate 403 carries none. Fix: the gate's refusal carries only Cache-Control: no-store; delete this entry.",
+      "owner": "packages/http/src/app.ts",
+      "decision": "first version"
+    },
+    {
+      "id": "A-18",
+      "trace": "gate",
+      "step": "a double slash is refused without a token",
+      "paths": [
+        "headers.x-content-type-options",
+        "headers.x-frame-options",
+        "headers.referrer-policy",
+        "headers.cross-origin-opener-policy"
+      ],
+      "reason": "The engine's onSend adds the security headers to the gate's 403; the recorded gate 403 carries none. Fix: the gate's refusal carries only Cache-Control: no-store; delete this entry.",
+      "owner": "packages/http/src/app.ts",
+      "decision": "first version"
+    },
+    {
+      "id": "A-19",
+      "trace": "gate",
+      "step": "a path without its trailing slash with a token is redirected",
+      "paths": ["headers.x-frame-options"],
+      "reason": "The redirect carries X-Frame-Options in the engine; the recorded one has none. Fix with the security-header rule in app.ts; delete this entry.",
+      "owner": "packages/http/src/app.ts",
+      "decision": "first version"
+    },
+    {
+      "id": "A-J02",
+      "test": "packages/jobs-api/test/differences.test.ts",
+      "reason": "JSON `2.0` and `2` are the same number in JavaScript's parser, so a value written as the float 2.0, which a parser that keeps the difference would refuse (a choice field such as upscale_scale: '\"2.0\" is not a valid choice.', an integer list item such as rotation_fill_color [1.0, 2, 3]), the engine reads as 2 and takes; a text field given 100.0 stores '100', not '100.0'. Nothing the app's own client sends is a float spelled with a point and a zero. Not worth a JSON parser of our own.",
+      "owner": "packages/jobs-api",
+      "decision": "first version"
+    },
+    {
+      "id": "A-J03",
+      "test": "packages/jobs-api/test/differences.test.ts",
+      "reason": "POST /batches/{id}/duplicate/ with a `name` that is a JSON float written `1.0`: the engine stores '1', not '1.0' (the parser keeps no difference between 1.0 and 1). A null name or a body that is not an object: see A-J10.",
+      "owner": "packages/jobs-api",
+      "decision": "first version"
+    },
+    {
+      "id": "A-J04",
+      "test": "packages/jobs-api/test/differences.test.ts",
+      "reason": "The batch detail's preview of the first 20 images orders by order, added_at, then id; the order on a tie of the first two is otherwise unspecified (the images list and the ZIPs break ties by id too).",
+      "owner": "packages/jobs-api",
+      "decision": "first version"
+    },
+    {
+      "id": "A-J05",
+      "test": "packages/jobs/test/supervisor.test.ts",
+      "reason": "A job's cancel aborts the running task's signal (TaskCancelled) at the supervisor's next look, once a second, and kills the worker it is waiting on; without the abort a task would find the cancel only at its next step or upscale tile. The 30 s grace (measured from the request) is kept for a task that ignores the signal. The history rows the task leaves are the task body's.",
+      "owner": "packages/jobs",
+      "decision": "first version"
+    },
+    {
+      "id": "A-J06",
+      "test": "packages/jobs/test/supervisor.test.ts",
+      "reason": "The only scheduled task is the daily purge; the database backup is not a task: the sidecar's own hourly timer takes the daily backup (compose.ts, takeIfDue), which reads the database through its own connection.",
+      "owner": "packages/jobs",
+      "decision": "first version"
+    },
+    {
+      "id": "A-J07",
+      "test": "packages/jobs/test/supervisor.test.ts",
+      "reason": "The pipeline queue's slots default by machine memory (one per 8 GiB, 1 to 4; 2 on a 16 GiB machine), and a worker's memory cap is min(its queue's ceiling, half the machine's memory shared by the queue's slots): 4 GiB for each of 2 pipeline slots on 16 GiB, not a fixed figure. The admission estimate (`admit`) uses that cap, so a job planned above it is refused before anything is decoded. The engine reads no environment variable (the app's configuration is the handshake); `createJobs({slots, memoryLimits})` is the seam.",
+      "owner": "packages/jobs",
+      "decision": "first version"
+    },
+    {
+      "id": "A-J08",
+      "test": "packages/tasks/test/limits.test.ts",
+      "reason": "The sync score route (`POST /images/{id}/score/`) runs one worker at a time and refuses a request when 8 are already waiting behind the running one: 429 `{detail: \"Scoring is busy. Try again in a moment.\"}`. Each score is a worker of up to 2 GiB on a machine the queue's workers share, and each waiting request holds up to 25 MB of file.",
+      "owner": "packages/tasks",
+      "decision": "first version"
+    },
+    {
+      "id": "A-20",
+      "trace": "formats",
+      "step": "the image list",
+      "paths": ["body.value.results[0].exif_data"],
+      "reason": "The packages' own replays run without the EXIF probe, so the engine stores {} for the picture's EXIF there. The built sidecar passes the probe (packages/sidecar/src/compose.ts) and does not need this entry.",
+      "owner": "packages/library-api",
+      "decision": "first version",
+      "packageOnly": true
+    },
+    {
+      "id": "A-P01",
+      "golden": [
+        "resize-fit-box",
+        "resize-fit-down-shrinks",
+        "resize-fill",
+        "resize-bilinear",
+        "resize-bicubic",
+        "resize-fit-width-only",
+        "resize-fit-height-only",
+        "resize-exact",
+        "resize-percent",
+        "resize-fill-tall",
+        "resize-tall",
+        "p3-photo-pipeline"
+      ],
+      "reason": "libvips's resampling kernels and fixed-point rounding differ from the reference output's by one or two levels on textured areas (mean 0.1 to 0.2, peak 2): the SSIM floor is 0.998, not class P's 0.999.",
+      "owner": "packages/pixels",
+      "decision": "first version"
+    },
+    {
+      "id": "A-P02",
+      "test": "packages/pixels/test/lab.test.ts",
+      "reason": "LAB to RGB: OpenCV's 8-bit path interpolates a table where the engine computes the formula. On the 17^3 lattice 382 of 14739 channel values differ, by at most 2 levels, and the test pins that count; over all 2^24 inputs 0.3% differ, by at most 3. No golden needs a looser bound for it.",
+      "owner": "packages/pixels",
+      "decision": "first version"
+    },
+    {
+      "id": "A-P03",
+      "golden": ["decode-avif"],
+      "reason": "AVIF is decoded by libheif (dav1d or aom) here and by libavif in the reference output: YUV to RGB rounding differs by up to 2 levels.",
+      "owner": "packages/pixels",
+      "decision": "first version"
+    },
+    {
+      "id": "A-P04",
+      "golden": ["resize-alpha", "rotate-20-alpha", "sharpen-alpha"],
+      "reason": "The colour under a fully transparent pixel is undefined after resampling (premultiplied maths) and is not compared: the cases compare the image as seen over black. The alpha plane itself is compared.",
+      "owner": "packages/pixels",
+      "decision": "first version"
+    },
+    {
+      "id": "A-P06",
+      "test": "packages/pixels/test/hostile.test.ts",
+      "reason": "A watermark text over 200 code points fails the step in the engine; the recorded job validation has no cap on watermark_text (only a preset's text is capped at 200) and draws it, clipped to the image. The engine renders the text to an overlay of the text's own size, so the length is its memory bound. The engine also refuses an overlay estimated past twice the pixel limit, the decompression-bomb bound for the bitmap; at the default limits that never happens within 200 code points.",
+      "owner": "packages/pixels",
+      "decision": "first version"
+    },
+    {
+      "id": "A-P07",
+      "test": "packages/cv/test/kit.test.ts",
+      "reason": "RGB to HSV: the engine runs OpenCV's portable integer formula. OpenCV's builds for Apple silicon use a hardware path (carotene, KleidiCV) with approximate reciprocals, where the recorded picture's saturation is one level lower for a few colours, and the same colour can give another value in a narrow image than in a wide one. Measured on all 16.7 million colours in a wide image (OpenCV 5.1.0, arm64): hue and value are equal, saturation is 1 lower for 6582 colours, with a maximum channel of 2, 4, 14, 18, 118 or 209. The test holds hue and value exact, and on the recorded picture 21 pixels, ours one level higher, all with a maximum channel of 14 or 18.",
+      "owner": "packages/pixels/src/lab.ts",
+      "decision": "first version"
+    },
+    {
+      "id": "S-02",
+      "test": "packages/scoring/test/corpus.test.ts",
+      "file": "fixtures_gradient_16bit.png",
+      "maxDiff": 0.25,
+      "maxTestDiff": {
+        "noise_uniformity": 0.62,
+        "frequency_spectrum": 0.5,
+        "edge_consistency": 0.31
+      },
+      "reason": "A 16-bit greyscale PNG is scored on its values scaled to 8 bits by libvips (the full range kept); the reference score was made from a conversion to grey that clips the 16-bit values at 255, so of a nearly white image. The composite moves by up to 0.25 on the corpus file.",
+      "owner": "packages/scoring/src/codec.ts",
+      "decision": "first version"
+    },
+    {
+      "id": "U-01",
+      "test": "packages/upscale/test/reference.test.ts",
+      "reason": "On macOS the model runs on CoreML and on Windows on DirectML when the machine has them, and CoreML computes in float16 on its GPU or Neural Engine, so its output differs from the reference (PyTorch CPU) output: at most 3 levels (mean 0.08) on the 4-tile Real-ESRGAN case with CoreML. DirectML (an Intel UHD 620, 2026-12-29) is within 1 level (mean 0.0001) of the CPU on the same tiles, which are its own (U-05). Bounded in the test at 8 levels and a mean of 0.5 for either accelerator. The CPU provider, and the fallback when an accelerator cannot take the model or fails on a tile, are within 1 level of it.",
+      "owner": "packages/upscale/src/session.ts",
+      "decision": "first version"
+    },
+    {
+      "id": "U-02",
+      "test": "packages/upscale/test/worker.test.ts",
+      "reason": "The upscale step's history parameters carry the provider that ran the model (cpu, coreml or dml) and, when an accelerator was asked for and the CPU ran instead, provider_fallback with the reason. The recorded ones carry the backend and the tile count only.",
+      "owner": "packages/upscale/src/host.ts",
+      "decision": "first version"
+    },
+    {
+      "id": "U-03",
+      "test": "packages/upscale/test/reference.test.ts",
+      "reason": "The alpha channel of an upscaled RGBA image is enlarged by libvips, whose enlargement is not Lanczos (the pixels package's upscaleResample), where the reference output is a Lanczos resize: class V on the reference case (mean 0.46, peak 2).",
+      "owner": "packages/upscale/src/handler.ts",
+      "decision": "first version"
+    },
+    {
+      "id": "U-04",
+      "test": "packages/upscale/test/worker.test.ts",
+      "reason": "The worker opens the model file only when its SHA-256 equals the pinned one, hashing the bytes it then loads. A file that does not match is treated as missing: Lanczos, with the reason 'does not match its pinned SHA-256' in the history, and the estimate says so once a worker has found out.",
+      "owner": "packages/upscale/src/handler.ts",
+      "decision": "first version"
+    },
+    {
+      "id": "U-05",
+      "test": "packages/upscale/test/reference.test.ts",
+      "reason": "On DirectML every tile is shown to the network at one size: the 148 px window of an edge tile is moved inside the picture, where the reference shows a smaller one. DirectML compiles the network for each tile size (4 to 17 s each on an Intel UHD 620) and never came back from a tile of 32 px or less on a side, which about one picture in three has. The output differs from the reference in the strip its last, narrow tiles cover (at most 48 levels, mean 0.08 on the 4-tile case, none over 8 levels elsewhere), where the reference has a seam: the picture made of tiles of one size is within 1 level of the one the network makes in one piece. CoreML and the CPU keep the reference's tiles.",
+      "owner": "packages/upscale/src/tiles.ts, session.ts",
+      "decision": "first version"
+    },
+    {
+      "id": "A-C01",
+      "test": "packages/cv/test/faces.test.ts",
+      "reason": "Faces come from YuNet, not the Haar frontal-face cascade: the box and so the crop window differ by a few pixels (the test bounds the offset against the recorded Haar window), so the cropped pixels are compared by size only. No job or preset option accepts crop_mode face_aware today; the step is kept for the day it does.",
+      "owner": "packages/cv/src/faces.ts",
+      "decision": "first version",
+      "cvGolden": ["face-aware-crop"]
+    },
+    {
+      "id": "A-C02",
+      "test": "packages/cv/test/faces.test.ts",
+      "reason": "Red-eye finds eyes from YuNet's eye landmarks, not the Haar eye cascade. Measured on three fixtures: on the red-pupil portrait the cascade finds one eye and YuNet both (159 pixels differ); on a crew of eight YuNet finds the eight faces OpenCV's own YuNet finds and the engine corrects all 16 painted pupils, where the cascade's eight boxes hold the centres of 6 (2996 pixels differ); on a three-quarter face the cascade finds no eye and the engine corrects both pupils (226 pixels differ); a landscape is left byte for byte. The cases hold class V. The test pins both pupils corrected on the portrait, every painted pupil (at OpenCV's YuNet landmarks, where they were painted) on the other two, the cascade's boxes, and the landscape.",
+      "owner": "packages/cv/src/faces.ts",
+      "decision": "first version"
+    },
+    {
+      "id": "A-C03",
+      "test": "packages/cv/test/steps.test.ts",
+      "reason": "Two measured differences, each held to a bound by its case in cases.json. (1) Dehaze: the atmospheric light is the mean colour of the brightest 0.1% of the eroded dark channel; the choice among tied values is open, and the engine takes the highest indices (largestIndices). On the present picture that is a mean under 0.0001 and at most 1 level; the cases allow mean 0.001, at most 1 level, SSIM 0.999 (another picture, with more ties, gave a mean of 0.14 and 2 levels). (2) Non-local means: the integer sums and weights are OpenCV's, the L and ab planes sample-exact (kit.test.ts); only the Lab to RGB step is the float formula where OpenCV runs an integer path, a level off on about half the samples. Measured mean 0.53, at most 1 level, SSIM 0.996; the case allows mean 0.7, at most 1 level, SSIM 0.995.",
+      "owner": "packages/cv/src/lens.ts, nlm.ts",
+      "decision": "first version",
+      "cvGolden": ["denoise-nlm", "dehaze", "dehaze-strong"]
+    },
+    {
+      "id": "A-C04",
+      "test": "packages/cv/test/steps.test.ts",
+      "reason": "A binarize block size over 999 is refused (StepError: `binarize_block_size` is limited to 999) because the option has no upper bound of its own: a 5001 window on 12 MP is 6e10 multiply-adds that no cancel reaches, and a block past 1e8 asks for a multi-gigabyte kernel. The form offers 3 to 99.",
+      "owner": "packages/cv/src/scan.ts",
+      "decision": "first version"
+    },
+    {
+      "id": "A-C05",
+      "test": "packages/cv/test/nlm.test.ts",
+      "reason": "Non-local means in the engine runs in up to 4 worker threads: 18 s at 12 MP and 73.8 s at 50 MP on the 4 threads of a 14-core Mac (about 1.5 s per megapixel), byte-identical to the one-thread result, 13 B/px. OpenCV's SIMD and all its cores are faster still (not timed here). The thread count is the cores less a quarter over the pipeline workers (the host says how many in the request), at most 4: on a 4-core machine with 2 pipeline workers it is 1 thread (about 5.7 s per megapixel, about 290 s at 50 MP, inside an image task's soft limit of 18 s a megapixel: A-J09) and on 6 to 8 cores 2 to 3 threads. A cancel is heard on every image (one stripe is a thread too, so the main thread is free) and ends the threads at once; the host's kill ends the process. The other loops of the package are synchronous and carry no abort check inside; each step checks once at its entry and a cancel is the worker's kill.",
+      "owner": "packages/cv/src/nlm.ts",
+      "decision": "first version"
+    },
+    {
+      "id": "A-C06",
+      "test": "packages/cv/test/steps.test.ts",
+      "reason": "A strength outside 0 to 100 is taken as the nearest end (strengthOf, in every registered body and in gaussianDenoise and descreen). Unbounded, a strength of 1e12 asks the Gaussian blur for a kernel of 6e9 taps. The job validator bounds the option too. Within 0 to 100 nothing changes. A distortion coefficient is not clamped: the remap saturates its coordinates as OpenCV's saturate_cast<int> does, so a huge k1 reads outside the image (black) and never wraps.",
+      "owner": "packages/cv/src/planes.ts",
+      "decision": "first version"
+    },
+    {
+      "id": "A-24",
+      "trace": "proof",
+      "step": "health without a token is refused",
+      "paths": [
+        "headers.x-content-type-options",
+        "headers.x-frame-options",
+        "headers.referrer-policy",
+        "headers.cross-origin-opener-policy"
+      ],
+      "reason": "The engine's onSend adds the security headers to the gate's 403; the recorded gate 403 carries none. Fix: the gate's refusal carries only Cache-Control: no-store; delete this entry. (The same difference as A-01, in the proof trace.)",
+      "owner": "packages/http/src/app.ts",
+      "decision": "first version"
+    },
+    {
+      "id": "A-25",
+      "trace": "proof",
+      "step": "a foreign Origin is refused",
+      "paths": [
+        "headers.x-content-type-options",
+        "headers.x-frame-options",
+        "headers.referrer-policy",
+        "headers.cross-origin-opener-policy"
+      ],
+      "reason": "The engine's onSend adds the security headers to the gate's 403; the recorded gate 403 carries none. Fix: the gate's refusal carries only Cache-Control: no-store; delete this entry. (The same difference as A-01, in the proof trace.)",
+      "owner": "packages/http/src/app.ts",
+      "decision": "first version"
+    },
+    {
+      "id": "A-T01",
+      "test": "packages/sidecar/test/compose-process.test.ts",
+      "reason": "A job's resize is the pixels package's (libvips's kernels against the reference's: A-P01), and the finished file in the `jobs` trace (320 px wide, PNG) holds at SSIM 0.9986 with mean 0.10 and a peak of 2 levels: the floor is 0.998, not class P's 0.999. Every other step of the trace is exact or class P. The trace is frozen data; the floor is the scenario's declared tolerance and the replay in the test file compares the pixels at it.",
+      "owner": "packages/tasks",
+      "decision": "first version"
+    },
+    {
+      "id": "A-J09",
+      "test": "packages/tasks/test/batch-tasks.test.ts",
+      "reason": "An image task's limits grow with the job's largest image: 90/120 s up to 5 MP, then 18 s a megapixel of soft limit (900/930 s at 50 MP), an upscale's model time added. Measured (macOS arm64, 16 GiB): a 50 MP job with every step takes well over 120 s and would time out under a fixed 90/120 s.",
+      "owner": "packages/tasks/src/image-run.ts",
+      "decision": "first version"
+    },
+    {
+      "id": "A-J10",
+      "test": "packages/jobs-api/test/batches.test.ts",
+      "reason": "POST batches/{id}/duplicate/ with a body that is not an object, or a null name, is a 500 in the recorded behaviour. The engine answers 400 with field errors. The app sends an object or nothing.",
+      "owner": "packages/jobs-api",
+      "decision": "first version"
+    },
+    {
+      "id": "A-J11",
+      "test": "packages/jobs-api/test/jobs-routes.test.ts",
+      "reason": "GET jobs/?batch_id= with text that is not a UUID is a 500 in the recorded behaviour. The engine answers 400. The app sends a batch's id.",
+      "owner": "packages/jobs-api",
+      "decision": "first version"
+    },
+    {
+      "id": "A-J12",
+      "test": "packages/jobs-api/test/jobs-routes.test.ts",
+      "reason": "POST jobs/bulk-delete/ with a body that is not an object, or `job_ids` holding what is not a UUID, is a 500 in the recorded behaviour. The engine answers 400. The app sends a list of ids.",
+      "owner": "packages/jobs-api",
+      "decision": "first version"
+    },
+    {
+      "id": "A-26",
+      "test": "packages/library-api/test/images.test.ts",
+      "reason": "GET images/?tags= with a number past SQLite's integer is a 500 in the recorded behaviour. The engine matches no tag and answers an empty page.",
+      "owner": "packages/library-api",
+      "decision": "first version"
+    },
+    {
+      "id": "A-27",
+      "test": "packages/library-api/test/images.test.ts",
+      "reason": "A list cursor whose position is not a date (a hand-made cursor) is a 500 in the recorded behaviour. The engine compares it as text and answers a page of the caller's own rows.",
+      "owner": "packages/library-api",
+      "decision": "first version"
+    },
+    {
+      "id": "A-28",
+      "test": "packages/sidecar/test/run.test.ts",
+      "reason": "A request line past 16 KiB is Node's bare 431 before any hook (the gate included); the recorded behaviour takes 256 KiB. No request of the app comes near it.",
+      "owner": "packages/sidecar",
+      "decision": "first version"
+    },
+    {
+      "id": "A-29",
+      "test": "packages/library-api/test/bundle.test.ts",
+      "reason": "Exporting to a name or a folder the file system refuses (a name past its limit, a folder that cannot be written) is a 500 in the recorded behaviour. The engine answers 400 invalid_path and leaves no file.",
+      "owner": "packages/library-api",
+      "decision": "first version"
+    },
+    {
+      "id": "A-30",
+      "test": "packages/jobs-api/test/batches-filters.test.ts",
+      "reason": "A soft-deleted image is out of its batches at once: it is not listed, previewed, counted, copied into a duplicate or processed, although its membership row stays until the 30-day purge. The recorded behaviour kept it in the list and the count and recorded it as a failed image in the batch's jobs, so the Process All button named pictures that no longer exist.",
+      "owner": "packages/jobs-api",
+      "decision": "first version"
+    },
+    {
+      "id": "A-31",
+      "test": "packages/jobs-api/test/batches-filters.test.ts",
+      "reason": "GET /batches/ filters by search, created_after, created_before, content_type, has_ai_score, ai_score_min, ai_score_max and tags, and answers count with include_count=true. The recorded answers have neither. The picture filters keep batches holding one live picture that matches all of them.",
+      "owner": "packages/jobs-api",
+      "decision": "first version"
+    },
+    {
+      "id": "A-32",
+      "test": "packages/library-api/test/images.test.ts",
+      "reason": "A TIFF image's file_url and thumbnail_url are its largest thumbnail, null until one exists. The original, which no browser draws, would give a broken thumbnail and a black view.",
+      "owner": "packages/library-api",
+      "decision": "first version"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+node_modules
+dist
+coverage
+package-lock.json
+*.tsbuildinfo
+packages/contract/openapi.json
+packages/contract/errors.json
+packages/contract/src/generated
+packages/auth/src/common-passwords.ts
+conformance/traces
+conformance/goldens
+conformance/unicode-digits.json
+packages/contract/src/unicode-digits.ts
+packages/pixels/test/fixtures/lab-lattice.json
+**/notices/texts
+packages/sidecar/src/modules.*.generated.*

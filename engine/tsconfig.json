@@ -1,0 +1,59 @@
+{
+  "files": [],
+  "references": [
+    {
+      "path": "./packages/contract"
+    },
+    {
+      "path": "./packages/db"
+    },
+    {
+      "path": "./packages/procs"
+    },
+    {
+      "path": "./packages/exif"
+    },
+    {
+      "path": "./packages/pixels"
+    },
+    {
+      "path": "./packages/cv"
+    },
+    {
+      "path": "./packages/scoring"
+    },
+    {
+      "path": "./packages/upscale"
+    },
+    {
+      "path": "./packages/storage"
+    },
+    {
+      "path": "./packages/auth"
+    },
+    {
+      "path": "./packages/jobs"
+    },
+    {
+      "path": "./packages/http"
+    },
+    {
+      "path": "./packages/library-api"
+    },
+    {
+      "path": "./packages/jobs-api"
+    },
+    {
+      "path": "./packages/tasks"
+    },
+    {
+      "path": "./packages/modules"
+    },
+    {
+      "path": "./packages/sidecar"
+    },
+    {
+      "path": "./packages/testkit"
+    }
+  ]
+}

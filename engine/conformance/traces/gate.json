@@ -1,0 +1,490 @@
+{
+  "name": "gate",
+  "description": "The launch gate: every refusal and the cases that pass. No path is exempt.",
+  "start": "development",
+  "version": 1,
+  "steps": [
+    {
+      "name": "no token",
+      "request": {
+        "path": "/health/",
+        "auth": "none"
+      },
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json",
+          "cache-control": "no-store"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "code": "launch_refused"
+          }
+        }
+      }
+    },
+    {
+      "name": "a wrong token",
+      "request": {
+        "path": "/health/",
+        "auth": "none",
+        "headers": {
+          "X-ImagePrep-Launch-Token": "not-the-token-not-the-token-not-the-token"
+        }
+      },
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json",
+          "cache-control": "no-store"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "code": "launch_refused"
+          }
+        }
+      }
+    },
+    {
+      "name": "a wrong Host",
+      "request": {
+        "path": "/health/",
+        "auth": "launch",
+        "headers": {
+          "Host": "evil.example"
+        }
+      },
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json",
+          "cache-control": "no-store"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "code": "launch_refused"
+          }
+        }
+      }
+    },
+    {
+      "name": "a foreign Origin",
+      "request": {
+        "path": "/health/",
+        "auth": "launch",
+        "headers": {
+          "Origin": "http://evil.example"
+        }
+      },
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json",
+          "cache-control": "no-store"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "code": "launch_refused"
+          }
+        }
+      }
+    },
+    {
+      "name": "the null Origin",
+      "request": {
+        "path": "/health/",
+        "auth": "launch",
+        "headers": {
+          "Origin": "null"
+        }
+      },
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json",
+          "cache-control": "no-store"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "code": "launch_refused"
+          }
+        }
+      }
+    },
+    {
+      "name": "the app origin passes",
+      "request": {
+        "path": "/health/",
+        "auth": "launch",
+        "headers": {
+          "Origin": "http://localhost:3004"
+        }
+      },
+      "ignore": [
+        "$.git_sha"
+      ],
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "access-control-allow-origin": "http://localhost:3004",
+          "access-control-expose-headers": "Content-Disposition",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "status": "ok"
+          }
+        }
+      }
+    },
+    {
+      "name": "no token, with the app Origin: the gate answers before CORS",
+      "request": {
+        "path": "/health/",
+        "auth": "none",
+        "headers": {
+          "Origin": "http://localhost:3004"
+        }
+      },
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json",
+          "cache-control": "no-store"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "code": "launch_refused"
+          }
+        }
+      }
+    },
+    {
+      "name": "malformed JSON",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/local/setup/",
+        "auth": "launch",
+        "bodyText": {
+          "text": "{\"name\": ",
+          "type": "application/json"
+        }
+      },
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "detail": "JSON parse error - Expecting value: line 1 column 10 (char 9)"
+          }
+        }
+      }
+    },
+    {
+      "name": "an oversize body",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/local/setup/",
+        "auth": "launch",
+        "bodyBytes": {
+          "length": 3000000,
+          "fill": "a",
+          "type": "application/json"
+        }
+      },
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "text/html; charset=utf-8",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "text",
+          "value": "\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Bad Request (400)</title>\n</head>\n<body>\n  <h1>Bad Request (400)</h1><p></p>\n</body>\n</html>\n"
+        }
+      }
+    },
+    {
+      "name": "a GET without the trailing slash",
+      "request": {
+        "path": "/health",
+        "auth": "launch"
+      },
+      "response": {
+        "status": 301,
+        "headers": {
+          "location": "/health/",
+          "x-content-type-options": "nosniff",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "none"
+        }
+      }
+    },
+    {
+      "name": "a POST without the trailing slash",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/local/setup",
+        "auth": "launch",
+        "json": {
+          "password_protected": false
+        }
+      },
+      "response": {
+        "status": 301,
+        "headers": {
+          "location": "/api/v1/local/setup/",
+          "x-content-type-options": "nosniff",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "none"
+        }
+      }
+    },
+    {
+      "name": "a token in the query is not read",
+      "request": {
+        "path": "/health/?launch_token=x",
+        "auth": "none"
+      },
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json",
+          "cache-control": "no-store"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "code": "launch_refused"
+          }
+        }
+      }
+    },
+    {
+      "name": "a token in a cookie is not read",
+      "request": {
+        "path": "/health/",
+        "auth": "none",
+        "headers": {
+          "Cookie": "launch_token=x"
+        }
+      },
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json",
+          "cache-control": "no-store"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "code": "launch_refused"
+          }
+        }
+      }
+    },
+    {
+      "name": "a preflight needs no token",
+      "request": {
+        "method": "OPTIONS",
+        "path": "/api/v1/local/status/",
+        "auth": "none",
+        "headers": {
+          "Origin": "http://localhost:3004",
+          "Access-Control-Request-Method": "GET"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "access-control-allow-origin": "http://localhost:3004",
+          "access-control-allow-methods": "DELETE, GET, OPTIONS, PATCH, POST, PUT",
+          "access-control-allow-headers": "accept, accept-encoding, authorization, content-type, dnt, origin, user-agent, x-organization-id, x-requested-with",
+          "access-control-expose-headers": "Content-Disposition",
+          "access-control-max-age": "86400"
+        },
+        "body": {
+          "kind": "none"
+        }
+      }
+    },
+    {
+      "name": "liveness",
+      "request": {
+        "path": "/health/live/",
+        "auth": "launch"
+      },
+      "ignore": [
+        "$.git_sha"
+      ],
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "status": "ok"
+          }
+        }
+      }
+    },
+    {
+      "name": "an unknown path is refused without a token",
+      "request": {
+        "path": "/nothing/",
+        "auth": "none"
+      },
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json",
+          "cache-control": "no-store"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "code": "launch_refused"
+          }
+        }
+      }
+    },
+    {
+      "name": "an unknown path with a token is a 404",
+      "request": {
+        "path": "/nothing/",
+        "auth": "launch"
+      },
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "text/html; charset=utf-8",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "text",
+          "value": "\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <title>Not Found</title>\n</head>\n<body>\n  <h1>Not Found</h1><p>The requested resource was not found on this server.</p>\n</body>\n</html>\n"
+        }
+      }
+    },
+    {
+      "name": "a path without its trailing slash is refused without a token (403, not the 301)",
+      "request": {
+        "path": "/health",
+        "auth": "none"
+      },
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json",
+          "cache-control": "no-store"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "code": "launch_refused"
+          }
+        }
+      }
+    },
+    {
+      "name": "a path without its trailing slash with a token is redirected",
+      "request": {
+        "path": "/health",
+        "auth": "launch"
+      },
+      "response": {
+        "status": 301,
+        "headers": {
+          "location": "/health/",
+          "x-content-type-options": "nosniff",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "none"
+        }
+      }
+    },
+    {
+      "name": "a double slash is refused without a token",
+      "request": {
+        "path": "//api/v1/user/me/",
+        "auth": "none"
+      },
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json",
+          "cache-control": "no-store"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "code": "launch_refused"
+          }
+        }
+      }
+    },
+    {
+      "name": "the API needs a session",
+      "request": {
+        "path": "/api/v1/images/",
+        "auth": "launch"
+      },
+      "response": {
+        "status": 401,
+        "headers": {
+          "content-type": "application/json",
+          "www-authenticate": "Bearer",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "detail": "Authentication credentials were not provided."
+          }
+        }
+      }
+    }
+  ]
+}

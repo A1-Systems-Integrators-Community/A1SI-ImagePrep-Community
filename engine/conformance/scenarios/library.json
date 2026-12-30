@@ -1,0 +1,302 @@
+{
+  "name": "library",
+  "description": "Folders, tags, batches and image membership: create, read, change, move, delete, and the refusals.",
+  "start": "development",
+  "disk": [
+    {
+      "path": "in/1/gradient.png",
+      "fixture": "fixtures/gradient.png"
+    }
+  ],
+  "steps": [
+    {
+      "name": "set up an account without a password",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/local/setup/",
+        "auth": "launch",
+        "json": {
+          "password_protected": false,
+          "name": "Oracle"
+        }
+      },
+      "capture": {
+        "session": "$.session.token"
+      },
+      "ignore": ["$.session.expires_at"]
+    },
+    {
+      "name": "resolve the organization",
+      "request": {
+        "path": "/api/v1/user/me/",
+        "auth": "session"
+      },
+      "capture": {
+        "org": "$.memberships[0].organization.id"
+      },
+      "pick": ["$.first_name", "$.memberships[0].role", "$.memberships[0].organization.name"]
+    },
+    {
+      "name": "empty folder list",
+      "request": {
+        "path": "/api/v1/folders/",
+        "auth": "org"
+      }
+    },
+    {
+      "name": "create a folder",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/folders/",
+        "auth": "org",
+        "json": {
+          "name": "Holidays"
+        }
+      },
+      "capture": {
+        "folder": "$.id"
+      }
+    },
+    {
+      "name": "a blank folder name is refused",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/folders/",
+        "auth": "org",
+        "json": {
+          "name": ""
+        }
+      }
+    },
+    {
+      "name": "a nested folder",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/folders/",
+        "auth": "org",
+        "json": {
+          "name": "Beach",
+          "parent": "{{folder}}"
+        }
+      },
+      "capture": {
+        "child": "$.id"
+      }
+    },
+    {
+      "name": "rename a folder",
+      "request": {
+        "method": "PATCH",
+        "path": "/api/v1/folders/{{folder}}/",
+        "auth": "org",
+        "json": {
+          "name": "Trips"
+        }
+      }
+    },
+    {
+      "name": "folders",
+      "request": {
+        "path": "/api/v1/folders/",
+        "auth": "org"
+      },
+      "sort": [
+        {
+          "path": "$",
+          "by": "name"
+        }
+      ]
+    },
+    {
+      "name": "create a tag",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/tags/",
+        "auth": "org",
+        "json": {
+          "name": "sunset",
+          "color": "#FF8800"
+        }
+      },
+      "capture": {
+        "tag": "$.id"
+      }
+    },
+    {
+      "name": "a bad colour is refused",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/tags/",
+        "auth": "org",
+        "json": {
+          "name": "dusk",
+          "color": "red"
+        }
+      }
+    },
+    {
+      "name": "tags",
+      "request": {
+        "path": "/api/v1/tags/",
+        "auth": "org"
+      }
+    },
+    {
+      "name": "import an image",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/images/import/",
+        "auth": "main",
+        "json": {
+          "paths": ["{{disk}}/in/1/gradient.png"]
+        }
+      },
+      "capture": {
+        "image": "$.results[0].id"
+      }
+    },
+    {
+      "name": "import an image: the image",
+      "request": {
+        "path": "/api/v1/images/{{image}}/"
+      },
+      "pick": ["$.filename", "$.content_type", "$.folder"]
+    },
+    {
+      "name": "tag and move the image",
+      "request": {
+        "method": "PATCH",
+        "path": "/api/v1/images/{{image}}/",
+        "auth": "org",
+        "json": {
+          "tag_ids": ["{{tag}}"],
+          "folder": "{{child}}"
+        }
+      },
+      "pick": ["$.folder", "$.tags"]
+    },
+    {
+      "name": "filter by folder",
+      "request": {
+        "path": "/api/v1/images/?folder={{child}}",
+        "auth": "org"
+      }
+    },
+    {
+      "name": "bulk move to the root",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/images/bulk-move/",
+        "auth": "org",
+        "json": {
+          "image_ids": ["{{image}}"],
+          "folder": null
+        }
+      }
+    },
+    {
+      "name": "create a batch",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/batches/",
+        "auth": "org",
+        "json": {
+          "name": "Summer"
+        }
+      },
+      "capture": {
+        "batch": "$.id"
+      },
+      "pick": ["$.name", "$.image_count"]
+    },
+    {
+      "name": "add the image to the batch",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/batches/{{batch}}/images/",
+        "auth": "org",
+        "json": {
+          "image_ids": ["{{image}}"]
+        }
+      }
+    },
+    {
+      "name": "add an unknown image",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/batches/{{batch}}/images/",
+        "auth": "org",
+        "json": {
+          "image_ids": ["00000000-0000-4000-8000-000000000000"]
+        }
+      }
+    },
+    {
+      "name": "the batch images",
+      "request": {
+        "path": "/api/v1/batches/{{batch}}/images/",
+        "auth": "org"
+      }
+    },
+    {
+      "name": "the image is in one batch",
+      "request": {
+        "path": "/api/v1/images/{{image}}/batches/",
+        "auth": "org"
+      }
+    },
+    {
+      "name": "an unknown batch",
+      "request": {
+        "path": "/api/v1/batches/00000000-0000-4000-8000-000000000000/",
+        "auth": "org"
+      }
+    },
+    {
+      "name": "a malformed id",
+      "request": {
+        "path": "/api/v1/images/not-an-id/",
+        "auth": "org"
+      }
+    },
+    {
+      "name": "delete the batch",
+      "request": {
+        "method": "DELETE",
+        "path": "/api/v1/batches/{{batch}}/",
+        "auth": "org"
+      }
+    },
+    {
+      "name": "delete the image (soft)",
+      "request": {
+        "method": "DELETE",
+        "path": "/api/v1/images/{{image}}/",
+        "auth": "org"
+      }
+    },
+    {
+      "name": "the image is gone from the list",
+      "request": {
+        "path": "/api/v1/images/",
+        "auth": "org"
+      }
+    },
+    {
+      "name": "delete the folder",
+      "request": {
+        "method": "DELETE",
+        "path": "/api/v1/folders/{{folder}}/",
+        "auth": "org"
+      }
+    },
+    {
+      "name": "delete the tag",
+      "request": {
+        "method": "DELETE",
+        "path": "/api/v1/tags/{{tag}}/",
+        "auth": "org"
+      }
+    }
+  ]
+}

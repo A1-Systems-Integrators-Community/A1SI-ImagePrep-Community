@@ -1,0 +1,15 @@
+{
+  "$comment": "The groups of the scenarios, by the letter their ids start with.",
+  "groups": {
+    "L": "Library",
+    "G": "Geometry and size",
+    "T": "Tone and colour",
+    "C": "Corrections against a clean original",
+    "E": "Effects",
+    "P": "Presets and downloads",
+    "U": "Upscaling",
+    "B": "Batches",
+    "Q": "Quality tiers",
+    "S": "Safety"
+  }
+}

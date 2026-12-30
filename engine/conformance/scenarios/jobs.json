@@ -1,0 +1,494 @@
+{
+  "name": "jobs",
+  "description": "One job per pipeline step class over a fixture, with goldens (X exact, P close) and the job and history reads.",
+  "start": "development",
+  "disk": [
+    {
+      "path": "in/1/test-photo.jpg",
+      "fixture": "fixtures/test-photo.jpg"
+    }
+  ],
+  "steps": [
+    {
+      "name": "set up an account without a password",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/local/setup/",
+        "auth": "launch",
+        "json": {
+          "password_protected": false,
+          "name": "Oracle"
+        }
+      },
+      "capture": {
+        "session": "$.session.token"
+      },
+      "ignore": ["$.session.expires_at"]
+    },
+    {
+      "name": "resolve the organization",
+      "request": {
+        "path": "/api/v1/user/me/",
+        "auth": "session"
+      },
+      "capture": {
+        "org": "$.memberships[0].organization.id"
+      },
+      "pick": ["$.first_name", "$.memberships[0].role", "$.memberships[0].organization.name"]
+    },
+    {
+      "name": "import the photo",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/images/import/",
+        "auth": "main",
+        "json": {
+          "paths": ["{{disk}}/in/1/test-photo.jpg"]
+        }
+      },
+      "capture": {
+        "image": "$.results[0].id"
+      }
+    },
+    {
+      "name": "import the photo: the image",
+      "request": {
+        "path": "/api/v1/images/{{image}}/"
+      },
+      "pick": ["$.width", "$.height"]
+    },
+    {
+      "name": "flip: start",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/jobs/",
+        "auth": "org",
+        "json": {
+          "image_ids": ["{{image}}"],
+          "output_format": "png",
+          "quality": 90,
+          "flip_horizontal": true
+        }
+      },
+      "capture": {
+        "job": "$.id"
+      },
+      "pick": ["$.options_snapshot.output_format"]
+    },
+    {
+      "name": "flip: wait",
+      "request": {
+        "path": "/api/v1/jobs/{{job}}/",
+        "auth": "org"
+      },
+      "poll": {
+        "path": "$.status",
+        "until": ["completed", "failed", "partial", "cancelled"]
+      },
+      "pick": ["$.status", "$.total_images", "$.completed_images", "$.failed_images"]
+    },
+    {
+      "name": "flip: outputs",
+      "request": {
+        "path": "/api/v1/images/{{image}}/outputs/",
+        "auth": "org"
+      },
+      "capture": {
+        "output": "$[0].id"
+      },
+      "pick": ["$[0].format", "$[0].width", "$[0].height"]
+    },
+    {
+      "name": "flip: the file",
+      "request": {
+        "path": "/api/v1/images/{{image}}/outputs/{{output}}/file/",
+        "auth": "org"
+      },
+      "golden": {
+        "id": "jobs-flip-png",
+        "class": "X"
+      }
+    },
+    {
+      "name": "rotate 90: start",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/jobs/",
+        "auth": "org",
+        "json": {
+          "image_ids": ["{{image}}"],
+          "output_format": "png",
+          "quality": 90,
+          "rotation_fixed": "90"
+        }
+      },
+      "capture": {
+        "job": "$.id"
+      },
+      "pick": ["$.options_snapshot.output_format"]
+    },
+    {
+      "name": "rotate 90: wait",
+      "request": {
+        "path": "/api/v1/jobs/{{job}}/",
+        "auth": "org"
+      },
+      "poll": {
+        "path": "$.status",
+        "until": ["completed", "failed", "partial", "cancelled"]
+      },
+      "pick": ["$.status", "$.total_images", "$.completed_images", "$.failed_images"]
+    },
+    {
+      "name": "rotate 90: outputs",
+      "request": {
+        "path": "/api/v1/images/{{image}}/outputs/",
+        "auth": "org"
+      },
+      "capture": {
+        "output": "$[0].id"
+      },
+      "pick": ["$[0].format", "$[0].width", "$[0].height"]
+    },
+    {
+      "name": "rotate 90: the file",
+      "request": {
+        "path": "/api/v1/images/{{image}}/outputs/{{output}}/file/",
+        "auth": "org"
+      },
+      "golden": {
+        "id": "jobs-rotate90-png",
+        "class": "X"
+      }
+    },
+    {
+      "name": "resize to 320 wide: start",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/jobs/",
+        "auth": "org",
+        "json": {
+          "image_ids": ["{{image}}"],
+          "output_format": "png",
+          "quality": 90,
+          "target_width": 320,
+          "resize_mode": "fit"
+        }
+      },
+      "capture": {
+        "job": "$.id"
+      },
+      "pick": ["$.options_snapshot.output_format"]
+    },
+    {
+      "name": "resize to 320 wide: wait",
+      "request": {
+        "path": "/api/v1/jobs/{{job}}/",
+        "auth": "org"
+      },
+      "poll": {
+        "path": "$.status",
+        "until": ["completed", "failed", "partial", "cancelled"]
+      },
+      "pick": ["$.status", "$.total_images", "$.completed_images", "$.failed_images"]
+    },
+    {
+      "name": "resize to 320 wide: outputs",
+      "request": {
+        "path": "/api/v1/images/{{image}}/outputs/",
+        "auth": "org"
+      },
+      "capture": {
+        "output": "$[0].id"
+      },
+      "pick": ["$[0].format", "$[0].width", "$[0].height"]
+    },
+    {
+      "name": "resize to 320 wide: the file",
+      "request": {
+        "path": "/api/v1/images/{{image}}/outputs/{{output}}/file/",
+        "auth": "org"
+      },
+      "golden": {
+        "id": "jobs-resize320-png",
+        "class": "P",
+        "tolerance": {
+          "ssim": 0.998
+        },
+        "accepted": "A-T01"
+      }
+    },
+    {
+      "name": "crop to 1:1: start",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/jobs/",
+        "auth": "org",
+        "json": {
+          "image_ids": ["{{image}}"],
+          "output_format": "png",
+          "quality": 90,
+          "crop_mode": "aspect_ratio",
+          "crop_aspect_ratio": "1:1"
+        }
+      },
+      "capture": {
+        "job": "$.id"
+      },
+      "pick": ["$.options_snapshot.output_format"]
+    },
+    {
+      "name": "crop to 1:1: wait",
+      "request": {
+        "path": "/api/v1/jobs/{{job}}/",
+        "auth": "org"
+      },
+      "poll": {
+        "path": "$.status",
+        "until": ["completed", "failed", "partial", "cancelled"]
+      },
+      "pick": ["$.status", "$.total_images", "$.completed_images", "$.failed_images"]
+    },
+    {
+      "name": "crop to 1:1: outputs",
+      "request": {
+        "path": "/api/v1/images/{{image}}/outputs/",
+        "auth": "org"
+      },
+      "capture": {
+        "output": "$[0].id"
+      },
+      "pick": ["$[0].format", "$[0].width", "$[0].height"]
+    },
+    {
+      "name": "crop to 1:1: the file",
+      "request": {
+        "path": "/api/v1/images/{{image}}/outputs/{{output}}/file/",
+        "auth": "org"
+      },
+      "golden": {
+        "id": "jobs-crop-square-png",
+        "class": "X"
+      }
+    },
+    {
+      "name": "brightness and contrast: start",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/jobs/",
+        "auth": "org",
+        "json": {
+          "image_ids": ["{{image}}"],
+          "output_format": "png",
+          "quality": 90,
+          "brightness": 10,
+          "contrast_adjust": 10
+        }
+      },
+      "capture": {
+        "job": "$.id"
+      },
+      "pick": ["$.options_snapshot.output_format"]
+    },
+    {
+      "name": "brightness and contrast: wait",
+      "request": {
+        "path": "/api/v1/jobs/{{job}}/",
+        "auth": "org"
+      },
+      "poll": {
+        "path": "$.status",
+        "until": ["completed", "failed", "partial", "cancelled"]
+      },
+      "pick": ["$.status", "$.total_images", "$.completed_images", "$.failed_images"]
+    },
+    {
+      "name": "brightness and contrast: outputs",
+      "request": {
+        "path": "/api/v1/images/{{image}}/outputs/",
+        "auth": "org"
+      },
+      "capture": {
+        "output": "$[0].id"
+      },
+      "pick": ["$[0].format", "$[0].width", "$[0].height"]
+    },
+    {
+      "name": "brightness and contrast: the file",
+      "request": {
+        "path": "/api/v1/images/{{image}}/outputs/{{output}}/file/",
+        "auth": "org"
+      },
+      "golden": {
+        "id": "jobs-adjust-png",
+        "class": "P"
+      }
+    },
+    {
+      "name": "to WebP: start",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/jobs/",
+        "auth": "org",
+        "json": {
+          "image_ids": ["{{image}}"],
+          "output_format": "webp",
+          "quality": 80
+        }
+      },
+      "capture": {
+        "job": "$.id"
+      },
+      "pick": ["$.options_snapshot.output_format"]
+    },
+    {
+      "name": "to WebP: wait",
+      "request": {
+        "path": "/api/v1/jobs/{{job}}/",
+        "auth": "org"
+      },
+      "poll": {
+        "path": "$.status",
+        "until": ["completed", "failed", "partial", "cancelled"]
+      },
+      "pick": ["$.status", "$.total_images", "$.completed_images", "$.failed_images"]
+    },
+    {
+      "name": "to WebP: outputs",
+      "request": {
+        "path": "/api/v1/images/{{image}}/outputs/",
+        "auth": "org"
+      },
+      "capture": {
+        "output": "$[0].id"
+      },
+      "pick": ["$[0].format", "$[0].width", "$[0].height"]
+    },
+    {
+      "name": "to JPEG: start",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/jobs/",
+        "auth": "org",
+        "json": {
+          "image_ids": ["{{image}}"],
+          "output_format": "jpeg",
+          "quality": 85
+        }
+      },
+      "capture": {
+        "job": "$.id"
+      },
+      "pick": ["$.options_snapshot.output_format"]
+    },
+    {
+      "name": "to JPEG: wait",
+      "request": {
+        "path": "/api/v1/jobs/{{job}}/",
+        "auth": "org"
+      },
+      "poll": {
+        "path": "$.status",
+        "until": ["completed", "failed", "partial", "cancelled"]
+      },
+      "pick": ["$.status", "$.total_images", "$.completed_images", "$.failed_images"]
+    },
+    {
+      "name": "to JPEG: outputs",
+      "request": {
+        "path": "/api/v1/images/{{image}}/outputs/",
+        "auth": "org"
+      },
+      "capture": {
+        "output": "$[0].id"
+      },
+      "pick": ["$[0].format", "$[0].width", "$[0].height"]
+    },
+    {
+      "name": "the job",
+      "request": {
+        "path": "/api/v1/jobs/{{job}}/",
+        "auth": "org"
+      },
+      "pick": ["$.status", "$.options_snapshot.output_format"]
+    },
+    {
+      "name": "the image history",
+      "request": {
+        "path": "/api/v1/images/{{image}}/history/",
+        "auth": "org"
+      },
+      "pick": ["$.length"]
+    },
+    {
+      "name": "score the image",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/images/{{image}}/score/",
+        "auth": "org"
+      },
+      "pick": ["$.ai_detection_score"]
+    },
+    {
+      "name": "an invalid option is refused",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/jobs/",
+        "auth": "org",
+        "json": {
+          "image_ids": ["{{image}}"],
+          "output_format": "png",
+          "quality": 90,
+          "target_width": -5
+        }
+      }
+    },
+    {
+      "name": "an unknown output format is refused",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/jobs/",
+        "auth": "org",
+        "json": {
+          "image_ids": ["{{image}}"],
+          "output_format": "tiff",
+          "quality": 90
+        }
+      }
+    },
+    {
+      "name": "neither images nor a batch",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/jobs/",
+        "auth": "org",
+        "json": {
+          "output_format": "png",
+          "quality": 90
+        }
+      }
+    },
+    {
+      "name": "an unknown image",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/jobs/",
+        "auth": "org",
+        "json": {
+          "image_ids": ["00000000-0000-4000-8000-000000000000"],
+          "output_format": "png",
+          "quality": 90
+        }
+      }
+    },
+    {
+      "name": "cancel a finished job",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/jobs/{{job}}/cancel/",
+        "auth": "org",
+        "json": {}
+      }
+    }
+  ]
+}

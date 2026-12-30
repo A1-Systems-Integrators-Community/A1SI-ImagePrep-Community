@@ -1,0 +1,53 @@
+{
+  "extends": ["../../tsconfig.base.json", "./src/modules.tsconfig.generated.json"],
+  "compilerOptions": {
+    "composite": true,
+    "outDir": "dist",
+    "rootDir": "../..",
+    "tsBuildInfoFile": "dist/.tsbuildinfo"
+  },
+  "references": [
+    {
+      "path": "../contract"
+    },
+    {
+      "path": "../db"
+    },
+    {
+      "path": "../procs"
+    },
+    {
+      "path": "../exif"
+    },
+    {
+      "path": "../pixels"
+    },
+    {
+      "path": "../upscale"
+    },
+    {
+      "path": "../storage"
+    },
+    {
+      "path": "../auth"
+    },
+    {
+      "path": "../jobs"
+    },
+    {
+      "path": "../http"
+    },
+    {
+      "path": "../library-api"
+    },
+    {
+      "path": "../jobs-api"
+    },
+    {
+      "path": "../tasks"
+    },
+    {
+      "path": "../modules"
+    }
+  ]
+}

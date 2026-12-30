@@ -1,0 +1,588 @@
+{
+  "name": "account-codes",
+  "description": "The local account refusals the account trace does not reach, up to the backoff.",
+  "start": "development",
+  "version": 1,
+  "steps": [
+    {
+      "name": "setup protected, without a password",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/local/setup/",
+        "auth": "launch",
+        "json": {
+          "password_protected": true,
+          "name": "Oracle"
+        }
+      },
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "detail": "Send a password with password_protected true, and none with it false.",
+            "code": "password_required"
+          }
+        }
+      }
+    },
+    {
+      "name": "setup unprotected, with a password",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/local/setup/",
+        "auth": "launch",
+        "json": {
+          "password_protected": false,
+          "password": "correct horse battery staple 42",
+          "name": "Oracle"
+        }
+      },
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "detail": "Send a password with password_protected true, and none with it false.",
+            "code": "password_not_expected"
+          }
+        }
+      }
+    },
+    {
+      "name": "set up an account without a password",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/local/setup/",
+        "auth": "launch",
+        "json": {
+          "password_protected": false,
+          "name": "Oracle"
+        }
+      },
+      "capture": {
+        "session": "$.session.token"
+      },
+      "ignore": [
+        "$.session.expires_at"
+      ],
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "session": {
+              "idle_minutes": null,
+              "token": "<secret:43 b64url>"
+            },
+            "recovery_code": null
+          }
+        }
+      }
+    },
+    {
+      "name": "resolve the organization",
+      "request": {
+        "path": "/api/v1/user/me/",
+        "auth": "session"
+      },
+      "capture": {
+        "org": "$.memberships[0].organization.id"
+      },
+      "pick": [
+        "$.first_name",
+        "$.memberships[0].role",
+        "$.memberships[0].organization.name"
+      ],
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.first_name": "Oracle",
+            "$.memberships[0].role": "owner",
+            "$.memberships[0].organization.name": "Oracle"
+          }
+        }
+      }
+    },
+    {
+      "name": "recover an account that has no password",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/local/recover/",
+        "auth": "launch",
+        "json": {
+          "recovery_code": "AAAA-AAAA",
+          "new_password": "correct horse battery staple 42"
+        }
+      },
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "detail": "This account has no password.",
+            "code": "not_protected"
+          }
+        }
+      }
+    },
+    {
+      "name": "a recovery code for an account that has no password",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/local/recovery-code/",
+        "auth": "session",
+        "json": {}
+      },
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "detail": "This account has no password.",
+            "code": "not_protected"
+          }
+        }
+      }
+    },
+    {
+      "name": "set a password",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/local/password/",
+        "auth": "session",
+        "json": {
+          "current_password": "",
+          "new_password": "correct horse battery staple 42"
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "password_protected": true,
+            "recovery_code": "<secret:29 b64url>"
+          }
+        }
+      }
+    },
+    {
+      "name": "a new recovery code without the password",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/local/recovery-code/",
+        "auth": "session",
+        "json": {}
+      },
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "detail": "Enter your current password.",
+            "code": "password_required"
+          }
+        }
+      }
+    },
+    {
+      "name": "a new recovery code with the wrong password",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/local/recovery-code/",
+        "auth": "session",
+        "json": {
+          "current_password": "nope nope nope"
+        }
+      },
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "detail": "That password isn't right.",
+            "code": "wrong_password"
+          }
+        }
+      }
+    },
+    {
+      "name": "unlock without a password",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/local/unlock/",
+        "auth": "launch",
+        "json": {}
+      },
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "detail": "Enter your password.",
+            "code": "password_required"
+          }
+        }
+      }
+    },
+    {
+      "name": "recover with the wrong code",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/local/recover/",
+        "auth": "launch",
+        "json": {
+          "recovery_code": "ZZZZ-ZZZZ-ZZZZ-ZZZZ-ZZZZ-ZZZZ",
+          "new_password": "correct horse battery staple 42"
+        }
+      },
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "detail": "That recovery code isn't right.",
+            "code": "wrong_recovery_code"
+          }
+        }
+      }
+    },
+    {
+      "name": "a right password ends the run of failures",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/local/unlock/",
+        "auth": "launch",
+        "json": {
+          "password": "correct horse battery staple 42"
+        }
+      },
+      "ignore": [
+        "$.session.expires_at",
+        "$.session.token"
+      ],
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "session": {
+              "idle_minutes": 15
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "wrong password 1",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/local/unlock/",
+        "auth": "launch",
+        "json": {
+          "password": "wrong horse battery staple 42"
+        }
+      },
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "detail": "That password isn't right.",
+            "code": "wrong_password"
+          }
+        }
+      }
+    },
+    {
+      "name": "wrong password 2",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/local/unlock/",
+        "auth": "launch",
+        "json": {
+          "password": "wrong horse battery staple 42"
+        }
+      },
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "detail": "That password isn't right.",
+            "code": "wrong_password"
+          }
+        }
+      }
+    },
+    {
+      "name": "wrong password 3",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/local/unlock/",
+        "auth": "launch",
+        "json": {
+          "password": "wrong horse battery staple 42"
+        }
+      },
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "detail": "That password isn't right.",
+            "code": "wrong_password"
+          }
+        }
+      }
+    },
+    {
+      "name": "wrong password 4",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/local/unlock/",
+        "auth": "launch",
+        "json": {
+          "password": "wrong horse battery staple 42"
+        }
+      },
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "detail": "That password isn't right.",
+            "code": "wrong_password"
+          }
+        }
+      }
+    },
+    {
+      "name": "wrong password 5",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/local/unlock/",
+        "auth": "launch",
+        "json": {
+          "password": "wrong horse battery staple 42"
+        }
+      },
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "detail": "That password isn't right.",
+            "code": "wrong_password"
+          }
+        }
+      }
+    },
+    {
+      "name": "the sixth attempt has to wait",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/local/unlock/",
+        "auth": "launch",
+        "json": {
+          "password": "wrong horse battery staple 42"
+        }
+      },
+      "ignore": [
+        "$.retry_after",
+        "headers.retry-after"
+      ],
+      "response": {
+        "status": 429,
+        "headers": {
+          "content-type": "application/json",
+          "cache-control": "no-store",
+          "retry-after": "<any>",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "detail": "Too many attempts. Wait, then try again.",
+            "code": "too_many_attempts"
+          }
+        }
+      }
+    },
+    {
+      "name": "a right password has to wait too",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/local/unlock/",
+        "auth": "launch",
+        "json": {
+          "password": "correct horse battery staple 42"
+        }
+      },
+      "ignore": [
+        "$.retry_after",
+        "headers.retry-after"
+      ],
+      "response": {
+        "status": 429,
+        "headers": {
+          "content-type": "application/json",
+          "cache-control": "no-store",
+          "retry-after": "<any>",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "detail": "Too many attempts. Wait, then try again.",
+            "code": "too_many_attempts"
+          }
+        }
+      }
+    }
+  ]
+}

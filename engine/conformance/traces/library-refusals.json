@@ -1,0 +1,696 @@
+{
+  "name": "library-refusals",
+  "description": "The refusals of a picture brought in and of the file proxy.",
+  "start": "desktop",
+  "disk": [
+    {
+      "path": "in/1/wide.jpg",
+      "fixture": "fixtures/dim-10001.jpg"
+    },
+    {
+      "path": "in/2/big.png",
+      "fixture": "fixtures/pixels-8000.png"
+    },
+    {
+      "path": "in/3/bomb.png",
+      "fixture": "fixtures/bomb-20000.png"
+    },
+    {
+      "path": "in/4/bad.jpg",
+      "fixture": "fixtures/bad-body.jpg"
+    },
+    {
+      "path": "in/5/!!!",
+      "fixture": "fixtures/gradient.png"
+    },
+    {
+      "path": "in/8/gradient.png",
+      "fixture": "fixtures/gradient.png"
+    }
+  ],
+  "version": 1,
+  "steps": [
+    {
+      "name": "set up an account without a password",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/local/setup/",
+        "auth": "launch",
+        "json": {
+          "password_protected": false,
+          "name": "Oracle"
+        }
+      },
+      "capture": {
+        "session": "$.session.token"
+      },
+      "ignore": [
+        "$.session.expires_at"
+      ],
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "session": {
+              "idle_minutes": null,
+              "token": "<secret:43 b64url>"
+            },
+            "recovery_code": null
+          }
+        }
+      }
+    },
+    {
+      "name": "resolve the organization",
+      "request": {
+        "path": "/api/v1/user/me/",
+        "auth": "session"
+      },
+      "capture": {
+        "org": "$.memberships[0].organization.id"
+      },
+      "pick": [
+        "$.first_name",
+        "$.memberships[0].role",
+        "$.memberships[0].organization.name"
+      ],
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.first_name": "Oracle",
+            "$.memberships[0].role": "owner",
+            "$.memberships[0].organization.name": "Oracle"
+          }
+        }
+      }
+    },
+    {
+      "name": "a side over the limit",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/images/import/",
+        "auth": "main",
+        "json": {
+          "paths": [
+            "{{disk}}/in/1/wide.jpg"
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "results": [
+              {
+                "index": 0,
+                "status": "refused",
+                "code": "dimension_too_large"
+              }
+            ],
+            "stopped": null
+          }
+        }
+      }
+    },
+    {
+      "name": "more pixels than allowed",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/images/import/",
+        "auth": "main",
+        "json": {
+          "paths": [
+            "{{disk}}/in/2/big.png"
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "results": [
+              {
+                "index": 0,
+                "status": "refused",
+                "code": "too_many_pixels"
+              }
+            ],
+            "stopped": null
+          }
+        }
+      }
+    },
+    {
+      "name": "a decompression bomb",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/images/import/",
+        "auth": "main",
+        "json": {
+          "paths": [
+            "{{disk}}/in/3/bomb.png"
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "results": [
+              {
+                "index": 0,
+                "status": "refused",
+                "code": "decompression_bomb"
+              }
+            ],
+            "stopped": null
+          }
+        }
+      }
+    },
+    {
+      "name": "a JPEG that is not one",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/images/import/",
+        "auth": "main",
+        "json": {
+          "paths": [
+            "{{disk}}/in/4/bad.jpg"
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "results": [
+              {
+                "index": 0,
+                "status": "refused",
+                "code": "invalid_image"
+              }
+            ],
+            "stopped": null
+          }
+        }
+      }
+    },
+    {
+      "name": "a name with nothing usable",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/images/import/",
+        "auth": "main",
+        "json": {
+          "paths": [
+            "{{disk}}/in/5/!!!"
+          ]
+        }
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "results": [
+              {
+                "index": 0,
+                "status": "refused",
+                "code": "invalid_filename"
+              }
+            ],
+            "stopped": null
+          }
+        }
+      }
+    },
+    {
+      "name": "a PNG",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/images/import/",
+        "auth": "main",
+        "json": {
+          "paths": [
+            "{{disk}}/in/8/gradient.png"
+          ]
+        }
+      },
+      "capture": {
+        "device": "$.results[0].id"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "results": [
+              {
+                "index": 0,
+                "status": "ok",
+                "id": "<uuid:1>",
+                "duplicate": false
+              }
+            ],
+            "stopped": null
+          }
+        }
+      }
+    },
+    {
+      "name": "a PNG: the image",
+      "request": {
+        "path": "/api/v1/images/{{device}}/"
+      },
+      "pick": [
+        "$.filename",
+        "$.content_type"
+      ],
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.filename": "gradient.png",
+            "$.content_type": "image/png"
+          }
+        }
+      }
+    },
+    {
+      "name": "the original under a safe name",
+      "request": {
+        "path": "/api/v1/images/{{device}}/download/",
+        "auth": "org"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "image/png",
+          "content-disposition": "attachment; filename=\"gradient.png\"",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "binary",
+          "contentType": "image/png"
+        }
+      }
+    },
+    {
+      "name": "a forged link",
+      "request": {
+        "path": "/api/v1/images/{{device}}/file/?sig=forged",
+        "auth": "launch"
+      },
+      "response": {
+        "status": 401,
+        "headers": {
+          "content-type": "application/json",
+          "www-authenticate": "Bearer",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "detail": "Invalid or expired file link"
+          }
+        }
+      }
+    },
+    {
+      "name": "no credentials at all",
+      "request": {
+        "path": "/api/v1/images/{{device}}/file/",
+        "auth": "launch"
+      },
+      "response": {
+        "status": 401,
+        "headers": {
+          "content-type": "application/json",
+          "www-authenticate": "Bearer",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "detail": "Authentication required"
+          }
+        }
+      }
+    },
+    {
+      "name": "an output that is not there",
+      "request": {
+        "path": "/api/v1/images/{{device}}/outputs/00000000-0000-4000-8000-000000000000/file/",
+        "auth": "org"
+      },
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "detail": "Output not found"
+          }
+        }
+      }
+    },
+    {
+      "name": "an image that is not there",
+      "request": {
+        "path": "/api/v1/images/00000000-0000-4000-8000-000000000000/download/",
+        "auth": "org"
+      },
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "detail": "Image not found."
+          }
+        }
+      }
+    },
+    {
+      "name": "no variants to download",
+      "request": {
+        "path": "/api/v1/images/{{device}}/download-variants/",
+        "auth": "org"
+      },
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "detail": "No processed variants available."
+          }
+        }
+      }
+    },
+    {
+      "name": "an unknown batch",
+      "request": {
+        "path": "/api/v1/batches/00000000-0000-4000-8000-000000000000/download/",
+        "auth": "org"
+      },
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "detail": "Batch not found."
+          }
+        }
+      }
+    },
+    {
+      "name": "an unknown platform",
+      "request": {
+        "path": "/api/v1/batches/00000000-0000-4000-8000-000000000000/download/myspace/",
+        "auth": "org"
+      },
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "detail": "Unknown platform 'myspace'. Available: facebook, instagram, linkedin, pinterest, tiktok, twitter, youtube"
+          }
+        }
+      }
+    },
+    {
+      "name": "bulk delete needs ids",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/images/bulk-delete/",
+        "auth": "org",
+        "json": {}
+      },
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "detail": "image_ids is required."
+          }
+        }
+      }
+    },
+    {
+      "name": "bulk tag needs both",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/images/bulk-tag/",
+        "auth": "org",
+        "json": {
+          "image_ids": [
+            "x"
+          ]
+        }
+      },
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "detail": "Both image_ids and tag_ids are required."
+          }
+        }
+      }
+    },
+    {
+      "name": "a PATCH with a path in the name",
+      "request": {
+        "method": "PATCH",
+        "path": "/api/v1/images/{{device}}/",
+        "auth": "org",
+        "json": {
+          "filename": "a/b.png"
+        }
+      },
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "detail": "Filename must not contain path separators."
+          }
+        }
+      }
+    },
+    {
+      "name": "a PATCH to a folder that is not there",
+      "request": {
+        "method": "PATCH",
+        "path": "/api/v1/images/{{device}}/",
+        "auth": "org",
+        "json": {
+          "folder_id": "00000000-0000-4000-8000-000000000000"
+        }
+      },
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "detail": "Folder not found."
+          }
+        }
+      }
+    },
+    {
+      "name": "scoring an image that is not there",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/images/00000000-0000-4000-8000-000000000000/score/",
+        "auth": "org",
+        "json": {}
+      },
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "detail": "Image not found."
+          }
+        }
+      }
+    },
+    {
+      "name": "scoring a batch that is not there",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/batches/00000000-0000-4000-8000-000000000000/score/",
+        "auth": "org",
+        "json": {}
+      },
+      "response": {
+        "status": 404,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "detail": "Batch not found."
+          }
+        }
+      }
+    }
+  ]
+}

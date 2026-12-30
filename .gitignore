@@ -1,0 +1,61 @@
+# Environment
+.env
+.env.local
+.env.production
+
+# Python (the script tests)
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Logs
+*.log
+
+# Node
+node_modules/
+dist/
+build/
+# The desktop shell's electron-builder inputs (the macOS afterPack hook and entitlements), not build output
+!/desktop/build/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Playwright output when run from the repository root
+/test-results/
+
+# Coverage
+coverage/
+
+# Misc
+*.bak
+*.tmp
+.cache/
+.local/
+
+# Desktop dev mode: the dev launch token (make desktop-token); local to each checkout
+.dev/
+
+# Downloaded and built by make setup (the Real-ESRGAN checkpoint and ONNX model)
+/models/
+
+# Vitest reporter output
+engine/.vitest/
+# written by engine/tools/modules.mjs from what is on disk
+engine/packages/sidecar/src/modules.*.generated.*
+
+# The proof library (public sources, derived variants) and the proof runs: managed outside source control
+# (e2e/proofs/README.md). Each can be a very large folder; PROOF_LIBRARY_DIR and PROOF_RUNS_DIR move them elsewhere.
+/e2e/proofs/library/
+/e2e/proofs/runs/

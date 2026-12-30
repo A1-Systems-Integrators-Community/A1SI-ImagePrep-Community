@@ -1,0 +1,1097 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "decode-jpeg",
+      "fixture": "gradient.jpg",
+      "options": {},
+      "class": "X"
+    },
+    {
+      "id": "decode-png",
+      "fixture": "gradient.png",
+      "options": {},
+      "class": "X"
+    },
+    {
+      "id": "decode-webp",
+      "fixture": "gradient.webp",
+      "options": {},
+      "class": "X"
+    },
+    {
+      "id": "decode-avif",
+      "fixture": "gradient.avif",
+      "options": {},
+      "class": "X",
+      "tolerance": {
+        "meanAbs": 0.3,
+        "maxAbs": 2,
+        "ssim": 0.997
+      },
+      "accepted": "A-P03"
+    },
+    {
+      "id": "decode-tiff",
+      "fixture": "gradient.tiff",
+      "options": {},
+      "class": "X"
+    },
+    {
+      "id": "decode-grey-jpeg",
+      "fixture": "grey.jpg",
+      "options": {},
+      "class": "X"
+    },
+    {
+      "id": "decode-la-png",
+      "fixture": "la.png",
+      "options": {},
+      "class": "X"
+    },
+    {
+      "id": "decode-palette-transparency",
+      "fixture": "palette_trans.png",
+      "options": {},
+      "class": "X"
+    },
+    {
+      "id": "decode-grey16",
+      "fixture": "grey16.png",
+      "options": {},
+      "class": "X"
+    },
+    {
+      "id": "decode-grey16-gradient",
+      "fixture": "gradient_16bit.png",
+      "options": {},
+      "class": "X"
+    },
+    {
+      "id": "decode-rgba-png",
+      "fixture": "transparent.png",
+      "options": {},
+      "class": "X"
+    },
+    {
+      "id": "decode-rgba-webp",
+      "fixture": "transparent.webp",
+      "options": {},
+      "class": "X"
+    },
+    {
+      "id": "decode-cmyk-formula",
+      "fixture": "cmyk_photo.jpg",
+      "options": {},
+      "class": "X"
+    },
+    {
+      "id": "decode-icc-adobergb-to-srgb",
+      "fixture": "gradient_icc_adobergb.jpg",
+      "options": {},
+      "class": "P"
+    },
+    {
+      "id": "decode-icc-srgb-kept",
+      "fixture": "gradient_icc_srgb.jpg",
+      "options": {},
+      "class": "X"
+    },
+    {
+      "id": "decode-p3-to-srgb",
+      "fixture": "p3_tagged.jpg",
+      "options": {},
+      "class": "P"
+    },
+    {
+      "id": "decode-p3-to-p3-kept",
+      "fixture": "p3_tagged.jpg",
+      "options": {
+        "color_profile": "display_p3"
+      },
+      "class": "X"
+    },
+    {
+      "id": "decode-adobergb-to-p3",
+      "fixture": "gradient_icc_adobergb.jpg",
+      "options": {
+        "color_profile": "display_p3"
+      },
+      "class": "P"
+    },
+    {
+      "id": "decode-srgb-to-adobe",
+      "fixture": "gradient.jpg",
+      "options": {
+        "color_profile": "adobe_rgb"
+      },
+      "class": "P"
+    },
+    {
+      "id": "decode-cmyk-to-p3",
+      "fixture": "cmyk_photo.jpg",
+      "options": {
+        "color_profile": "display_p3"
+      },
+      "class": "P"
+    },
+    {
+      "id": "decode-grey-to-p3",
+      "fixture": "grey.jpg",
+      "options": {
+        "color_profile": "display_p3"
+      },
+      "class": "P"
+    },
+    {
+      "id": "decode-p3-to-adobe",
+      "fixture": "p3_tagged.jpg",
+      "options": {
+        "color_profile": "adobe_rgb"
+      },
+      "class": "P"
+    },
+    {
+      "id": "orientation-1",
+      "fixture": "orient_1.jpg",
+      "options": {},
+      "class": "P"
+    },
+    {
+      "id": "orientation-2",
+      "fixture": "orient_2.jpg",
+      "options": {},
+      "class": "P"
+    },
+    {
+      "id": "orientation-3",
+      "fixture": "orient_3.jpg",
+      "options": {},
+      "class": "P"
+    },
+    {
+      "id": "orientation-4",
+      "fixture": "orient_4.jpg",
+      "options": {},
+      "class": "P"
+    },
+    {
+      "id": "orientation-5",
+      "fixture": "orient_5.jpg",
+      "options": {},
+      "class": "P"
+    },
+    {
+      "id": "orientation-6",
+      "fixture": "orient_6.jpg",
+      "options": {},
+      "class": "P"
+    },
+    {
+      "id": "orientation-7",
+      "fixture": "orient_7.jpg",
+      "options": {},
+      "class": "P"
+    },
+    {
+      "id": "orientation-8",
+      "fixture": "orient_8.jpg",
+      "options": {},
+      "class": "P"
+    },
+    {
+      "id": "orientation-tiff",
+      "fixture": "gradient.tiff",
+      "options": {},
+      "class": "X"
+    },
+    {
+      "id": "resize-fit-box",
+      "fixture": "hazy_landscape.jpg",
+      "options": {
+        "target_width": 320,
+        "target_height": 200,
+        "resize_mode": "fit"
+      },
+      "class": "P",
+      "tolerance": {
+        "ssim": 0.998
+      },
+      "accepted": "A-P01"
+    },
+    {
+      "id": "resize-fit-width-only",
+      "fixture": "hazy_landscape.jpg",
+      "options": {
+        "target_width": 333,
+        "resize_mode": "fit"
+      },
+      "class": "P",
+      "tolerance": {
+        "ssim": 0.998
+      },
+      "accepted": "A-P01"
+    },
+    {
+      "id": "resize-fit-height-only",
+      "fixture": "hazy_landscape.jpg",
+      "options": {
+        "target_height": 211,
+        "resize_mode": "fit"
+      },
+      "class": "P",
+      "tolerance": {
+        "ssim": 0.998
+      },
+      "accepted": "A-P01"
+    },
+    {
+      "id": "resize-fit-down-shrinks",
+      "fixture": "hazy_landscape.jpg",
+      "options": {
+        "target_width": 640,
+        "resize_mode": "fit_down"
+      },
+      "class": "P",
+      "tolerance": {
+        "ssim": 0.998
+      },
+      "accepted": "A-P01"
+    },
+    {
+      "id": "resize-fit-down-keeps",
+      "fixture": "hazy_landscape.jpg",
+      "options": {
+        "target_width": 1920,
+        "resize_mode": "fit_down"
+      },
+      "class": "P"
+    },
+    {
+      "id": "resize-fit-down-box-keeps",
+      "fixture": "hazy_landscape.jpg",
+      "options": {
+        "target_width": 3000,
+        "target_height": 3000,
+        "resize_mode": "fit_down"
+      },
+      "class": "P"
+    },
+    {
+      "id": "resize-fill",
+      "fixture": "hazy_landscape.jpg",
+      "options": {
+        "target_width": 300,
+        "target_height": 300,
+        "resize_mode": "fill"
+      },
+      "class": "P",
+      "tolerance": {
+        "ssim": 0.998
+      },
+      "accepted": "A-P01"
+    },
+    {
+      "id": "resize-exact",
+      "fixture": "hazy_landscape.jpg",
+      "options": {
+        "target_width": 321,
+        "target_height": 123,
+        "resize_mode": "exact"
+      },
+      "class": "P",
+      "tolerance": {
+        "ssim": 0.998
+      },
+      "accepted": "A-P01"
+    },
+    {
+      "id": "resize-percent",
+      "fixture": "hazy_landscape.jpg",
+      "options": {
+        "target_width": 37,
+        "resize_mode": "percent"
+      },
+      "class": "P",
+      "tolerance": {
+        "ssim": 0.998
+      },
+      "accepted": "A-P01"
+    },
+    {
+      "id": "resize-bicubic",
+      "fixture": "hazy_landscape.jpg",
+      "options": {
+        "target_width": 400,
+        "resize_mode": "fit",
+        "resampling": "bicubic"
+      },
+      "class": "P",
+      "tolerance": {
+        "ssim": 0.998
+      },
+      "accepted": "A-P01"
+    },
+    {
+      "id": "resize-bilinear",
+      "fixture": "hazy_landscape.jpg",
+      "options": {
+        "target_width": 400,
+        "resize_mode": "fit",
+        "resampling": "bilinear"
+      },
+      "class": "P",
+      "tolerance": {
+        "ssim": 0.998
+      },
+      "accepted": "A-P01"
+    },
+    {
+      "id": "resize-nearest",
+      "fixture": "hazy_landscape.jpg",
+      "options": {
+        "target_width": 400,
+        "resize_mode": "fit",
+        "resampling": "nearest"
+      },
+      "class": "P"
+    },
+    {
+      "id": "resize-enlarge",
+      "fixture": "gradient.png",
+      "options": {
+        "target_width": 900,
+        "resize_mode": "fit"
+      },
+      "class": "V",
+      "note": "enlargement: libvips is not Lanczos"
+    },
+    {
+      "id": "resize-fill-tall",
+      "fixture": "tall_narrow.png",
+      "options": {
+        "target_width": 500,
+        "target_height": 500,
+        "resize_mode": "fill"
+      },
+      "class": "P",
+      "tolerance": {
+        "ssim": 0.998
+      },
+      "accepted": "A-P01"
+    },
+    {
+      "id": "resize-alpha",
+      "fixture": "transparent.png",
+      "options": {
+        "target_width": 150,
+        "resize_mode": "fit"
+      },
+      "class": "P",
+      "visible": true,
+      "accepted": "A-P04",
+      "tolerance": {
+        "ssim": 0.995
+      }
+    },
+    {
+      "id": "resize-p3",
+      "fixture": "p3_tagged.jpg",
+      "options": {
+        "color_profile": "display_p3",
+        "target_width": 80,
+        "resize_mode": "fit"
+      },
+      "class": "P"
+    },
+    {
+      "id": "resize-tall",
+      "fixture": "tall_narrow.png",
+      "options": {
+        "target_width": 100,
+        "resize_mode": "fit_down"
+      },
+      "class": "P",
+      "tolerance": {
+        "ssim": 0.998
+      },
+      "accepted": "A-P01"
+    },
+    {
+      "id": "upscale-resample-x2",
+      "fixture": "gradient.png",
+      "options": {
+        "upscale_scale": 2
+      },
+      "class": "V",
+      "note": "no model in the reference run: lanczos"
+    },
+    {
+      "id": "crop-16-9",
+      "fixture": "tall_narrow.png",
+      "options": {
+        "crop_mode": "aspect_ratio",
+        "crop_aspect_ratio": "16:9"
+      },
+      "class": "X"
+    },
+    {
+      "id": "crop-1-1",
+      "fixture": "hazy_landscape.jpg",
+      "options": {
+        "crop_mode": "aspect_ratio",
+        "crop_aspect_ratio": "1:1"
+      },
+      "class": "X"
+    },
+    {
+      "id": "crop-wide-alpha",
+      "fixture": "transparent.png",
+      "options": {
+        "crop_mode": "aspect_ratio",
+        "crop_aspect_ratio": "3:1"
+      },
+      "class": "X"
+    },
+    {
+      "id": "rotate-fixed-90",
+      "fixture": "hazy_landscape.jpg",
+      "options": {
+        "rotation_fixed": 90
+      },
+      "class": "X"
+    },
+    {
+      "id": "rotate-fixed-180",
+      "fixture": "hazy_landscape.jpg",
+      "options": {
+        "rotation_fixed": 180
+      },
+      "class": "X"
+    },
+    {
+      "id": "rotate-fixed-270",
+      "fixture": "hazy_landscape.jpg",
+      "options": {
+        "rotation_fixed": 270
+      },
+      "class": "X"
+    },
+    {
+      "id": "flip-h",
+      "fixture": "hazy_landscape.jpg",
+      "options": {
+        "flip_horizontal": true
+      },
+      "class": "X"
+    },
+    {
+      "id": "flip-v",
+      "fixture": "transparent.png",
+      "options": {
+        "flip_vertical": true
+      },
+      "class": "X"
+    },
+    {
+      "id": "rotate-15-expand",
+      "fixture": "hazy_landscape.jpg",
+      "options": {
+        "rotation_angle": 15,
+        "rotation_fill_color": [255, 0, 0]
+      },
+      "class": "V"
+    },
+    {
+      "id": "rotate-m30-noexpand",
+      "fixture": "hazy_landscape.jpg",
+      "options": {
+        "rotation_angle": -30,
+        "rotation_expand": false,
+        "rotation_fill_color": [0, 0, 255]
+      },
+      "class": "V"
+    },
+    {
+      "id": "rotate-20-alpha",
+      "fixture": "transparent.png",
+      "options": {
+        "rotation_angle": 20
+      },
+      "class": "V",
+      "visible": true,
+      "accepted": "A-P04"
+    },
+    {
+      "id": "border",
+      "fixture": "hazy_landscape.jpg",
+      "options": {
+        "border_width": 20,
+        "border_color": "#ff8800"
+      },
+      "class": "X"
+    },
+    {
+      "id": "border-alpha",
+      "fixture": "transparent.png",
+      "options": {
+        "border_width": 7,
+        "border_color": "#00ff00"
+      },
+      "class": "X"
+    },
+    {
+      "id": "pad-letterbox",
+      "fixture": "landscape_wide.png",
+      "options": {
+        "aspect_ratio_pad": "1:1",
+        "aspect_ratio_pad_color": "#112233"
+      },
+      "class": "X"
+    },
+    {
+      "id": "pad-pillarbox",
+      "fixture": "tall_narrow.png",
+      "options": {
+        "aspect_ratio_pad": "16:9"
+      },
+      "class": "X"
+    },
+    {
+      "id": "pad-already",
+      "fixture": "hazy_landscape.jpg",
+      "options": {
+        "aspect_ratio_pad": "16:9"
+      },
+      "class": "X"
+    },
+    {
+      "id": "circle-crop-png",
+      "fixture": "square_1000.png",
+      "options": {
+        "circle_crop": true,
+        "output_format": "png"
+      },
+      "class": "X"
+    },
+    {
+      "id": "circle-crop-jpeg-bg",
+      "fixture": "hazy_landscape.jpg",
+      "options": {
+        "circle_crop": true,
+        "output_format": "jpeg",
+        "circle_crop_background": "#336699"
+      },
+      "class": "X"
+    },
+    {
+      "id": "circle-crop-alpha",
+      "fixture": "transparent.png",
+      "options": {
+        "circle_crop": true,
+        "output_format": "png"
+      },
+      "class": "X"
+    },
+    {
+      "id": "circle-crop-p3-bg",
+      "fixture": "p3_tagged.jpg",
+      "options": {
+        "circle_crop": true,
+        "output_format": "jpeg",
+        "circle_crop_background": "#ff0000",
+        "color_profile": "display_p3"
+      },
+      "class": "X"
+    },
+    {
+      "id": "tone-brightness-up",
+      "fixture": "hazy_landscape.jpg",
+      "options": {
+        "brightness": 35
+      },
+      "class": "X"
+    },
+    {
+      "id": "tone-brightness-down",
+      "fixture": "hazy_landscape.jpg",
+      "options": {
+        "brightness": -60
+      },
+      "class": "X"
+    },
+    {
+      "id": "tone-contrast-up",
+      "fixture": "hazy_landscape.jpg",
+      "options": {
+        "contrast_adjust": 40
+      },
+      "class": "X"
+    },
+    {
+      "id": "tone-contrast-down",
+      "fixture": "hazy_landscape.jpg",
+      "options": {
+        "contrast_adjust": -50
+      },
+      "class": "X"
+    },
+    {
+      "id": "tone-exposure-up",
+      "fixture": "underexposed.jpg",
+      "options": {
+        "exposure_ev": 1.3
+      },
+      "class": "X"
+    },
+    {
+      "id": "tone-exposure-down",
+      "fixture": "hazy_landscape.jpg",
+      "options": {
+        "exposure_ev": -2
+      },
+      "class": "X"
+    },
+    {
+      "id": "tone-gamma-dark",
+      "fixture": "hazy_landscape.jpg",
+      "options": {
+        "gamma": 2.2
+      },
+      "class": "X"
+    },
+    {
+      "id": "tone-gamma-light",
+      "fixture": "hazy_landscape.jpg",
+      "options": {
+        "gamma": 0.5
+      },
+      "class": "X"
+    },
+    {
+      "id": "tone-auto-levels",
+      "fixture": "underexposed.jpg",
+      "options": {
+        "auto_levels": true
+      },
+      "class": "X"
+    },
+    {
+      "id": "tone-auto-contrast",
+      "fixture": "underexposed.jpg",
+      "options": {
+        "auto_contrast": true
+      },
+      "class": "X"
+    },
+    {
+      "id": "tone-auto-white-balance",
+      "fixture": "hazy_landscape.jpg",
+      "options": {
+        "auto_white_balance": true
+      },
+      "class": "P"
+    },
+    {
+      "id": "tone-shadows",
+      "fixture": "underexposed.jpg",
+      "options": {
+        "shadows": 60
+      },
+      "class": "P"
+    },
+    {
+      "id": "tone-highlights",
+      "fixture": "overexposed_bright.jpg",
+      "options": {
+        "highlights": -60
+      },
+      "class": "P"
+    },
+    {
+      "id": "tone-shadows-highlights",
+      "fixture": "color_cast_warm.jpg",
+      "options": {
+        "shadows": 30,
+        "highlights": -30
+      },
+      "class": "P"
+    },
+    {
+      "id": "tone-histogram-eq",
+      "fixture": "underexposed.jpg",
+      "options": {
+        "histogram_equalization": true
+      },
+      "class": "P"
+    },
+    {
+      "id": "tone-curve-s_curve",
+      "fixture": "hazy_landscape.jpg",
+      "options": {
+        "tone_curve_preset": "s_curve"
+      },
+      "class": "P"
+    },
+    {
+      "id": "tone-curve-brighten_shadows",
+      "fixture": "hazy_landscape.jpg",
+      "options": {
+        "tone_curve_preset": "brighten_shadows"
+      },
+      "class": "P"
+    },
+    {
+      "id": "tone-curve-darken_highlights",
+      "fixture": "hazy_landscape.jpg",
+      "options": {
+        "tone_curve_preset": "darken_highlights"
+      },
+      "class": "P"
+    },
+    {
+      "id": "tone-curve-high_contrast",
+      "fixture": "hazy_landscape.jpg",
+      "options": {
+        "tone_curve_preset": "high_contrast"
+      },
+      "class": "P"
+    },
+    {
+      "id": "tone-curve-low_contrast",
+      "fixture": "hazy_landscape.jpg",
+      "options": {
+        "tone_curve_preset": "low_contrast"
+      },
+      "class": "P"
+    },
+    {
+      "id": "colour-temperature-warm",
+      "fixture": "color_cast_warm.jpg",
+      "options": {
+        "color_temperature": 40
+      },
+      "class": "X"
+    },
+    {
+      "id": "colour-temperature-cool",
+      "fixture": "color_cast_warm.jpg",
+      "options": {
+        "color_temperature": -70
+      },
+      "class": "X"
+    },
+    {
+      "id": "colour-tint-magenta",
+      "fixture": "color_cast_warm.jpg",
+      "options": {
+        "tint_adjust": 50
+      },
+      "class": "X"
+    },
+    {
+      "id": "colour-tint-green",
+      "fixture": "color_cast_warm.jpg",
+      "options": {
+        "tint_adjust": -80
+      },
+      "class": "X"
+    },
+    {
+      "id": "colour-vibrance-up",
+      "fixture": "color_cast_warm.jpg",
+      "options": {
+        "vibrance": 60
+      },
+      "class": "P"
+    },
+    {
+      "id": "colour-vibrance-down",
+      "fixture": "color_cast_warm.jpg",
+      "options": {
+        "vibrance": -40
+      },
+      "class": "P"
+    },
+    {
+      "id": "colour-saturation-up",
+      "fixture": "color_cast_warm.jpg",
+      "options": {
+        "saturation_adjust": 50
+      },
+      "class": "X"
+    },
+    {
+      "id": "colour-saturation-grey",
+      "fixture": "color_cast_warm.jpg",
+      "options": {
+        "saturation_adjust": -100
+      },
+      "class": "X"
+    },
+    {
+      "id": "alpha-brightness",
+      "fixture": "transparent.png",
+      "options": {
+        "brightness": 30
+      },
+      "class": "X"
+    },
+    {
+      "id": "alpha-saturation",
+      "fixture": "transparent.png",
+      "options": {
+        "saturation_adjust": -50
+      },
+      "class": "X"
+    },
+    {
+      "id": "alpha-vibrance",
+      "fixture": "transparent.png",
+      "options": {
+        "vibrance": 50
+      },
+      "class": "P"
+    },
+    {
+      "id": "sharpen-default",
+      "fixture": "hazy_landscape.jpg",
+      "options": {
+        "sharpen_amount": 100
+      },
+      "class": "P"
+    },
+    {
+      "id": "sharpen-strong",
+      "fixture": "hazy_landscape.jpg",
+      "options": {
+        "sharpen_amount": 250,
+        "sharpen_radius": 1.0,
+        "sharpen_threshold": 3
+      },
+      "class": "P"
+    },
+    {
+      "id": "sharpen-radius-big",
+      "fixture": "hazy_landscape.jpg",
+      "options": {
+        "sharpen_amount": 120,
+        "sharpen_radius": 8.0
+      },
+      "class": "V"
+    },
+    {
+      "id": "clarity-up",
+      "fixture": "hazy_landscape.jpg",
+      "options": {
+        "clarity": 60
+      },
+      "class": "V"
+    },
+    {
+      "id": "clarity-down",
+      "fixture": "hazy_landscape.jpg",
+      "options": {
+        "clarity": -40
+      },
+      "class": "V"
+    },
+    {
+      "id": "sharpen-alpha",
+      "fixture": "transparent.png",
+      "options": {
+        "sharpen_amount": 100
+      },
+      "class": "P",
+      "visible": true,
+      "accepted": "A-P04",
+      "tolerance": {
+        "meanAbs": 0.7,
+        "ssim": 0.998
+      }
+    },
+    {
+      "id": "watermark-default",
+      "fixture": "hazy_landscape.jpg",
+      "options": {
+        "watermark_text": "Sample",
+        "watermark_color": "#ffffff"
+      },
+      "class": "V",
+      "note": "glyph shapes differ (Pango, not FreeType)"
+    },
+    {
+      "id": "watermark-center-alpha",
+      "fixture": "transparent.png",
+      "options": {
+        "watermark_text": "ALPHA",
+        "watermark_position": "center",
+        "watermark_opacity": 0.8,
+        "watermark_color": "#ff0000"
+      },
+      "class": "V"
+    },
+    {
+      "id": "p3-photo-pipeline",
+      "fixture": "hazy_landscape.jpg",
+      "options": {
+        "color_profile": "display_p3",
+        "target_width": 400,
+        "border_width": 5,
+        "border_color": "#ff0000",
+        "brightness": 10
+      },
+      "class": "P",
+      "tolerance": {
+        "ssim": 0.998
+      },
+      "accepted": "A-P01"
+    },
+    {
+      "id": "adobe-photo-pad",
+      "fixture": "hazy_landscape.jpg",
+      "options": {
+        "color_profile": "adobe_rgb",
+        "aspect_ratio_pad": "1:1",
+        "aspect_ratio_pad_color": "#00ff00"
+      },
+      "class": "P"
+    },
+    {
+      "id": "encode-jpeg-q85",
+      "fixture": "hazy_landscape.jpg",
+      "options": {
+        "output_format": "jpeg",
+        "quality": 85
+      },
+      "class": "V",
+      "encode": true
+    },
+    {
+      "id": "encode-jpeg-q97",
+      "fixture": "hazy_landscape.jpg",
+      "options": {
+        "output_format": "jpeg",
+        "quality": 97
+      },
+      "class": "V",
+      "encode": true
+    },
+    {
+      "id": "encode-png",
+      "fixture": "transparent.png",
+      "options": {
+        "output_format": "png"
+      },
+      "class": "V",
+      "encode": true
+    },
+    {
+      "id": "encode-webp-q80",
+      "fixture": "hazy_landscape.jpg",
+      "options": {
+        "output_format": "webp",
+        "quality": 80
+      },
+      "class": "V",
+      "encode": true
+    },
+    {
+      "id": "encode-webp-alpha",
+      "fixture": "transparent.png",
+      "options": {
+        "output_format": "webp",
+        "quality": 80
+      },
+      "class": "V",
+      "encode": true
+    },
+    {
+      "id": "encode-avif-q60",
+      "fixture": "gradient.png",
+      "options": {
+        "output_format": "avif",
+        "quality": 60
+      },
+      "class": "V",
+      "encode": true
+    },
+    {
+      "id": "encode-jpeg-alpha-dropped",
+      "fixture": "transparent.png",
+      "options": {
+        "output_format": "jpeg",
+        "quality": 90
+      },
+      "class": "V",
+      "encode": true
+    },
+    {
+      "id": "encode-jpeg-target-size",
+      "fixture": "hazy_landscape.jpg",
+      "options": {
+        "output_format": "jpeg",
+        "quality": 95,
+        "optimize_file_size": true,
+        "optimize_target_bytes": 30000
+      },
+      "class": "V",
+      "encode": true
+    },
+    {
+      "id": "encode-webp-target-size",
+      "fixture": "hazy_landscape.jpg",
+      "options": {
+        "output_format": "webp",
+        "quality": 95,
+        "optimize_file_size": true,
+        "optimize_target_bytes": 20000
+      },
+      "class": "V",
+      "encode": true
+    },
+    {
+      "id": "encode-png-target-ignored",
+      "fixture": "gradient.png",
+      "options": {
+        "output_format": "png",
+        "optimize_file_size": true,
+        "optimize_target_bytes": 5000
+      },
+      "class": "V",
+      "encode": true
+    },
+    {
+      "id": "encode-jpeg-p3",
+      "fixture": "p3_tagged.jpg",
+      "options": {
+        "output_format": "jpeg",
+        "quality": 90,
+        "color_profile": "display_p3"
+      },
+      "class": "V",
+      "encode": true
+    },
+    {
+      "id": "encode-png-adobe",
+      "fixture": "gradient.png",
+      "options": {
+        "output_format": "png",
+        "color_profile": "adobe_rgb"
+      },
+      "class": "V",
+      "encode": true
+    },
+    {
+      "id": "encode-jpeg-dpi",
+      "fixture": "hazy_landscape.jpg",
+      "options": {
+        "output_format": "jpeg",
+        "quality": 90,
+        "dpi": 300
+      },
+      "class": "V",
+      "encode": true
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2025-2026 A1 Systems Integrators LLC
+# SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
+#
+# The installable artifacts with the TypeScript engine inside: a DMG (macOS arm64), an NSIS installer (Windows x64) and a
+# .deb (Linux x64), each built UNSIGNED on its own OS, audited, installed the way a person gets it, started (the packaged
+# Node sidecar, then a JPEG, red-eye and upscale job with the packaged files), launched as the app, and uploaded. No signing
+# identity, no notarization, no secret, nothing published. docs/reference/operations.md, "Packages".
+#
+# What each OS launches: macOS and Windows launch the INSTALLED copy (the DMG's app copied out, the NSIS install), by
+# `package-check.mjs --install --launch`; Linux launches the .deb installed with dpkg.
+#
+# Which OSes run: all three, since every run is started by hand.
+name: CI Package
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-package-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    name: Package (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: engine/.node-version
+          cache: npm
+          cache-dependency-path: |
+            engine/package-lock.json
+            desktop/package-lock.json
+            frontend/package-lock.json
+      # No install script runs in the engine's tree: esbuild's binary comes from its platform package, and the natives are
+      # installed (also with --ignore-scripts) and checked against this lockfile by package-stage.mjs.
+      - run: npm --prefix engine ci --ignore-scripts --no-audit --no-fund
+      - run: npm --prefix desktop ci --no-audit --no-fund
+      - run: npm --prefix frontend ci --no-audit --no-fund
+
+      # The inputs, each pinned: the Node (SHA-256 from engine/node.lock.json), the upscale model (built from the pinned
+      # checkpoint, SHA-256 checked), the bundle, the UI.
+      - run: node scripts/fetch-node.mjs
+      - uses: actions/cache@v4
+        with:
+          path: models
+          key: upscale-model-${{ hashFiles('engine/packages/upscale/src/model.ts', 'engine/packages/upscale/src/onnx.ts', 'engine/packages/upscale/src/pth.ts') }}
+      - run: node engine/tools/upscale-model.mjs
+      - run: npm --prefix engine run build
+      - run: npm --prefix frontend run build
+      - run: node engine/tools/package-stage.mjs
+      - run: npm --prefix desktop run build
+
+      # Unsigned: no identity is configured and none is looked for.
+      - name: Package
+        working-directory: desktop
+        run: npx electron-builder --publish never
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+      - name: Artifact sizes
+        run: ls -l desktop/release | tee -a "$GITHUB_STEP_SUMMARY"
+
+      # The audit (no Python, no source map, no secret or forbidden string, no link out, no forbidden entitlement, the
+      # engine's files all there, paths fit, the libraries a minimal system has) and the smoke test, on each installable
+      # artifact as installed; on macOS and Windows also the app itself, launched from that installed copy, which must
+      # report its sidecar ready and its built UI loaded, and leave no sidecar behind when it is killed. The runner's
+      # workspace path is passed in both slash forms (the audit also tries the doubled backslashes and UTF-16).
+      - name: Audit, smoke and launch the installed artifacts
+        run: >-
+          node engine/tools/package-check.mjs desktop/release --install
+          ${{ runner.os != 'Linux' && '--launch' || '' }}
+          --leak "$GITHUB_WORKSPACE" --leak "${GITHUB_WORKSPACE//\\//}" --leak "${GITHUB_WORKSPACE//\\/\\\\}"
+
+      # Linux: `sudo dpkg -i` is acceptable ONLY because this runs on a GitHub-hosted runner, a throwaway machine: never
+      # copy this step to a self-hosted runner or a developer's machine. The .deb's postinst puts chrome-sandbox at 4755
+      # only when the user namespace is refused for root, and an AppArmor profile with `userns,` on Ubuntu 24 and later; on
+      # a machine where neither works the app does not start (it fails closed). The check needs a display and a Secret
+      # Service (the shell refuses plaintext key storage), hence xvfb and gnome-keyring.
+      - name: Launch the installed .deb (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb gnome-keyring libsecret-1-0 dbus-x11
+          sudo dpkg -i desktop/release/*.deb || sudo apt-get install -f -y -qq
+          exe=$(find desktop/release/linux-unpacked -maxdepth 1 -type f -perm -u+x ! -name '*.so*' ! -name 'chrome*' ! -name 'libEGL*' -printf '%f\n' | head -1)
+          echo "installed executable: $exe"
+          ls -l "/opt/A1SI ImagePrep/chrome-sandbox"
+          cat > "$RUNNER_TEMP/launch.sh" <<'SCRIPT'
+          set -e
+          printf '%s' 'ci-keyring' | gnome-keyring-daemon --unlock --components=secrets > /dev/null
+          export XDG_CURRENT_DESKTOP=GNOME
+          exec node engine/tools/package-launch.mjs "$1" --ui "/opt/A1SI ImagePrep/resources/ui/index.html"
+          SCRIPT
+          xvfb-run -a dbus-run-session -- bash "$RUNNER_TEMP/launch.sh" "/opt/A1SI ImagePrep/$exe"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: imageprep-${{ runner.os }}-unsigned
+          path: |
+            desktop/release/*.dmg
+            desktop/release/*.exe
+            desktop/release/*.deb
+          if-no-files-found: error
+          retention-days: 14

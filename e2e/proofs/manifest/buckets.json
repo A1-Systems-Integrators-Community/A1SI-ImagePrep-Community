@@ -1,0 +1,459 @@
+{
+  "$comment": "What tools/curate.mjs picks from Wikimedia Commons. Every bucket becomes entries in sources.json (pinned: URL, licence, author, SHA-1 from Commons, SHA-256 of the bytes). Tiers: social, consumer, prosumer, professional (README.md beside this folder).",
+  "buckets": [
+    {
+      "id": "landscape",
+      "tier": "professional",
+      "count": 8,
+      "tags": [
+        "photo",
+        "landscape",
+        "featured"
+      ],
+      "mime": [
+        "image/jpeg"
+      ],
+      "minMP": 12,
+      "maxMP": 45,
+      "maxBytes": 35000000,
+      "perCategory": 150,
+      "categories": [
+        "Category:Featured pictures of lakes",
+        "Category:Featured pictures of mountains",
+        "Category:Featured pictures of waterfalls",
+        "Category:Featured pictures of forests",
+        "Category:Featured pictures of beaches",
+        "Category:Featured pictures of snow",
+        "Category:Featured pictures of clouds"
+      ]
+    },
+    {
+      "id": "sky",
+      "tier": "professional",
+      "count": 3,
+      "tags": [
+        "photo",
+        "sky",
+        "low-light",
+        "featured"
+      ],
+      "mime": [
+        "image/jpeg"
+      ],
+      "minMP": 8,
+      "maxMP": 45,
+      "maxBytes": 35000000,
+      "categories": [
+        "Category:Featured pictures of twilights",
+        "Category:Featured pictures of sunrises",
+        "Category:Featured pictures of sunsets",
+        "Category:Featured pictures of aurora"
+      ]
+    },
+    {
+      "id": "urban",
+      "tier": "professional",
+      "count": 6,
+      "tags": [
+        "photo",
+        "architecture",
+        "featured"
+      ],
+      "mime": [
+        "image/jpeg"
+      ],
+      "minMP": 8,
+      "maxMP": 45,
+      "maxBytes": 35000000,
+      "perCategory": 150,
+      "categories": [
+        "Category:Featured pictures of cityscapes",
+        "Category:Featured pictures of skylines",
+        "Category:Featured pictures of bridges",
+        "Category:Featured pictures of buildings",
+        "Category:Featured pictures of church interiors"
+      ]
+    },
+    {
+      "id": "portrait",
+      "tier": "professional",
+      "count": 5,
+      "tags": [
+        "photo",
+        "people",
+        "portrait",
+        "featured"
+      ],
+      "mime": [
+        "image/jpeg"
+      ],
+      "minMP": 5,
+      "maxMP": 45,
+      "maxBytes": 35000000,
+      "perCategory": 150,
+      "categories": [
+        "Category:Featured pictures of women",
+        "Category:Featured pictures of people",
+        "Category:Featured pictures of musicians"
+      ]
+    },
+    {
+      "id": "wildlife",
+      "tier": "professional",
+      "count": 5,
+      "tags": [
+        "photo",
+        "wildlife",
+        "featured"
+      ],
+      "mime": [
+        "image/jpeg"
+      ],
+      "minMP": 6,
+      "maxMP": 45,
+      "maxBytes": 35000000,
+      "depth": 1,
+      "subcategories": 20,
+      "categories": [
+        "Category:Featured pictures of mammals",
+        "Category:Featured pictures of birds",
+        "Category:Featured pictures of cats",
+        "Category:Featured pictures of dogs",
+        "Category:Featured pictures of reptiles"
+      ]
+    },
+    {
+      "id": "flora",
+      "tier": "professional",
+      "count": 4,
+      "tags": [
+        "photo",
+        "macro",
+        "flora",
+        "featured"
+      ],
+      "mime": [
+        "image/jpeg"
+      ],
+      "minMP": 6,
+      "maxMP": 45,
+      "maxBytes": 35000000,
+      "perCategory": 150,
+      "categories": [
+        "Category:Featured pictures of flowers",
+        "Category:Featured pictures of trees"
+      ]
+    },
+    {
+      "id": "astro",
+      "tier": "professional",
+      "count": 3,
+      "tags": [
+        "photo",
+        "astronomy",
+        "low-light",
+        "featured"
+      ],
+      "mime": [
+        "image/jpeg"
+      ],
+      "minMP": 3,
+      "maxMP": 45,
+      "maxBytes": 35000000,
+      "categories": [
+        "Category:Featured pictures of astronomy"
+      ]
+    },
+    {
+      "id": "transport",
+      "tier": "professional",
+      "count": 4,
+      "tags": [
+        "photo",
+        "action",
+        "vehicles",
+        "featured"
+      ],
+      "mime": [
+        "image/jpeg"
+      ],
+      "minMP": 6,
+      "maxMP": 45,
+      "maxBytes": 35000000,
+      "categories": [
+        "Category:Featured pictures of aircraft",
+        "Category:Featured pictures of ships",
+        "Category:Featured pictures of sports",
+        "Category:Featured pictures of vehicles"
+      ]
+    },
+    {
+      "id": "statue",
+      "tier": "professional",
+      "count": 2,
+      "tags": [
+        "photo",
+        "sculpture",
+        "featured"
+      ],
+      "mime": [
+        "image/jpeg"
+      ],
+      "minMP": 6,
+      "maxMP": 45,
+      "maxBytes": 35000000,
+      "categories": [
+        "Category:Featured pictures of statues"
+      ]
+    },
+    {
+      "id": "phone-iphone",
+      "tier": "consumer",
+      "device": "Apple iPhone",
+      "count": 4,
+      "tags": [
+        "photo",
+        "phone",
+        "exif",
+        "orientation"
+      ],
+      "mime": [
+        "image/jpeg"
+      ],
+      "minMP": 8,
+      "maxMP": 16,
+      "maxBytes": 12000000,
+      "perCategory": 150,
+      "categories": [
+        "Category:Taken with iPhone 15 Pro",
+        "Category:Taken with iPhone 14 Pro",
+        "Category:Taken with iPhone 13",
+        "Category:Taken with iPhone 12"
+      ]
+    },
+    {
+      "id": "phone-pixel",
+      "tier": "consumer",
+      "device": "Google Pixel",
+      "count": 3,
+      "tags": [
+        "photo",
+        "phone",
+        "exif"
+      ],
+      "mime": [
+        "image/jpeg"
+      ],
+      "minMP": 8,
+      "maxMP": 60,
+      "maxBytes": 20000000,
+      "perCategory": 150,
+      "categories": [
+        "Category:Taken with Google Pixel 8 Pro",
+        "Category:Taken with Google Pixel 7",
+        "Category:Taken with Google Pixel 7 Pro"
+      ]
+    },
+    {
+      "id": "phone-samsung",
+      "tier": "consumer",
+      "device": "Samsung Galaxy",
+      "count": 3,
+      "tags": [
+        "photo",
+        "phone",
+        "exif"
+      ],
+      "mime": [
+        "image/jpeg"
+      ],
+      "minMP": 8,
+      "maxMP": 60,
+      "maxBytes": 20000000,
+      "perCategory": 150,
+      "categories": [
+        "Category:Taken with Samsung Galaxy S23",
+        "Category:Taken with Samsung Galaxy S24 Ultra"
+      ]
+    },
+    {
+      "id": "big-valid",
+      "tier": "professional",
+      "count": 2,
+      "tags": [
+        "photo",
+        "large",
+        "limit"
+      ],
+      "mime": [
+        "image/jpeg"
+      ],
+      "minMP": 38,
+      "maxMP": 49.5,
+      "maxWidth": 9999,
+      "maxBytes": 48000000,
+      "perCategory": 200,
+      "categories": [
+        "Category:Featured pictures of mountains",
+        "Category:Featured pictures of cityscapes",
+        "Category:Featured pictures of lakes",
+        "Category:Featured pictures of skylines"
+      ]
+    },
+    {
+      "id": "big-over",
+      "tier": "professional",
+      "count": 2,
+      "tags": [
+        "photo",
+        "large",
+        "limit",
+        "refused"
+      ],
+      "mime": [
+        "image/jpeg"
+      ],
+      "minWidth": 10001,
+      "maxBytes": 45000000,
+      "perCategory": 200,
+      "expect": {
+        "refused": [
+          "dimension_too_large",
+          "too_many_pixels"
+        ]
+      },
+      "categories": [
+        "Category:Featured pictures of cityscapes",
+        "Category:Featured pictures of skylines",
+        "Category:Featured pictures of mountains"
+      ]
+    },
+    {
+      "id": "tiff",
+      "tier": "professional",
+      "count": 3,
+      "tags": [
+        "format",
+        "tiff"
+      ],
+      "mime": [
+        "image/tiff"
+      ],
+      "minMP": 1,
+      "maxMP": 45,
+      "maxBytes": 48000000,
+      "categories": [
+        "Category:TIFF files"
+      ],
+      "perCategory": 150
+    },
+    {
+      "id": "webp",
+      "tier": "consumer",
+      "count": 3,
+      "tags": [
+        "format",
+        "webp"
+      ],
+      "mime": [
+        "image/webp"
+      ],
+      "minMP": 0.3,
+      "maxBytes": 20000000,
+      "categories": [
+        "Category:WebP files"
+      ],
+      "perCategory": 150
+    },
+    {
+      "id": "png",
+      "tier": "prosumer",
+      "count": 3,
+      "tags": [
+        "format",
+        "png",
+        "lossless"
+      ],
+      "mime": [
+        "image/png"
+      ],
+      "minMP": 1,
+      "maxMP": 30,
+      "maxBytes": 30000000,
+      "categories": [
+        "Category:PNG files"
+      ],
+      "perCategory": 150
+    },
+    {
+      "id": "gif",
+      "tier": "social",
+      "count": 2,
+      "tags": [
+        "format",
+        "gif",
+        "unsupported"
+      ],
+      "mime": [
+        "image/gif"
+      ],
+      "maxBytes": 4000000,
+      "expect": {
+        "refused": [
+          "unsupported_type"
+        ]
+      },
+      "categories": [
+        "Category:Animated GIF files"
+      ],
+      "perCategory": 150
+    },
+    {
+      "id": "svg",
+      "tier": "social",
+      "count": 1,
+      "tags": [
+        "format",
+        "svg",
+        "unsupported"
+      ],
+      "mime": [
+        "image/svg+xml"
+      ],
+      "maxBytes": 2000000,
+      "minBytes": 5000,
+      "expect": {
+        "refused": [
+          "unsupported_type"
+        ]
+      },
+      "categories": [
+        "Category:SVG files"
+      ],
+      "perCategory": 150
+    },
+    {
+      "id": "pdf",
+      "tier": "consumer",
+      "count": 1,
+      "tags": [
+        "format",
+        "pdf",
+        "unsupported"
+      ],
+      "mime": [
+        "application/pdf"
+      ],
+      "maxBytes": 5000000,
+      "expect": {
+        "refused": [
+          "unsupported_type"
+        ]
+      },
+      "categories": [
+        "Category:PDF files"
+      ],
+      "perCategory": 150
+    }
+  ]
+}

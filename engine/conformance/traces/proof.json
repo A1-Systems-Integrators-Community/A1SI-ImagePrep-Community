@@ -1,0 +1,428 @@
+{
+  "name": "proof",
+  "description": "The harness proof: the launch gate, the local account, one import, a flip job and its output (golden, class X). The stub engine serves it.",
+  "stub": true,
+  "start": "development",
+  "disk": [
+    {
+      "path": "in/1/gradient.png",
+      "fixture": "fixtures/gradient.png"
+    }
+  ],
+  "version": 1,
+  "steps": [
+    {
+      "name": "health with the launch token",
+      "request": {
+        "path": "/health/",
+        "auth": "launch"
+      },
+      "ignore": [
+        "$.git_sha"
+      ],
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "status": "ok"
+          }
+        }
+      }
+    },
+    {
+      "name": "health without a token is refused",
+      "request": {
+        "path": "/health/",
+        "auth": "none"
+      },
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json",
+          "cache-control": "no-store"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "code": "launch_refused"
+          }
+        }
+      }
+    },
+    {
+      "name": "a foreign Origin is refused",
+      "request": {
+        "path": "/health/",
+        "auth": "launch",
+        "headers": {
+          "Origin": "http://evil.example"
+        }
+      },
+      "response": {
+        "status": 403,
+        "headers": {
+          "content-type": "application/json",
+          "cache-control": "no-store"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "code": "launch_refused"
+          }
+        }
+      }
+    },
+    {
+      "name": "no account yet",
+      "request": {
+        "path": "/api/v1/local/status/",
+        "auth": "launch"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "exists": false,
+            "password_protected": false,
+            "retry_after": 0,
+            "secrets_in_file": false
+          }
+        }
+      }
+    },
+    {
+      "name": "set up an account without a password",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/local/setup/",
+        "auth": "launch",
+        "json": {
+          "password_protected": false,
+          "name": "Oracle"
+        }
+      },
+      "capture": {
+        "session": "$.session.token"
+      },
+      "ignore": [
+        "$.session.expires_at"
+      ],
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "session": {
+              "idle_minutes": null,
+              "token": "<secret:43 b64url>"
+            },
+            "recovery_code": null
+          }
+        }
+      }
+    },
+    {
+      "name": "who am I",
+      "request": {
+        "path": "/api/v1/user/me/",
+        "auth": "session"
+      },
+      "capture": {
+        "org": "$.memberships[0].organization.id"
+      },
+      "pick": [
+        "$.first_name",
+        "$.memberships[0].role",
+        "$.memberships[0].organization.name",
+        "$.memberships[0].organization.slug"
+      ],
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.first_name": "Oracle",
+            "$.memberships[0].role": "owner",
+            "$.memberships[0].organization.name": "Oracle",
+            "$.memberships[0].organization.slug": "oracle"
+          }
+        }
+      }
+    },
+    {
+      "name": "import a PNG",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/images/import/",
+        "auth": "main",
+        "json": {
+          "paths": [
+            "{{disk}}/in/1/gradient.png"
+          ]
+        }
+      },
+      "capture": {
+        "image": "$.results[0].id"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "results": [
+              {
+                "index": 0,
+                "status": "ok",
+                "id": "<uuid:1>",
+                "duplicate": false
+              }
+            ],
+            "stopped": null
+          }
+        }
+      }
+    },
+    {
+      "name": "import a PNG: the image",
+      "request": {
+        "path": "/api/v1/images/{{image}}/"
+      },
+      "pick": [
+        "$.id",
+        "$.filename",
+        "$.content_type"
+      ],
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.id": "<uuid:1>",
+            "$.filename": "gradient.png",
+            "$.content_type": "image/png"
+          }
+        }
+      }
+    },
+    {
+      "name": "a job without output options is refused",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/jobs/",
+        "auth": "org",
+        "json": {
+          "image_ids": [
+            "{{image}}"
+          ]
+        }
+      },
+      "response": {
+        "status": 400,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "non_field_errors": [
+              "When 'preset_id' is not provided, 'output_format' and 'quality' are required."
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "flip it horizontally",
+      "request": {
+        "method": "POST",
+        "path": "/api/v1/jobs/",
+        "auth": "org",
+        "json": {
+          "image_ids": [
+            "{{image}}"
+          ],
+          "output_format": "png",
+          "quality": 90,
+          "flip_horizontal": true
+        }
+      },
+      "capture": {
+        "job": "$.id"
+      },
+      "pick": [
+        "$.options_snapshot.output_format",
+        "$.options_snapshot.quality",
+        "$.options_snapshot.flip_horizontal"
+      ],
+      "response": {
+        "status": 201,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.options_snapshot.output_format": "png",
+            "$.options_snapshot.quality": 90,
+            "$.options_snapshot.flip_horizontal": true
+          }
+        }
+      }
+    },
+    {
+      "name": "wait for the job",
+      "request": {
+        "path": "/api/v1/jobs/{{job}}/",
+        "auth": "org"
+      },
+      "poll": {
+        "path": "$.status",
+        "until": [
+          "completed",
+          "failed",
+          "partial",
+          "cancelled"
+        ]
+      },
+      "pick": [
+        "$.status",
+        "$.total_images",
+        "$.completed_images",
+        "$.failed_images"
+      ],
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$.status": "completed",
+            "$.total_images": 1,
+            "$.completed_images": 1,
+            "$.failed_images": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "the image's outputs",
+      "request": {
+        "path": "/api/v1/images/{{image}}/outputs/",
+        "auth": "org"
+      },
+      "capture": {
+        "output": "$[0].id"
+      },
+      "pick": [
+        "$[0].format",
+        "$[0].width",
+        "$[0].height"
+      ],
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "application/json",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "json",
+          "value": {
+            "$[0].format": "png",
+            "$[0].width": 400,
+            "$[0].height": 300
+          }
+        }
+      }
+    },
+    {
+      "name": "the flipped output",
+      "request": {
+        "path": "/api/v1/images/{{image}}/outputs/{{output}}/file/",
+        "auth": "org"
+      },
+      "golden": {
+        "id": "flip-gradient-png",
+        "class": "X"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "content-type": "image/png",
+          "content-disposition": "inline; filename=\"gradient_Custom (inline)_400x300.png\"",
+          "cache-control": "private, max-age=3600",
+          "x-content-type-options": "nosniff",
+          "x-frame-options": "DENY",
+          "referrer-policy": "same-origin",
+          "cross-origin-opener-policy": "same-origin"
+        },
+        "body": {
+          "kind": "golden",
+          "id": "flip-gradient-png"
+        }
+      }
+    }
+  ]
+}
