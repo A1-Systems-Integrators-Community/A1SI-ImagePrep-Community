@@ -79,6 +79,15 @@ path = ["CODE_OF_CONDUCT.md"]
 SPDX-FileCopyrightText = "the Contributor Covenant authors"
 SPDX-License-Identifier = "CC-BY-4.0"
 
+# The documentation's pictures: the app, showing public domain and CC0 photographs (docs/images/SOURCES.md).
+[[annotations]]
+path = ["docs/images/*.webp", "docs/images/*.png"]
+SPDX-FileCopyrightText = [
+  "2025-2026 A1 Systems Integrators LLC",
+  "the photographers and institutions docs/images/SOURCES.md names (source photographs)",
+]
+SPDX-License-Identifier = "Apache-2.0"
+
 # -- Test photographs from elsewhere (engine/conformance/fixtures/SOURCES.md has each source) -----------------------
 # Fixtures only; none ships in the application. The scoring corpus holds the same images with a `real_` prefix.
 
