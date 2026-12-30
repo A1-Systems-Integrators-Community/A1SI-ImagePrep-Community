@@ -1,7 +1,17 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: Apache-2.0 AND MIT-CMU
 // SPDX-FileCopyrightText: 2025-2026 A1 Systems Integrators LLC
+// SPDX-FileCopyrightText: Copyright (c) 1997-2003 by Secret Labs AB.
+// SPDX-FileCopyrightText: Copyright (c) 1995-1996 by Fredrik Lundh.
+// SPDX-FileCopyrightText: Copyright (c) 1997-2006 by Secret Labs AB.  All rights reserved.
+// SPDX-FileCopyrightText: Copyright (c) 1995-1997 by Fredrik Lundh
+// SPDX-FileCopyrightText: Copyright © 1997-2011 by Secret Labs AB
+// SPDX-FileCopyrightText: Copyright © 1995-2011 by Fredrik Lundh and contributors
+// SPDX-FileCopyrightText: Copyright © 2010 by Jeffrey 'Alex' Clark and contributors
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 
+// Follows Pillow 13.0.0: src/PIL/JpegImagePlugin.py and TiffImagePlugin.py. The notices are in
+// engine/notices/texts/pillow.
+//
 // Multi-picture (MPO) detection, after the rule of Pillow 13's JPEG plugin: a JPEG whose last APP2 `MPF\0` segment
 // before SOS holds an MP index with NumberOfImages > 1 is MPO, unless an APP1 carries an Ultra HDR
 // ` hdrgm:Version="`. The scorer skips both JPEG tests for an MPO. An index that cannot be read leaves the file a

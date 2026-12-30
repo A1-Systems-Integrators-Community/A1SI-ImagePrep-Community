@@ -1,7 +1,12 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: Apache-2.0 AND MIT AND Unicode-3.0
 // SPDX-FileCopyrightText: 2025-2026 A1 Systems Integrators LLC
+// SPDX-FileCopyrightText: Copyright (c) 2014, 2015 hMatoba
+// SPDX-FileCopyrightText: © 2023 Unicode®, Inc.
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 
+// The tags are from piexif 1.1.3 (piexif/_exif.py), the code points from the Unicode Character Database 15.1.0. The
+// notices are in engine/notices/texts/piexif and engine/notices/texts/unicode.
+//
 // Frozen generated data, do not edit: the tag table of piexif 1.1.3 (`TAGS`) and the non-printable code points of
 // Unicode 15.1.
 

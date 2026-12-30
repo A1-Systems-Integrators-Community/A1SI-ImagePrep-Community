@@ -1,7 +1,19 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: Apache-2.0 AND BSD-3-Clause
 // SPDX-FileCopyrightText: 2025-2026 A1 Systems Integrators LLC
+// SPDX-FileCopyrightText: Copyright (C) 2000-2008, Intel Corporation, all rights reserved.
+// SPDX-FileCopyrightText: Copyright (C) 2009, Willow Garage Inc., all rights reserved.
+// SPDX-FileCopyrightText: Copyright (C) 2014-2015, Itseez Inc., all rights reserved.
+// SPDX-FileCopyrightText: The holders OpenCV's COPYRIGHT file names (engine/notices/texts/opencv/2-COPYRIGHT)
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 
+// Ported from OpenCV 5.1.0: modules/imgproc/src/color_lab.cpp, color_hsv.simd.hpp and smooth.dispatch.cpp (the
+// Gaussian).
+// OpenCV's color_lab.cpp says of itself:
+//   The function for RGB to Lab conversion is based on the MATLAB script
+//   RGB2Lab.m translated by Mark Ruzon from C code by Yossi Rubner, 23 September 1997.
+//   See the page [http://vision.stanford.edu/~ruzon/software/rgblab.html]
+// The notices are in engine/notices/texts/opencv.
+//
 // OpenCV's 8-bit color conversions (RGB to LAB, RGB to HSV) and its Gaussian blur, written for typed arrays. The
 // float formulas are OpenCV's (D65, sRGB primaries, a and b offset by 128, L scaled to 0..255). `cv` uses
 // them too: this is the one copy. Against OpenCV 5.1 over all 2^24 inputs, RGB

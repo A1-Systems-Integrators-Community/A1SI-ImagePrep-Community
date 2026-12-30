@@ -1,7 +1,17 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: Apache-2.0 AND BSD-2-Clause AND BSD-3-Clause
 // SPDX-FileCopyrightText: 2025-2026 A1 Systems Integrators LLC
+// SPDX-FileCopyrightText: Copyright (C) 2000-2008, Intel Corporation, all rights reserved.
+// SPDX-FileCopyrightText: Copyright (C) 2009, Willow Garage Inc., all rights reserved.
+// SPDX-FileCopyrightText: Copyright: 2009-2015 Board of Regents of the University of Wisconsin-Madison, Broad Institute of MIT and Harvard, and Max Planck Institute of Molecular Cell Biology and Genetics
+// SPDX-FileCopyrightText: Copyright: 2009 Zachary Pincus
+// SPDX-FileCopyrightText: Copyright: 2009 Almar Klein
+// SPDX-FileCopyrightText: Copyright: 2009-2022 the scikit-image team
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 
+// Ported from OpenCV 5.1.0 (modules/imgproc/src/thresh.cpp); `sauvola` follows scikit-image 0.26.0
+// (src/skimage/filters/thresholding.py, which has holders and a license of its own). The notices are in
+// engine/notices/texts/opencv and engine/notices/texts/scikit-image.
+//
 // Binarization as the scan step calls it: OpenCV's `threshold` with Otsu, its `adaptiveThreshold` (Gaussian, C = 2) and
 // scikit-image's `threshold_sauvola`. All three give 0 or 255 per sample.
 import { StepError } from '@imageprep/pixels';

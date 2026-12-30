@@ -2,10 +2,14 @@
 // SPDX-FileCopyrightText: 2025-2026 A1 Systems Integrators LLC
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 
-// The file header of every source file: three SPDX lines in the
+// The file header of every source file: three SPDX lines, or more for a file that follows another project's, in the
 // comment syntax of the file, after any shebang. This module is the one place that says what they are and which files
 // carry them; scripts/spdx.mjs applies and checks them, and the generators (engine/packages/contract/scripts,
 // frontend/scripts) import `headerLines` so a regenerated file keeps its header.
+//
+// A file that follows another project's source says so in the same block: `Apache-2.0 AND <their license>` in the first
+// line, and their copyright lines, as their source gives them, after ours. Those are written by hand; the check accepts
+// them and rewriting a header keeps them. engine/notices/components.json lists the same files (engine/test/notices.test.ts).
 //
 // To change the copyright holder, change HOLDER here and run `make spdx`, nothing else.
 import path from 'node:path';
@@ -14,14 +18,19 @@ export const LICENSE_ID = 'Apache-2.0';
 export const HOLDER = '2025-2026 A1 Systems Integrators LLC';
 export const CONTRIBUTOR = 'Ronald Redmer <rredmer@a1si.com>';
 
-/** The three tag lines, without any comment syntax. (REUSE must not read them as this file's own header.) */
+// (REUSE must not read the tags below as this file's own header.)
 // REUSE-IgnoreStart
-const tagsOf = (license) => [
-  `SPDX-License-Identifier: ${license}`,
-  `SPDX-FileCopyrightText: ${HOLDER}`,
-  `SPDX-FileContributor: ${CONTRIBUTOR}`,
-];
+const LICENSE_TAG = 'SPDX-License-Identifier:';
+const HOLDER_TAG = 'SPDX-FileCopyrightText:';
+const CONTRIBUTOR_TAG = 'SPDX-FileContributor:';
 // REUSE-IgnoreEnd
+
+/** The tag lines, without any comment syntax: three, and one more for each other holder or contributor. */
+const tagsOf = (license, others, contributors) => [
+  `${LICENSE_TAG} ${license}`,
+  ...[HOLDER, ...others].map((holder) => `${HOLDER_TAG} ${holder}`),
+  ...[CONTRIBUTOR, ...contributors].map((name) => `${CONTRIBUTOR_TAG} ${name}`),
+];
 
 const SLASH = new Set(['.ts', '.tsx', '.mts', '.cts', '.js', '.mjs', '.cjs', '.jsx']);
 const HASH = new Set(['.sh', '.py', '.yml', '.yaml', '.ps1', '.mk']);
@@ -66,9 +75,9 @@ export function styleOf(rel) {
 
 const PREFIX = { slash: '//', hash: '#', rem: 'rem' };
 
-/** The header as lines for a style (the HTML style is one comment). */
-export function headerLines(style, license = LICENSE_ID) {
-  const tags = tagsOf(license);
+/** The header as lines for a style (the HTML style is one comment), with the other holders and contributors it names. */
+export function headerLines(style, license = LICENSE_ID, others = [], contributors = []) {
+  const tags = tagsOf(license, others, contributors);
   if (style === 'html') return ['<!--', ...tags, '-->'];
   return tags.map((t) => `${PREFIX[style]} ${t}`);
 }
@@ -102,6 +111,28 @@ function findBlock(lines, style) {
   return null;
 }
 
+/** Our own copyright line, today's or an earlier one (other years). */
+const isOurs = (holder) => holder === HOLDER || /^[\d-]+ A1 Systems Integrators LLC$/.test(holder);
+
+/**
+ * What a file's own block says of other projects: the license expression, with theirs after `license`, and every
+ * copyright and contributor line that is not ours. Nobody else's line is ever dropped.
+ */
+function recordedIn(block, license) {
+  const values = (tag) =>
+    block.filter((line) => line.includes(tag)).map((line) => line.slice(line.indexOf(tag) + tag.length).trim());
+  const others = values(HOLDER_TAG).filter((holder) => !isOurs(holder));
+  const contributors = values(CONTRIBUTOR_TAG).filter((name) => name !== CONTRIBUTOR);
+  const found = values(LICENSE_TAG).join(' AND ');
+  let expression = found;
+  if (found !== license && !found.startsWith(`${license} AND `)) {
+    // another license: with nobody else named it is only a stale header of ours, else it is theirs and is kept
+    if (!found || !others.length) expression = license;
+    else expression = `${license} AND ${/ OR /.test(found) ? `(${found})` : found}`;
+  }
+  return { expression, others, contributors };
+}
+
 const split = (text) => {
   const bom = text.startsWith('\uFEFF') ? '\uFEFF' : '';
   const body = bom ? text.slice(1) : text;
@@ -117,23 +148,25 @@ export function status(text, rel, license = LICENSE_ID) {
   const { lines } = split(text);
   const block = findBlock(lines, style);
   if (block) {
-    const want = headerLines(style, license);
     const have = lines.slice(block[0], block[1]);
+    const { expression, others, contributors } = recordedIn(have, license);
+    const want = headerLines(style, expression, others, contributors);
     return want.length === have.length && want.every((l, i) => l === have[i]) ? 'ok' : 'stale';
   }
   return 'missing';
 }
 
-/** The text with today's header: a stale one replaced, a missing one added. Idempotent. */
+/** The text with today's header: a stale one replaced (what it says of other projects kept), a missing one added. Idempotent. */
 export function apply(text, rel, license = LICENSE_ID) {
   const style = styleOf(rel);
   if (!style) return text;
   const { bom, eol, lines } = split(text);
-  const header = headerLines(style, license);
   const block = findBlock(lines, style);
   if (block) {
-    lines.splice(block[0], block[1] - block[0], ...header);
+    const { expression, others, contributors } = recordedIn(lines.slice(block[0], block[1]), license);
+    lines.splice(block[0], block[1] - block[0], ...headerLines(style, expression, others, contributors));
   } else {
+    const header = headerLines(style, license);
     const at = insertionPoint(lines, style);
     const next = lines[at];
     lines.splice(at, 0, ...header, ...(next === undefined || next === '' ? [] : ['']));

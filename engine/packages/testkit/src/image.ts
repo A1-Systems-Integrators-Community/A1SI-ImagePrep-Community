@@ -1,7 +1,11 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: Apache-2.0 AND BSD-3-Clause
 // SPDX-FileCopyrightText: 2025-2026 A1 Systems Integrators LLC
+// SPDX-FileCopyrightText: Copyright: 2009-2022 the scikit-image team
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 
+// The SSIM follows scikit-image 0.26.0: src/skimage/metrics/_structural_similarity.py. The notices are in
+// engine/notices/texts/scikit-image.
+//
 // Image decoding and the pixel metrics of the golden comparison. Everything is compared as 8-bit RGBA.
 import jpeg from 'jpeg-js';
 import { PNG } from 'pngjs';

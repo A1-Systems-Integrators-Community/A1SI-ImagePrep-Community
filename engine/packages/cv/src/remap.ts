@@ -1,7 +1,13 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: Apache-2.0 AND BSD-3-Clause
 // SPDX-FileCopyrightText: 2025-2026 A1 Systems Integrators LLC
+// SPDX-FileCopyrightText: Copyright (C) 2000-2008, Intel Corporation, all rights reserved.
+// SPDX-FileCopyrightText: Copyright (C) 2009, Willow Garage Inc., all rights reserved.
+// SPDX-FileCopyrightText: Copyright (C) 2014-2015, Itseez Inc., all rights reserved.
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 
+// Ported from OpenCV 5.1.0: modules/imgproc/src/imgwarp.cpp and undistort.simd.hpp. The notices are in
+// engine/notices/texts/opencv.
+//
 // OpenCV's `remap` of 8-bit planes as version 5.1 runs it. With float maps, INTER_LINEAR interpolates at the exact
 // position and rounds; INTER_LANCZOS4 rounds each coordinate to 1/32 pixel (`saturate_cast<int>(v * 32)`) and takes 8 x
 // 8 taps from OpenCV's fixed-point table. `undistort` builds fixed-point maps (1/32 pixel), so its INTER_LINEAR uses

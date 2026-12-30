@@ -8,6 +8,7 @@ The SPDX header codemod: scripts/spdx.mjs and scripts/lib/spdx-header.mjs.
 - On throwaway git repositories: a header goes after a shebang and before a `'use strict'`, CRLF files stay CRLF, a BOM
   stays first, `--write` is idempotent, `--check` lists what lacks the header and exits 1, and files that must stay
   byte-exact (JSON, fixtures, pinned third-party output) are not touched.
+- The lines of a file that follows another project's source (its license, its holders) pass and survive a rewrite.
 - The generators put the same header in what they write, so regenerating never drops it.
 
 Run with: `python -m pytest scripts/tests/test_spdx.py -v`.
@@ -115,6 +116,71 @@ def test_check_lists_what_is_missing_and_a_stale_header(tmp_path: Path) -> None:
     assert "missing bad.ts" in result.stderr
     assert "stale   old.ts" in result.stderr
     assert "ok.ts" not in result.stderr
+
+
+# REUSE-IgnoreStart
+UPSTREAM = (
+    "SPDX-FileCopyrightText: Copyright (C) 2000, Example Corporation, all rights reserved.",
+    "SPDX-FileCopyrightText: Copyright (C) 2014, Example, Inc, all rights reserved.",
+)
+
+
+def derived(license_line: str = "SPDX-License-Identifier: Apache-2.0 AND BSD-3-Clause", ours: str = TAGS[1]) -> str:
+    return "\n".join(f"// {tag}" for tag in (license_line, ours, *UPSTREAM, TAGS[2]))
+
+
+def test_the_notices_of_a_file_that_follows_another_project_are_accepted_and_kept(tmp_path: Path) -> None:
+    body = "\n\nexport {};\n"
+    root = make_repo(
+        tmp_path,
+        {
+            "derived.ts": (derived() + body).encode(),
+            "same-license.ts": (derived(TAGS[0]) + body).encode(),
+            "page.html": ("<!--\n" + derived().replace("// ", "") + "\n-->\n").encode(),
+        },
+    )
+    before = {p.name: p.read_bytes() for p in root.iterdir() if p.is_file()}
+    assert spdx(root, "--check").returncode == 0
+    assert spdx(root, "--write").stdout.strip() == "spdx: 0 file(s) written"
+    assert {p.name: p.read_bytes() for p in root.iterdir() if p.is_file()} == before
+
+
+def test_write_never_drops_another_holders_notice(tmp_path: Path) -> None:
+    foreign = "// SPDX-License-Identifier: MIT\n// SPDX-FileCopyrightText: 2014 Somebody\n\nexport {};\n"
+    root = make_repo(
+        tmp_path,
+        {
+            # our own line is an old one
+            "renewed.ts": (derived(ours="SPDX-FileCopyrightText: 2025 A1 Systems Integrators LLC") + "\n").encode(),
+            # their license was put in place of ours, not beside it
+            "relicensed.ts": (derived("SPDX-License-Identifier: BSD-3-Clause") + "\n").encode(),
+            # a file with its author's header and none of ours
+            "foreign.ts": foreign.encode(),
+            # the same with its author's contributor line, and one where our line isn't first
+            "signed.ts": foreign.replace("\n\n", "\n// SPDX-FileContributor: Somebody\n\n", 1).encode(),
+            "ours-second.ts": "\n".join(
+                f"// {tag}" for tag in ("SPDX-License-Identifier: Apache-2.0 AND BSD-3-Clause", *UPSTREAM, TAGS[1], TAGS[2])
+            ).encode(),
+        },
+    )
+    assert spdx(root, "--check").stderr.count("stale") == 5
+    spdx(root, "--write")
+    assert (root / "renewed.ts").read_text() == derived() + "\n"
+    assert (root / "relicensed.ts").read_text() == derived() + "\n"
+    head = (root / "foreign.ts").read_text().splitlines()
+    assert head[:4] == [
+        "// SPDX-License-Identifier: Apache-2.0 AND MIT",
+        f"// {TAGS[1]}",
+        "// SPDX-FileCopyrightText: 2014 Somebody",
+        f"// {TAGS[2]}",
+    ]
+    signed = (root / "signed.ts").read_text().splitlines()
+    assert signed[:5] == [*head[:4], "// SPDX-FileContributor: Somebody"]
+    assert (root / "ours-second.ts").read_text() == derived()
+    assert spdx(root, "--check").returncode == 0
+
+
+# REUSE-IgnoreEnd
 
 
 def test_files_that_must_stay_byte_exact_are_left_alone(tmp_path: Path) -> None:

@@ -1,7 +1,12 @@
 // SPDX-License-Identifier: Apache-2.0
 // SPDX-FileCopyrightText: 2025-2026 A1 Systems Integrators LLC
+// SPDX-FileCopyrightText: Copyright (C) 2017, Intel Corporation, all rights reserved.
+// SPDX-FileCopyrightText: The holders OpenCV's COPYRIGHT file names (engine/notices/texts/opencv/2-COPYRIGHT)
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 
+// `decodeYunet` and `nms` are ported from OpenCV 5.1.0: modules/objdetect/src/face_detect.cpp and
+// modules/dnn/src/nms.inl.hpp. The notices are in engine/notices/texts/opencv.
+//
 // Faces and eyes: YuNet (OpenCV Zoo's `face_detection_yunet_2023mar.onnx`, MIT) on ONNX Runtime. The model
 // takes a fixed 640 x 640 BGR input: the image is scaled to fit (never up) and padded at the bottom right, and the
 // outputs are decoded and suppressed as OpenCV's `FaceDetectorYN` does (score sqrt(cls x obj), boxes and five landmarks

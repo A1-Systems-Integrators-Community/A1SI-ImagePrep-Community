@@ -1,7 +1,11 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: Apache-2.0 AND Unicode-3.0
 // SPDX-FileCopyrightText: 2025-2026 A1 Systems Integrators LLC
+// SPDX-FileCopyrightText: © 2024 Unicode®, Inc.
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 
+// From the Unicode Character Database 16.0.0 (DerivedCombiningClass.txt, CaseFolding.txt). The notices are in
+// engine/notices/texts/unicode-16.
+//
 // Unicode data: canonical-combining-class != 0 ranges, and the characters whose full case folding differs from
 // lower-casing. Data, not logic.
 export const COMBINING_RANGES: ReadonlyArray<readonly [number, number]> =

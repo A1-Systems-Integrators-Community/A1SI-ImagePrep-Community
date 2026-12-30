@@ -178,28 +178,153 @@
       ]
     },
     "realesrgan": {
-      "title": "Real-ESRGAN x4plus model (dist/models)",
+      "title": "Real-ESRGAN (its x4plus model in dist/models, and its tiling, ported to TypeScript in the engine)",
       "license": "BSD-3-Clause",
+      "ids": ["BSD-3-Clause"],
       "version": "0.2.5.0",
-      "urls": ["https://raw.githubusercontent.com/xinntao/Real-ESRGAN/v{v}/LICENSE"]
+      "urls": ["https://raw.githubusercontent.com/xinntao/Real-ESRGAN/v{v}/LICENSE"],
+      "files": ["packages/upscale/src/tiles.ts"]
+    },
+    "basicsr": {
+      "title": "BasicSR (the layers of RRDBNet, written as ONNX by the engine)",
+      "license": "Apache-2.0",
+      "ids": ["Apache-2.0"],
+      "version": "1.4.2",
+      "urls": ["https://raw.githubusercontent.com/XPixelGroup/BasicSR/v{v}/LICENSE.txt"],
+      "files": ["packages/upscale/src/onnx.ts"]
     },
     "opencv": {
       "title": "OpenCV (algorithms ported to TypeScript in the engine)",
-      "license": "Apache-2.0",
+      "license": "Apache-2.0, and BSD-3-Clause for the source files that carry its text",
+      "ids": ["Apache-2.0", "BSD-3-Clause"],
       "version": "5.1.0",
-      "urls": ["https://raw.githubusercontent.com/opencv/opencv/{v}/LICENSE"]
+      "urls": [
+        "https://raw.githubusercontent.com/opencv/opencv/{v}/LICENSE",
+        "https://raw.githubusercontent.com/opencv/opencv/{v}/COPYRIGHT"
+      ],
+      "headers": [
+        "https://raw.githubusercontent.com/opencv/opencv/{v}/modules/core/include/opencv2/core/operations.hpp",
+        "https://raw.githubusercontent.com/opencv/opencv/{v}/modules/dnn/src/nms.inl.hpp",
+        "https://raw.githubusercontent.com/opencv/opencv/{v}/modules/imgproc/src/bilateral_filter.dispatch.cpp",
+        "https://raw.githubusercontent.com/opencv/opencv/{v}/modules/imgproc/src/canny.cpp",
+        "https://raw.githubusercontent.com/opencv/opencv/{v}/modules/imgproc/src/clahe.cpp",
+        "https://raw.githubusercontent.com/opencv/opencv/{v}/modules/imgproc/src/color_hsv.simd.hpp",
+        "https://raw.githubusercontent.com/opencv/opencv/{v}/modules/imgproc/src/color_lab.cpp",
+        "https://raw.githubusercontent.com/opencv/opencv/{v}/modules/imgproc/src/histogram.cpp",
+        "https://raw.githubusercontent.com/opencv/opencv/{v}/modules/imgproc/src/hough.cpp",
+        "https://raw.githubusercontent.com/opencv/opencv/{v}/modules/imgproc/src/imgwarp.cpp",
+        "https://raw.githubusercontent.com/opencv/opencv/{v}/modules/imgproc/src/smooth.dispatch.cpp",
+        "https://raw.githubusercontent.com/opencv/opencv/{v}/modules/imgproc/src/thresh.cpp",
+        "https://raw.githubusercontent.com/opencv/opencv/{v}/modules/imgproc/src/undistort.simd.hpp",
+        "https://raw.githubusercontent.com/opencv/opencv/{v}/modules/objdetect/src/face_detect.cpp",
+        "https://raw.githubusercontent.com/opencv/opencv/{v}/modules/photo/src/denoising.cpp",
+        "https://raw.githubusercontent.com/opencv/opencv/{v}/modules/photo/src/fast_nlmeans_denoising_invoker.hpp",
+        "https://raw.githubusercontent.com/opencv/opencv/{v}/modules/photo/src/fast_nlmeans_denoising_invoker_commons.hpp"
+      ],
+      "files": [
+        "packages/cv/src/blur.ts",
+        "packages/cv/src/faces.ts",
+        "packages/cv/src/hough.ts",
+        "packages/cv/src/nlm.ts",
+        "packages/cv/src/remap.ts",
+        "packages/cv/src/threshold.ts",
+        "packages/pixels/src/adjust.ts",
+        "packages/pixels/src/lab.ts",
+        "packages/scoring/src/color.ts",
+        "packages/scoring/src/filters.ts"
+      ]
+    },
+    "scikit-image": {
+      "title": "scikit-image (algorithms ported to TypeScript in the engine)",
+      "license": "BSD-3-Clause, and BSD-2-Clause for its thresholding",
+      "ids": ["BSD-3-Clause", "BSD-2-Clause"],
+      "version": "0.26.0",
+      "urls": ["https://raw.githubusercontent.com/scikit-image/scikit-image/v{v}/LICENSE.txt"],
+      "files": [
+        "packages/cv/src/restoration.ts",
+        "packages/cv/src/threshold.ts",
+        "packages/scoring/src/deconvolution.ts",
+        "packages/scoring/src/quality.ts",
+        "packages/testkit/src/image.ts"
+      ]
+    },
+    "pywavelets": {
+      "title": "PyWavelets (algorithms ported to TypeScript in the engine)",
+      "license": "MIT",
+      "ids": ["MIT"],
+      "version": "1.10.0",
+      "urls": ["https://raw.githubusercontent.com/PyWavelets/pywt/v{v}/LICENSE"],
+      "headers": [
+        "https://raw.githubusercontent.com/PyWavelets/pywt/v{v}/pywt/_multidim.py",
+        "https://raw.githubusercontent.com/PyWavelets/pywt/v{v}/pywt/_multilevel.py"
+      ],
+      "files": ["packages/cv/src/restoration.ts", "packages/scoring/src/quality.ts"]
     },
     "pillow": {
       "title": "Pillow (algorithms ported to TypeScript in the engine)",
       "license": "MIT-CMU",
+      "ids": ["MIT-CMU"],
       "version": "13.0.0",
-      "urls": ["https://raw.githubusercontent.com/python-pillow/Pillow/{v}/LICENSE"]
+      "urls": ["https://raw.githubusercontent.com/python-pillow/Pillow/{v}/LICENSE"],
+      "headers": [
+        "https://raw.githubusercontent.com/python-pillow/Pillow/{v}/src/PIL/Image.py",
+        "https://raw.githubusercontent.com/python-pillow/Pillow/{v}/src/PIL/ImageEnhance.py",
+        "https://raw.githubusercontent.com/python-pillow/Pillow/{v}/src/PIL/ImageOps.py",
+        "https://raw.githubusercontent.com/python-pillow/Pillow/{v}/src/PIL/JpegImagePlugin.py",
+        "https://raw.githubusercontent.com/python-pillow/Pillow/{v}/src/PIL/PngImagePlugin.py",
+        "https://raw.githubusercontent.com/python-pillow/Pillow/{v}/src/PIL/TiffImagePlugin.py",
+        "https://raw.githubusercontent.com/python-pillow/Pillow/{v}/src/libImaging/Blend.c",
+        "https://raw.githubusercontent.com/python-pillow/Pillow/{v}/src/libImaging/Convert.c"
+      ],
+      "files": [
+        "packages/cv/src/scan.ts",
+        "packages/exif/src/jpeg.ts",
+        "packages/exif/src/orientation.ts",
+        "packages/exif/src/png.ts",
+        "packages/pixels/src/adjust.ts",
+        "packages/pixels/src/compositing.ts",
+        "packages/pixels/src/decode.ts",
+        "packages/pixels/src/orientation.ts",
+        "packages/pixels/src/thumbnails.ts",
+        "packages/scoring/src/mpf.ts"
+      ]
+    },
+    "piexif": {
+      "title": "piexif (its table of EXIF tags is embedded in the engine)",
+      "license": "MIT",
+      "ids": ["MIT"],
+      "version": "1.1.3",
+      "urls": ["https://raw.githubusercontent.com/hMatoba/Piexif/{v}/LICENSE.txt"],
+      "files": ["packages/exif/src/tables.ts"]
+    },
+    "unicode": {
+      "title": "Unicode Character Database 15.1 (code point ranges embedded in the engine)",
+      "license": "Unicode-3.0",
+      "ids": ["Unicode-3.0"],
+      "version": "15.1.0",
+      "urls": ["https://www.unicode.org/license.txt"],
+      "headers": ["https://www.unicode.org/Public/{v}/ucd/extracted/DerivedGeneralCategory.txt"],
+      "files": ["packages/contract/src/unicode-digits.ts", "packages/exif/src/tables.ts"]
+    },
+    "unicode-16": {
+      "title": "Unicode Character Database 16 (combining marks and case folding, embedded in the engine)",
+      "license": "Unicode-3.0",
+      "ids": ["Unicode-3.0"],
+      "version": "16.0.0",
+      "urls": ["https://www.unicode.org/license.txt"],
+      "headers": [
+        "https://www.unicode.org/Public/{v}/ucd/extracted/DerivedCombiningClass.txt",
+        "https://www.unicode.org/Public/{v}/ucd/CaseFolding.txt"
+      ],
+      "files": ["packages/library-api/src/unicode-tables.ts"]
     },
     "django": {
       "title": "Django (its list of common passwords is embedded in the engine)",
       "license": "BSD-3-Clause",
+      "ids": ["BSD-3-Clause"],
       "version": "5.2",
-      "urls": ["https://raw.githubusercontent.com/django/django/{v}/LICENSE"]
+      "urls": ["https://raw.githubusercontent.com/django/django/{v}/LICENSE"],
+      "files": ["packages/auth/src/common-passwords.ts"]
     }
   }
 }

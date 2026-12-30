@@ -1,7 +1,11 @@
 // SPDX-License-Identifier: Apache-2.0
 // SPDX-FileCopyrightText: 2025-2026 A1 Systems Integrators LLC
+// SPDX-FileCopyrightText: Copyright 2018-2022 BasicSR Authors
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 
+// The network's layers follow BasicSR: basicsr/archs/rrdbnet_arch.py. The notices are in
+// engine/notices/texts/basicsr.
+//
 // Writes RRDBNet (Real-ESRGAN's generator) as an ONNX model from its
 // state dict: the same graph `torch.onnx.export(..., opset_version=17, dynamo=False)` makes, with a dynamic height and
 // width. The bytes depend only on the weights, so the model built from the pinned checkpoint has a pinned SHA-256.

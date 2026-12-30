@@ -1,7 +1,17 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: Apache-2.0 AND MIT-CMU
 // SPDX-FileCopyrightText: 2025-2026 A1 Systems Integrators LLC
+// SPDX-FileCopyrightText: Copyright (c) 1997-2009 by Secret Labs AB
+// SPDX-FileCopyrightText: Copyright (c) 1996 by Fredrik Lundh
+// SPDX-FileCopyrightText: Copyright (c) 1997-2005 by Secret Labs AB.
+// SPDX-FileCopyrightText: Copyright (c) 1995-1997 by Fredrik Lundh.
+// SPDX-FileCopyrightText: Copyright © 1997-2011 by Secret Labs AB
+// SPDX-FileCopyrightText: Copyright © 1995-2011 by Fredrik Lundh and contributors
+// SPDX-FileCopyrightText: Copyright © 2010 by Jeffrey 'Alex' Clark and contributors
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 
+// The limits on a PNG's text chunks and the CMYK formula follow Pillow 13.0.0: src/PIL/PngImagePlugin.py and
+// src/libImaging/Convert.c. The notices are in engine/notices/texts/pillow.
+//
 // Probe and decode. `probe` reads only the header and
 // refuses by format, size and dimensions before any pixel is decoded; `decode` brings the image into the mode the
 // steps work in: 8 bits per channel, RGB or RGBA, in the job's working color space, upright. Every change comes back

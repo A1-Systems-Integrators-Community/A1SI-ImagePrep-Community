@@ -1,7 +1,15 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: Apache-2.0 AND BSD-3-Clause
 // SPDX-FileCopyrightText: 2025-2026 A1 Systems Integrators LLC
+// SPDX-FileCopyrightText: Copyright (C) 2000-2008, Intel Corporation, all rights reserved.
+// SPDX-FileCopyrightText: Copyright (C) 2009, Willow Garage Inc., all rights reserved.
+// SPDX-FileCopyrightText: Copyright (C) 2014-2015, Itseez Inc., all rights reserved.
+// SPDX-FileCopyrightText: Copyright (C) 2000-2008, 2018, Intel Corporation, all rights reserved.
+// SPDX-FileCopyrightText: Copyright (C) 2025, Advanced Micro Devices, all rights reserved.
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 
+// Ported from OpenCV 5.1.0: modules/imgproc/src/smooth.dispatch.cpp (the Gaussian kernels) and
+// bilateral_filter.dispatch.cpp. The notices are in engine/notices/texts/opencv.
+//
 // Smoothing filters as OpenCV runs them on 8-bit and float planes:
 // - `gaussianBlur8`: OpenCV's `GaussianBlur` of uint8 data, the bit-exact fixed-point path (a kernel of 8 fraction
 //   bits made by error diffusion, a uint16 row pass, a 16-bit vertical pass rounded once), reflect-101 border.

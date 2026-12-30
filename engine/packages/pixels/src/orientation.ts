@@ -1,7 +1,15 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: Apache-2.0 AND MIT-CMU
 // SPDX-FileCopyrightText: 2025-2026 A1 Systems Integrators LLC
+// SPDX-FileCopyrightText: Copyright (c) 1997-2009 by Secret Labs AB.  All rights reserved.
+// SPDX-FileCopyrightText: Copyright (c) 1995-2009 by Fredrik Lundh.
+// SPDX-FileCopyrightText: Copyright © 1997-2011 by Secret Labs AB
+// SPDX-FileCopyrightText: Copyright © 1995-2011 by Fredrik Lundh and contributors
+// SPDX-FileCopyrightText: Copyright © 2010 by Jeffrey 'Alex' Clark and contributors
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 
+// The arbitrary rotation is ported from Pillow 13.0.0: src/PIL/Image.py (`rotate`) and src/libImaging/Geometry.c. The
+// notices are in engine/notices/texts/pillow.
+//
 // Orientation: fixed rotations, flips, the EXIF orientation map (all exact, by index), and arbitrary rotation.
 import type { Raster } from './types.js';
 import { StepError } from './types.js';

@@ -1,7 +1,15 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: Apache-2.0 AND MIT-CMU
 // SPDX-FileCopyrightText: 2025-2026 A1 Systems Integrators LLC
+// SPDX-FileCopyrightText: Copyright (c) 1997-2009 by Secret Labs AB.  All rights reserved.
+// SPDX-FileCopyrightText: Copyright (c) 1995-2009 by Fredrik Lundh.
+// SPDX-FileCopyrightText: Copyright © 1997-2011 by Secret Labs AB
+// SPDX-FileCopyrightText: Copyright © 1995-2011 by Fredrik Lundh and contributors
+// SPDX-FileCopyrightText: Copyright © 2010 by Jeffrey 'Alex' Clark and contributors
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 
+// `thumbnailSize` is ported from Pillow 13.0.0: src/PIL/Image.py (`thumbnail`). The notices are in
+// engine/notices/texts/pillow.
+//
 // Thumbnails (`generate_thumbnails`): 96, 200 and 400 px bounding boxes, upright, WebP at quality 80, never enlarged.
 // From a stored file the decoder shrinks while it reads (JPEG shrink-on-load, `sequentialRead`), so a 48 MP photo is
 // never held at full size; a source libvips cannot turn straight into sRGB (CMYK, 16-bit) goes through `decode`.

@@ -1,7 +1,11 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: Apache-2.0 AND BSD-3-Clause
 // SPDX-FileCopyrightText: 2025-2026 A1 Systems Integrators LLC
+// SPDX-FileCopyrightText: Copyright: 2009-2022 the scikit-image team
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 
+// The two methods follow scikit-image 0.26.0: src/skimage/restoration/deconvolution.py and uft.py. The notices are in
+// engine/notices/texts/scikit-image.
+//
 // Deconvolution sharpening: a Gaussian PSF removed by Wiener
 // deconvolution (scikit-image `restoration.wiener`, balance 0.1, the Laplacian as regularizer) or by Richardson-Lucy
 // (`restoration.richardson_lucy`, at most 30 iterations), tile by tile. Each 512 px tile is deconvolved with a margin of

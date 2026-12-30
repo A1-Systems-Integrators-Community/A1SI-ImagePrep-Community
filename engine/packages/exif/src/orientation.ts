@@ -1,7 +1,17 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: Apache-2.0 AND MIT-CMU
 // SPDX-FileCopyrightText: 2025-2026 A1 Systems Integrators LLC
+// SPDX-FileCopyrightText: Copyright (c) 1997-2009 by Secret Labs AB.  All rights reserved.
+// SPDX-FileCopyrightText: Copyright (c) 1995-2009 by Fredrik Lundh.
+// SPDX-FileCopyrightText: Copyright (c) 1997-2006 by Secret Labs AB.  All rights reserved.
+// SPDX-FileCopyrightText: Copyright (c) 1995-1997 by Fredrik Lundh
+// SPDX-FileCopyrightText: Copyright © 1997-2011 by Secret Labs AB
+// SPDX-FileCopyrightText: Copyright © 1995-2011 by Fredrik Lundh and contributors
+// SPDX-FileCopyrightText: Copyright © 2010 by Jeffrey 'Alex' Clark and contributors
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 
+// Follows Pillow 13.0.0: src/PIL/Image.py (`getexif`) and TiffImagePlugin.py. The notices are in
+// engine/notices/texts/pillow.
+//
 // The source orientation (tag 0x0112). It is looked for in three places: the EXIF block, a PNG's
 // "Raw profile type exif" text (ImageMagick) when there is no EXIF, and XMP's `tiff:Orientation` when the EXIF has no
 // Orientation tag. libvips reads only the first, so a source whose orientation is in XMP or a raw profile would not

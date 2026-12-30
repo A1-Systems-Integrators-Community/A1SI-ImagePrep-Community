@@ -1,7 +1,13 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: Apache-2.0 AND MIT-CMU
 // SPDX-FileCopyrightText: 2025-2026 A1 Systems Integrators LLC
+// SPDX-FileCopyrightText: Copyright © 1997-2011 by Secret Labs AB
+// SPDX-FileCopyrightText: Copyright © 1995-2011 by Fredrik Lundh and contributors
+// SPDX-FileCopyrightText: Copyright © 2010 by Jeffrey 'Alex' Clark and contributors
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 
+// The bilinear resize is ported from Pillow 13.0.0: src/libImaging/Resample.c. The notices are in
+// engine/notices/texts/pillow.
+//
 // Film grain and red-eye removal. Both keep an alpha channel unchanged and work on rows in
 // blocks, so their memory stays a small multiple of the image.
 import type { Raster, Rng } from './types.js';

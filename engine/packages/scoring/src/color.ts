@@ -1,7 +1,11 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: Apache-2.0 AND BSD-3-Clause
 // SPDX-FileCopyrightText: 2025-2026 A1 Systems Integrators LLC
+// SPDX-FileCopyrightText: Copyright (C) 2013, NVIDIA Corporation, all rights reserved.
+// SPDX-FileCopyrightText: Copyright (C) 2014, Itseez Inc., all rights reserved.
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 
+// Ported from OpenCV 5.1.0: modules/imgproc/src/clahe.cpp. The notices are in engine/notices/texts/opencv.
+//
 // OpenCV's CLAHE on an 8-bit plane. The 8-bit LAB conversion around it is
 // `pixels`' (`rgbToLab8`, `lab8ToRgb`).
 

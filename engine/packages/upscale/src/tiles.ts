@@ -1,7 +1,11 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: Apache-2.0 AND BSD-3-Clause
 // SPDX-FileCopyrightText: 2025-2026 A1 Systems Integrators LLC
+// SPDX-FileCopyrightText: Copyright (c) 2021, Xintao Wang
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 
+// The grid follows Real-ESRGAN: realesrgan/utils.py (`tile_process`, which it says is modified from
+// https://github.com/ata4/esrgan-launcher, Apache-2.0). The notices are in engine/notices/texts/realesrgan.
+//
 // The model's tiling: 128 px tiles in rows, each read with 10 px of
 // its neighbors, run through the x4 network, and only its own part kept, so memory is one tile's tensors plus the
 // 8-bit output canvas. The arithmetic: the input is `float32(value) / 255`, the output

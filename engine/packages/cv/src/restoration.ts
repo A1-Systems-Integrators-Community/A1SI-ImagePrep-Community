@@ -1,7 +1,14 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: Apache-2.0 AND BSD-3-Clause AND MIT
 // SPDX-FileCopyrightText: 2025-2026 A1 Systems Integrators LLC
+// SPDX-FileCopyrightText: Copyright: 2009-2022 the scikit-image team
+// SPDX-FileCopyrightText: Copyright (c) 2006-2012 Filip Wasilewski <http://en.ig.ma/>
+// SPDX-FileCopyrightText: Copyright (c) 2012-2016 The PyWavelets Developers
+// SPDX-FileCopyrightText: Copyright (c) 2012-2018 The PyWavelets Developers
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 
+// Follows scikit-image 0.26.0 (src/skimage/restoration/_denoise.py) and PyWavelets (pywt/_multidim.py,
+// _multilevel.py). The notices are in engine/notices/texts/scikit-image and engine/notices/texts/pywavelets.
+//
 // The two scikit-image denoisers the denoise step uses, one float32 channel plane at a time (values 0 to 1):
 // - `denoiseWaveletPlane`: `denoise_wavelet(..., wavelet="db1", method="BayesShrink", mode="soft")` with a given
 //   sigma: PyWavelets' Haar `wavedecn` (symmetric extension) to max(levels - 3, 1) levels, a BayesShrink threshold per

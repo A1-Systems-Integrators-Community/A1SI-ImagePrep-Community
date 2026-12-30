@@ -1,7 +1,14 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: Apache-2.0 AND BSD-3-Clause AND MIT
 // SPDX-FileCopyrightText: 2025-2026 A1 Systems Integrators LLC
+// SPDX-FileCopyrightText: Copyright: 2009-2022 the scikit-image team
+// SPDX-FileCopyrightText: Copyright (c) 2006-2012 Filip Wasilewski <http://en.ig.ma/>
+// SPDX-FileCopyrightText: Copyright (c) 2012-     The PyWavelets Developers <https://github.com/PyWavelets/pywt>
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 
+// Follows scikit-image 0.26.0 (src/skimage/metrics, restoration/_denoise.py, exposure/exposure.py); the filter is
+// from PyWavelets (pywt/_extensions/c/wavelets_coeffs.template.h). The notices are in
+// engine/notices/texts/scikit-image and engine/notices/texts/pywavelets.
+//
 // Quality validation: SSIM, PSNR, a wavelet noise estimate and a low-contrast check, four
 // scikit-image definitions written out: `structural_similarity` (uniform 7x7 window, sample covariance, data range
 // 255), `peak_signal_noise_ratio`, `restoration.estimate_sigma` (db2 detail band, median absolute deviation) and

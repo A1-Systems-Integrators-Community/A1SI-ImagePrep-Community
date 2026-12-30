@@ -1,7 +1,14 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: Apache-2.0 AND MIT-CMU
 // SPDX-FileCopyrightText: 2025-2026 A1 Systems Integrators LLC
+// SPDX-FileCopyrightText: Copyright (c) 1997-2003 by Secret Labs AB.
+// SPDX-FileCopyrightText: Copyright (c) 1995-1996 by Fredrik Lundh.
+// SPDX-FileCopyrightText: Copyright © 1997-2011 by Secret Labs AB
+// SPDX-FileCopyrightText: Copyright © 1995-2011 by Fredrik Lundh and contributors
+// SPDX-FileCopyrightText: Copyright © 2010 by Jeffrey 'Alex' Clark and contributors
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 
+// Follows Pillow 13.0.0: src/PIL/JpegImagePlugin.py. The notices are in engine/notices/texts/pillow.
+//
 // JPEG: the metadata read from the header (EXIF APP1 segments, joined; XMP).
 
 const EXIF_ID = [0x45, 0x78, 0x69, 0x66, 0, 0]; // Exif\0\0

@@ -12,7 +12,7 @@ What is tested, where each suite runs, the gates, and the rules for new tests.
 | Desktop shell (Vitest, `desktop/test/unit/`) | `make desktop-check`; by hand `npm --prefix desktop run smoke` and `smoke:engine` (the real engine and UI) | `Desktop Checks` |
 | The installable packages (audit, install, start, jobs) | `make desktop-package` then `make desktop-package-check` | `CI Package` on three OSes |
 | Scripts (pytest, `scripts/tests/`): the shell scripts, the Makefile, the SPDX header codemod (`test_spdx.py`) and the spelling check (`test_spelling.py`) | `make test-scripts` | `Scripts Tests` |
-| SPDX headers: every source file starts with the three SPDX lines (`scripts/lib/spdx-header.mjs`) | `make spdx-check` (`make spdx` writes them); part of `make ci` | `Scripts Tests` |
+| SPDX headers: every source file starts with the SPDX lines (`scripts/lib/spdx-header.mjs`), which also name the holders of code it follows | `make spdx-check` (`make spdx` writes them); part of `make ci` | `Scripts Tests` |
 | U.S. English: none of the British spellings `scripts/spelling.mjs` knows in our files and their names (third-party texts apart) | `make spelling-check`; part of `make ci` | `Scripts Tests` runs it on the tree |
 | API check (Playwright, `e2e/engine/*.check.ts`, no browser) against the sidecar or the stub | `make test-e2e-engine ENGINE=ts\|stub` | none |
 | Proofs (Playwright without a browser, `e2e/proofs/*.proof.ts`): public images, social-media to professional quality, in every format, through batches and jobs on the real engine, measured by tools outside the app; the report is the evidence (`e2e/proofs/README.md`) | `make proofs-library` once, then `make test-proofs PROFILE=quick\|standard\|full` | none (the library is large and not in git) |

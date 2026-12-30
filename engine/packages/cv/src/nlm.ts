@@ -1,7 +1,11 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: Apache-2.0 AND BSD-3-Clause
 // SPDX-FileCopyrightText: 2025-2026 A1 Systems Integrators LLC
+// SPDX-FileCopyrightText: Copyright (C) 2000, Intel Corporation, all rights reserved.
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 
+// The weights and the sums are ported from OpenCV 5.1.0: modules/photo/src/fast_nlmeans_denoising_invoker.hpp,
+// fast_nlmeans_denoising_invoker_commons.hpp and denoising.cpp. The notices are in engine/notices/texts/opencv.
+//
 // OpenCV's `fastNlMeansDenoising` (8-bit, one or two channels) and `fastNlMeansDenoisingColored`, after its
 // `FastNlMeansDenoisingInvoker`: every patch distance is an exact integer sum of squared differences (7 x 7 template,
 // 21 x 21 search window, reflect-101 border) and the weights come from OpenCV's table (the distance shifted by 6 bits,

@@ -192,16 +192,83 @@
       "realesrgan/1-LICENSE"
     ]
   },
+  "basicsr": {
+    "version": "1.4.2",
+    "files": [
+      "basicsr/1-LICENSE.txt"
+    ]
+  },
   "opencv": {
     "version": "5.1.0",
     "files": [
-      "opencv/1-LICENSE"
+      "opencv/1-LICENSE",
+      "opencv/2-COPYRIGHT",
+      "opencv/3-operations.hpp.txt",
+      "opencv/4-nms.inl.hpp.txt",
+      "opencv/5-bilateral_filter.dispatch.cpp.txt",
+      "opencv/6-canny.cpp.txt",
+      "opencv/7-clahe.cpp.txt",
+      "opencv/8-color_hsv.simd.hpp.txt",
+      "opencv/9-color_lab.cpp.txt",
+      "opencv/10-histogram.cpp.txt",
+      "opencv/11-hough.cpp.txt",
+      "opencv/12-imgwarp.cpp.txt",
+      "opencv/13-smooth.dispatch.cpp.txt",
+      "opencv/14-thresh.cpp.txt",
+      "opencv/15-undistort.simd.hpp.txt",
+      "opencv/16-face_detect.cpp.txt",
+      "opencv/17-denoising.cpp.txt",
+      "opencv/18-fast_nlmeans_denoising_invoker.hpp.txt",
+      "opencv/19-fast_nlmeans_denoising_invoker_commons.hpp.txt"
+    ]
+  },
+  "scikit-image": {
+    "version": "0.26.0",
+    "files": [
+      "scikit-image/1-LICENSE.txt"
+    ]
+  },
+  "pywavelets": {
+    "version": "1.10.0",
+    "files": [
+      "pywavelets/1-LICENSE",
+      "pywavelets/2-_multidim.py.txt",
+      "pywavelets/3-_multilevel.py.txt"
     ]
   },
   "pillow": {
     "version": "13.0.0",
     "files": [
-      "pillow/1-LICENSE"
+      "pillow/1-LICENSE",
+      "pillow/2-Image.py.txt",
+      "pillow/3-ImageEnhance.py.txt",
+      "pillow/4-ImageOps.py.txt",
+      "pillow/5-JpegImagePlugin.py.txt",
+      "pillow/6-PngImagePlugin.py.txt",
+      "pillow/7-TiffImagePlugin.py.txt",
+      "pillow/8-Blend.c.txt",
+      "pillow/9-Convert.c.txt"
+    ]
+  },
+  "piexif": {
+    "version": "1.1.3",
+    "files": [
+      "piexif/1-LICENSE.txt"
+    ]
+  },
+  "unicode": {
+    "version": "15.1.0",
+    "files": [
+      "unicode/1-license.txt",
+      "unicode/2-DerivedGeneralCategory.txt"
+    ]
+  },
+  "unicode-16": {
+    "version": "16.0.0",
+    "files": [
+      "unicode-16/1-license.txt",
+      "unicode-16/2-DerivedCombiningClass.txt",
+      "unicode-16/3-CaseFolding.txt"
     ]
   },
   "django": {

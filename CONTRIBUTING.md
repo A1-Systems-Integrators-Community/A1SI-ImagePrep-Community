@@ -111,10 +111,13 @@ is made with. Submit only what you have the right to submit, whoever or whatever
 - **U.S. English** in every document, comment, name in code, commit message and text the app shows (`color`, `license`,
   `canceled`). `make spelling-check` (part of `make ci`) finds the common British spellings. A library's own name keeps its
   spelling: list it in `scripts/spelling.mjs`.
-- **SPDX headers.** Every source file starts with the three-line SPDX header; `make spdx` adds it to a new file and
+- **SPDX headers.** Every source file starts with the SPDX header; `make spdx` adds it to a new file and
   `make spdx-check` (part of `make ci`) fails without it. Do not add a copyright line of your own: your copyright stays
   yours under the DCO and the license, and the contributor line records authorship in git. A picture, font or other file
   from somewhere else needs its source and license in `REUSE.toml`.
+- **Code that follows another project** names it: add that project's copyright lines and license to the file's header, as
+  [`hough.ts`](engine/packages/cv/src/hough.ts) does, and list the file in `engine/notices/components.json`. Its license has
+  to allow use under Apache-2.0; ask first if you are not sure.
 - **Documentation describes the current state:** change the matching reference document in the same pull request,
   and add a line to [`CHANGELOG.md`](CHANGELOG.md) when people who use the app will notice.
 - **Small, focused pull requests** with a clear description; one logical change per commit. Commit subject: the area, a

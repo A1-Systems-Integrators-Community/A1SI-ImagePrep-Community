@@ -11,6 +11,10 @@
 // node_modules, or texts/npm/<name>.txt when a package ships none; the libraries inside sharp's libvips from
 // versions.json and texts/; Node from the pinned archive; Electron from its download; a module's from its own folder
 // (module-hooks.mjs). Anything without a text, or with a text of another version, stops the stage.
+//
+// A project whose code the engine follows is a component of `extra` too. Its `files` are the engine's files that follow it
+// (each names its holders in its own header; test/notices.test.ts holds the two together), and its `headers` are source
+// files of the project whose first comment is a notice of its own: that comment is the text.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -63,6 +67,17 @@ export function versionOf(entry, hooks = [], context = {}) {
   return version;
 }
 
+/** The keys of the components whose code or data is inside the engine's own files (`files`). */
+export const followedProjects = ({ extra } = readComponents()) =>
+  Object.keys(extra).filter((key) => extra[key].files?.length);
+
+/** The comments a source file opens with (C, C++ or `#`), as they are. */
+export function leadingComment(source) {
+  const found =
+    /^(?:\s*(?:\/\*[\s\S]*?\*\/|\/\/[^\n]*|#(?!include|define|if|pragma|!)[^\n]*))+/.exec(source);
+  return found ? `${found[0].trim()}\n` : '';
+}
+
 /** The committed texts of one component, or an error that says how to get them. */
 export function textsOf(key, version, dirs = [NOTICES]) {
   const { texts, known } = holderOf(key, dirs);
@@ -70,6 +85,13 @@ export function textsOf(key, version, dirs = [NOTICES]) {
     throw new Error(
       `no license text for ${key} ${version} (${known ? `the texts are of ${known.version}` : 'none'}): ` +
         'run `node tools/notices.mjs --update`',
+    );
+  const { extra, libvips } = readComponents(dirs);
+  const entry = extra[key] ?? libvips[key];
+  const wanted = (entry?.urls?.length ?? 0) + (entry?.headers?.length ?? 0);
+  if (known.files.length < wanted)
+    throw new Error(
+      `${key} ${version} has ${known.files.length} of its ${wanted} texts: run with --update`,
     );
   return known.files.map((file) => fs.readFileSync(path.join(texts, file), 'utf8'));
 }
@@ -186,7 +208,8 @@ export async function writeNotices({ out, os, context = {}, log = console.log })
     const entry = components.extra[key];
     const version = versionOf(entry, hooks, context);
     const texts = textsOf(key, entry.textVersion ?? version, dirs);
-    return { name: entry.title, version, license: entry.license, texts };
+    const note = entry.files && `Followed in: ${entry.files.join(', ')}`;
+    return { name: entry.title, version, license: entry.license, note, texts };
   };
   const sections = [];
   for (const hook of hooks)
@@ -259,8 +282,7 @@ export async function writeNotices({ out, os, context = {}, log = console.log })
   sections.push(...bundled.sort((a, b) => a.name.localeCompare(b.name)));
 
   const owed = hooks.flatMap((h) => h.notices?.extra ?? []);
-  for (const key of [...owed, 'realesrgan', 'opencv', 'pillow', 'django'])
-    sections.push(extra(key));
+  for (const key of [...owed, ...followedProjects()]) sections.push(extra(key));
   const asset = (file, name, license) => ({
     name,
     license,
@@ -325,11 +347,18 @@ async function updateFolder(folder, hooks, log) {
     const files = [];
     // a file of an earlier version or address must not stay beside the new ones
     fs.rmSync(path.join(TEXTS, key), { recursive: true, force: true });
-    for (const [i, url] of entry.urls.entries()) {
+    const sources = [
+      ...entry.urls.map((url) => ({ url, header: false })),
+      ...(entry.headers ?? []).map((url) => ({ url, header: true })),
+    ];
+    for (const [i, { url, header }] of sources.entries()) {
       const address = template(url, version);
       try {
-        const text = await fetchText(address, entry.base64);
-        const file = `${key}/${i + 1}-${path.posix.basename(new URL(address).pathname)}`;
+        const whole = await fetchText(address, entry.base64);
+        const text = header ? leadingComment(whole.replaceAll('\r\n', '\n')) : whole;
+        if (!text) throw new Error(`no comment at the top: ${address}`);
+        const name = path.posix.basename(new URL(address).pathname);
+        const file = `${key}/${i + 1}-${name}${header && !name.endsWith('.txt') ? '.txt' : ''}`;
         fs.mkdirSync(path.join(TEXTS, key), { recursive: true });
         fs.writeFileSync(path.join(TEXTS, file), text.replaceAll('\r\n', '\n'));
         files.push(file);
@@ -338,7 +367,7 @@ async function updateFolder(folder, hooks, log) {
       }
     }
     index[key] = { version, files };
-    log(`${key} ${version}: ${files.length} of ${entry.urls.length}`);
+    log(`${key} ${version}: ${files.length} of ${sources.length}`);
   }
   if (failed.length) throw new Error(`not fetched:\n${failed.join('\n')}`);
   fs.writeFileSync(path.join(TEXTS, 'index.json'), `${JSON.stringify(index, null, 2)}\n`);

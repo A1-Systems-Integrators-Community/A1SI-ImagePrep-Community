@@ -1,7 +1,15 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: Apache-2.0 AND BSD-3-Clause
 // SPDX-FileCopyrightText: 2025-2026 A1 Systems Integrators LLC
+// SPDX-FileCopyrightText: Copyright (C) 2000, Intel Corporation, all rights reserved.
+// SPDX-FileCopyrightText: Copyright (C) 2014, Itseez Inc., all rights reserved.
+// SPDX-FileCopyrightText: Copyright (C) 2000-2008, Intel Corporation, all rights reserved.
+// SPDX-FileCopyrightText: Copyright (C) 2009, Willow Garage Inc., all rights reserved.
+// SPDX-FileCopyrightText: Copyright (C) 2014-2015, Itseez Inc., all rights reserved.
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 
+// Ported from OpenCV 5.1.0: modules/imgproc/src/canny.cpp and smooth.dispatch.cpp (the Gaussian kernel and its size).
+// The notices are in engine/notices/texts/opencv.
+//
 // The OpenCV calls `cv` and the scorer build on, as typed-array code over single planes (row-major, one channel): the
 // Gaussian kernel (sigma, ksize from sigma) and a separable blur with reflect-101 borders, Canny (aperture 3, L1), cvtColor
 // BGR2GRAY. Nothing here holds more than a few planes of one channel.

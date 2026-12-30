@@ -1,7 +1,15 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: Apache-2.0 AND MIT-CMU
 // SPDX-FileCopyrightText: 2025-2026 A1 Systems Integrators LLC
+// SPDX-FileCopyrightText: Copyright (c) Secret Labs AB 1997.
+// SPDX-FileCopyrightText: Copyright (c) Fredrik Lundh 1996.
+// SPDX-FileCopyrightText: Copyright © 1997-2011 by Secret Labs AB
+// SPDX-FileCopyrightText: Copyright © 1995-2011 by Fredrik Lundh and contributors
+// SPDX-FileCopyrightText: Copyright © 2010 by Jeffrey 'Alex' Clark and contributors
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 
+// `enhanceColor` follows Pillow 13.0.0: src/PIL/ImageEnhance.py and src/libImaging/Blend.c. The notices are in
+// engine/notices/texts/pillow.
+//
 // Scanned-image fixes: despeckle, dust and scratches, moire, descreen, auto trim, binarize, color
 // cast, faded photos, negatives and page curvature. Color-only steps get RGB (the pipeline sets the alpha aside);
 // auto trim and dewarp handle an alpha channel themselves.

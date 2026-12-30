@@ -3,7 +3,8 @@ SPDX-PackageName = "A1SI ImagePrep"
 SPDX-PackageSupplier = "A1 Systems Integrators LLC <support@a1si.com>"
 SPDX-PackageDownloadLocation = "https://a1si.com/"
 
-# Every source file carries its own three-line SPDX header (scripts/lib/spdx-header.mjs; `make spdx-check`). This file
+# Every source file carries its own SPDX header, with the holders and license of a project it follows beside ours
+# (scripts/lib/spdx-header.mjs; `make spdx-check`; NOTICE lists the projects). This file
 # covers what cannot hold a comment: data, images, fonts, models, lockfiles, dotfiles and third-party files. The last
 # annotation that matches a file wins, so the broad rules come first and the exceptions after them.
 

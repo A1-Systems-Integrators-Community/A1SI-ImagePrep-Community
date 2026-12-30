@@ -14,5 +14,34 @@ listed, with their license texts, in engine/notices/ (components.json names them
 a package does not ship itself). A built application carries the same notices in its THIRD-PARTY-NOTICES.txt. The
 dependencies installed with npm keep the licenses and notices of their own packages.
 
+Code that follows other projects
+--------------------------------
+Some source files of the engine are ported from, or follow, the source code of the projects below, or hold data taken
+from them. Each such file names the copyright holders and the license in its header; "files" in
+engine/notices/components.json lists them by project, and engine/notices/texts/ holds the license texts and the notices
+of the original source files, unmodified.
+
+- OpenCV (https://github.com/opencv/opencv): Apache-2.0; the source files that carry a BSD 3-clause license text of
+  their own keep it. The copyright holders are in engine/notices/texts/opencv/.
+- scikit-image (https://github.com/scikit-image/scikit-image): BSD-3-Clause, its thresholding BSD-2-Clause.
+  Copyright: 2009-2022 the scikit-image team; 2009-2015 Board of Regents of the University of Wisconsin-Madison, Broad
+  Institute of MIT and Harvard, and Max Planck Institute of Molecular Cell Biology and Genetics; 2009 Zachary Pincus;
+  2009 Almar Klein
+- PyWavelets (https://github.com/PyWavelets/pywt): MIT.
+  Copyright (c) 2006-2012 Filip Wasilewski; Copyright (c) 2012- The PyWavelets Developers
+- Pillow (https://github.com/python-pillow/Pillow): MIT-CMU.
+  Copyright © 1997-2011 by Secret Labs AB; Copyright © 1995-2011 by Fredrik Lundh and contributors;
+  Copyright © 2010 by Jeffrey 'Alex' Clark and contributors
+- Real-ESRGAN (https://github.com/xinntao/Real-ESRGAN): BSD-3-Clause.
+  Copyright (c) 2021, Xintao Wang
+- BasicSR (https://github.com/XPixelGroup/BasicSR): Apache-2.0.
+  Copyright 2018-2022 BasicSR Authors
+- piexif (https://github.com/hMatoba/Piexif): MIT.
+  Copyright (c) 2014, 2015 hMatoba
+- The Unicode Character Database (https://www.unicode.org/ucd/): Unicode-3.0.
+  © 2023 Unicode®, Inc.; © 2024 Unicode®, Inc.
+- Django (https://github.com/django/django), its list of common passwords: BSD-3-Clause.
+  Copyright (c) Django Software Foundation and individual contributors
+
 The Contributor Covenant in CODE_OF_CONDUCT.md is adapted from the Contributor Covenant, version 2.1
 (https://www.contributor-covenant.org/version/2/1/code_of_conduct/), licensed under CC BY 4.0.

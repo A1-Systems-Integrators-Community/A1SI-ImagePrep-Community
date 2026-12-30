@@ -1,7 +1,16 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: Apache-2.0 AND BSD-3-Clause
 // SPDX-FileCopyrightText: 2025-2026 A1 Systems Integrators LLC
+// SPDX-FileCopyrightText: Copyright (C) 2000, Intel Corporation, all rights reserved.
+// SPDX-FileCopyrightText: Copyright (C) 2013, OpenCV Foundation, all rights reserved.
+// SPDX-FileCopyrightText: Copyright (C) 2014, Itseez, Inc, all rights reserved.
+// SPDX-FileCopyrightText: Copyright (C) 2000-2008, Intel Corporation, all rights reserved.
+// SPDX-FileCopyrightText: Copyright (C) 2009, Willow Garage Inc., all rights reserved.
+// SPDX-FileCopyrightText: Copyright (C) 2015, Itseez Inc., all rights reserved.
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 
+// Ported from OpenCV 5.1.0: modules/imgproc/src/hough.cpp and, for the generator,
+// modules/core/include/opencv2/core/operations.hpp. The notices are in engine/notices/texts/opencv.
+//
 // OpenCV's `HoughLinesProbabilistic` (`HoughLinesP`), ported line for line so the same edge map gives the same
 // segments: the points are visited in the order of OpenCV's own generator (`cv::RNG` seeded with -1, a
 // multiply-with-carry), the accumulator votes with float32 trigonometry rounded half to even, and each found line is

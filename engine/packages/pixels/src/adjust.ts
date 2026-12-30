@@ -1,7 +1,19 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: Apache-2.0 AND BSD-3-Clause AND MIT-CMU
 // SPDX-FileCopyrightText: 2025-2026 A1 Systems Integrators LLC
+// SPDX-FileCopyrightText: Copyright (C) 2000, Intel Corporation, all rights reserved.
+// SPDX-FileCopyrightText: Copyright (c) Secret Labs AB 1997.
+// SPDX-FileCopyrightText: Copyright (c) Fredrik Lundh 1996.
+// SPDX-FileCopyrightText: Copyright (c) 2001-2004 by Secret Labs AB
+// SPDX-FileCopyrightText: Copyright (c) 2001-2004 by Fredrik Lundh
+// SPDX-FileCopyrightText: Copyright © 1997-2011 by Secret Labs AB
+// SPDX-FileCopyrightText: Copyright © 1995-2011 by Fredrik Lundh and contributors
+// SPDX-FileCopyrightText: Copyright © 2010 by Jeffrey 'Alex' Clark and contributors
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 
+// The enhance factors and the autocontrast follow Pillow 13.0.0 (src/PIL/ImageEnhance.py, ImageOps.py,
+// src/libImaging/Blend.c), the histogram equalization OpenCV 5.1.0 (modules/imgproc/src/histogram.cpp). The notices
+// are in engine/notices/texts/pillow and engine/notices/texts/opencv.
+//
 // Exposure, tone and color adjustments, unsharp mask and clarity.
 // Each function takes an 8-bit RGB raster (the pipeline sets an alpha channel aside first) and returns a new one.
 // The enhance factors and the autocontrast follow Pillow's `ImageEnhance` and `ImageOps.autocontrast` exactly (class X
