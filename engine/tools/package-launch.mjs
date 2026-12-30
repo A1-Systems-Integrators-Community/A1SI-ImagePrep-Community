@@ -15,7 +15,7 @@
 //
 // **A throwaway `--user-data-dir`** holds the profile (database, library, `profile-secrets.bin`), so a local run never
 // touches a real profile. What it cannot move is the OS keychain entry safeStorage keeps for the app by name (macOS: one
-// item, "A1SI ImagePrep Safe Storage", in the login keychain; Linux: the Secret Service collection): a local run on a
+// item, "<the app's name> Safe Storage", in the login keychain; Linux: the Secret Service collection): a local run on a
 // machine with the app installed shares that, so run it in CI or on a machine without the app.
 //
 // Needs a display (Linux: xvfb) and a keychain (Linux: a Secret Service such as gnome-keyring; the shell refuses

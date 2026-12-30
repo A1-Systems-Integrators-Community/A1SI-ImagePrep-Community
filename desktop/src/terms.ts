@@ -10,6 +10,7 @@
 import { createHash, randomBytes } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { APP_NAME } from './branding';
 
 export const ACCEPTANCE_FILE = 'terms-accepted.json';
 const MAX_TEXT = 256 * 1024;
@@ -138,7 +139,7 @@ a{padding:8px 22px;border-radius:4px;text-decoration:none;font-weight:600;border
 a.primary{color:#fff;background:#056da8}
 a:focus{outline:3px solid #056da8;outline-offset:2px}
 </style></head><body>
-<h1>A1SI ImagePrep</h1>
+<h1>${escapeHtml(APP_NAME)}</h1>
 <p>${escapeHtml(words.lead)}</p>
 <pre tabindex="0">${escapeHtml(text)}</pre>
 <nav><a id="quit" href="${QUIT_URL}">${escapeHtml(words.quit)}</a><a id="continue" class="primary" href="${CONTINUE_URL}">${escapeHtml(words.continue)}</a></nav>

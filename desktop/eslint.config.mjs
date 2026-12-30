@@ -20,6 +20,7 @@ export default tseslint.config(
       'engine-stage',
       '.dev-app',
       'src/modules.generated.ts',
+      'src/identity.generated.ts',
     ],
   },
   {

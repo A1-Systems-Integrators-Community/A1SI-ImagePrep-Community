@@ -101,16 +101,17 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq xvfb gnome-keyring libsecret-1-0 dbus-x11
           sudo dpkg -i desktop/release/*.deb || sudo apt-get install -f -y -qq
-          exe=$(find desktop/release/linux-unpacked -maxdepth 1 -type f -perm -u+x ! -name '*.so*' ! -name 'chrome*' ! -name 'libEGL*' -printf '%f\n' | head -1)
-          echo "installed executable: $exe"
-          ls -l "/opt/A1SI ImagePrep/chrome-sandbox"
+          # What the package calls itself (desktop/build/identity.json)
+          app=$(node -p 'const c = require("./desktop/electron-builder.cjs"); `/opt/${c.productName}/${c.linux.executableName}`')
+          echo "installed executable: $app"
+          ls -l "$(dirname "$app")/chrome-sandbox"
           cat > "$RUNNER_TEMP/launch.sh" <<'SCRIPT'
           set -e
           printf '%s' 'ci-keyring' | gnome-keyring-daemon --unlock --components=secrets > /dev/null
           export XDG_CURRENT_DESKTOP=GNOME
-          exec node engine/tools/package-launch.mjs "$1" --ui "/opt/A1SI ImagePrep/resources/ui/index.html"
+          exec node engine/tools/package-launch.mjs "$1" --ui "$(dirname "$1")/resources/ui/index.html"
           SCRIPT
-          xvfb-run -a dbus-run-session -- bash "$RUNNER_TEMP/launch.sh" "/opt/A1SI ImagePrep/$exe"
+          xvfb-run -a dbus-run-session -- bash "$RUNNER_TEMP/launch.sh" "$app"
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

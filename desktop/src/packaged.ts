@@ -4,7 +4,7 @@
 
 /**
  * Where a packaged app keeps what it runs: beside the app, in its resources folder, never read from the
- * environment. `electron-builder.json`'s `extraResources` puts them there:
+ * environment. `electron-builder.cjs`'s `extraResources` puts them there:
  *
  *   <resources>/engine/node/node[.exe]     the pinned Node
  *   <resources>/engine/dist/sidecar.mjs    the engine bundle (workers, assets, model beside it)

@@ -100,7 +100,7 @@ export function nativeDialogs(
       const many = paths.length > 1;
       const answer = await dialog.showMessageBox(window, {
         type: 'question',
-        title: 'A1SI ImagePrep',
+        title: APP_NAME,
         message:
           kind === 'network'
             ? 'Import from a network location?'
@@ -215,7 +215,7 @@ export function nativeDialogs(
       const labels = { retry: 'Try again', restore: 'Restore a Backup…', quit: 'Quit' };
       const answer = await dialog.showMessageBox(window, {
         type: 'error',
-        title: 'A1SI ImagePrep',
+        title: APP_NAME,
         message: 'ImagePrep’s engine stopped',
         detail: message,
         buttons: choices.map((choice) => labels[choice]),
@@ -227,7 +227,7 @@ export function nativeDialogs(
     async pageFailed() {
       const answer = await dialog.showMessageBox(window, {
         type: 'error',
-        title: 'A1SI ImagePrep',
+        title: APP_NAME,
         message: 'The window stopped working',
         detail: 'Your library is safe, and an import or export that was running goes on.',
         buttons: ['Reload', 'Quit'],
@@ -239,7 +239,7 @@ export function nativeDialogs(
     async pageStuck(answered) {
       const answer = await dialog.showMessageBox(window, {
         type: 'warning',
-        title: 'A1SI ImagePrep',
+        title: APP_NAME,
         message: 'The window is not responding',
         detail:
           'It may only need a moment. Reloading shows it afresh: your library is safe, and an import or export that is running goes on.',

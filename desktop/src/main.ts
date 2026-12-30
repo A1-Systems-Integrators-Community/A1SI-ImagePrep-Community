@@ -15,6 +15,7 @@ import {
   aboutOptions,
   APP_ID,
   APP_NAME,
+  DEV_DATA_FOLDER,
   dockIconFile,
   iconDirectory,
   iconFile,
@@ -167,7 +168,7 @@ function main(): void {
     console.error(`refusing to start with --${refused}`);
     // `showErrorBox` works before the app is ready. (A Chromium sandbox that cannot start ends the process before this code runs: nothing here can show that.)
     dialog.showErrorBox(
-      'A1SI ImagePrep cannot start',
+      `${APP_NAME} cannot start`,
       `It was started with --${refused}, which a packaged app refuses (the sandbox and the debugger stay on). Start it again without that switch.`,
     );
     app.exit(1);
@@ -185,8 +186,10 @@ function main(): void {
   // Before ready: Chromium reads them when its network service starts.
   for (const [name, value] of offlineSwitches(dev)) app.commandLine.appendSwitch(name, value);
   registerAppScheme();
-  // Keeps the dev shell's cookies and storage apart from an installed app's.
-  if (dev) app.setPath('userData', path.join(app.getPath('appData'), 'A1SI ImagePrep Dev'));
+  // Keeps a checkout's cookies, profiles and lock apart from an installed app's, and from a checkout's with another
+  // identity: Electron would name the folder after package.json's `name`, whatever `setName` says.
+  if (dev || (!app.isPackaged && !app.commandLine.hasSwitch('user-data-dir')))
+    app.setPath('userData', path.join(app.getPath('appData'), `${APP_NAME} Dev`));
   let shell: Shell | null = null;
   const opened = openedFiles({
     offer: () => shell?.offerOpened(),
@@ -214,7 +217,7 @@ function main(): void {
     app.getPath('userData'),
     app.isPackaged
       ? path.join(app.getPath('userData'), 'data')
-      : path.join(repo, '.dev', 'engine-data'),
+      : path.join(repo, '.dev', DEV_DATA_FOLDER),
   );
   const icon = process.platform === 'darwin' ? undefined : iconFile(icons, 512);
 
@@ -222,7 +225,7 @@ function main(): void {
     console.error(error.message);
     // SecretsRefused says what is wrong with the keychain in words for a person; any other failure is in the log.
     dialog.showErrorBox(
-      'A1SI ImagePrep cannot start',
+      `${APP_NAME} cannot start`,
       error instanceof SecretsRefused
         ? `The app cannot start: ${error.message}.`
         : 'The app could not start. Its log, when started from a terminal, says why.',

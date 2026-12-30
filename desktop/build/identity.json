@@ -1,0 +1,8 @@
+{
+  "name": "A1SI ImagePrep Community",
+  "shortName": "ImagePrep",
+  "appId": "com.a1si.imageprep.community",
+  "linuxName": "a1si-imageprep-community",
+  "windowsFileType": "A1SI.ImagePrep.Community.Library",
+  "macFileRank": "Default"
+}

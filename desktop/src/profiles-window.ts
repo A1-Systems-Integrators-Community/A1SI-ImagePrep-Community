@@ -7,7 +7,7 @@
  * the Terms window and for the same reasons (`static-window.ts`). It runs before any engine does.
  */
 import { dialog, nativeTheme, type BrowserWindow } from 'electron';
-import { profileAction, profilesPage } from './profiles-page';
+import { PICKER_TITLE, profileAction, profilesPage } from './profiles-page';
 import type { ProfileProblem, Profiles } from './profiles';
 import { showStatic } from './static-window';
 import type { SwitchDialogs } from './switch-profile';
@@ -69,7 +69,7 @@ export function showProfiles(
 
   const shown = showStatic({
     partition: 'imageprep-profiles',
-    title: 'ImagePrep profiles',
+    title: PICKER_TITLE,
     width: 520,
     height: 600,
     icon: options.icon,

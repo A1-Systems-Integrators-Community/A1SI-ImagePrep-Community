@@ -6,11 +6,15 @@
 import path from 'node:path';
 import type { AboutPanelOptionsOptions, MenuItemConstructorOptions } from 'electron';
 import type { Command } from './commands';
+import { identity } from './identity.generated';
 import type { ShellModule } from './modules';
 
-export const APP_NAME = 'A1SI ImagePrep';
+/** The app's whole name (`build/identity.json`): for a title. A sentence says "ImagePrep". */
+export const APP_NAME = identity.name;
 /** electron-builder's `appId`. Windows groups the app's windows, its shortcut and its notices by it. */
-export const APP_ID = 'com.a1si.imageprep';
+export const APP_ID = identity.appId;
+/** A checkout's data under `.dev/`: of the app's name, for the key that seals its secrets is the system's by that name. */
+export const DEV_DATA_FOLDER = `${identity.linuxName}-data`;
 export const COPYRIGHT = 'Copyright (c) 2025-2026 A1 Systems Integrators LLC';
 
 /**

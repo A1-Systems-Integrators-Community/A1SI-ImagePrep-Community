@@ -115,7 +115,9 @@ export function locate(release, install, work) {
         spawnSync(uninstaller, ['/S'], { stdio: 'inherit', timeout: 300_000 });
         // the uninstaller copies itself away and returns early: wait for the folder to go
         const end = Date.now() + 60_000;
-        const typed = () => Object.values(windowsTypes()).some(Boolean);
+        // Its own class, with what opens it. The uninstaller leaves the ending's default value, which then names a class
+        // that isn't there: Windows passes over it.
+        const typed = () => windowsTypes().command !== null;
         while ((fs.existsSync(path.join(dir, 'resources')) || typed()) && Date.now() < end)
           Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 500);
         if (fs.existsSync(path.join(dir, 'resources')))
@@ -139,7 +141,7 @@ export async function check(release, { install, leaks, launchApp = false }) {
       if (process.platform === 'win32') {
         const problems = windowsTypeProblems(windowsTypes(), tree.executable);
         console.log(
-          `${problems.length ? 'FAIL' : 'PASS'}  Windows: the app opens an exported library and nothing else`,
+          `${problems.length ? 'FAIL' : 'PASS'}  Windows: the app has its own name and opens an exported library and nothing else`,
         );
         for (const problem of problems) console.log(`        ${problem}`);
         failed += problems.length ? 1 : 0;

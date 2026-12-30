@@ -3,7 +3,7 @@
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 
 /**
- * Command-line switches a packaged app refuses to start with. The Electron fuses (electron-builder.json) already turn
+ * Command-line switches a packaged app refuses to start with. The Electron fuses (electron-builder.cjs) already turn
  * off Node's inspector and `NODE_OPTIONS`; these are Chromium's, which no fuse covers. It detects rather than prevents:
  * some child processes may start before the main script runs.
  */

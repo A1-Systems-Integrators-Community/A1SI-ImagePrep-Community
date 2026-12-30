@@ -118,7 +118,7 @@ desktop-install: ## Install the desktop shell's packages (from its lockfile) and
 	@node desktop/node_modules/electron/install.js
 
 # The real native app: the shell starts the engine's sidecar (the pinned Node and the bundle, data in
-# .dev/engine-data) and loads the UI from the Vite dev server, which this target starts and stops. On macOS it runs a
+# .dev/, in a folder of the app's name) and loads the UI from the Vite dev server, which this target starts and stops. On macOS it runs a
 # copy of Electron.app with our name and icon (desktop/tools/dev-app.mjs; never re-signed, see there).
 desktop-dev: desktop-install frontend-install engine-dev ## Run the desktop app natively (hot reload for the UI)
 	$(DESKTOP_NPM) run build

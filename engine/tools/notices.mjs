@@ -19,6 +19,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { identity } from '../../desktop/tools/modules.mjs';
 import { moduleHooks } from './module-hooks.mjs';
 import { workspacePackages } from './modules.mjs';
 
@@ -187,7 +188,7 @@ export function render(sections, preamble) {
   ].join('\n');
 }
 
-const preambleOf = (modules) => `A1SI ImagePrep: third-party software
+const preambleOf = (modules) => `${identity().name}: third-party software
 
 This application includes the software listed below, each under its own license.
 This software is based in part on the work of the Independent JPEG Group.

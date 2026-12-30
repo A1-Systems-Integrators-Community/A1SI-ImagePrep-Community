@@ -1,6 +1,6 @@
 {
-  "title": "A1SI ImagePrep license",
-  "lead": "ImagePrep is free software under this license.",
+  "title": "{{name}} license",
+  "lead": "{{shortName}} is free software under this license.",
   "continue": "Continue",
   "quit": "Quit"
 }

@@ -7,8 +7,8 @@ to install and no container. Windows is tested on a mirror of a WSL checkout, no
 [`windows-mirror.md`](windows-mirror.md).
 
 - `make setup` is safe to repeat; run it after a pull that changes a lockfile or the pinned Node.
-- `.dev/` (launch token, pinned Node, database, library) is per checkout and ignored by git. Deleting `.dev/engine-data` starts an
-  empty library and a new account.
+- `.dev/` (launch token, pinned Node, database, library) is per checkout and ignored by git. The app's own data there is
+  `a1si-imageprep-community-data`: deleting it starts an empty library and a new account.
 - **The engine runs on the pinned Node** (`engine/.node-version`, fetched to `.dev/node/` and checked against
   `engine/node.lock.json`); on another one its confined workers refuse to start.
 - On Linux, if Electron stops with "The SUID sandbox helper binary was found, but is not configured correctly", give
@@ -78,6 +78,12 @@ and red-eye jobs through the API and checks their pixels, and runs an upscale wi
 `ci-package.yml` does the same on all three systems, installs each installer as a person would and launches the real app
 (`package-launch.mjs`).
 
+- **Who the app is** (its name, its id, the names the systems register it under) is `desktop/build/identity.json` and nothing else: the
+  installers (`desktop/electron-builder.cjs`), the shell, the page's titles, the license text (`{{name}}` in `desktop/build/terms.*`) and
+  the audit read it there, and a test fails when one of its values is written elsewhere. The data folder, the keychain entry and the
+  single-instance lock follow the name, so a fork with an identity of its own runs beside this app. The version is `desktop/package.json`'s.
+- **A `.imageprep` file** has one type for every program that reads it (`com.a1si.imageprep.library` on macOS, `application/x-imageprep-library`
+  on Linux). Which program opens it when several can is the person's choice in the system's settings.
 - On macOS the signing hook reads `IMAGEPREP_SIGN_IDENTITY` and nothing else.
 - **Third-party notices** (`engine/tools/notices.mjs`, run by `package-stage.mjs`): `notices/THIRD-PARTY-NOTICES.txt` and Electron's and
   Chromium's files. The stage fails on a bundled library with no license text of its version; after a dependency bump that changes one,

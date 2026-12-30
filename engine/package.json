@@ -2,7 +2,7 @@
   "name": "imageprep-engine",
   "private": true,
   "version": "0.0.0",
-  "description": "A1SI ImagePrep engine: the TypeScript backend (npm workspace)",
+  "description": "The engine: the TypeScript backend (npm workspace)",
   "type": "module",
   "engines": {
     "node": ">=22.13.0"

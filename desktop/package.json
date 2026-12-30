@@ -1,10 +1,8 @@
 {
   "name": "imageprep-desktop",
-  "productName": "A1SI ImagePrep",
-  "desktopName": "a1si-imageprep.desktop",
   "private": true,
   "version": "0.1.0",
-  "description": "A1SI ImagePrep desktop shell (Electron)",
+  "description": "The desktop shell (Electron)",
   "author": "A1 Systems Integrators LLC <support@a1si.com>",
   "homepage": "https://a1si.com",
   "main": "dist/main.js",

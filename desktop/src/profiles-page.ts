@@ -7,7 +7,10 @@
  * reads the address a click or a form asks for and cancels the navigation (`profiles-window.ts`). What comes back is as
  * untrusted as any other text; `profiles.ts` checks it against the list.
  */
+import { APP_NAME } from './branding';
 import { MAX_NAME, type ProfileList, type ProfileProblem } from './profiles';
+
+export const PICKER_TITLE = `${APP_NAME} profiles`;
 
 const SCHEME = 'imageprep-profile:';
 
@@ -88,7 +91,7 @@ export function profilesPage(list: ProfileList, problem: ProfileProblem | null =
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; form-action ${SCHEME}">
-<title>ImagePrep profiles</title>
+<title>${escapeHtml(PICKER_TITLE)}</title>
 <style>
 :root{color-scheme:light dark}
 body{margin:0;padding:24px 28px;font:14px system-ui,sans-serif;color:CanvasText;background:Canvas;cursor:default}

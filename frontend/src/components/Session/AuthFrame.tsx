@@ -18,7 +18,11 @@ export default function AuthFrame({
   const secretsInFile = useSessionStore((s) => s.secretsInFile);
 
   useEffect(() => {
-    document.title = `${title} | ImagePrep`;
+    document.title = `${title} | ${import.meta.env.APP_NAME}`;
+    // The window's title once the app itself is there
+    return () => {
+      document.title = import.meta.env.APP_NAME;
+    };
   }, [title]);
 
   return (
@@ -37,7 +41,7 @@ export default function AuthFrame({
       }}
     >
       <Typography variant="h6" color="primary" sx={{ fontWeight: 700 }}>
-        ImagePrep
+        {import.meta.env.APP_NAME}
       </Typography>
       <Card sx={{ width: '100%', maxWidth: 440 }}>
         <CardContent>

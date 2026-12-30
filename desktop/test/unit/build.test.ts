@@ -6,13 +6,12 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import builder from '../../electron-builder.json';
-import pkg from '../../package.json';
-import { APP_ID } from '../../src/branding';
+import { APP_ID, DEV_DATA_FOLDER } from '../../src/branding';
 import { devPaths } from '../../src/dev/dev-config';
+import { builder } from './builder';
 
 describe('dev sidecar', () => {
-  it("runs the checkout's pinned Node on the built engine, its data under .dev/engine-data", () => {
+  it("runs the checkout's pinned Node on the built engine, its data under .dev/", () => {
     // path.join is the host's: the expected values use it too, so the test also runs on the Windows mirror.
     const at = (...parts: string[]): string => path.join('/repo', ...parts);
     const paths = devPaths('/repo', 'linux');
@@ -22,10 +21,10 @@ describe('dev sidecar', () => {
         '--disable-sigusr1',
         at('engine', 'dist', 'sidecar.mjs'),
         '--data-dir',
-        at('.dev', 'engine-data'),
+        at('.dev', DEV_DATA_FOLDER),
       ],
     });
-    expect(paths.dataDir).toBe(at('.dev', 'engine-data'));
+    expect(paths.dataDir).toBe(at('.dev', DEV_DATA_FOLDER));
     expect(devPaths('/repo', 'win32').command.executable).toMatch(/node.node\.exe$/);
   });
 });
@@ -51,7 +50,7 @@ describe('packaged builds', () => {
   it('are known to the system by one name: the installed shortcut’s and the running window’s', () => {
     expect(builder.appId).toBe(APP_ID);
     // Linux: the window belongs to the .desktop file of this name, which the .deb installs
-    expect(pkg.desktopName).toBe(`${builder.linux.executableName}.desktop`);
+    expect(builder.extraMetadata.desktopName).toBe(`${builder.linux.executableName}.desktop`);
     expect(builder.linux.syncDesktopName).toBe(true);
   });
 
@@ -60,7 +59,7 @@ describe('packaged builds', () => {
   });
 
   it('never turn the sandbox off', () => {
-    const text = readFileSync(path.resolve(__dirname, '../../electron-builder.json'), 'utf8');
+    const text = readFileSync(path.resolve(__dirname, '../../electron-builder.cjs'), 'utf8');
     expect(text).not.toContain('no-sandbox');
     // Unset, electron-builder adds --no-sandbox to the launcher (the .desktop entry) by default. `%f` is the library opened.
     expect(builder.linux.executableArgs).toEqual(['%f']);

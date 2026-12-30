@@ -6,4 +6,5 @@ package-lock.json
 engine-stage
 .dev-app
 src/modules.generated.ts
+src/identity.generated.ts
 build.generated

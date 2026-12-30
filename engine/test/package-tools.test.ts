@@ -209,6 +209,11 @@ describe('package-audit', () => {
     );
     expect(findEngine(app)).toBe(path.join(app, 'Contents', 'Resources', 'engine'));
     expect(() => findEngine(temp())).toThrow(/no engine folder/);
+    // macOS's own bundles are named after the app twice, and no Windows install has them
+    const helper = path.join('Contents', 'Frameworks', `${'A long name '.repeat(9)}.app`);
+    fs.mkdirSync(path.join(app, helper), { recursive: true });
+    fs.writeFileSync(path.join(app, helper, 'x'), '');
+    expect(longestPath(app).file).not.toContain('Frameworks');
     expect(PATH_LIMIT).toBeLessThan(260);
   });
 

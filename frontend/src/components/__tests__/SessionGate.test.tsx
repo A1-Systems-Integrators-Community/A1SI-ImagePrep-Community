@@ -83,6 +83,21 @@ describe('first-run setup', () => {
     expect(local.setupAccount).not.toHaveBeenCalled();
   });
 
+  it('names the app in full, and the window’s title goes back to that name behind it', async () => {
+    vi.mocked(local.setupAccount).mockResolvedValue(
+      answer({ session: session('fixture-new', null), recovery_code: null }),
+    );
+    const { APP_NAME } = import.meta.env;
+    renderGate();
+    await title('Set up ImagePrep');
+    expect(screen.getByText(APP_NAME)).toBeInTheDocument();
+    expect(document.title).toBe(`Set up ImagePrep | ${APP_NAME}`);
+    fireEvent.click(screen.getByRole('radio', { name: 'No password' }));
+    press('Create');
+    expect(await screen.findByText('The images page')).toBeInTheDocument();
+    expect(document.title).toBe(APP_NAME);
+  });
+
   it('creates an account without a password and opens the page asked for', async () => {
     vi.mocked(local.setupAccount).mockResolvedValue(
       answer({ session: session('fixture-new', null), recovery_code: null }),

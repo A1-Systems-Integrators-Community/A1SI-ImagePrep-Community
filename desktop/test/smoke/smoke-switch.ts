@@ -15,6 +15,7 @@ import { createRequire } from 'node:module';
 import { appendFileSync, existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+import { APP_NAME } from '../../src/branding';
 import { Profiles } from '../../src/profiles';
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -123,9 +124,9 @@ async function watch(): Promise<number> {
     ],
     ['Switch Profile starts the app again, in the picker', said[1] === '2 picker'],
     ['which opens the other profile', said[2] === '3 opened Switch Profile (Bo)…'],
-    ['an error nobody caught is said once', said[3] === 'A1SI ImagePrep has to close 1'],
+    ['an error nobody caught is said once', said[3] === `${APP_NAME} has to close 1`],
     ['and the app opens again, in the same profile', said[4] === '5 opened Switch Profile (Bo)…'],
-    ['or quits', said[5] === 'A1SI ImagePrep has to close 1' && said.length === 6],
+    ['or quits', said[5] === `${APP_NAME} has to close 1` && said.length === 6],
     ['with no engine left behind', await until('the engine to end', noEngine).catch(() => false)],
     [
       'each with a library of its own',

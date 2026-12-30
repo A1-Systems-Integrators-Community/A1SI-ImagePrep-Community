@@ -7,8 +7,6 @@ import { existsSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 import type { MenuItemConstructorOptions } from 'electron';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import builder from '../../electron-builder.json';
-import pkg from '../../package.json';
 import {
   aboutOptions,
   APP_NAME,
@@ -21,6 +19,7 @@ import {
   trayTemplateFile,
 } from '../../src/branding';
 import { COMMANDS } from '../../src/commands';
+import { builder } from './builder';
 
 const desktop = path.resolve(__dirname, '../..');
 
@@ -36,14 +35,9 @@ function submenu(
 const roles = (items: MenuItemConstructorOptions[]) =>
   items.map((i) => i.role ?? i.type ?? i.label);
 
-describe('names', () => {
-  it('are the product name everywhere', () => {
-    expect(APP_NAME).toBe('A1SI ImagePrep');
-    expect(pkg.productName).toBe(APP_NAME);
-    expect(builder.productName).toBe(APP_NAME);
+describe('the copyright', () => {
+  it('is the same in the About panel and the installers', () => {
     expect(builder.copyright).toBe(COPYRIGHT);
-    expect(builder.nsis.shortcutName).toBe(APP_NAME);
-    expect(builder.linux.desktop.entry.Name).toBe(APP_NAME);
   });
 });
 
@@ -238,7 +232,7 @@ describe('the tray', () => {
   it('has Open and Quit', () => {
     const actions = { open: vi.fn(), quit: vi.fn() };
     const items = trayMenu(actions);
-    expect(items.map((item) => item.label)).toEqual(['Open A1SI ImagePrep', 'Quit']);
+    expect(items.map((item) => item.label)).toEqual([`Open ${APP_NAME}`, 'Quit']);
     for (const item of items) (item.click as () => void)();
     expect(actions.open).toHaveBeenCalledTimes(1);
     expect(actions.quit).toHaveBeenCalledTimes(1);

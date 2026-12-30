@@ -18,20 +18,22 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { identity } from './modules.mjs';
 
 const desktop = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const electron = path.join(desktop, 'node_modules', 'electron');
 const source = path.join(electron, 'dist', 'Electron.app');
 const icon = path.join(desktop, 'build.generated', 'icons', 'icon.icns');
+const { name, appId } = identity();
 const home = path.join(desktop, '.dev-app');
-const bundle = path.join(home, 'A1SI ImagePrep.app');
+const bundle = path.join(home, `${name}.app`);
 const stampFile = path.join(home, 'stamp');
 const executable = (app) => path.join(app, 'Contents', 'MacOS', 'Electron');
 
 const PLIST = {
-  CFBundleName: 'A1SI ImagePrep',
-  CFBundleDisplayName: 'A1SI ImagePrep',
-  CFBundleIdentifier: 'com.a1si.imageprep.dev',
+  CFBundleName: name,
+  CFBundleDisplayName: name,
+  CFBundleIdentifier: `${appId}.dev`,
 };
 
 function signature(app) {

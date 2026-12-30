@@ -75,7 +75,7 @@ export default function SettingsDialog({ open, onClose }: { open: boolean; onClo
           <BackupsNote />
 
           <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-            ImagePrep v0.1.0 - A1 Systems Integrators LLC
+            {import.meta.env.APP_NAME} {import.meta.env.APP_VERSION} - A1 Systems Integrators LLC
           </Typography>
         </Box>
       </DialogContent>

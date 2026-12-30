@@ -37,6 +37,7 @@ import {
   registerEngineState,
   registerFrame,
 } from './bridge/register';
+import { APP_NAME } from './branding';
 import { sendCommand, sendToApp } from './commands';
 import { editMenu } from './edit-menu';
 import { preloadArguments, type ShellModule } from './modules';
@@ -223,7 +224,7 @@ function createWindow(
     ...(placed.x !== undefined && placed.y !== undefined ? { x: placed.x, y: placed.y } : {}),
     // A maximized window is maximized before it is shown, so it never paints at the other size first
     show: !placed.maximized,
-    title: 'A1SI ImagePrep',
+    title: APP_NAME,
     // No system title bar: the page's top row is it (`frame.ts`).
     ...frameOptions(...look()),
     webPreferences: {

@@ -26,8 +26,9 @@ export default defineConfig({
         'src/profiles-window.ts',
         'src/preload.ts',
         'src/bridge/register.ts',
-        // Written by tools/modules.mjs: an import and an export
+        // Written by tools/modules.mjs: an import and an export, and the identity
         'src/modules.generated.ts',
+        'src/identity.generated.ts',
       ],
       thresholds: { statements: 90, branches: 85, functions: 90, lines: 90 },
     },

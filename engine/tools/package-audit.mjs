@@ -20,16 +20,21 @@
 //   7. Electron's fuses as they are in the built binary, not as electron-builder was asked to set them.
 //   8. What the app tells the system it opens: an exported library, and no other file or web address (macOS; Linux with
 //      --deb; Windows' is in the registry, which package-check.mjs reads after it has installed the app).
-//   9. What each module adds (module-hooks.mjs: required files, forbidden text and its own checks).
+//   9. Who the package says it is, to the system it is installed on: `desktop/build/identity.json`.
+//  10. What each module adds (module-hooks.mjs: required files, forbidden text and its own checks).
 // Exits 1 on any failure.
 import { execFileSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { identity } from '../../desktop/tools/modules.mjs';
 import { walk } from './fs-walk.mjs';
 import { moduleHooks } from './module-hooks.mjs';
 
 export { walk };
+
+/** Who the app is. */
+export const IDENTITY = identity();
 
 /** What the modules of this tree add. */
 export const MODULE_HOOKS = await moduleHooks();
@@ -184,10 +189,15 @@ export function linkProblems(app) {
   return problems;
 }
 
+/** Where macOS keeps Electron's helper apps, each named after the app twice. No Windows install has them. */
+const MAC_ONLY = path.join('Contents', 'Frameworks') + path.sep;
+
+/** The longest path a Windows install would have too: that limit is what it is measured for, on every system. */
 export function longestPath(app) {
   let longest = { length: 0, file: '' };
   for (const { full } of walk(app)) {
     const rel = path.relative(app, full);
+    if (rel.startsWith(MAC_ONLY)) continue;
     if (rel.length > longest.length) longest = { length: rel.length, file: rel };
   }
   return longest;
@@ -222,7 +232,7 @@ const isElf = (file) => {
 /** What Electron writes before its fuses (`@electron/fuses`): then the version, how many there are, and '0' or '1' each. */
 const FUSE_SENTINEL = 'dL7pKGdnNz796PbbjQWNKmHXBZaB9tsX';
 
-/** The fuses this app depends on (`desktop/electron-builder.json`), by their place in the wire. */
+/** The fuses this app depends on (`desktop/electron-builder.cjs`), by their place in the wire. */
 export const FUSES = [
   [0, 'runAsNode', false],
   [2, 'enableNodeOptionsEnvironmentVariable', false],
@@ -304,16 +314,49 @@ export const infoOf = (app) =>
     ),
   );
 
-/** `entry`: the .desktop file the .deb installs. */
-export function desktopEntryProblems(entry) {
-  const problems = [];
-  const values = new Map(
+const differing = (said) =>
+  said
+    .filter(([, found, wanted]) => found !== wanted)
+    .map(([what, found]) => `${what} is ${found ?? 'missing'}`);
+
+/** `info`: the app's Info.plist. */
+export const macIdentityProblems = (info, own = IDENTITY) =>
+  differing([
+    ['its identifier', info.CFBundleIdentifier, own.appId],
+    ['its name', info.CFBundleName, own.name],
+    ['its name in the Finder', info.CFBundleDisplayName, own.name],
+    ['its rank', info.CFBundleDocumentTypes?.[0]?.LSHandlerRank, own.macFileRank],
+  ]);
+
+/** `packageName`: the .deb's; `entry`: the .desktop file it installs. */
+export const debIdentityProblems = (packageName, entry, own = IDENTITY) => {
+  const values = entryValues(entry);
+  return differing([
+    ['its package', packageName, own.linuxName],
+    ['its name', values.get('Name'), own.name],
+    ['its window', values.get('StartupWMClass'), own.linuxName],
+    // Quoted where the name has a space
+    [
+      'its program',
+      values.get('Exec')?.replaceAll('"', ''),
+      `/opt/${own.name}/${own.linuxName} %f`,
+    ],
+  ]);
+};
+
+const entryValues = (entry) =>
+  new Map(
     entry
       .split('\n')
       .map((line) => /^([A-Za-z]+)=(.*)$/.exec(line))
       .filter(Boolean)
       .map(([, key, value]) => [key, value]),
   );
+
+/** `entry`: the .desktop file the .deb installs. */
+export function desktopEntryProblems(entry) {
+  const problems = [];
+  const values = entryValues(entry);
   if (values.get('MimeType') !== 'application/x-imageprep-library;')
     problems.push(`it opens ${values.get('MimeType') ?? 'nothing'}`);
   // One file, and no switch: the sandbox stays on
@@ -330,7 +373,6 @@ export function mimeProblems(xml) {
   return said === 'application/x-imageprep-library *.imageprep' ? [] : [`it makes known ${said}`];
 }
 
-const WINDOWS_TYPE = 'A1SI.ImagePrep.Library';
 const CLASSES = 'HKCU\\Software\\Classes';
 
 /** A key's own value in the registry, or null when it isn't there. */
@@ -341,13 +383,15 @@ function registryValue(key) {
 
 export const windowsTypes = (value = registryValue) => ({
   type: value(`${CLASSES}\\.imageprep`),
-  command: value(`${CLASSES}\\${WINDOWS_TYPE}\\shell\\open\\command`),
+  command: value(`${CLASSES}\\${IDENTITY.windowsFileType}\\shell\\open\\command`),
 });
 
-/** What a silent (per-user) install left in the registry: the one type, opened by the installed app with the file alone. */
+/** What a silent (per-user) install left: the app by its own name, and the one type, opened by it with the file alone. */
 export function windowsTypeProblems({ type, command }, executable) {
   const problems = [];
-  if (type !== WINDOWS_TYPE) problems.push(`.imageprep is ${type}`);
+  if (path.win32.basename(executable) !== `${IDENTITY.name}.exe`)
+    problems.push(`its program is ${executable}`);
+  if (type !== IDENTITY.windowsFileType) problems.push(`.imageprep is ${type}`);
   if (command?.toLowerCase() !== `"${executable}" "%1"`.toLowerCase())
     problems.push(`it is opened by ${command}`);
   return problems;
@@ -415,6 +459,9 @@ export const dpkgTools = {
       encoding: 'utf8',
       maxBuffer: 64 * 1024 * 1024,
     });
+  },
+  packageName(debFile) {
+    return execFileSync('dpkg-deb', ['-f', debFile, 'Package'], { encoding: 'utf8' }).trim();
   },
   /** The .desktop file the .deb installs. */
   desktopEntry(debFile) {
@@ -547,11 +594,11 @@ export function audit({
   );
   if (process.platform === 'darwin')
     check('macOS: no forbidden entitlement, engine signatures verify', macProblems(app, engine));
-  if (process.platform === 'darwin' && fs.existsSync(path.join(app, 'Contents', 'Info.plist')))
-    check(
-      'macOS: the app opens an exported library and nothing else',
-      macTypeProblems(infoOf(app)),
-    );
+  if (process.platform === 'darwin' && fs.existsSync(path.join(app, 'Contents', 'Info.plist'))) {
+    const info = infoOf(app);
+    check('macOS: the app opens an exported library and nothing else', macTypeProblems(info));
+    check('macOS: the app is who build/identity.json says', macIdentityProblems(info));
+  }
   if (process.platform === 'linux')
     check(
       "Linux: the engine needs no library a minimal system lacks (judged by this machine's Ubuntu priorities)",
@@ -567,6 +614,11 @@ export function audit({
       ...desktopEntryProblems(tools.desktopEntry(deb)),
       ...mimeProblems(tools.mimeType(deb)),
     ]);
+  if (deb)
+    check(
+      'Linux: the app is who build/identity.json says',
+      debIdentityProblems(tools.packageName(deb), tools.desktopEntry(deb)),
+    );
   return failures;
 }
 

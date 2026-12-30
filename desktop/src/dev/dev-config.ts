@@ -4,13 +4,14 @@
 
 /**
  * Dev mode only (`make desktop-dev`): the UI from the Vite dev server, and the engine's sidecar from the
- * checkout (the bundle on the pinned Node). This folder is left out of packaged builds (electron-builder.json), and `main.ts` loads it only when the
+ * checkout (the bundle on the pinned Node). This folder is left out of packaged builds (electron-builder.cjs), and `main.ts` loads it only when the
  * app is not packaged.
  *
  * The page calls `/api/` on the dev server's own origin, and the shell answers those itself, as a package does on
  * `app://`: the dev server serves the UI and nothing else, and never hears of the engine or its token.
  */
 import path from 'node:path';
+import { DEV_DATA_FOLDER } from '../branding';
 import { nodeSidecar, type SidecarCommand } from '../sidecar/command';
 import type { Location } from '../policy/url';
 
@@ -32,12 +33,12 @@ export interface DevPaths {
 export const ENGINE_SCRIPT = path.join('engine', 'dist', 'sidecar.mjs');
 
 /**
- * The checkout's pinned Node (`make engine-node`) on the built bundle, its data under `.dev/engine-data`.
+ * The checkout's pinned Node (`make engine-node`) on the built bundle, its data under `.dev/`, in a folder of the app's name.
  */
 export function devPaths(
   repo: string,
   platform: NodeJS.Platform = process.platform,
-  dataDir: string = path.join(repo, '.dev', 'engine-data'),
+  dataDir: string = path.join(repo, '.dev', DEV_DATA_FOLDER),
 ): DevPaths {
   const node =
     platform === 'win32'

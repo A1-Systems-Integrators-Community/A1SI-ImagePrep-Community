@@ -5,15 +5,27 @@
 /// <reference types="vitest/config" />
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { identity } from '../desktop/tools/modules.mjs';
 import { limit } from '../engine/test/machine.mjs';
 
 // The desktop app answers the page's API calls itself, in development too. Only the test launcher's engine, which has a
 // port, is asked through this server (`make frontend` beside `make backend`, and the E2E stack).
 const API = process.env.VITE_API_PROXY_TARGET;
 
+// What the page calls the app, and which version it says it is: the shell's own, which builds the page into the app.
+const shell = JSON.parse(
+  readFileSync(new URL('../desktop/package.json', import.meta.url), 'utf8'),
+) as { version: string };
+
 export default defineConfig({
   plugins: [react()],
+  // index.html has the name as %APP_NAME%
+  define: {
+    'import.meta.env.APP_NAME': JSON.stringify(identity().name),
+    'import.meta.env.APP_VERSION': JSON.stringify(shell.version),
+  },
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),

@@ -1,11 +1,11 @@
-A1SI IMAGEPREP - LICENSE
+{{name}} - LICENSE
 
-A1SI ImagePrep is free, open-source software of A1 Systems Integrators LLC, licensed under the Apache License, Version 2.0. The full text is below. You may use, copy, change and share it under that license.
+{{name}} is free, open-source software of A1 Systems Integrators LLC, licensed under the Apache License, Version 2.0. The full text is below. You may use, copy, change and share it under that license.
 
 - Your images stay on your computer. The app does not send them to us or to anyone else.
 - The software comes as it is, without warranty of any kind (section 7), and our liability is limited (section 8).
 - The AI-detection score is an automated estimate made with heuristics. It can be wrong in either direction, so do not rely on it alone to decide whether an image was made by AI.
-- The license covers the software. It gives no right to the names "A1SI" and "A1SI ImagePrep" or their logos (section 6).
+- The license covers the software. It gives no right to the names "A1SI" and "{{name}}" or their logos (section 6).
 - The app includes third-party software under its own licenses: see THIRD-PARTY-NOTICES.txt in the app's folder.
 
 

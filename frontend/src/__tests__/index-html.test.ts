@@ -5,6 +5,7 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { identity } from '../../../desktop/tools/modules.mjs';
 
 // The icon index.html names, in frontend/public/. A missing file shows nothing at build time: the window just drops it.
 
@@ -24,6 +25,11 @@ describe('index.html', () => {
 
     expect(hrefs).toEqual(['/favicon.svg']);
     expect(readFileSync(frontendFile('public/favicon.svg'), 'utf8')).toContain('<svg');
+  });
+
+  it('leaves the app’s name to the build, which knows it', () => {
+    expect(head.querySelector('title')?.textContent).toBe('%APP_NAME%');
+    expect(import.meta.env.APP_NAME).toBe(identity().name);
   });
 
   it('is dark in dark mode before the app has drawn', () => {

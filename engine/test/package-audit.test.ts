@@ -12,13 +12,16 @@ import { afterEach, describe, expect, it } from 'vitest';
 import {
   MACHO_MAGICS,
   audit,
+  debIdentityProblems,
   desktopEntryProblems,
   fuseProblems,
   FUSES,
+  IDENTITY,
   leakForms,
   linkProblems,
   linuxProblems,
   ownerProblems,
+  macIdentityProblems,
   macProblems,
   macTypeProblems,
   mimeProblems,
@@ -34,6 +37,9 @@ import { workspacePackages } from '../tools/modules.mjs';
 import { indexTitle, report } from '../tools/package-launch.mjs';
 
 const require = createRequire(import.meta.url);
+const own = IDENTITY as {
+  [field in 'name' | 'appId' | 'linuxName' | 'windowsFileType' | 'macFileRank']: string;
+};
 const dirs: string[] = [];
 const temp = (): string => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'package-audit-'));
@@ -85,7 +91,7 @@ describe('Mach-O detection', () => {
 describe('secrets and strings that must not ship', () => {
   it('finds the build machine path as written in a JSON string, with the other slash, and in UTF-16', () => {
     const dir = temp();
-    const windows = 'D:\\a\\A1SI-IMAGEPREP\\A1SI-IMAGEPREP';
+    const windows = 'D:\\a\\A1SI-ImagePrep-Community\\A1SI-ImagePrep-Community';
     expect([...leakForms(windows).values()].length).toBeGreaterThan(4);
     put(path.join(dir, 'plain'), `x ${windows} y`);
     put(path.join(dir, 'json'), `{"p": "${windows.replaceAll('\\', '\\\\')}"}`);
@@ -102,9 +108,9 @@ describe('secrets and strings that must not ship', () => {
 });
 
 describe('Electron’s fuses', () => {
-  const builder = JSON.parse(
-    fs.readFileSync(new URL('../../desktop/electron-builder.json', import.meta.url), 'utf8'),
-  ) as { electronFuses: Record<string, boolean> };
+  const builder = require('../../desktop/electron-builder.cjs') as {
+    electronFuses: Record<string, boolean>;
+  };
   /** A binary with these fuses in it, as Electron lays them out. */
   const binary = (fuses: string, version = 1) =>
     Buffer.concat([
@@ -143,9 +149,10 @@ describe('Electron’s fuses', () => {
 });
 
 describe('what the app opens', () => {
-  const { mac, linux } = JSON.parse(
-    fs.readFileSync(new URL('../../desktop/electron-builder.json', import.meta.url), 'utf8'),
-  ) as { mac: { extendInfo: Record<string, object[]> }; linux: { executableName: string } };
+  const { mac, linux } = require('../../desktop/electron-builder.cjs') as {
+    mac: { extendInfo: Record<string, object[]> };
+    linux: { executableName: string };
+  };
 
   it('is an exported library, as electron-builder is asked to say it', () => {
     expect(macTypeProblems(mac.extendInfo)).toEqual([]);
@@ -181,38 +188,66 @@ describe('what the app opens', () => {
   });
 
   const entry = (exec: string, mime: string) =>
-    `[Desktop Entry]\nName=A1SI ImagePrep\nExec=${exec}\nTerminal=false\nMimeType=${mime}\n`;
-  const own = 'application/x-imageprep-library;';
+    `[Desktop Entry]\nName=${own.name}\nExec=${exec}\nTerminal=false\nMimeType=${mime}\n`;
+  const mimeType = 'application/x-imageprep-library;';
 
   it('is one file on Linux, with no switch', () => {
-    const app = `"/opt/A1SI ImagePrep/${linux.executableName}"`;
-    expect(desktopEntryProblems(entry(`${app} %f`, own))).toEqual([]);
+    const app = `"/opt/${own.name}/${linux.executableName}"`;
+    expect(desktopEntryProblems(entry(`${app} %f`, mimeType))).toEqual([]);
     for (const bad of [`${app} --no-sandbox %f`, `${app} %U`, app])
-      expect(desktopEntryProblems(entry(bad, own)), bad).toHaveLength(1);
+      expect(desktopEntryProblems(entry(bad, mimeType)), bad).toHaveLength(1);
     const mime = (type: string, glob: string) =>
       `<mime-info><mime-type type="${type}"><glob pattern="${glob}"/></mime-type></mime-info>`;
     expect(mimeProblems(mime('application/x-imageprep-library', '*.imageprep'))).toEqual([]);
     expect(mimeProblems(mime('application/x-imageprep-library', '*.zip'))).toHaveLength(1);
     expect(mimeProblems('')).toHaveLength(1);
-    const more = `${own}x-scheme-handler/imageprep;`;
+    const more = `${mimeType}x-scheme-handler/imageprep;`;
     expect(desktopEntryProblems(entry(`${app} %f`, more))).toHaveLength(1);
   });
 
   it('is on Windows the class its installer made, opened with the file alone', () => {
+    const program = `C:\\Apps\\${own.name}.exe`;
     const keys: Record<string, string> = {
-      'HKCU\\Software\\Classes\\.imageprep': 'A1SI.ImagePrep.Library',
-      'HKCU\\Software\\Classes\\A1SI.ImagePrep.Library\\shell\\open\\command':
-        '"C:\\Apps\\ImagePrep.exe" "%1"',
+      'HKCU\\Software\\Classes\\.imageprep': own.windowsFileType,
+      [`HKCU\\Software\\Classes\\${own.windowsFileType}\\shell\\open\\command`]: `"${program}" "%1"`,
     };
     const found = windowsTypes((key: string) => keys[key] ?? null);
-    expect(windowsTypeProblems(found, 'C:\\Apps\\ImagePrep.exe')).toEqual([]);
-    expect(windowsTypeProblems(found, 'C:\\Other\\ImagePrep.exe')).toHaveLength(1);
+    expect(windowsTypeProblems(found, program)).toEqual([]);
+    expect(windowsTypeProblems(found, program.replace('Apps', 'Other'))).toHaveLength(1);
+    expect(windowsTypeProblems(found, 'C:\\Apps\\Another.exe')).toHaveLength(2);
     expect(
       windowsTypeProblems(
         windowsTypes(() => null),
-        'C:\\Apps\\ImagePrep.exe',
+        program,
       ),
     ).toHaveLength(2);
+  });
+});
+
+describe('who the package says the app is', () => {
+  it('is on macOS what build/identity.json says, in every place', () => {
+    const info = {
+      CFBundleIdentifier: own.appId,
+      CFBundleName: own.name,
+      CFBundleDisplayName: own.name,
+      CFBundleDocumentTypes: [{ LSHandlerRank: own.macFileRank }],
+    };
+    expect(macIdentityProblems(info)).toEqual([]);
+    for (const field of Object.keys(info))
+      expect(macIdentityProblems({ ...info, [field]: 'another' }), field).toHaveLength(1);
+    expect(macIdentityProblems({})).toHaveLength(4);
+  });
+
+  it('is on Linux the package’s name, and its launcher’s name, window and program', () => {
+    const launcher = (name: string, id: string) =>
+      `[Desktop Entry]\nName=${name}\nExec="/opt/${name}/${id}" %f\nStartupWMClass=${id}\n`;
+    const { name, linuxName } = own;
+    expect(debIdentityProblems(linuxName, launcher(name, linuxName))).toEqual([]);
+    expect(debIdentityProblems('another', launcher(name, linuxName))).toEqual([
+      'its package is another',
+    ]);
+    expect(debIdentityProblems(linuxName, launcher(name, 'another'))).toHaveLength(2);
+    expect(debIdentityProblems(linuxName, launcher('Another', linuxName))).toHaveLength(2);
   });
 });
 
@@ -288,7 +323,7 @@ describe("the .deb's file owners", () => {
   it('passes root’s files that only root writes, links included', () => {
     const tools = list(
       line('drwxr-xr-x', 'root/root', ''),
-      line('-rwxr-xr-x', 'root/root', 'app/a1si-imageprep'),
+      line('-rwxr-xr-x', 'root/root', `app/${own.linuxName}`),
       line('-rw-r--r--', '0/0', 'app/a file with spaces.txt'),
       line('lrwxrwxrwx', 'root/root', 'app/link -> target'),
     );
@@ -386,8 +421,8 @@ describe('package-launch', () => {
   it('reads the built UI title and reports each verdict', () => {
     const dir = temp();
     expect(
-      indexTitle(put(path.join(dir, 'index.html'), '<head><title> A1SI ImagePrep </title></head>')),
-    ).toBe('A1SI ImagePrep');
+      indexTitle(put(path.join(dir, 'index.html'), '<head><title> The App </title></head>')),
+    ).toBe('The App');
     expect(indexTitle(put(path.join(dir, 'none.html'), '<head></head>'))).toBeNull();
     const lines: string[] = [];
     const good = { ready: true, ui: true, sidecars: 1, leftBehind: [], log: '' };

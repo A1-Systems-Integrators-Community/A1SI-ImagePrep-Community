@@ -5,7 +5,7 @@
 // Cold start and idle memory of the packaged app. macOS only.
 //
 //   make desktop-package
-//   .dev/node/bin/node engine/test/perf/app.mjs "desktop/release/mac-arm64/A1SI ImagePrep.app" [--runs 3]
+//   .dev/node/bin/node engine/test/perf/app.mjs desktop/release/mac-arm64/*.app [--runs 3]
 //
 // Each run starts the app with a throwaway `--user-data-dir` and times spawn to both `[shell] sidecar ready` and
 // `[shell] ui loaded`. It uses the login keychain, as the app does (a package refuses Chromium's mock one): the first

@@ -6,8 +6,8 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import builder from '../../electron-builder.json';
 import { packagedPaths } from '../../src/packaged';
+import { builder } from './builder';
 
 // eslint-disable-next-line @typescript-eslint/no-require-imports -- the hook is CommonJS for electron-builder
 const hook = require('../../build/after-pack.cjs') as {

@@ -37,7 +37,7 @@ afterEach(() => rmSync(dir, { recursive: true, force: true }));
 
 const TEXT = 'LICENSE v1\nCopy it.\n';
 const WORDS = { title: 'A <title>', lead: 'Read & go on.', continue: 'Go on', quit: 'Leave' };
-const BUILD = path.resolve(__dirname, '../../build');
+const BUILD = path.resolve(__dirname, '../../build.generated');
 
 describe('acceptance', () => {
   it('is needed when nothing was saved', () => {
