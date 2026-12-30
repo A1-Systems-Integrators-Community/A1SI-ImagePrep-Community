@@ -3,7 +3,7 @@
 # SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 cff-version: 1.2.0
 message: If you use this software in your work, please cite it as below.
-title: A1SI ImagePrep
+title: A1SI ImagePrep Community
 abstract: >-
   A desktop application for batch image processing that runs entirely on the user's computer: resizing, format
   conversion, correction, scan cleanup, Real-ESRGAN upscaling and an AI-detection score.
@@ -14,4 +14,4 @@ authors:
     affiliation: A1 Systems Integrators LLC
   - name: A1 Systems Integrators LLC
 license: Apache-2.0
-repository-code: https://github.com/A1-Systems-Integrators-Community/A1SI-IMAGEPREP
+repository-code: https://github.com/A1-Systems-Integrators-Community/A1SI-ImagePrep-Community

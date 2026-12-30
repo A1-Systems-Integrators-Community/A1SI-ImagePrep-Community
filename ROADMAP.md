@@ -43,9 +43,9 @@ them together.
 If one of these matters to you, say what you would use it for. A real case, with the kind and number of files you have,
 helps us more than a vote.
 
-- [Discussions](https://github.com/A1-Systems-Integrators-Community/A1SI-IMAGEPREP/discussions) are for ideas, questions
+- [Discussions](https://github.com/A1-Systems-Integrators-Community/A1SI-ImagePrep-Community/discussions) are for ideas, questions
   and how a feature should work.
-- [Issues](https://github.com/A1-Systems-Integrators-Community/A1SI-IMAGEPREP/issues) are for a specific request, or for
+- [Issues](https://github.com/A1-Systems-Integrators-Community/A1SI-ImagePrep-Community/issues) are for a specific request, or for
   something that isn't on this page.
 - To build one of these yourself, open an issue before you write the code. [`CONTRIBUTING.md`](CONTRIBUTING.md) explains
   the rest, and [`GOVERNANCE.md`](GOVERNANCE.md) says how decisions are made.

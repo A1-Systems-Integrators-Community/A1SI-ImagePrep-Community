@@ -1,7 +1,7 @@
 # How the project is run
 
-**The community maintains A1SI ImagePrep. A1 Systems Integrators LLC (A1SI) owns the repository and has the final say on
-what goes in.**
+**The community maintains A1SI ImagePrep Community. A1 Systems Integrators LLC (A1SI) owns the repository and has the
+final say on what goes in.**
 
 ## Roles
 

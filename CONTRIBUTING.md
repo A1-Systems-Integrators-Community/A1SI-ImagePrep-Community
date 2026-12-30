@@ -1,6 +1,6 @@
-# Contributing to A1SI ImagePrep
+# Contributing to A1SI ImagePrep Community
 
-Thank you for helping. A1SI ImagePrep is open source under the Apache License 2.0, and so is what you contribute.
+Thank you for helping. A1SI ImagePrep Community is open source under the Apache License 2.0, and so is what you contribute.
 
 All of it is open to contributions: the processing engine, the library, the interface, the desktop shell, packaging, tests
 and documentation. For anything larger than a fix, open an issue first and say what you have in mind, so that nobody works
@@ -9,8 +9,8 @@ on something that does not fit. [`GOVERNANCE.md`](GOVERNANCE.md) says who decide
 ## Your first change
 
 1. **Pick something.** A bug you ran into is the best start. Otherwise look for issues labeled
-   [`good first issue`](https://github.com/A1-Systems-Integrators-Community/A1SI-IMAGEPREP/labels/good%20first%20issue), or ask in
-   [Discussions](https://github.com/A1-Systems-Integrators-Community/A1SI-IMAGEPREP/discussions).
+   [`good first issue`](https://github.com/A1-Systems-Integrators-Community/A1SI-ImagePrep-Community/labels/good%20first%20issue), or ask in
+   [Discussions](https://github.com/A1-Systems-Integrators-Community/A1SI-ImagePrep-Community/discussions).
 2. **Fork the repository**, clone your fork and make a branch.
 3. **Build and run the app** ([below](#build-and-run-it)).
 4. **Make the change, with a test.** Run the narrow target for what you touched while you work.
@@ -137,7 +137,7 @@ soonest.
 
 ## Reporting problems
 
-- A bug or a feature idea: [open an issue](https://github.com/A1-Systems-Integrators-Community/A1SI-IMAGEPREP/issues/new/choose). The
+- A bug or a feature idea: [open an issue](https://github.com/A1-Systems-Integrators-Community/A1SI-ImagePrep-Community/issues/new/choose). The
   form asks for the version, your operating system and the steps. Issues are public: don't attach private photos.
 - A question: [`SUPPORT.md`](SUPPORT.md).
 - **A security problem: do not open an issue**; follow [`SECURITY.md`](SECURITY.md).

@@ -2,17 +2,17 @@
 # SPDX-FileCopyrightText: 2025-2026 A1 Systems Integrators LLC
 # SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 #
-# Mirrors the WSL checkout into C:\Dev\A1SI-IMAGEPREP with robocopy, from the Windows side (the WSL-side route is
+# Mirrors the WSL checkout into C:\Dev\A1SI-ImagePrep-Community with robocopy, from the Windows side (the WSL-side route is
 # scripts/sync-to-windows.sh, which also copies what a module adds; use that one day to day). Same exclusions: the
 # Windows side keeps its own node_modules, .dev, models, .cache and build outputs. Local edits in the mirror are lost.
 #
-#   scripts\windows\sync-mirror.cmd [-Source \\wsl.localhost\Debian\home\<user>\Dev\A1SI-IMAGEPREP] [-Dest C:\Dev\A1SI-IMAGEPREP] [-DryRun]
+#   scripts\windows\sync-mirror.cmd [-Source \\wsl.localhost\Debian\home\<user>\Dev\A1SI-ImagePrep-Community] [-Dest C:\Dev\A1SI-ImagePrep-Community] [-DryRun]
 # -DryRun lists what robocopy would copy and purge (/L) and changes nothing: look for "*EXTRA" lines before a first real run.
 # Pure ASCII, Windows PowerShell 5.1 compatible. Docs: docs/reference/windows-mirror.md.
 [CmdletBinding()]
 param(
     [string]$Source,
-    [string]$Dest = 'C:\Dev\A1SI-IMAGEPREP',
+    [string]$Dest = 'C:\Dev\A1SI-ImagePrep-Community',
     [switch]$DryRun
 )
 
@@ -22,7 +22,7 @@ if (-not $Source) {
     $here = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
     if ($here.StartsWith('\\')) { $Source = $here }
     elseif ($env:A1SI_WSL_SOURCE) { $Source = $env:A1SI_WSL_SOURCE }
-    else { throw 'Pass -Source \\wsl.localhost\<distro>\home\<user>\Dev\A1SI-IMAGEPREP (or set A1SI_WSL_SOURCE), or run this from the WSL share.' }
+    else { throw 'Pass -Source \\wsl.localhost\<distro>\home\<user>\Dev\A1SI-ImagePrep-Community (or set A1SI_WSL_SOURCE), or run this from the WSL share.' }
 }
 if (-not (Test-Path (Join-Path $Source 'Makefile'))) { throw "No checkout at $Source. Is WSL running?" }
 $Dest = [IO.Path]::GetFullPath($Dest)

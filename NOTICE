@@ -1,4 +1,4 @@
-A1SI ImagePrep
+A1SI ImagePrep Community
 Copyright 2025-2026 A1 Systems Integrators LLC
 
 This product includes software developed by A1 Systems Integrators LLC (https://a1si.com/).
@@ -9,7 +9,7 @@ ImagePrep" (see TRADEMARK.md and section 6 of the license).
 
 Third-party software
 --------------------
-A1SI ImagePrep builds on open-source libraries, each under its own license. The ones a built application bundles are
+A1SI ImagePrep Community builds on open-source libraries, each under its own license. The ones a built application bundles are
 listed, with their license texts, in engine/notices/ (components.json names them; texts/ holds the license texts that
 a package does not ship itself). A built application carries the same notices in its THIRD-PARTY-NOTICES.txt. The
 dependencies installed with npm keep the licenses and notices of their own packages.

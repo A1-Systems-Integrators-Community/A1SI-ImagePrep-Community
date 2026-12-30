@@ -1,12 +1,14 @@
-# A1SI ImagePrep
+# A1SI ImagePrep Community
 
-A1SI ImagePrep is a desktop app that processes images in batches: resize, convert, correct, clean up scans, watermark
-and enlarge. It runs on your own computer, the AI upscaling model included, and makes no network calls. Your originals
+ImagePrep is a desktop app that processes images in batches: resize, convert, correct, clean up scans, watermark and
+enlarge. It runs on your own computer, the AI upscaling model included, and makes no network calls. Your originals
 stay as they were, and every output comes with a record of the steps that made it.
 
+This is the Community version: free, open source under the Apache License 2.0, and maintained by its community.
+
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
-[![CI Backend](https://github.com/A1-Systems-Integrators-Community/A1SI-IMAGEPREP/actions/workflows/ci-backend.yml/badge.svg?branch=main)](https://github.com/A1-Systems-Integrators-Community/A1SI-IMAGEPREP/actions/workflows/ci-backend.yml)
-[![CI Build](https://github.com/A1-Systems-Integrators-Community/A1SI-IMAGEPREP/actions/workflows/ci-build.yml/badge.svg?branch=main)](https://github.com/A1-Systems-Integrators-Community/A1SI-IMAGEPREP/actions/workflows/ci-build.yml)
+[![CI Backend](https://github.com/A1-Systems-Integrators-Community/A1SI-ImagePrep-Community/actions/workflows/ci-backend.yml/badge.svg?branch=main)](https://github.com/A1-Systems-Integrators-Community/A1SI-ImagePrep-Community/actions/workflows/ci-backend.yml)
+[![CI Build](https://github.com/A1-Systems-Integrators-Community/A1SI-ImagePrep-Community/actions/workflows/ci-build.yml/badge.svg?branch=main)](https://github.com/A1-Systems-Integrators-Community/A1SI-ImagePrep-Community/actions/workflows/ci-build.yml)
 ![Platforms: Windows 11 x64, macOS arm64, Linux x64](https://img.shields.io/badge/platforms-Windows%2011%20%7C%20macOS%20arm64%20%7C%20Linux%20x64-lightgray)
 
 <picture>
@@ -90,8 +92,8 @@ Windows 11 the checkout lives in WSL and the app runs from a copy on the Windows
 guide](docs/reference/windows-mirror.md).
 
 ```bash
-git clone https://github.com/A1-Systems-Integrators-Community/A1SI-IMAGEPREP.git
-cd A1SI-IMAGEPREP
+git clone https://github.com/A1-Systems-Integrators-Community/A1SI-ImagePrep-Community.git
+cd A1SI-ImagePrep-Community
 make setup         # packages, a pinned Node and the upscaling model (downloads)
 make desktop-dev   # start the app
 ```
@@ -109,8 +111,8 @@ None of this exists yet. It is what we want to work on next:
 - filtering and managing videos, full-motion images, screen captures and icons
 
 [`ROADMAP.md`](ROADMAP.md) says what each one is for. To change what gets built, open
-[an issue](https://github.com/A1-Systems-Integrators-Community/A1SI-IMAGEPREP/issues) or join
-[the discussions](https://github.com/A1-Systems-Integrators-Community/A1SI-IMAGEPREP/discussions).
+[an issue](https://github.com/A1-Systems-Integrators-Community/A1SI-ImagePrep-Community/issues) or join
+[the discussions](https://github.com/A1-Systems-Integrators-Community/A1SI-ImagePrep-Community/discussions).
 
 ## Working on the code
 

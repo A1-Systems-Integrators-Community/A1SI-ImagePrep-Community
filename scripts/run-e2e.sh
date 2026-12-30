@@ -3,7 +3,7 @@
 # SPDX-FileCopyrightText: 2025-2026 A1 Systems Integrators LLC
 # SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 #
-# Single-script E2E runner for A1SI-IMAGEPREP.
+# Single-script E2E runner for A1SI-ImagePrep-Community.
 #
 # Responsibilities:
 #   1. Validate prerequisites (node, `make setup`, free ports, node_modules) —
@@ -43,7 +43,7 @@ hr() { printf -- "─%.0s" {1..72}; echo; }
 
 # Playwright starts the native stack itself (e2e/stack/start.mjs): the engine on 8013, Vite on 3004.
 
-cyan "▶ A1SI-IMAGEPREP E2E"
+cyan "▶ A1SI-ImagePrep-Community E2E"
 hr
 
 # ── 1. Prerequisite checks ────────────────────────────────────────────────

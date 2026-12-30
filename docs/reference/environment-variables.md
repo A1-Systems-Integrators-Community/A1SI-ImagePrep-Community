@@ -31,7 +31,7 @@ what a packaged app does.** Limits are constants in the engine and task slots ar
 | `PROOF_ENGINE_PORT` | The port of the engine the proofs start (default 8014) |
 | `PROOF_KEEP_OUTPUTS` | `0`: the proofs do not write the processed files (reports and contact sheets stay) |
 | `LIBRARY_FETCH_USER_AGENT` | The User-Agent of the proof library's downloads (default a generic client name; Wikimedia asks for contact details on a large fetch) |
-| `A1SI_WIN_DST` | `scripts/sync-to-windows.sh`: the Windows mirror's folder under `/mnt/<drive>/` (default `/mnt/c/Dev/A1SI-IMAGEPREP`; refused unless empty or an earlier mirror) |
+| `A1SI_WIN_DST` | `scripts/sync-to-windows.sh`: the Windows mirror's folder under `/mnt/<drive>/` (default `/mnt/c/Dev/A1SI-ImagePrep-Community`; refused unless empty or an earlier mirror) |
 | `A1SI_WSL_SOURCE` | `scripts\windows\sync-mirror.ps1`: the WSL checkout as a `\\wsl.localhost\...` path |
 
 **Adding one:** read it in the code and add it here.

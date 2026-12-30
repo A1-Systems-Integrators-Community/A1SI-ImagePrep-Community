@@ -13,7 +13,7 @@ body:
         photo, or one that shows somebody who has not agreed to it: say its format and size instead, or make the problem
         happen with a picture anyone may see.
 
-        A security problem goes to a [private report](https://github.com/A1-Systems-Integrators-Community/A1SI-IMAGEPREP/security/advisories/new), never here.
+        A security problem goes to a [private report](https://github.com/A1-Systems-Integrators-Community/A1SI-ImagePrep-Community/security/advisories/new), never here.
   - type: textarea
     id: what
     attributes:

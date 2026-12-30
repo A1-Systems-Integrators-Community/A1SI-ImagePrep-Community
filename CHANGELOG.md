@@ -15,4 +15,4 @@ There is no release yet: the app is built from source.
 - An AI-detection score for each image, with the tests it is made of.
 - Desktop packages for Windows 11 (x64), macOS (arm64) and Linux (x64) that you build yourself.
 
-[Unreleased]: https://github.com/A1-Systems-Integrators-Community/A1SI-IMAGEPREP/commits/main
+[Unreleased]: https://github.com/A1-Systems-Integrators-Community/A1SI-ImagePrep-Community/commits/main

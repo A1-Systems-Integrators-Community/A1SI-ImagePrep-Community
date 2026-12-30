@@ -4,7 +4,7 @@
 
 Please report a vulnerability **privately**, not in a public issue, discussion or pull request.
 
-- [Open a private report](https://github.com/A1-Systems-Integrators-Community/A1SI-IMAGEPREP/security/advisories/new) (the "Report a
+- [Open a private report](https://github.com/A1-Systems-Integrators-Community/A1SI-ImagePrep-Community/security/advisories/new) (the "Report a
   vulnerability" button on this repository's Security tab), or
 - email **support@a1si.com** with "Security" in the subject.
 
@@ -17,7 +17,7 @@ We do not pursue researchers who act in good faith, stay within this policy, and
 
 ## What is in scope
 
-A1SI ImagePrep is a desktop application. Its engine has no network port: the app reaches it on a private socket (a
+A1SI ImagePrep Community is a desktop application. Its engine has no network port: the app reaches it on a private socket (a
 named pipe on Windows), and every request carries a per-launch token. So these are in scope:
 
 - a way to reach the engine from another machine, another local user, or a web page (the private socket, the

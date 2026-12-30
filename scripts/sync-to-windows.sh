@@ -3,12 +3,12 @@
 # SPDX-FileCopyrightText: 2025-2026 A1 Systems Integrators LLC
 # SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 #
-# Mirror this WSL checkout to the Windows test tree (C:\Dev\A1SI-IMAGEPREP by default). Development only.
+# Mirror this WSL checkout to the Windows test tree (C:\Dev\A1SI-ImagePrep-Community by default). Development only.
 #
 #   scripts/sync-to-windows.sh               rsync the source
 #   scripts/sync-to-windows.sh --dry-run     show what would change (any rsync flag works in the first position)
 #   scripts/sync-to-windows.sh --library     also copy the proof library (never deleted on either side; large, incremental)
-#   A1SI_WIN_DST=/mnt/d/Dev/A1SI-IMAGEPREP scripts/sync-to-windows.sh    another destination
+#   A1SI_WIN_DST=/mnt/d/Dev/A1SI-ImagePrep-Community scripts/sync-to-windows.sh    another destination
 #
 # WSL is canonical and the only copy with .git. --delete makes the Windows tree a mirror, so edits made there are
 # lost: commit from here. What the Windows side builds for itself is never touched: node_modules, .dev (pinned Node,
@@ -22,7 +22,7 @@
 set -euo pipefail
 
 SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/"
-DST="${A1SI_WIN_DST:-/mnt/c/Dev/A1SI-IMAGEPREP/}"
+DST="${A1SI_WIN_DST:-/mnt/c/Dev/A1SI-ImagePrep-Community/}"
 DST="${DST%/}/"
 
 # --delete empties whatever folder this is pointed at, so a mistyped A1SI_WIN_DST must not be able to purge a sibling
@@ -31,7 +31,7 @@ DST="${DST%/}/"
 case "$DST" in
   /mnt/[a-z]/?*/) ;;
   *)
-    echo "error: the destination must be a folder under a Windows drive (/mnt/c/Dev/A1SI-IMAGEPREP), not $DST" >&2
+    echo "error: the destination must be a folder under a Windows drive (/mnt/c/Dev/A1SI-ImagePrep-Community), not $DST" >&2
     exit 1
     ;;
 esac

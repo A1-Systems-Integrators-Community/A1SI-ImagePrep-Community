@@ -1,4 +1,4 @@
-# A1SI ImagePrep documentation
+# A1SI ImagePrep Community documentation
 
 New here? Start with the project's [`README.md`](../README.md).
 

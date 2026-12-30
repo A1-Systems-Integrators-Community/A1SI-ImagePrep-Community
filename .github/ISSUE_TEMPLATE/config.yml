@@ -5,8 +5,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: Report a security problem (private)
-    url: https://github.com/A1-Systems-Integrators-Community/A1SI-IMAGEPREP/security/advisories/new
+    url: https://github.com/A1-Systems-Integrators-Community/A1SI-ImagePrep-Community/security/advisories/new
     about: Only the maintainers see it. Please never open an issue for a vulnerability.
   - name: Ask a question or talk over an idea
-    url: https://github.com/A1-Systems-Integrators-Community/A1SI-IMAGEPREP/discussions
+    url: https://github.com/A1-Systems-Integrators-Community/A1SI-ImagePrep-Community/discussions
     about: Help with using or building the app, and ideas that are not a request yet.

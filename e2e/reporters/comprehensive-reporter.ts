@@ -3,7 +3,7 @@
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 
 /**
- * Comprehensive Playwright reporter for A1SI-IMAGEPREP.
+ * Comprehensive Playwright reporter for A1SI-ImagePrep-Community.
  *
  * Three artifacts per run, all under e2e/test-reports/:
  *   1. live.log    — append-only stream (`tail -f` friendly)
@@ -240,7 +240,7 @@ class ComprehensiveReporter implements Reporter {
     }
 
     // Live log header
-    this.writeLive(`# A1SI-IMAGEPREP E2E run`);
+    this.writeLive(`# A1SI-ImagePrep-Community E2E run`);
     this.writeLive(`Started: ${this.startWall}`);
     this.writeLive(`Stack: ${STACK_LABEL}   API commit: ${apiCommit()}`);
     this.writeLive(`Projects: ${this.projectsLabel}   Workers: ${this.workers}   Planned tests: ${this.allTests.size}`);
@@ -458,7 +458,7 @@ class ComprehensiveReporter implements Reporter {
     const lines: string[] = [];
 
     // ── Header ──
-    lines.push(`# A1SI-IMAGEPREP E2E Test Report`);
+    lines.push(`# A1SI-ImagePrep-Community E2E Test Report`);
     lines.push(``);
     lines.push(`> **${opts.inProgress ? '🔄 IN PROGRESS' : '🏁 FINISHED'}** — auto-updates after every test. Refresh VS Code Markdown Preview to see live changes.`);
     lines.push(``);

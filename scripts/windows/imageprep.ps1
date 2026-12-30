@@ -3,7 +3,7 @@
 # SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 #
 # The Windows counterpart of the Makefile: the same target names, run natively on Windows in the mirror
-# (C:\Dev\A1SI-IMAGEPREP, made by scripts/sync-to-windows.sh). The Makefile stays the source of truth for Mac and
+# (C:\Dev\A1SI-ImagePrep-Community, made by scripts/sync-to-windows.sh). The Makefile stays the source of truth for Mac and
 # Linux; keep the two in step. Pure ASCII, Windows PowerShell 5.1 compatible.
 #
 #   scripts\windows\imageprep.cmd <target> [arguments]        e.g.  imageprep.cmd setup
@@ -19,7 +19,7 @@ $Rest = if ($args.Count -gt 1) { [string[]]$args[1..($args.Count - 1)] } else { 
 
 $Root = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
 if ($Root.StartsWith('\\')) {
-    throw "Run this from the Windows mirror (C:\Dev\A1SI-IMAGEPREP), not from $Root : npm over the WSL share is very slow and its node_modules would be Linux's. Run scripts/sync-to-windows.sh in WSL first."
+    throw "Run this from the Windows mirror (C:\Dev\A1SI-ImagePrep-Community), not from $Root : npm over the WSL share is very slow and its node_modules would be Linux's. Run scripts/sync-to-windows.sh in WSL first."
 }
 Set-Location $Root
 Update-SessionPath
@@ -151,7 +151,7 @@ function T-desktop-check {
     Npm @('--prefix', 'desktop', 'run', 'build')
 }
 
-# The real native app: the shell starts the sidecar (pinned Node, bundle, data in .dev\engine-data) and loads the UI
+# The real native app: the shell starts the sidecar (pinned Node, bundle, data in .dev\, in a folder of the app's name) and loads the UI
 # from the Vite dev server this target starts and stops.
 function T-desktop-dev {
     T-desktop-install; T-frontend-install; T-engine-dev
@@ -279,7 +279,7 @@ function T-doctor {
 }
 
 function T-help {
-    Write-Host 'imageprep.cmd <target> [arguments]   (the same names as the Makefile; Windows runs from C:\Dev\A1SI-IMAGEPREP)'
+    Write-Host 'imageprep.cmd <target> [arguments]   (the same names as the Makefile; Windows runs from C:\Dev\A1SI-ImagePrep-Community)'
     Write-Host ''
     Get-ChildItem function:T-* | Sort-Object Name | ForEach-Object { '  ' + $_.Name.Substring(2) } | Write-Host
     Write-Host ''
