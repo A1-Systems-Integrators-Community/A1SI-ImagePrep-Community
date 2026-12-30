@@ -151,13 +151,14 @@ only a label; it doesn't change the pixels.
 
 Open an image to see its original, its variants, a comparison and its history. The comparison puts the original and a
 variant under a divider you drag, and lists what changed in size, dimensions and format. It also sets the AI-detection
-score of the two side by side, test by test: green where the variant scores lower, red where it scores higher.
+score of the two side by side, test by test. The change is green where the variant scores lower and red where it scores
+higher.
 
 ![The History tab: each step with its result, duration and time](images/history.webp)
 
 The History tab lists each step that ran, with its result, how long it took and when. It also says when an enlargement
-fell back to Lanczos, and why. The values each step used are stored with it in the library's database, and each job
-keeps a frozen copy of its options, so editing a preset later doesn't change the record of an old job.
+fell back to Lanczos, and why. The values you chose are kept with the job, as a frozen copy of all its options, so
+editing a preset later doesn't change the record of an old job.
 
 Download an original, all variants of one image, a job's outputs or a whole batch, as a ZIP where there is more than one
 file. File names carry the preset and the size, for example `photo_Responsive 1920w_900x600.webp`.
@@ -171,7 +172,7 @@ Outputs carry none of the source's EXIF, GPS or XMP. That includes copyright and
   <img src="images/library.webp" width="100%" alt="The ImagePrep library: a grid of image thumbnails, with folders and batches in the sidebar">
 </picture>
 
-Images live in folders and can have colored tags. You can search by file name or tag, and filter by file type, tag, date
+Images live in folders and can have colored tags. You can search by file name, note or tag, and filter by file type, tag, date
 and AI-detection score. The details panel shows the file's facts and its EXIF. A picture that a folder already holds is
 skipped when you import it there again.
 

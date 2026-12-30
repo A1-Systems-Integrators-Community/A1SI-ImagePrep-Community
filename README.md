@@ -27,9 +27,9 @@ that come from strangers.
 port, and the networking of the app's built-in browser is pointed at a proxy that doesn't exist
 ([`offline.ts`](desktop/src/policy/offline.ts)).
 
-**You can trace an output back.** A job keeps a frozen copy of its options. Each step that ran is recorded with how long
-it took and the values it used. If the upscaling model couldn't run and the app enlarged with Lanczos instead, the
-history says so and gives the reason.
+**You can trace an output back.** A job keeps a frozen copy of every option it ran with. Each step is recorded with how
+long it took, and with what the engine decided by itself, such as the JPEG quality that met a size target. If the
+upscaling model couldn't run and the app enlarged with Lanczos instead, the history says so and gives the reason.
 
 **Originals are never rewritten.** Importing copies the file into the library, and each output is saved as a variant
 beside it. Outputs carry none of the source's EXIF, GPS or XMP, so a published photo doesn't give away where it was
@@ -59,8 +59,8 @@ is decoded. Decoding happens in separate worker processes with time and memory l
 ## What it shows you
 
 Put the original and any variant side by side and drag the divider. Next to them the app lists what changed: file size,
-dimensions, format, and the AI-detection score with the ten tests behind it. A score that went down is green, one that
-went up is red, so you can see what a resize or a sharpening pass did to each test.
+dimensions, format, and the AI-detection score with the ten tests behind it. The change is green where the score went
+down and red where it went up, so you can see what a resize or a sharpening pass did to each test.
 
 ![An original and its processed version under a draggable divider, with the file changes and the before-and-after result of all ten AI-detection tests](docs/images/image-view.webp)
 
@@ -85,8 +85,9 @@ app.
 
 ## Build and run it
 
-You need Git, `make`, `openssl` and Node 22 or 24, on macOS (arm64) or Linux (x64). On Windows 11 the checkout lives in
-WSL and the app runs from a copy on the Windows side: follow [the Windows guide](docs/reference/windows-mirror.md).
+You need Git, `make`, `openssl`, `curl` and Node 22 (22.14 or later) or 24, on macOS (arm64) or Linux (x64). On
+Windows 11 the checkout lives in WSL and the app runs from a copy on the Windows side: follow [the Windows
+guide](docs/reference/windows-mirror.md).
 
 ```bash
 git clone https://github.com/A1-Systems-Integrators-Community/A1SI-IMAGEPREP.git
