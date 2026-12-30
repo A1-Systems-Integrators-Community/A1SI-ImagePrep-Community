@@ -31,12 +31,12 @@ const FULL = fs.readFileSync(path.join(root, 'frontend', 'public', 'favicon.svg'
 const SMALL =
   Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
   <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
-    <stop offset="0%" stop-color="#1010C0"/><stop offset="55%" stop-color="#00007B"/><stop offset="100%" stop-color="#00004E"/>
+    <stop offset="0%" stop-color="#12B5A5"/><stop offset="55%" stop-color="#00817B"/><stop offset="100%" stop-color="#00504F"/>
   </linearGradient></defs>
   <rect width="1024" height="1024" rx="225" ry="225" fill="url(#g)"/>
   <rect x="192" y="262" width="640" height="500" rx="64" fill="#FFFFFF"/>
-  <polygon points="252,682 432,462 522,564 592,486 772,682" fill="#00007B"/>
-  <circle cx="652" cy="382" r="76" fill="#00D4FF"/>
+  <polygon points="252,682 432,462 522,564 592,486 772,682" fill="#00716C"/>
+  <circle cx="652" cy="382" r="76" fill="#FFB81C"/>
 </svg>`);
 
 // The same card for macOS's menu bar: a shape, no color. The picture is cut out of the card.
