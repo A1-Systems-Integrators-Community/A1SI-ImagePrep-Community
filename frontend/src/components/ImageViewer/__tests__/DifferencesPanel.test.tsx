@@ -3,6 +3,7 @@
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 
 import { describe, it, expect, beforeEach } from 'vitest';
+import { createTheme } from '@mui/material';
 import { render, screen } from '@testing-library/react';
 import DifferencesPanel from '../DifferencesPanel';
 import type { Image, OutputImage } from '@/types';
@@ -150,24 +151,37 @@ describe('DifferencesPanel', () => {
     expect(screen.getByText(/noise residual/i)).toBeInTheDocument();
   });
 
-  it('shows a lower and a higher score alike: neither is a gain or a loss', () => {
+  // The score as a whole, and one test's change beside it
+  it.each([
+    { change: 'lower', shown: 'green', from: 0.7, to: 0.5, delta: '(-20)', color: 'success' },
+    { change: 'higher', shown: 'red', from: 0.5, to: 0.7, delta: '(+20)', color: 'error' },
+  ] as const)('shows a $change score in $shown', ({ from, to, delta, color }) => {
     const scored = (score: number) => [
       { key: 'noise', label: 'Noise Residual', score, weight: 0.1 },
     ];
-    const colors = (from: number, to: number, change: string) => {
-      const { unmount } = render(
-        <DifferencesPanel
-          original={{ ...baseImage, ai_detection_score: from, ai_score_details: scored(from) }}
-          processed={makeOutput({ ai_detection_score: to, ai_score_details: scored(to) })}
-        />,
-      );
-      const seen = [screen.getByText(`${(to * 100).toFixed(1)}%`), screen.getByText(change)].map(
-        (each) => getComputedStyle(each).color,
-      );
-      unmount();
-      return seen;
-    };
-    expect(colors(0.7, 0.5, '(-20)')).toEqual(colors(0.5, 0.7, '(+20)'));
+    render(
+      <DifferencesPanel
+        original={{ ...baseImage, ai_detection_score: from, ai_score_details: scored(from) }}
+        processed={makeOutput({ ai_detection_score: to, ai_score_details: scored(to) })}
+      />,
+    );
+    const expected = { color: createTheme().palette[color].main };
+    expect(screen.getByText(`${(to * 100).toFixed(1)}%`)).toHaveStyle(expected);
+    expect(screen.getByText(delta)).toHaveStyle(expected);
+  });
+
+  it('calls scores that read the same unchanged', () => {
+    const scored = (score: number) => [
+      { key: 'noise', label: 'Noise Residual', score, weight: 0.1 },
+    ];
+    render(
+      <DifferencesPanel
+        original={{ ...baseImage, ai_detection_score: 0.7001, ai_score_details: scored(0.7) }}
+        processed={makeOutput({ ai_detection_score: 0.7004, ai_score_details: scored(0.704) })}
+      />,
+    );
+    expect(screen.queryByText('70.0%')).not.toBeInTheDocument();
+    expect(screen.queryByText(/[(][+-]\d+[)]/)).not.toBeInTheDocument();
   });
 
   it('renders a "not yet scored" message when only original has AI score', () => {

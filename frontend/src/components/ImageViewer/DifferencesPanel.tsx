@@ -96,6 +96,8 @@ export function AttributeRow({
   );
 }
 
+const overallPercent = (score: number) => `${(score * 100).toFixed(1)}%`;
+
 function getScoreColor(score: number): 'success.main' | 'warning.main' | 'error.main' {
   if (score < 0.3) return 'success.main';
   if (score <= 0.6) return 'warning.main';
@@ -129,7 +131,7 @@ export default function DifferencesPanel({
 
   const { AppliedRows, AppliedSection } = pageModule;
 
-  // AI score comparison data
+  // AI score comparison data. What changed, and which way, goes by the numbers as they are shown
   const origTests = original.ai_score_details ?? [];
   const procTests = processed.ai_score_details ?? [];
 
@@ -219,9 +221,17 @@ export default function DifferencesPanel({
               <Box sx={{ mb: 1 }}>
                 <DiffRow
                   label="Overall AI Score"
-                  originalValue={`${(original.ai_detection_score * 100).toFixed(1)}%`}
-                  processedValue={`${(processed.ai_detection_score * 100).toFixed(1)}%`}
-                  changed={original.ai_detection_score !== processed.ai_detection_score}
+                  originalValue={overallPercent(original.ai_detection_score)}
+                  processedValue={overallPercent(processed.ai_detection_score)}
+                  changed={
+                    overallPercent(original.ai_detection_score) !==
+                    overallPercent(processed.ai_detection_score)
+                  }
+                  color={
+                    processed.ai_detection_score < original.ai_detection_score
+                      ? 'success.main'
+                      : 'error.main'
+                  }
                 />
               </Box>
             )}
@@ -238,7 +248,7 @@ export default function DifferencesPanel({
                 {origTests.map((origTest: AiTestResult) => {
                   const procTest = procTests.find((t: AiTestResult) => t.key === origTest.key);
                   const procScore = procTest?.score ?? origTest.score;
-                  const delta = procScore - origTest.score;
+                  const delta = Math.round(procScore * 100) - Math.round(origTest.score * 100);
 
                   return (
                     <Box key={origTest.key} sx={{ mb: 0.75 }}>
@@ -277,10 +287,13 @@ export default function DifferencesPanel({
                           {delta !== 0 && (
                             <Typography
                               variant="caption"
-                              sx={{ fontSize: '0.55rem', color: 'text.secondary' }}
+                              sx={{
+                                fontSize: '0.55rem',
+                                color: delta < 0 ? 'success.main' : 'error.main',
+                              }}
                             >
                               ({delta > 0 ? '+' : ''}
-                              {(delta * 100).toFixed(0)})
+                              {delta})
                             </Typography>
                           )}
                         </Box>
