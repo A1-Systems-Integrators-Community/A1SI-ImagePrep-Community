@@ -40,6 +40,11 @@ import DraggableImage from '@/components/DragDrop/DraggableImage';
 import * as api from '@/api/endpoints';
 import { apiErrorDetail } from '@/utils/apiError';
 
+/** Between two cards, in px. */
+const CARD_GAP = 16;
+/** What a card (`ImageCard`) has below its picture: the line with the name and the size, and its border. */
+const CARD_CAPTION = 30;
+
 interface ImageGridProps {
   /** Optional batch ID context -- used for navigation */
   batchId?: string;
@@ -225,14 +230,30 @@ export default function ImageGrid({ batchId, draggable = false }: ImageGridProps
   }, [deleteTargetIds, deselect, batchId, refetchImages, fetchBatchImages, addToast]);
 
   const cardSize = batchViewMode === 'icon' ? iconSize : 200;
-  const columns = batchViewMode === 'list' ? 1 : Math.max(1, Math.floor(1200 / cardSize));
+  const [gridWidth, setGridWidth] = useState(1200);
+  const columns =
+    batchViewMode === 'list'
+      ? 1
+      : Math.max(1, Math.floor((gridWidth + CARD_GAP) / (cardSize + CARD_GAP)));
 
   const { containerRef, visibleRange, totalHeight, offsetTop, setOnEndReached } = useVirtualGrid({
     totalItems: items.length,
     columns,
-    rowHeight: batchViewMode === 'list' ? 52 : cardSize + 32,
+    rowHeight: batchViewMode === 'list' ? 52 : cardSize + CARD_CAPTION + CARD_GAP,
     overscan: 3,
   });
+
+  // How many cards fit in a row follows the grid's own width: the window's, the sidebar and the details panel
+  const isEmpty = items.length === 0;
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container || typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(() => {
+      if (container.clientWidth > 0) setGridWidth(container.clientWidth);
+    });
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, [containerRef, batchViewMode, isEmpty]);
 
   // Connect infinite scroll. After a failed next page it waits for the alert's Retry
   // (`ImageListError`): each scroll to the end would ask the failing API again.
@@ -497,7 +518,7 @@ export default function ImageGrid({ batchId, draggable = false }: ImageGridProps
               right: 0,
               display: 'flex',
               flexWrap: 'wrap',
-              gap: 2,
+              gap: `${CARD_GAP}px`,
             }}
           >
             {visibleItems.map((image) => {

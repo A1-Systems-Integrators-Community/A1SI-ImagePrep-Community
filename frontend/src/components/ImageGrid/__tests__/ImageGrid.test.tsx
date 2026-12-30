@@ -28,6 +28,8 @@ const clearSelection = vi.fn();
 const deselect = vi.fn();
 const addToast = vi.fn();
 const setOnEndReached = vi.fn();
+const gridContainer: { current: HTMLDivElement | null } = { current: null };
+const virtualGrid = vi.fn((_: { columns: number; rowHeight: number }) => gridContainer);
 
 vi.mock('@/store/images', async () => {
   const actual = await vi.importActual<typeof import('@/store/images')>('@/store/images');
@@ -84,8 +86,8 @@ vi.mock('@/hooks/useKeyboardShortcuts', () => ({
 }));
 
 vi.mock('@/hooks/useVirtualGrid', () => ({
-  useVirtualGrid: () => ({
-    containerRef: { current: null },
+  useVirtualGrid: (options: { columns: number; rowHeight: number }) => ({
+    containerRef: virtualGrid(options),
     visibleRange: { start: 0, end: items.length },
     totalHeight: 1000,
     offsetTop: 0,
@@ -275,6 +277,40 @@ describe('ImageGrid', () => {
     batchViewMode = 'grid';
     iconSize = 150;
     selectedIds = new Set();
+  });
+
+  it('counts the pictures that fit beside each other, and keeps room for a whole row', () => {
+    let resized = () => {};
+    vi.stubGlobal(
+      'ResizeObserver',
+      class {
+        constructor(callback: () => void) {
+          resized = callback;
+        }
+        observe() {}
+        disconnect() {}
+      },
+    );
+    try {
+      items = [makeImage('i1')];
+      renderGrid();
+      const width = vi.spyOn(gridContainer.current!, 'clientWidth', 'get');
+      // Five of 200 px with four gaps of 16 are 1064 px wide
+      for (const [px, columns] of [
+        [1064, 5],
+        [1063, 4],
+        [150, 1],
+      ]) {
+        width.mockReturnValue(px!);
+        act(() => resized());
+        // The picture, its line of text (28), the card's border (2) and the gap to the next row (16)
+        expect(virtualGrid).toHaveBeenLastCalledWith(
+          expect.objectContaining({ columns, rowHeight: 246 }),
+        );
+      }
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 
   it('renders the empty state when no images and not loading', () => {
