@@ -426,7 +426,7 @@ describe('cancel and the plain-name API', () => {
     const id = await jobs.enqueue('sample.raises', []);
     expect(await jobs.cancel(id)).toBe(true);
     await jobs.runPending();
-    expect(JSON.parse((await row(id)).result!)).toEqual({ status: 'failed', reason: 'cancelled' });
+    expect(JSON.parse((await row(id)).result!)).toEqual({ status: 'failed', reason: 'canceled' });
   });
 
   it('canceling a running row stamps it; a finished or unknown one answers false', async () => {

@@ -220,7 +220,7 @@ describe('serveWorker waits for its watchdog', () => {
     const out = t.written.join('');
     expect(out).toContain('"type":"ready"');
     expect(out).toContain('"id":1,"value":"early"');
-    expect(out).toContain('"id":2,"message":"canceled before it started","code":"cancelled"');
+    expect(out).toContain('"id":2,"message":"canceled before it started","code":"canceled"');
     t.stdin.write(`${encode({ type: 'request', id: 3, payload: 'later' })}`);
     await flush();
     expect(ran).toEqual(['early', 'later']);

@@ -88,7 +88,7 @@ export function serveWorker(handler: WorkerHandler, io: ChildIo = processIo()): 
     if (controller.signal.aborted) {
       // Canceled while it waited for the watchdog: never started.
       pending.delete(id);
-      send({ type: 'error', id, message: 'canceled before it started', code: 'cancelled' });
+      send({ type: 'error', id, message: 'canceled before it started', code: 'canceled' });
       return;
     }
     pending.set(id, controller);

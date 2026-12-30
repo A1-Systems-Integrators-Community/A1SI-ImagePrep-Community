@@ -17,11 +17,11 @@ export type FloatPlane = Float32Array | Float64Array;
 /** OpenCV's `getGaussianKernel(ksize, sigma)` for sigma > 0. */
 export function gaussianKernel(ksize: number, sigma: number): Float64Array {
   const k = new Float64Array(ksize);
-  const centre = (ksize - 1) / 2;
+  const center = (ksize - 1) / 2;
   const scale = -0.5 / (sigma * sigma);
   let sum = 0;
   for (let i = 0; i < ksize; i++) {
-    const d = i - centre;
+    const d = i - center;
     const v = Math.exp(scale * d * d);
     k[i] = v;
     sum += v;

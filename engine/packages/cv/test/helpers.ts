@@ -26,8 +26,8 @@ export function kitImage(name: string): {
 } {
   const bytes = new Uint8Array(readFileSync(path.join(kitDir, name)));
   const img = decodeImage(bytes);
-  const grey = bytes[25] === 0; // the IHDR color type
-  const cn = grey ? 1 : 3;
+  const gray = bytes[25] === 0; // the IHDR color type
+  const cn = gray ? 1 : 3;
   const n = img.width * img.height;
   const data = new Uint8Array(n * cn);
   for (let i = 0; i < n; i++) for (let c = 0; c < cn; c++) data[i * cn + c] = img.data[i * 4 + c]!;

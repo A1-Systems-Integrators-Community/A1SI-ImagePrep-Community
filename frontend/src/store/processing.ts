@@ -397,7 +397,7 @@ export const useProcessingStore = create<ProcessingState>((set, get) => ({
       const next = new Map(state.activeJobs);
       const job = next.get(id);
       if (job) {
-        next.set(id, { ...job, status: 'cancelled' });
+        next.set(id, { ...job, status: 'canceled' });
       }
       return { activeJobs: next };
     });

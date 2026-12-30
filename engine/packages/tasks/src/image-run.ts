@@ -13,14 +13,14 @@ import { createHash, randomUUID } from 'node:crypto';
 import { createReadStream } from 'node:fs';
 import path from 'node:path';
 import type { TaskBody, TaskContext, TaskDefinition } from '@imageprep/contract';
-import { TaskCancelled as QueueCancelled, type Jobs } from '@imageprep/jobs';
+import { TaskCanceled as QueueCanceled, type Jobs } from '@imageprep/jobs';
 import { toDbDate, tx, type Db } from '@imageprep/db';
 import { bodyUuid, DEFAULT_LIMITS, kindOf, liveBatchImages, uuidOut } from '@imageprep/library-api';
 import {
   composePipeline,
   contractSpace,
   getLimits,
-  jobColourSpace,
+  jobColorSpace,
   makeRaster,
   ORIENTATION_TRANSFORMS,
   plannedSize,
@@ -30,7 +30,7 @@ import {
 import { ProcError, awake } from '@imageprep/procs';
 import { ENGINE_NAME } from '@imageprep/scoring';
 import type { LibraryFiles } from '@imageprep/storage';
-import { ImageProgress, runUpscale, TaskCancelled, upscaleMemoryBytes } from '@imageprep/upscale';
+import { ImageProgress, runUpscale, TaskCanceled, upscaleMemoryBytes } from '@imageprep/upscale';
 import { processInWorker, scoreInWorker, type ProcessAnswer } from './worker-calls.js';
 import type { ImagePart, SourceKind } from './modules.js';
 import type { UpscaleSupport } from './upscale-tasks.js';
@@ -69,7 +69,7 @@ export const BATCH_COMPLETE_TASK = {
 } as const;
 
 export const FAILURE_MESSAGES: Readonly<Record<string, string>> = {
-  cancelled: 'Canceled.',
+  canceled: 'Canceled.',
   error: 'Processing failed unexpectedly.',
   timeout: 'Processing took longer than its time limit.',
   memory: 'Processing needed more memory than is allowed.',
@@ -236,7 +236,7 @@ export function createImageRun(deps: ImageRunDeps) {
   }
 
   /** A canceled image leaves no trace but one history row: the half-run's rows and any output are removed. */
-  async function discardCancelled(jobId: string, org: number, imageId: string, stepName: string) {
+  async function discardCanceled(jobId: string, org: number, imageId: string, stepName: string) {
     const jid = bodyUuid(jobId);
     const iid = bodyUuid(imageId);
     if (jid === null || iid === null) return;
@@ -267,7 +267,7 @@ export function createImageRun(deps: ImageRunDeps) {
         .insertInto('processing_processinghistory')
         .values({
           id: randomUUID().replaceAll('-', ''),
-          operation: 'cancelled',
+          operation: 'canceled',
           parameters: JSON.stringify(stepName ? { during: stepName } : {}),
           status: 'skipped',
           error_message: 'Canceled by the user.',
@@ -302,7 +302,7 @@ export function createImageRun(deps: ImageRunDeps) {
       ctx.log(`Job not found while processing an image`);
       return noOutcome(imageArg, 'failed', 'Job not found');
     }
-    if (job.status === 'cancelled') return noOutcome(imageArg, 'skipped', 'Job canceled');
+    if (job.status === 'canceled') return noOutcome(imageArg, 'skipped', 'Job canceled');
     const imageId = bodyUuid(imageArg);
     const image =
       imageId === null
@@ -336,13 +336,13 @@ export function createImageRun(deps: ImageRunDeps) {
     const config = parseObject(job.options_snapshot) as Options;
     let stepName = '';
     const started = awake.now();
-    let cancelled: TaskCancelled | null = null;
+    let canceled: TaskCanceled | null = null;
     const abort = new AbortController();
     ctx.signal.addEventListener('abort', () => abort.abort(ctx.signal.reason), { once: true });
     try {
       const refusal = refuseOptions(config);
       if (refusal) throw new StepError(refusal);
-      const space = jobColourSpace(config);
+      const space = jobColorSpace(config);
       const reader = parts.find((part) => part.source && kindOf([part.source], image.file));
       const maxBytes = reader?.source?.maxFileSize ?? DEFAULT_LIMITS.maxFileSize;
       const organizationId = String(image.organization_id);
@@ -361,14 +361,14 @@ export function createImageRun(deps: ImageRunDeps) {
               .set({ stage, image_progress: value, image_eta_seconds: eta })
               .where('id', '=', job.id)
               .where('organization_id', '=', org)
-              .where('status', '!=', 'cancelled')
+              .where('status', '!=', 'canceled')
               .executeTakeFirst();
             return Number(r.numUpdatedRows) > 0;
           } catch {
             return false;
           }
         },
-        isCancelled: async () => {
+        isCanceled: async () => {
           try {
             const r = await db
               .selectFrom('processing_processingjob')
@@ -376,7 +376,7 @@ export function createImageRun(deps: ImageRunDeps) {
               .where('id', '=', job.id)
               .where('organization_id', '=', org)
               .executeTakeFirst();
-            return r?.status === 'cancelled';
+            return r?.status === 'canceled';
           } catch {
             return false;
           }
@@ -390,15 +390,15 @@ export function createImageRun(deps: ImageRunDeps) {
         chain = chain
           .then(async () => {
             // (once canceled no later step begins: the history says which one was running)
-            while (!cancelled && begun < k && begun < names.length - 1) {
+            while (!canceled && begun < k && begun < names.length - 1) {
               begun += 1;
               stepName = names[begun]!;
               await progress.begin(stepName);
             }
           })
           .catch((error: unknown) => {
-            if (error instanceof TaskCancelled) {
-              cancelled = error;
+            if (error instanceof TaskCanceled) {
+              canceled = error;
               abort.abort(error);
             }
           });
@@ -407,7 +407,7 @@ export function createImageRun(deps: ImageRunDeps) {
       const onProgress = (fraction: number) => void beginUpTo(Math.round(fraction * names.length));
       const settle = async () => {
         await chain;
-        if (cancelled) throw cancelled;
+        if (canceled) throw canceled;
       };
 
       const base = {
@@ -495,10 +495,10 @@ export function createImageRun(deps: ImageRunDeps) {
             log: ctx.log,
           },
         ).catch((error: unknown) => {
-          // `runUpscale` says `TaskCancelled` for any abort of its signal. A quit or the soft limit is not the user's cancel:
+          // `runUpscale` says `TaskCanceled` for any abort of its signal. A quit or the soft limit is not the user's cancel:
           // its own reason goes on, so the queue puts the task back or records the timeout.
           const reason: unknown = ctx.signal.reason;
-          if (ctx.signal.aborted && !(reason instanceof QueueCancelled)) throw reason;
+          if (ctx.signal.aborted && !(reason instanceof QueueCanceled)) throw reason;
           throw childFailure(error);
         });
         if (outcome.observedSecondsPerTile !== null)
@@ -528,7 +528,7 @@ export function createImageRun(deps: ImageRunDeps) {
         void (files2 = null);
       }
       await settle();
-      await progress.checkCancelled(); // nothing is stored for a canceled job
+      await progress.checkCanceled(); // nothing is stored for a canceled job
 
       // ---- store -------------------------------------------------------------------------------------------
       const first = head ?? answer;
@@ -594,10 +594,10 @@ export function createImageRun(deps: ImageRunDeps) {
             }))
             .where('id', '=', job.id)
             .where('organization_id', '=', org)
-            .where('status', '!=', 'cancelled')
+            .where('status', '!=', 'canceled')
             .executeTakeFirst();
           // a cancel that came after the last check: nothing of this image is kept (the catch discards it)
-          if (!Number(counted.numUpdatedRows)) throw new TaskCancelled();
+          if (!Number(counted.numUpdatedRows)) throw new TaskCanceled();
           await trx
             .insertInto('images_outputimage')
             .values({
@@ -644,8 +644,8 @@ export function createImageRun(deps: ImageRunDeps) {
       }
       return { status: 'success', image_id: imageArg, output_id: uuidOut(outputId) };
     } catch (error) {
-      if (cancelled || error instanceof TaskCancelled) {
-        await discardCancelled(jobArg, org, imageArg, stepName);
+      if (canceled || error instanceof TaskCanceled) {
+        await discardCanceled(jobArg, org, imageArg, stepName);
         return noOutcome(imageArg, 'skipped', 'Job canceled');
       }
       // a worker killed for time or memory, a crash, a cancel or a stop is the task's outcome, not an image's failure
@@ -663,8 +663,8 @@ export function createImageRun(deps: ImageRunDeps) {
     const org = orgOf(orgArg);
     if (org === null) return noOutcome(String(imageArg), 'failed', FAILURE_MESSAGES[reason]);
     const job = await loadJob(String(jobArg), org);
-    if (reason === 'cancelled') {
-      if (job) await discardCancelled(String(jobArg), org, String(imageArg), '');
+    if (reason === 'canceled') {
+      if (job) await discardCanceled(String(jobArg), org, String(imageArg), '');
       return noOutcome(String(imageArg), 'skipped', 'Job canceled');
     }
     const message = FAILURE_MESSAGES[reason] ?? FAILURE_MESSAGES.error!;
@@ -709,7 +709,7 @@ export function createImageRun(deps: ImageRunDeps) {
       ctx.log('ProcessingJob not found');
       return;
     }
-    if (job.status === 'cancelled') return;
+    if (job.status === 'canceled') return;
     const snapshot = parseObject(job.options_snapshot);
     let imageIds: string[] = Array.isArray(snapshot['image_ids'])
       ? (snapshot['image_ids'] as unknown[]).filter((v): v is string => typeof v === 'string')
@@ -732,7 +732,7 @@ export function createImageRun(deps: ImageRunDeps) {
         })
         .where('id', '=', job.id)
         .where('organization_id', '=', org)
-        .where('status', '!=', 'cancelled')
+        .where('status', '!=', 'canceled')
         .execute();
       return;
     }
@@ -750,7 +750,7 @@ export function createImageRun(deps: ImageRunDeps) {
         .set({ status: 'running', total_images: imageIds.length, started_at: toDbDate(new Date()) })
         .where('id', '=', job.id)
         .where('organization_id', '=', org)
-        .where('status', '!=', 'cancelled')
+        .where('status', '!=', 'canceled')
         .executeTakeFirst();
       if (!Number(started.numUpdatedRows)) return;
       await jobs.enqueueGroup(
@@ -791,7 +791,7 @@ export function createImageRun(deps: ImageRunDeps) {
     const jobArg = ctx.kwargs['job_id'];
     const org = orgOf(ctx.kwargs['organization_id']);
     const job = org === null ? null : await loadJob(String(jobArg), org);
-    if (job === null || org === null || job.status === 'cancelled') return;
+    if (job === null || org === null || job.status === 'canceled') return;
     let successes = 0;
     let failures = 0;
     const errors: { image_id: string; error: string }[] = [];
@@ -819,7 +819,7 @@ export function createImageRun(deps: ImageRunDeps) {
       })
       .where('id', '=', job.id)
       .where('organization_id', '=', org)
-      .where('status', '!=', 'cancelled')
+      .where('status', '!=', 'canceled')
       .execute();
   }
 
@@ -843,7 +843,7 @@ export function createImageRun(deps: ImageRunDeps) {
     jobs.defineTask<[unknown[]], void>(BATCH_COMPLETE_TASK, batchComplete);
   }
 
-  return { register, processSingle, processBatch, batchComplete, recordFailure, discardCancelled };
+  return { register, processSingle, processBatch, batchComplete, recordFailure, discardCanceled };
 }
 
 export type ImageRun = ReturnType<typeof createImageRun>;

@@ -98,7 +98,7 @@ test.describe.serial('Upscale', () => {
         timeout: 30_000,
       });
       const job = await apiGet(`/api/v1/jobs/${jobId}/`);
-      expect((job.body as { status: string }).status).toBe('cancelled');
+      expect((job.body as { status: string }).status).toBe('canceled');
     } finally {
       await cancelJobViaApi(jobId);
     }

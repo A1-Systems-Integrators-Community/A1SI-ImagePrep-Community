@@ -2,7 +2,7 @@
   "name": "downloads",
   "description": "Downloads: an original, a job and a batch ZIP (member names), and the refusals.",
   "start": "development",
-  "normalise": {
+  "normalize": {
     "rules": [
       {
         "pattern": "job-[0-9a-f]{8}_",
@@ -147,7 +147,7 @@
       },
       "poll": {
         "path": "$.status",
-        "until": ["completed", "failed", "partial", "cancelled"]
+        "until": ["completed", "failed", "partial", "canceled"]
       },
       "pick": ["$.status", "$.total_images", "$.completed_images", "$.failed_images"]
     },

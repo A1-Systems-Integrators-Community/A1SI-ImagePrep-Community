@@ -49,9 +49,9 @@ export default function SidebarFolders() {
   }, [open]);
   useEffect(() => {
     if (!orgId) return;
-    let cancelled = false;
+    let canceled = false;
     void Promise.all(['root', ...openRef.current].map(level)).then((answers) => {
-      if (cancelled) return;
+      if (canceled) return;
       setLevels((seen) => {
         const next = { ...seen };
         for (const answer of answers) if (answer) next[answer[0]] = answer[1];
@@ -59,7 +59,7 @@ export default function SidebarFolders() {
       });
     });
     return () => {
-      cancelled = true;
+      canceled = true;
     };
   }, [orgId, pageFolders, level]);
 

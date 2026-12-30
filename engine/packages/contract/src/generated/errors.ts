@@ -28,7 +28,7 @@ export const errorCodes = {
     ],
     "extra": []
   },
-  "cancelled": {
+  "canceled": {
     "statuses": [
       409
     ],
@@ -146,7 +146,7 @@ export const errorCodes = {
     ],
     "extra": []
   },
-  "job_not_cancellable": {
+  "job_not_cancelable": {
     "statuses": [
       400
     ],

@@ -426,7 +426,7 @@ describe('POST /images/import-folder/', () => {
     request.destroy();
     await closed;
     release();
-    await vi.waitFor(() => expect(api.lines.join('\n')).toContain('"stopped":"cancelled"'));
+    await vi.waitFor(() => expect(api.lines.join('\n')).toContain('"stopped":"canceled"'));
     expect(await rows()).toHaveLength(1);
   });
 

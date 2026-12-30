@@ -159,7 +159,7 @@ class Seeder {
         },
       });
       await poll(this.client, `/api/v1/jobs/${job}/`, (b) =>
-        ['completed', 'failed', 'partial', 'cancelled'].includes(String(b.status)),
+        ['completed', 'failed', 'partial', 'canceled'].includes(String(b.status)),
       );
       const outputs = await send(this.client, {
         path: `/api/v1/images/${image}/outputs/`,

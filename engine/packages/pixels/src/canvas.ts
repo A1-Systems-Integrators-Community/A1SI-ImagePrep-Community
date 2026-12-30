@@ -9,7 +9,7 @@ import { bytes, div255 } from './raster.js';
 import { checkOutputSize } from './limits.js';
 import { parsePadRatio, roundHalfEven } from './util.js';
 
-type Colour = readonly number[];
+type Color = readonly number[];
 
 /** The raster inside a larger canvas filled with `fill` (alpha 255 when it has none). */
 export function expand(
@@ -18,7 +18,7 @@ export function expand(
   top: number,
   right: number,
   bottom: number,
-  fill: Colour,
+  fill: Color,
 ): Raster {
   const c = r.channels;
   const w = r.width + left + right;
@@ -36,18 +36,18 @@ export function expand(
 }
 
 /** `add_border`: a uniform border; refused past the upload limits before it is allocated. */
-export function addBorder(r: Raster, width: number, colour: Colour = [0, 0, 0]): Raster {
+export function addBorder(r: Raster, width: number, color: Color = [0, 0, 0]): Raster {
   if (width <= 0) return r;
   checkOutputSize(
     r.width + 2 * width,
     r.height + 2 * width,
     `A ${width} px border on a ${r.width}x${r.height} image`,
   );
-  return expand(r, width, width, width, width, colour);
+  return expand(r, width, width, width, width, color);
 }
 
 /** `aspect_ratio_pad`: bars to reach "W:H" without cropping; the input when it is already there. */
-export function aspectRatioPad(r: Raster, targetRatio: string, fill: Colour = [0, 0, 0]): Raster {
+export function aspectRatioPad(r: Raster, targetRatio: string, fill: Color = [0, 0, 0]): Raster {
   const target = parsePadRatio(targetRatio);
   if (target === null) return r;
   const srcRatio = r.width / r.height;
@@ -100,7 +100,7 @@ export function circleMask(side: number): Uint8Array {
  * anti-aliased edge; an alpha the image has is kept inside. With `background` (JPEG output) the outside is that
  * color and the result RGB. The color under full transparency is cleared.
  */
-export function circleCrop(r: Raster, background: Colour | null = null): Raster {
+export function circleCrop(r: Raster, background: Color | null = null): Raster {
   const side = Math.min(r.width, r.height);
   const left = Math.floor((r.width - side) / 2);
   const top = Math.floor((r.height - side) / 2);

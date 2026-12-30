@@ -36,14 +36,14 @@ const gaussian = (rand) => {
 
 /** The source upright (EXIF orientation applied), sRGB, no alpha, at most `edge` px on the long side. */
 export async function upright(file, edge) {
-  let pipeline = sharp(file, OPEN).rotate().toColourspace('srgb').removeAlpha();
+  let pipeline = sharp(file, OPEN).rotate().toColorspace('srgb').removeAlpha();
   if (edge) pipeline = pipeline.resize({ width: edge, height: edge, fit: 'inside', withoutEnlargement: true, kernel: 'lanczos3' });
   return pipeline.png({ compressionLevel: 3 }).toBuffer();
 }
 
 const jpeg = (pipeline, options) => pipeline.jpeg({ mozjpeg: false, ...options });
 
-async function centreCrop(buffer, ratio) {
+async function centerCrop(buffer, ratio) {
   const { width, height } = await sharp(buffer).metadata();
   let w = width;
   let h = Math.round(width / ratio);
@@ -60,7 +60,7 @@ async function social({ source, out, params }) {
   const base = await upright(source);
   switch (params.style) {
     case 'ig': {
-      const crop = await centreCrop(base, 4 / 5);
+      const crop = await centerCrop(base, 4 / 5);
       await jpeg(sharp(crop).resize(1080, 1350, { fit: 'fill' }), { quality: 70, chromaSubsampling: '4:2:0' }).toFile(out);
       return;
     }
@@ -114,7 +114,7 @@ async function phone({ source, out, params }) {
       return;
     case 'portrait-o6': {
       // A portrait photo as a phone stores it: landscape pixels and Orientation 6 ("rotate 90 degrees clockwise to view").
-      const portrait = await centreCrop(base, 3 / 4);
+      const portrait = await centerCrop(base, 3 / 4);
       const stored = await sharp(portrait).resize({ width: 3000, height: 3000, fit: 'inside', withoutEnlargement: true }).rotate(270).toBuffer();
       // withExif alone drops the Orientation tag; withMetadata writes it.
       await jpeg(sharp(stored).withIccProfile('p3').withExif(PHONE_EXIF('iPhone 15 Pro', 'Apple', 6)).withMetadata({ orientation: 6 }), { quality: 90, chromaSubsampling: '4:2:0' }).toFile(out);
@@ -137,7 +137,7 @@ async function phone({ source, out, params }) {
 /** A radial alpha mask: opaque in the middle, transparent at the corners. */
 async function radialAlpha(width, height) {
   const svg = `<svg width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="g" cx="50%" cy="50%" r="55%"><stop offset="0%" stop-color="#fff"/><stop offset="70%" stop-color="#fff"/><stop offset="100%" stop-color="#000"/></radialGradient></defs><rect width="100%" height="100%" fill="url(#g)"/></svg>`;
-  return sharp(Buffer.from(svg)).greyscale().raw().toBuffer();
+  return sharp(Buffer.from(svg)).grayscale().raw().toBuffer();
 }
 
 async function withAlpha(base) {
@@ -162,13 +162,13 @@ async function format({ source, out, params }) {
     case 'png-rgba':
       return (await withAlpha(base)).png({ compressionLevel: 6 }).toFile(out);
     case 'png-gray':
-      return sharp(base).toColourspace('b-w').png().toFile(out);
+      return sharp(base).toColorspace('b-w').png().toFile(out);
     case 'png-gray16':
-      return sharp(base).greyscale().toColourspace('grey16').png().toFile(out);
+      return sharp(base).grayscale().toColorspace('grey16').png().toFile(out);
     case 'png-rgb16':
-      return sharp(base).toColourspace('rgb16').png().toFile(out);
+      return sharp(base).toColorspace('rgb16').png().toFile(out);
     case 'png-palette':
-      return (await withAlpha(base)).png({ palette: true, colours: 128, dither: 1 }).toFile(out);
+      return (await withAlpha(base)).png({ palette: true, colors: 128, dither: 1 }).toFile(out);
     case 'png-interlaced':
       return sharp(base).png({ progressive: true }).toFile(out);
     case 'webp-q50':
@@ -190,19 +190,19 @@ async function format({ source, out, params }) {
     case 'tiff-deflate':
       return sharp(base).tiff({ compression: 'deflate', predictor: 'horizontal' }).toFile(out);
     case 'tiff-none-16bit':
-      return sharp(await sharp(base).resize({ width: 1600, height: 1600, fit: 'inside' }).toBuffer()).toColourspace('rgb16').tiff({ compression: 'none' }).toFile(out);
+      return sharp(await sharp(base).resize({ width: 1600, height: 1600, fit: 'inside' }).toBuffer()).toColorspace('rgb16').tiff({ compression: 'none' }).toFile(out);
     case 'tiff-cmyk':
-      return sharp(base).withIccProfile('cmyk').toColourspace('cmyk').tiff({ compression: 'lzw' }).toFile(out);
+      return sharp(base).withIccProfile('cmyk').toColorspace('cmyk').tiff({ compression: 'lzw' }).toFile(out);
     case 'tiff-gray':
-      return sharp(base).toColourspace('b-w').tiff({ compression: 'lzw' }).toFile(out);
+      return sharp(base).toColorspace('b-w').tiff({ compression: 'lzw' }).toFile(out);
     case 'jpeg-progressive':
       return jpeg(sharp(base), { quality: 85, progressive: true }).toFile(out);
     case 'jpeg-444-q98':
       return jpeg(sharp(base), { quality: 98, chromaSubsampling: '4:4:4' }).toFile(out);
     case 'jpeg-gray':
-      return jpeg(sharp(base).toColourspace('b-w'), { quality: 85 }).toFile(out);
+      return jpeg(sharp(base).toColorspace('b-w'), { quality: 85 }).toFile(out);
     case 'jpeg-cmyk':
-      return jpeg(sharp(base).withIccProfile('cmyk').toColourspace('cmyk'), { quality: 88 }).toFile(out);
+      return jpeg(sharp(base).withIccProfile('cmyk').toColorspace('cmyk'), { quality: 88 }).toFile(out);
     case 'jpeg-p3':
       return jpeg(sharp(base).withIccProfile('p3'), { quality: 90 }).toFile(out);
     case 'jpeg-q10':

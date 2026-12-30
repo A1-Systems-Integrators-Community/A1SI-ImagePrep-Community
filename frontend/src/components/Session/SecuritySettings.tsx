@@ -72,16 +72,16 @@ export default function SecuritySettings() {
   const [recoveryCode, setRecoveryCode] = useState<string | null>(null);
 
   useEffect(() => {
-    let cancelled = false;
+    let canceled = false;
     getLocalSettings()
       .then(({ data }) => {
-        if (!cancelled) setIdleMinutes(data.idle_minutes);
+        if (!canceled) setIdleMinutes(data.idle_minutes);
       })
       .catch(() => {
         // The API client locks on an ended session; otherwise the default is shown.
       });
     return () => {
-      cancelled = true;
+      canceled = true;
     };
   }, []);
 

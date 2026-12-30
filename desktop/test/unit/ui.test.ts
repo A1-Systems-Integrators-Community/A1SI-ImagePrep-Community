@@ -245,7 +245,7 @@ describe('API forwarding', () => {
     const answer = await forwardToSidecar(request, engine, async () => {
       throw gone();
     });
-    expect(await answer.json()).toMatchObject({ code: 'cancelled' });
+    expect(await answer.json()).toMatchObject({ code: 'canceled' });
   });
 
   it('asks again for a picture that was cut off half way, so that the page never has half of one', async () => {

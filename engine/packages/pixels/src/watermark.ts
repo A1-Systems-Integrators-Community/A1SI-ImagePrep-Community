@@ -95,7 +95,7 @@ export interface WatermarkOptions {
   opacity?: number;
   /** Pixels; null is 3% of the shortest side (at least 12). */
   fontSize?: number | null;
-  colour?: readonly number[];
+  color?: readonly number[];
   /** Degrees, counter-clockwise, about the image's center. */
   rotation?: number;
 }
@@ -171,14 +171,14 @@ interface Overlay {
 async function renderText(
   text: string,
   size: number,
-  colour: readonly number[],
+  color: readonly number[],
   opacity: number,
 ): Promise<Overlay> {
   configureSharp();
   useOwnFontconfig();
   // the alpha is int(opacity * 255); Pango takes 16 bits: that value times 257
   const alpha = alpha8(opacity) * 257;
-  const fg = `#${hex2(colour[0] ?? 255)}${hex2(colour[1] ?? 255)}${hex2(colour[2] ?? 255)}`;
+  const fg = `#${hex2(color[0] ?? 255)}${hex2(color[1] ?? 255)}${hex2(color[2] ?? 255)}`;
   const markup = `<span foreground="${fg}" alpha="${alpha}">${escapeMarkup(text)}</span>`;
   let rendered: { data: Buffer; info: OutputInfo };
   try {
@@ -268,12 +268,12 @@ export async function textWatermark(r: Raster, options: WatermarkOptions): Promi
   if (overlayTooLarge(codePoints, size)) throw tooLarge();
   const text = cleanText(options.text);
   if (!text || alpha8(options.opacity ?? 0.5) === 0) return r; // nothing is drawn
-  const colour = options.colour ?? [255, 255, 255];
+  const color = options.color ?? [255, 255, 255];
   if (size > MEASURE_SIZE) {
-    const small = await renderText(text, MEASURE_SIZE, colour, 1);
+    const small = await renderText(text, MEASURE_SIZE, color, 1);
     if (predictedArea(small, size) > 2 * getLimits().maxPixels) throw tooLarge();
   }
-  const overlay = await renderText(text, size, colour, options.opacity ?? 0.5);
+  const overlay = await renderText(text, size, color, options.opacity ?? 0.5);
   // The measure is an early refusal, not a bound: at 16 px advances are whole pixels ('l' is 4.45 px, drawn as 4), so a
   // long run of narrow glyphs is under-measured by up to about a tenth. The real overlay is the check.
   if (overlay.width * overlay.height > 2 * getLimits().maxPixels) throw tooLarge();

@@ -16,8 +16,8 @@ const HEADINGS: Record<TransferOperation, string> = {
 };
 
 /** How far it has got, in words. */
-function detail({ operation, done, total }: TransferProgress, cancelling: boolean): string {
-  if (cancelling) return 'Canceling. Finishing the current file…';
+function detail({ operation, done, total }: TransferProgress, canceling: boolean): string {
+  if (canceling) return 'Canceling. Finishing the current file…';
   if (total === null) {
     if (operation !== 'import-folder') return 'Getting ready…';
     if (done === 0) return 'Looking through the folder…';
@@ -34,7 +34,7 @@ function detail({ operation, done, total }: TransferProgress, cancelling: boolea
  */
 export default function TransferPanel() {
   const progress = useTransfersStore((s) => s.progress);
-  const cancelling = useTransfersStore((s) => s.cancelling);
+  const canceling = useTransfersStore((s) => s.canceling);
   const cancel = useTransfersStore((s) => s.cancel);
 
   useEffect(() => {
@@ -69,7 +69,7 @@ export default function TransferPanel() {
         {heading}
       </Typography>
       <Typography variant="body2" color="text.secondary">
-        {detail(progress, cancelling)}
+        {detail(progress, canceling)}
       </Typography>
       {/* A new bar once the total is known: the same one would slide back from full */}
       <LinearProgress
@@ -80,8 +80,8 @@ export default function TransferPanel() {
         sx={{ my: 1.5 }}
       />
       <Box sx={{ display: 'flex', justifyContent: 'flex-end' }}>
-        <Button size="small" variant="outlined" onClick={cancel} disabled={cancelling}>
-          {cancelling ? 'Canceling…' : 'Cancel'}
+        <Button size="small" variant="outlined" onClick={cancel} disabled={canceling}>
+          {canceling ? 'Canceling…' : 'Cancel'}
         </Button>
       </Box>
     </Paper>

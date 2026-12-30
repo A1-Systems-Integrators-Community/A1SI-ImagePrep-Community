@@ -13,7 +13,7 @@ import { test } from '@playwright/test';
 import sharp, { type Sharp } from 'sharp';
 import type { Json } from './lib/api';
 import { loadRgb, psnr, ssim, toneStats, type Rgb } from './lib/metrics';
-import { closeTo, near, oracleRgb, pixelAt, ssimCentred } from './lib/pixels';
+import { closeTo, near, oracleRgb, pixelAt, ssimCentered } from './lib/pixels';
 import { fmt, kodak, mixed, orientations, photos, social } from './lib/pick';
 import { fmt as f2, type Recorder } from './lib/recorder';
 import { scenarioTest, type ItemResult, type JobScenario, type Run, type Variant } from './lib/scenario';
@@ -185,8 +185,8 @@ const scenarios: JobScenario[] = [
           return oracleRgb(rotated, (p) => p.extract({ left: Math.floor((m.width! - up.w) / 2), top: Math.floor((m.height! - up.h) / 2), width: up.w, height: up.h }));
         };
         const got = await loadRgb(r.bytes!);
-        const right = ssimCentred(got, await oracleFor(-angle));
-        const wrong = ssimCentred(got, await oracleFor(angle));
+        const right = ssimCentered(got, await oracleFor(-angle));
+        const wrong = ssimCentered(got, await oracleFor(angle));
         r.m.ssim = right;
         rec.check('the rotated picture matches a counter-clockwise rotation made with sharp (SSIM >= 0.9)', right >= 0.9, f2(right, 3), r.item.id);
         rec.check('and not the clockwise one: positive angles turn counter-clockwise', right > wrong + 0.02, `${f2(right, 3)} vs ${f2(wrong, 3)}`, r.item.id);
@@ -208,9 +208,9 @@ const scenarios: JobScenario[] = [
           const w = r.out!.width;
           rec.check('the result is a square of the short side', r.out!.width === r.out!.height, `${r.out!.width}x${r.out!.height}`, r.item.id);
           rec.check('the PNG keeps an alpha channel', r.out!.hasAlpha, undefined, r.item.id);
-          const [corner, centre] = await pixelAt(r.bytes!, [[0, 0], [Math.floor(w / 2), Math.floor(w / 2)]]);
+          const [corner, center] = await pixelAt(r.bytes!, [[0, 0], [Math.floor(w / 2), Math.floor(w / 2)]]);
           rec.check('the corner outside the circle is transparent', corner![3]! === 0, `alpha ${corner![3]}`, r.item.id);
-          rec.check('the center is opaque', centre![3]! === 255, `alpha ${centre![3]}`, r.item.id);
+          rec.check('the center is opaque', center![3]! === 255, `alpha ${center![3]}`, r.item.id);
         },
       },
       {
@@ -359,7 +359,7 @@ const scenarios: JobScenario[] = [
   },
   {
     id: 'G16',
-    group: 'colour',
+    group: 'color',
     title: 'Color profiles: sRGB writes none; Display P3 and Adobe RGB write theirs; colors stay right',
     items: (lib) => [...lib.select({ idPrefix: 'phone-iphone-p3-', limit: 2 }), ...fmt(lib, 'jpeg-p3').slice(0, 1), ...fmt(lib, 'jpeg-cmyk').slice(0, 1), ...fmt(lib, 'tiff-cmyk').slice(0, 1), ...kodak(lib, 2)],
     variants: [
@@ -400,7 +400,7 @@ const scenarios: JobScenario[] = [
   },
   {
     id: 'G18',
-    group: 'colour',
+    group: 'color',
     title: 'Transparency: PNG, WebP and AVIF outputs keep it; JPEG flattens it',
     items: (lib) => [...fmt(lib, 'png-rgba').slice(0, 2), ...fmt(lib, 'webp-alpha').slice(0, 1), ...fmt(lib, 'avif-alpha').slice(0, 1), ...fmt(lib, 'png-palette').slice(0, 1)],
     variants: (['png', 'webp', 'avif'] as const).map((format): Variant => ({
@@ -408,9 +408,9 @@ const scenarios: JobScenario[] = [
       options: { target_width: 800, target_height: 800, resize_mode: 'fit_down', output_format: format, quality: 90 },
       verify: async (r: ItemResult, rec: Recorder) => {
         rec.check('the output has an alpha channel', r.out!.hasAlpha, undefined, r.item.id);
-        const [corner, centre] = await pixelAt(r.bytes!, [[1, 1], [Math.floor(r.out!.width / 2), Math.floor(r.out!.height / 2)]]);
+        const [corner, center] = await pixelAt(r.bytes!, [[1, 1], [Math.floor(r.out!.width / 2), Math.floor(r.out!.height / 2)]]);
         rec.check('the corner is still (nearly) transparent', corner![3]! <= 40, `alpha ${corner![3]}`, r.item.id);
-        rec.check('the center is still opaque', centre![3]! >= 215, `alpha ${centre![3]}`, r.item.id);
+        rec.check('the center is still opaque', center![3]! >= 215, `alpha ${center![3]}`, r.item.id);
       },
     })).concat([
       {
@@ -426,7 +426,7 @@ const scenarios: JobScenario[] = [
   },
   {
     id: 'G19',
-    group: 'colour',
+    group: 'color',
     title: 'Color modes: gray, 16-bit, CMYK and palette sources come out as ordinary RGB with the same tones',
     items: (lib) => ['png-gray', 'png-gray16', 'png-rgb16', 'png-palette', 'jpeg-gray', 'jpeg-cmyk', 'tiff-cmyk', 'tiff-gray', 'tiff-none-16bit', 'tiff-lzw'].flatMap((v) => fmt(lib, v).slice(0, 1)),
     options: { target_width: 1000, target_height: 1000, resize_mode: 'fit_down', ...PNG },

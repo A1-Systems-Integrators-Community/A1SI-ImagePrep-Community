@@ -136,7 +136,7 @@ describe('closing the app with an export running (the shell’s quit)', () => {
     release();
     await closing;
     expect(readdirSync(out)).toEqual([]);
-    expect(await exporting).toMatchObject({ status: 409, json: { code: 'cancelled' } });
+    expect(await exporting).toMatchObject({ status: 409, json: { code: 'canceled' } });
     vi.restoreAllMocks();
   });
 });

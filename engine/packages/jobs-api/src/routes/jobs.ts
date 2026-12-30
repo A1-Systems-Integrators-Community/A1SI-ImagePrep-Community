@@ -31,7 +31,7 @@ import { eachChunk, inChunks } from '../chunks.js';
 import type { JobsApiContext } from '../context.js';
 import { jobJson, jobNames, queueProgress, type JobRow } from '../job-json.js';
 
-const TERMINAL = ['completed', 'failed', 'cancelled', 'partial'] as const;
+const TERMINAL = ['completed', 'failed', 'canceled', 'partial'] as const;
 const NO_JOB = 'No ProcessingJob matches the given query.';
 const ADMIN_ONLY = 'You must be an admin or owner of this organization.';
 const SUPPORTED_SCALES = [2, 3, 4] as const;
@@ -380,7 +380,7 @@ export function registerJobs(app: FastifyInstance, ctx: JobsApiContext): void {
       const changed = await db
         .updateTable('processing_processingjob')
         .set({
-          status: 'cancelled',
+          status: 'canceled',
           completed_at: now,
           stage: 'Canceled',
           image_progress: 0,
@@ -394,7 +394,7 @@ export function registerJobs(app: FastifyInstance, ctx: JobsApiContext): void {
       if (!Number(changed.numUpdatedRows)) {
         throw new HttpError(
           400,
-          'job_not_cancellable',
+          'job_not_cancelable',
           `Cannot cancel a job with status '${fresh.status}'.`,
         );
       }

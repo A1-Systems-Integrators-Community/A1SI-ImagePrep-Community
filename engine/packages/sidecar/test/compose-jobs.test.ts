@@ -193,8 +193,8 @@ describe('the composed app', () => {
     expect(job.status).toBe(201);
     expect(job.json.status).toBe('pending');
     expect((await call('GET', `/api/v1/jobs/${job.json.id}/`)).json.id).toBe(job.json.id);
-    const cancelled = await call('POST', `/api/v1/jobs/${job.json.id}/cancel/`);
-    expect(cancelled.json.status).toBe('cancelled');
+    const canceled = await call('POST', `/api/v1/jobs/${job.json.id}/cancel/`);
+    expect(canceled.json.status).toBe('canceled');
   });
 
   it(

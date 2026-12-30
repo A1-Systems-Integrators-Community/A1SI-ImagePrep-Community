@@ -949,7 +949,7 @@ describe('hostile rows', () => {
       .selectAll()
       .executeTakeFirstOrThrow();
     expect(jobRow).toMatchObject({
-      status: 'cancelled',
+      status: 'canceled',
       options_snapshot: '{}',
       error_summary: '[]',
     });

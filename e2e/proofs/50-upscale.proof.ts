@@ -87,9 +87,9 @@ scenarioTest({
     const history = JSON.stringify((await session.api.history(r.image.id)).body);
     rec.check('the model ran (no fallback recorded)', !/model_missing|model_failed|input_too_large/.test(history), history.match(/model_missing|model_failed|input_too_large/)?.[0], r.item.id);
     rec.check('the PNG has an alpha channel', r.out!.hasAlpha, undefined, r.item.id);
-    const [corner, centre] = await pixelAt(r.bytes!, [[1, 1], [Math.floor(r.out!.width / 2), Math.floor(r.out!.height / 2)]]);
+    const [corner, center] = await pixelAt(r.bytes!, [[1, 1], [Math.floor(r.out!.width / 2), Math.floor(r.out!.height / 2)]]);
     rec.check('the transparent corner stays transparent', corner![3]! <= 40, `alpha ${corner![3]}`, r.item.id);
-    rec.check('the opaque center stays opaque', centre![3]! >= 200, `alpha ${centre![3]}`, r.item.id);
+    rec.check('the opaque center stays opaque', center![3]! >= 200, `alpha ${center![3]}`, r.item.id);
   },
 });
 

@@ -186,13 +186,13 @@ customTest('B07', 'Canceling a running job: it stops, the finished outputs stay,
   const cancel = await api.cancelJob(jobId);
   rec.check('the cancel was accepted (200)', cancel.status === 200, `${cancel.status} ${JSON.stringify(cancel.body).slice(0, 120)}`);
   const final = await api.waitJob(jobId, { timeoutMs: 120_000 });
-  rec.check('the job ends canceled (or had already completed)', final.status === 'cancelled' || final.status === 'completed', final.status);
+  rec.check('the job ends canceled (or had already completed)', final.status === 'canceled' || final.status === 'completed', final.status);
   rec.metric('images done before the cancel', seen);
   rec.metric('images done at the end', final.completed_images);
   let outputs = 0;
   for (const id of ids) outputs += (await api.outputsOf(id, jobId)).length;
   rec.check('the outputs of the finished images are still there', outputs >= Math.min(1, final.completed_images) && outputs === final.completed_images, `${outputs} outputs, ${final.completed_images} completed`);
-  rec.check('fewer than all images were processed (it really stopped)', final.status !== 'cancelled' || final.completed_images < ids.length, `${final.completed_images} of ${ids.length}`);
+  rec.check('fewer than all images were processed (it really stopped)', final.status !== 'canceled' || final.completed_images < ids.length, `${final.completed_images} of ${ids.length}`);
   const again = await api.cancelJob(jobId);
   rec.check('a second cancel is refused (400)', again.status === 400, `${again.status}`);
   const removed = await api.call(`/api/v1/jobs/${jobId}/`, { method: 'DELETE' });

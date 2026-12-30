@@ -71,7 +71,7 @@ export async function runWorker<R = unknown, P = unknown>(
       signal?.aborted &&
       error instanceof ProcError &&
       error.kind === 'failed' &&
-      error.code === 'cancelled'
+      error.code === 'canceled'
     )
       throw new ProcError('aborted', 'the call was aborted and its worker stopped');
     throw error;

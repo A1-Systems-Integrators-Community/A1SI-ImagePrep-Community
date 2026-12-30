@@ -13,7 +13,7 @@ import {
   createAuth,
   delaySeconds,
   newRecoveryCode,
-  normaliseRecoveryCode,
+  normalizeRecoveryCode,
   passwordProblems,
   slugify,
   tokenDigest,
@@ -367,7 +367,7 @@ describe('recovery', () => {
   it('reads the code loosely', () => {
     const code = newRecoveryCode();
     expect(code).toHaveLength(29);
-    expect(normaliseRecoveryCode(' ab-oil ')).toBe('AB011');
+    expect(normalizeRecoveryCode(' ab-oil ')).toBe('AB011');
   });
 
   it('works once, ends the other sessions and gives a new code', async () => {

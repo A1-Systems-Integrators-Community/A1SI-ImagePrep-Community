@@ -270,7 +270,7 @@ async function upscale(
     });
   } catch (error) {
     if (isAbort(error, ctx.signal))
-      throw Object.assign(new Error('cancelled'), { code: 'cancelled' });
+      throw Object.assign(new Error('canceled'), { code: 'canceled' });
     return lanczos('model_failed', REASONS.model_failed);
   } finally {
     await session.release().catch(() => undefined);

@@ -26,16 +26,16 @@ function OpenApp() {
 
   useEffect(() => {
     if (user) return;
-    let cancelled = false;
+    let canceled = false;
     getMe()
       .then(({ data }) => {
-        if (!cancelled) setUser(data);
+        if (!canceled) setUser(data);
       })
       .catch(() => {
-        if (!cancelled) setFailed(true);
+        if (!canceled) setFailed(true);
       });
     return () => {
-      cancelled = true;
+      canceled = true;
     };
   }, [user, setUser, attempt]);
 

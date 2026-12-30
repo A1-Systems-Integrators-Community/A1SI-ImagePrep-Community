@@ -577,7 +577,7 @@
       "LibraryTransfer": {
         "description": "How far one running import or export has got: counts only, no path or file name.",
         "properties": {
-          "cancelling": {
+          "canceling": {
             "readOnly": true,
             "type": "boolean"
           },
@@ -593,7 +593,7 @@
           }
         },
         "required": [
-          "cancelling",
+          "canceling",
           "done",
           "total"
         ],
@@ -2500,13 +2500,13 @@
         "type": "object"
       },
       "ProcessingJobStatusEnum": {
-        "description": "* `pending` - Pending\n* `running` - Running\n* `completed` - Completed\n* `failed` - Failed\n* `cancelled` - Canceled\n* `partial` - Partial",
+        "description": "* `pending` - Pending\n* `running` - Running\n* `completed` - Completed\n* `failed` - Failed\n* `canceled` - Canceled\n* `partial` - Partial",
         "enum": [
           "pending",
           "running",
           "completed",
           "failed",
-          "cancelled",
+          "canceled",
           "partial"
         ],
         "type": "string"
@@ -4779,7 +4779,7 @@
     },
     "/api/v1/images/import-folder/": {
       "post": {
-        "description": "POST /images/import-folder/ ``{\"path\": \"<absolute folder>\", \"folder_id\"?, \"tag_ids\"?, \"transfer\"?: {\"id\"}}``: import the image files under a folder. Main process only.\n\nNo link below the folder is followed; hidden files and folders, system folders, macOS packages and the data folder are left out, and a picture whose content the destination folder already holds is not imported again (``already_present``). 200 ``{\"found\", \"imported\", \"duplicates\", \"already_present\", \"refused\": [{\"name\", \"code\"}] (at most 100), \"refused_total\", \"skipped\": {reason: count}, \"stopped\": null|\"insufficient_space\"|\"cancelled\"|\"folder_not_found\"}`` (the last: the destination folder was deleted while it ran). 400 ``folder_too_large`` (10,000 files or 100,000 entries), ``not_a_folder``, ``inside_library``, ``invalid_path``, ``unreadable``; 404 ``not_found``, ``folder_not_found``, ``tag_not_found``.",
+        "description": "POST /images/import-folder/ ``{\"path\": \"<absolute folder>\", \"folder_id\"?, \"tag_ids\"?, \"transfer\"?: {\"id\"}}``: import the image files under a folder. Main process only.\n\nNo link below the folder is followed; hidden files and folders, system folders, macOS packages and the data folder are left out, and a picture whose content the destination folder already holds is not imported again (``already_present``). 200 ``{\"found\", \"imported\", \"duplicates\", \"already_present\", \"refused\": [{\"name\", \"code\"}] (at most 100), \"refused_total\", \"skipped\": {reason: count}, \"stopped\": null|\"insufficient_space\"|\"canceled\"|\"folder_not_found\"}`` (the last: the destination folder was deleted while it ran). 400 ``folder_too_large`` (10,000 files or 100,000 entries), ``not_a_folder``, ``inside_library``, ``invalid_path``, ``unreadable``; 404 ``not_found``, ``folder_not_found``, ``tag_not_found``.",
         "operationId": "v1_images_import_folder_create",
         "responses": {
           "200": {
@@ -4793,7 +4793,7 @@
     },
     "/api/v1/images/import/": {
       "post": {
-        "description": "POST /images/import/ ``{\"paths\": [...] (1-10000), \"folder_id\"?, \"tag_ids\"?, \"transfer\"?: {\"id\"}}``: copy files into the library. ``transfer`` names the operation (progress and cancel). The body may be 16 MiB. A picture whose content the destination folder already holds is not imported again.\n\n200 ``{\"results\", \"stopped\": null|\"cancelled\"|\"folder_not_found\"}`` (the destination folder was deleted while it ran), one result per path tried, in order: ``{\"index\", \"status\": \"ok\", \"id\", \"duplicate\"}`` or ``{\"index\",\n\"status\": \"present\", \"id\"}`` (the picture already there) or ``{\"index\", \"status\": \"refused\", \"code\"}``. The answer and the log (one JSON line per path) never hold a path or a name.",
+        "description": "POST /images/import/ ``{\"paths\": [...] (1-10000), \"folder_id\"?, \"tag_ids\"?, \"transfer\"?: {\"id\"}}``: copy files into the library. ``transfer`` names the operation (progress and cancel). The body may be 16 MiB. A picture whose content the destination folder already holds is not imported again.\n\n200 ``{\"results\", \"stopped\": null|\"canceled\"|\"folder_not_found\"}`` (the destination folder was deleted while it ran), one result per path tried, in order: ``{\"index\", \"status\": \"ok\", \"id\", \"duplicate\"}`` or ``{\"index\",\n\"status\": \"present\", \"id\"}`` (the picture already there) or ``{\"index\", \"status\": \"refused\", \"code\"}``. The answer and the log (one JSON line per path) never hold a path or a name.",
         "operationId": "v1_images_import_create",
         "responses": {
           "200": {
@@ -5367,7 +5367,7 @@
     },
     "/api/v1/jobs/{id}/cancel/": {
       "post": {
-        "description": "POST /jobs/{id}/cancel/ -- cancel a pending or running job.\n\nThe job becomes ``cancelled`` at once (400 ``job_not_cancellable`` when it is already over). A running\nimage stops at its next upscale tile or step (``TaskCancelled``), keeps nothing, and gets one ``cancelled``\nhistory row; queued images are skipped. A worker still running ``CANCEL_GRACE_MS`` later is killed by\nthe supervisor. Outputs of images that had already finished stay.",
+        "description": "POST /jobs/{id}/cancel/ -- cancel a pending or running job.\n\nThe job becomes ``canceled`` at once (400 ``job_not_cancelable`` when it is already over). A running\nimage stops at its next upscale tile or step (``TaskCanceled``), keeps nothing, and gets one ``canceled``\nhistory row; queued images are skipped. A worker still running ``CANCEL_GRACE_MS`` later is killed by\nthe supervisor. Outputs of images that had already finished stay.",
         "operationId": "v1_jobs_cancel_create",
         "parameters": [
           {
@@ -5473,7 +5473,7 @@
     },
     "/api/v1/library/export/": {
       "post": {
-        "description": "POST /library/export/ ``{\"path\": \"<absolute, new, ends .imageprep>\", \"transfer\"?: {\"id\"}}``: write this organization's library. 409 ``cancelled`` when it was stopped: no file is left.",
+        "description": "POST /library/export/ ``{\"path\": \"<absolute, new, ends .imageprep>\", \"transfer\"?: {\"id\"}}``: write this organization's library. 409 ``canceled`` when it was stopped: no file is left.",
         "operationId": "v1_library_export_create",
         "responses": {
           "200": {
@@ -5487,7 +5487,7 @@
     },
     "/api/v1/library/import/": {
       "post": {
-        "description": "POST /library/import/ ``{\"path\": \"<an .imageprep file>\", \"transfer\"?: {\"id\"}}``: read a bundle into this organization's library. 200 ``{\"counts\", \"duplicates\", \"skipped\", \"stopped\": null|\"cancelled\"}``.",
+        "description": "POST /library/import/ ``{\"path\": \"<an .imageprep file>\", \"transfer\"?: {\"id\"}}``: read a bundle into this organization's library. 200 ``{\"counts\", \"duplicates\", \"skipped\", \"stopped\": null|\"canceled\"}``.",
         "operationId": "v1_library_import_create",
         "responses": {
           "200": {

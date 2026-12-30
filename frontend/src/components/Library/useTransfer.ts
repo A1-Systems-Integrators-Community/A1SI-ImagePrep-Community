@@ -30,9 +30,7 @@ export function useTransfer() {
       } catch {
         result = { kind: 'error', code: 'refused' };
       }
-      setState(
-        result.kind === 'cancelled' ? { phase: 'idle' } : { phase: 'result', title, result },
-      );
+      setState(result.kind === 'canceled' ? { phase: 'idle' } : { phase: 'result', title, result });
       return result;
     },
     [],

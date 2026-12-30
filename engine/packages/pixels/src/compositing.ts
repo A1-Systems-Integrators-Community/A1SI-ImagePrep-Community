@@ -49,7 +49,7 @@ function pilBilinearCoefficients(
  * pass first into 8 bits, then the vertical. libvips' linear enlargement is not it (its grain is far smoother:
  * neighboring pixels correlate 0.85 against 0.55 here, at size 1.5).
  */
-export function pilBilinearGrey(
+export function pilBilinearGray(
   src: Uint8Array,
   sw: number,
   sh: number,
@@ -97,14 +97,14 @@ export async function filmGrain(
   rng: Rng,
   intensity = 25,
   grainSize = 1.5,
-  colourGrain = true,
+  colorGrain = true,
 ): Promise<Raster> {
   const { rgb, alpha } = splitAlpha(r);
   const out = Uint8Array.from(bytes(rgb));
   const w = r.width;
   const h = r.height;
   const sigma = ((intensity * 2.55) / 100) * 25;
-  const layers = colourGrain ? 3 : 1;
+  const layers = colorGrain ? 3 : 1;
 
   let coarse: Uint8Array[] | null = null;
   if (grainSize > 1) {
@@ -115,7 +115,7 @@ export async function filmGrain(
       const small = new Uint8Array(sw * sh);
       for (let i = 0; i < small.length; i++)
         small[i] = Math.trunc(clamp(Math.fround(rng.normal(sigma) + 128), 0, 255));
-      const big = pilBilinearGrey(small, sw, sh, w, h);
+      const big = pilBilinearGray(small, sw, sh, w, h);
       coarse.push(big);
     }
   }
@@ -125,9 +125,9 @@ export async function filmGrain(
       for (let x = 0; x < w; x++) {
         const i = y * w + x;
         const base = i * 3;
-        const shared = colourGrain ? 0 : coarse ? coarse[0]![i]! - 128 : rng.normal(sigma);
+        const shared = colorGrain ? 0 : coarse ? coarse[0]![i]! - 128 : rng.normal(sigma);
         for (let c = 0; c < 3; c++) {
-          const noise = !colourGrain ? shared : coarse ? coarse[c]![i]! - 128 : rng.normal(sigma);
+          const noise = !colorGrain ? shared : coarse ? coarse[c]![i]! - 128 : rng.normal(sigma);
           out[base + c] = Math.trunc(clamp(Math.fround(out[base + c]! + noise), 0, 255));
         }
       }

@@ -58,7 +58,7 @@ export function newRecoveryCode(): string {
 }
 
 /** Upper case, no hyphens or spaces, and the letters Crockford reads as digits (O as 0, I and L as 1). */
-export function normaliseRecoveryCode(code: string): string {
+export function normalizeRecoveryCode(code: string): string {
   return code
     .toUpperCase()
     .replace(/\s+/g, '')

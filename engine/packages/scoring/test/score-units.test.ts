@@ -187,7 +187,7 @@ describe('the EXIF test branches', () => {
   });
 });
 
-const grey = (w: number, h: number, f: (x: number, y: number) => number): Uint8Array =>
+const gray = (w: number, h: number, f: (x: number, y: number) => number): Uint8Array =>
   Uint8Array.from({ length: w * h }, (_, i) => f(i % w, Math.floor(i / w)));
 const rgb = (w: number, h: number, f: (x: number, y: number, c: number) => number): PixelImage => ({
   width: w,
@@ -200,7 +200,7 @@ const rgb = (w: number, h: number, f: (x: number, y: number, c: number) => numbe
 
 describe('the pixel tests on small inputs', () => {
   it('give the neutral score below their minimum sizes', () => {
-    const g = grey(10, 10, () => 5);
+    const g = gray(10, 10, () => 5);
     const im = rgb(10, 10, () => 5);
     expect(checkJpegArtifacts(g, 10, 10, 'jpeg')).toBe(0.5);
     expect(checkNoiseUniformity(g, 10, 10)).toBe(0.5);
@@ -212,7 +212,7 @@ describe('the pixel tests on small inputs', () => {
     expect(checkSaturation(im)).toBe(0.5);
     expect(
       checkJpegArtifacts(
-        grey(40, 40, () => 1),
+        gray(40, 40, () => 1),
         40,
         40,
         'png',
@@ -221,13 +221,13 @@ describe('the pixel tests on small inputs', () => {
   });
 
   it('handle flat images and degenerate statistics', () => {
-    const flat = grey(200, 200, () => 100);
+    const flat = gray(200, 200, () => 100);
     expect(checkJpegArtifacts(flat, 200, 200, 'jpeg')).toBe(0.5);
     expect(checkNoiseUniformity(flat, 200, 200)).toBe(0.9);
     expect(checkEdgeConsistency(flat, 200, 200)).toBe(0.5);
     expect(
       checkVignetting(
-        grey(200, 200, () => 0),
+        gray(200, 200, () => 0),
         200,
         200,
       ),
@@ -240,13 +240,13 @@ describe('the pixel tests on small inputs', () => {
 
   it('read structure: blocks, vignetting, fringing, saturation, gray images', () => {
     // 8-pixel blocks of different brightness: boundary gradients dominate
-    const blocks = grey(
+    const blocks = gray(
       160,
       160,
       (x, y) => 50 + (x % 8) + (y % 8) + (((x >> 3) + (y >> 3)) % 2) * 60,
     );
     expect(checkJpegArtifacts(blocks, 160, 160, 'jpeg')).toBeLessThan(0.2);
-    const vignetted = grey(
+    const vignetted = gray(
       200,
       200,
       (x, y) => 200 - Math.round(((x - 100) ** 2 + (y - 100) ** 2) / 120),
@@ -262,7 +262,7 @@ describe('the pixel tests on small inputs', () => {
     expect(checkSaturation(noisy)).toBeGreaterThan(0);
     expect(
       checkEdgeConsistency(
-        grey(200, 200, (x, y) => (x * y) & 255),
+        gray(200, 200, (x, y) => (x * y) & 255),
         200,
         200,
       ),
@@ -271,7 +271,7 @@ describe('the pixel tests on small inputs', () => {
       width: 100,
       height: 100,
       channels: 1 as const,
-      data: grey(100, 100, (x, y) => (x * 3 + y * 5) & 255),
+      data: gray(100, 100, (x, y) => (x * 3 + y * 5) & 255),
     };
     expect(checkSaturation(g1)).toBe(0.5);
     expect(grayOf(g1)).toBe(g1.data);
@@ -305,7 +305,7 @@ describe('the double-compression test', () => {
       width: 96,
       height: 96,
       channels: 1,
-      data: grey(96, 96, (x, y) => (x * 2 + y) & 255),
+      data: gray(96, 96, (x, y) => (x * 2 + y) & 255),
     };
     expect(await checkJpegDoubleCompression(g, 'jpeg', sharpCodec)).toBeGreaterThan(0);
     const wrongSize: Codec = {
@@ -319,8 +319,8 @@ describe('the double-compression test', () => {
       decodeJpeg: async (b) => ({ ...photo, data: b }),
     };
     expect(await checkJpegDoubleCompression(photo, 'jpeg', lossless)).toBe(0.5);
-    const colour: Codec = { ...sharpCodec, decodeJpeg: async () => photo };
-    expect(await checkJpegDoubleCompression(g, 'jpeg', colour)).toBeGreaterThanOrEqual(0.1);
+    const color: Codec = { ...sharpCodec, decodeJpeg: async () => photo };
+    expect(await checkJpegDoubleCompression(g, 'jpeg', color)).toBeGreaterThanOrEqual(0.1);
     // a curve with a dip in the middle (a second compression at a known quality) scores as natural
     let call = 0;
     const dips = [10, 8, 6, 3, 6, 7, 8, 9];
@@ -399,7 +399,7 @@ describe('the composite', () => {
     const raw = { raw: { width: 16, height: 16, channels: 3 as const } };
     const tiff = await sharp(rgb, raw)
       .withExif({ IFD0: { Make: 'Canon' } })
-      .toColourspace('cmyk')
+      .toColorspace('cmyk')
       .tiff()
       .toBuffer();
     const cmyk = await sharpCodec.decode(new Uint8Array(tiff));
@@ -431,7 +431,7 @@ describe('the composite', () => {
     expect(untagged.tagged).toBe(false);
     expect((await untagged.toSrgb()).data).toBe(untagged.data);
     expect((await sharpCodec.decode(corpus('syn_tiff.tiff'))).exif).not.toBeNull();
-    expect((await sharpCodec.decode(corpus('syn_grey.png'))).channels).toBe(1);
+    expect((await sharpCodec.decode(corpus('syn_gray.png'))).channels).toBe(1);
     expect((await sharpCodec.decode(corpus('syn_rgba.png'))).channels).toBe(3);
     expect((await sharpCodec.decode(corpus('fixtures_gradient.avif'))).format).toBe('avif');
     expect((await sharpCodec.decode(corpus('syn_webp.webp'))).format).toBe('webp');

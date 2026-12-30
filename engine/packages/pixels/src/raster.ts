@@ -5,7 +5,7 @@
 // Raster helpers: 8-bit RGB or RGBA, and the sharp bridge. Sharp runs with `cache(false)` and a bounded concurrency
 // (`configureSharp`), so a worker's libvips keeps no operation cache and no more threads than the worker may use.
 import sharp, { type Sharp } from 'sharp';
-import type { ColourSpace, Raster } from './types.js';
+import type { ColorSpace, Raster } from './types.js';
 import { StepError } from './types.js';
 
 let configured = false;
@@ -34,7 +34,7 @@ export function makeRaster(
   width: number,
   height: number,
   channels: 3 | 4,
-  colourSpace: ColourSpace = 'srgb',
+  colorSpace: ColorSpace = 'srgb',
   data?: Uint8Array,
 ): Raster {
   return {
@@ -43,7 +43,7 @@ export function makeRaster(
     channels,
     depth: 8,
     data: data ?? new Uint8Array(width * height * channels),
-    colourSpace,
+    colorSpace,
     icc: null,
   };
 }
@@ -112,7 +112,7 @@ export function sharpOf(r: Raster): Sharp {
 export async function rasterOf(
   pipeline: Sharp,
   channels: 3 | 4,
-  like: { colourSpace: ColourSpace },
+  like: { colorSpace: ColorSpace },
 ): Promise<Raster> {
   const p = channels === 4 ? pipeline.ensureAlpha() : pipeline.removeAlpha();
   const { data, info } = await p.raw().toBuffer({ resolveWithObject: true });
@@ -124,7 +124,7 @@ export async function rasterOf(
     channels,
     depth: 8,
     data: new Uint8Array(data.buffer, data.byteOffset, data.byteLength),
-    colourSpace: like.colourSpace,
+    colorSpace: like.colorSpace,
     icc: null,
   };
 }

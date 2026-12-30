@@ -47,7 +47,7 @@ const STATUS_COLORS: Record<
   running: 'primary',
   completed: 'success',
   failed: 'error',
-  cancelled: 'warning',
+  canceled: 'warning',
   partial: 'info',
 };
 
@@ -56,7 +56,7 @@ const STATUS_LABELS: Record<JobStatus, string> = {
   running: 'Running',
   completed: 'Completed',
   failed: 'Failed',
-  cancelled: 'Canceled',
+  canceled: 'Canceled',
   partial: 'Partial',
 };
 
@@ -201,7 +201,7 @@ export default function JobCard({
     <Card
       variant="outlined"
       sx={{
-        opacity: job.status === 'cancelled' ? 0.6 : 1,
+        opacity: job.status === 'canceled' ? 0.6 : 1,
         borderColor: isActive ? 'primary.main' : 'divider',
         transition: 'opacity 0.3s ease',
         '&:hover .job-checkbox': { opacity: 1 },

@@ -239,7 +239,7 @@ export async function exportLibrary(
   tracker: Tracker = UNTRACKED,
 ): Promise<ExportResult> {
   const halt = () => {
-    if (tracker.cancelled()) throw new BundleError('cancelled');
+    if (tracker.canceled()) throw new BundleError('canceled');
   };
   const { db } = ctx.deps;
   if (
@@ -604,7 +604,7 @@ export interface ImportResult {
   duplicates: number;
   skipped: Record<string, number>;
   /** A Cancel (or the app closing) left the rest of the bundle untouched. */
-  stopped: 'cancelled' | null;
+  stopped: 'canceled' | null;
 }
 
 /** Asked before each row: true, once and from then on, when the import is to go no further. */
@@ -816,8 +816,8 @@ async function runImport(
   const { db } = ctx.deps;
   const state: Pick<ImportResult, 'stopped'> = { stopped: null };
   const halt: Halt = () => {
-    if (!tracker.cancelled()) return false;
-    state.stopped = 'cancelled';
+    if (!tracker.canceled()) return false;
+    state.stopped = 'canceled';
     return true;
   };
   const entries = await checkArchive(ctx, reader);
@@ -1410,7 +1410,7 @@ async function importJobs(
     const status =
       ref(row.status) !== null && JOB_STATUSES.has(row.status as string)
         ? (row.status as string)
-        : 'cancelled';
+        : 'canceled';
     const numbers = [row.total_images, row.completed_images, row.failed_images];
     if (!numbers.every(isInt31)) {
       skip('invalid_row');

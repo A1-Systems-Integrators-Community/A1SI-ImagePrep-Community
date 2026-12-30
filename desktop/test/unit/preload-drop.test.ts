@@ -10,7 +10,7 @@ type Listener = (event: unknown) => void;
 
 const electron = vi.hoisted(() => ({
   api: {} as Record<string, (options?: unknown) => unknown>,
-  invoke: vi.fn().mockResolvedValue({ kind: 'cancelled' }),
+  invoke: vi.fn().mockResolvedValue({ kind: 'canceled' }),
 }));
 
 vi.mock('electron', () => ({

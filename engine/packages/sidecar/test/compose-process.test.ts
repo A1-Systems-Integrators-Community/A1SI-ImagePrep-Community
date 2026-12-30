@@ -384,12 +384,12 @@ describe('a canceled job', () => {
         upscale_scale: 2,
       });
       expect(created.status).toBe(201);
-      const cancelled = await call('POST', `/api/v1/jobs/${created.json.id}/cancel/`);
-      expect(cancelled.json.status).toBe('cancelled');
+      const canceled = await call('POST', `/api/v1/jobs/${created.json.id}/cancel/`);
+      expect(canceled.json.status).toBe('canceled');
       // the queue drains: process_batch skips it, or its image stops at the next step and keeps nothing
       await new Promise((resolve) => setTimeout(resolve, 3000));
       const after = (await call('GET', `/api/v1/jobs/${created.json.id}/`)).json;
-      expect(after.status).toBe('cancelled');
+      expect(after.status).toBe('canceled');
       const outputs = await call('GET', `/api/v1/images/${imageId}/outputs/`);
       const mine = (outputs.json.results ?? outputs.json).filter(
         (o: any) => o.job === created.json.id,

@@ -43,7 +43,7 @@ export {
 export {
   ImageProgress,
   LABELS,
-  TaskCancelled,
+  TaskCanceled,
   UPSCALE_WEIGHT,
   WRITE_EVERY_MS,
   label,

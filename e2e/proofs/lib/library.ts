@@ -45,15 +45,15 @@ export interface LibItem {
   from?: string;
   reference?: string;
   title?: string;
-  licence?: string;
+  license?: string;
   author?: string;
   sha256?: string;
 }
 
-type SourceRow = Omit<LibItem, 'ext' | 'present' | 'derived' | 'title' | 'licence' | 'author' | 'tags'> & {
+type SourceRow = Omit<LibItem, 'ext' | 'present' | 'derived' | 'title' | 'license' | 'author' | 'tags'> & {
   tags?: string[];
   origin?: { title?: string };
-  licence?: { name?: string; author?: string };
+  license?: { name?: string; author?: string };
 };
 
 type DerivedRow = Omit<LibItem, 'file' | 'present' | 'bytes' | 'derived' | 'tags'> & { tags?: string[] };
@@ -130,7 +130,7 @@ export class Library {
 /** The items of a manifest folder. */
 export function loadItems(manifests = MANIFEST_DIR): LibItem[] {
   const items: LibItem[] = [];
-  for (const { origin, licence, ...row } of readJson<SourceRow[]>(path.join(manifests, 'sources.json'), [])) {
+  for (const { origin, license, ...row } of readJson<SourceRow[]>(path.join(manifests, 'sources.json'), [])) {
     const file = path.join(LIBRARY_DIR, row.file);
     items.push({
       ...row,
@@ -140,8 +140,8 @@ export function loadItems(manifests = MANIFEST_DIR): LibItem[] {
       tags: row.tags ?? [],
       derived: false,
       title: origin?.title,
-      licence: licence?.name,
-      author: licence?.author,
+      license: license?.name,
+      author: license?.author,
     });
   }
   const lock = readJson<{ derived: Record<string, LockRow> }>(path.join(LIBRARY_DIR, 'lock.json'), { derived: {} }).derived;

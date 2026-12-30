@@ -218,26 +218,26 @@ describe('a job runs end to end', () => {
 describe('a canceled job keeps nothing', () => {
   it('skips an image of a canceled job, and never queues a canceled job', async () => {
     const a = await w.addImage();
-    const id = await w.addJob(PNG, [a], 1, 'cancelled');
+    const id = await w.addJob(PNG, [a], 1, 'canceled');
     await runJob(id);
     const done = await job(id);
-    expect([done.status, done.total_images]).toEqual(['cancelled', 0]);
+    expect([done.status, done.total_images]).toEqual(['canceled', 0]);
     expect(await outputs(id)).toEqual([]);
     const r = await single(id, a);
     expect(r).toEqual({ status: 'skipped', image_id: dashed(a), error: 'Job canceled' });
   });
 
-  it('discards the half-run: output, file and history go, one "cancelled" row stays', async () => {
+  it('discards the half-run: output, file and history go, one "canceled" row stays', async () => {
     const a = await w.addImage();
     const id = await w.addJob(PNG, [a]);
     await runJob(id);
     const [out] = await outputs(id);
-    await w.run.discardCancelled(dashed(id), 1, dashed(a), 'resize');
+    await w.run.discardCanceled(dashed(id), 1, dashed(a), 'resize');
     expect(await outputs(id)).toEqual([]);
     expect(await w.files.exists(out!.file)).toBe(false);
     const rows = await history(id);
     expect(rows.map((r) => [r.operation, r.status, r.error_message])).toEqual([
-      ['cancelled', 'skipped', 'Canceled by the user.'],
+      ['canceled', 'skipped', 'Canceled by the user.'],
     ]);
     expect(JSON.parse(rows[0]!.parameters)).toEqual({ during: 'resize' });
   });
@@ -262,7 +262,7 @@ describe('a canceled job keeps nothing', () => {
             onProgress: (fraction: number) => {
               flipped ??= ref
                 .db!.updateTable('processing_processingjob')
-                .set({ status: 'cancelled' })
+                .set({ status: 'canceled' })
                 .execute();
               void flipped.then(() => report?.(fraction));
             },
@@ -277,7 +277,7 @@ describe('a canceled job keeps nothing', () => {
     expect(r).toEqual({ status: 'skipped', image_id: dashed(a), error: 'Job canceled' });
     expect(await outputs(id)).toEqual([]);
     const rows = await history(id);
-    expect(rows.map((x) => [x.operation, x.status])).toEqual([['cancelled', 'skipped']]);
+    expect(rows.map((x) => [x.operation, x.status])).toEqual([['canceled', 'skipped']]);
     expect(JSON.parse(rows[0]!.parameters)).toEqual({ during: 'resize' });
     expect((await job(id)).completed_images).toBe(0);
   });
@@ -291,7 +291,7 @@ describe('a canceled job keeps nothing', () => {
       if (key.includes('/outputs/')) {
         await w.db
           .updateTable('processing_processingjob')
-          .set({ status: 'cancelled' })
+          .set({ status: 'canceled' })
           .where('id', '=', id)
           .execute();
       }
@@ -304,7 +304,7 @@ describe('a canceled job keeps nothing', () => {
     expect([done.completed_images, done.failed_images]).toEqual([0, 0]);
     const left = await w.db.selectFrom('images_outputimage').select('file').execute();
     for (const row of left) expect(row.file).not.toMatch(/\/outputs\/[^/]+\/[0-9a-f-]{36}\.png$/);
-    expect((await history(id)).map((x) => x.operation)).toEqual(['cancelled']);
+    expect((await history(id)).map((x) => x.operation)).toEqual(['canceled']);
   });
 });
 

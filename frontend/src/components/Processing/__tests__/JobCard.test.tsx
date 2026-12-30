@@ -104,7 +104,7 @@ describe('JobCard', () => {
       ['running', 'Running'],
       ['completed', 'Completed'],
       ['failed', 'Failed'],
-      ['cancelled', 'Canceled'],
+      ['canceled', 'Canceled'],
       ['partial', 'Partial'],
     ])('renders the %s status chip with label %s', (status, label) => {
       render(<JobCard job={makeJob({ status })} />);
@@ -213,7 +213,7 @@ describe('JobCard', () => {
     });
 
     it('shows no stage for a job that is not running', () => {
-      render(<JobCard job={makeJob({ status: 'cancelled', stage: 'upscale' })} />);
+      render(<JobCard job={makeJob({ status: 'canceled', stage: 'upscale' })} />);
       expect(screen.queryByText(/Upscaling/)).toBeNull();
       expect(screen.getByText('Canceled')).toBeInTheDocument();
     });
@@ -358,7 +358,7 @@ describe('JobCard', () => {
 
   describe('canceled jobs', () => {
     it('renders the Canceled status chip and dims the card', () => {
-      render(<JobCard job={makeJob({ status: 'cancelled' })} />);
+      render(<JobCard job={makeJob({ status: 'canceled' })} />);
       expect(screen.getByText('Canceled')).toBeInTheDocument();
     });
   });

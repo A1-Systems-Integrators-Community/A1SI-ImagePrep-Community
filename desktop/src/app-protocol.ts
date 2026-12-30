@@ -211,7 +211,7 @@ export async function forwardToSidecar(
     try {
       return await send(session, { ...forward, signal: request.signal });
     } catch (error) {
-      if (request.signal.aborted) return refusal('cancelled', 'The request was canceled.');
+      if (request.signal.aborted) return refusal('canceled', 'The request was canceled.');
       // One that never got in is asked again for as long as that engine is there: the supervisor sees to it
       if (neverSent(error) && (asked === null || asked === session)) {
         asked = session;

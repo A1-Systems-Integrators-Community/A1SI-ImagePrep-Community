@@ -215,9 +215,9 @@ export function bilateral8(
   const sc = sigmaColor <= 0 ? 1 : sigmaColor;
   const ss = sigmaSpace <= 0 ? 1 : sigmaSpace;
   const radius = bilateralRadius(d, ss);
-  const colourCoeff = -0.5 / (sc * sc);
-  const colour = new Float32Array(256 * 3);
-  for (let i = 0; i < colour.length; i++) colour[i] = Math.fround(Math.exp(i * i * colourCoeff));
+  const colorCoeff = -0.5 / (sc * sc);
+  const color = new Float32Array(256 * 3);
+  for (let i = 0; i < color.length; i++) color[i] = Math.fround(Math.exp(i * i * colorCoeff));
   const taps = spaceTaps(radius, ss);
   const nTaps = taps.weight.length;
   const out = new Uint8Array(src.length);
@@ -243,7 +243,7 @@ export function bilateral8(
         const b = src[p + 2]!;
         const dist =
           (r > r0 ? r - r0 : r0 - r) + (g > g0 ? g - g0 : g0 - g) + (b > b0 ? b - b0 : b0 - b);
-        const w = taps.weight[k]! * colour[dist]!;
+        const w = taps.weight[k]! * color[dist]!;
         sr += r * w;
         sg += g * w;
         sb += b * w;
@@ -278,7 +278,7 @@ export function bilateralFloat(
     if (v > hi) hi = v;
   }
   if (Math.abs(lo - hi) < 1.1920929e-7) return Float32Array.from(src);
-  const colourCoeff = -0.5 / (sc * sc);
+  const colorCoeff = -0.5 / (sc * sc);
   const bins = 1 << 12;
   const len = Math.fround(hi - lo);
   const scaleIndex = Math.fround(bins / len);
@@ -287,7 +287,7 @@ export function bilateralFloat(
   for (let i = 0; i < bins + 2; i++) {
     if (last > 0) {
       const val = i / scaleIndex;
-      lut[i] = Math.fround(Math.exp(val * val * colourCoeff));
+      lut[i] = Math.fround(Math.exp(val * val * colorCoeff));
       last = lut[i]!;
     } else lut[i] = 0;
   }

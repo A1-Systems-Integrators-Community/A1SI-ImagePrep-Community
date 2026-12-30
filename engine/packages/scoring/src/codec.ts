@@ -74,8 +74,8 @@ export const sharpCodec: Codec = {
     if (header.mode === 'CMYK') {
       const out = await sharp(input, { failOn: DECODE_FAIL_ON })
         .keepIccProfile()
-        .pipelineColourspace('cmyk')
-        .toColourspace('cmyk')
+        .pipelineColorspace('cmyk')
+        .toColorspace('cmyk')
         .raw()
         .toBuffer({ resolveWithObject: true });
       const data = new Uint8Array(out.data.buffer, out.data.byteOffset, out.data.byteLength);
@@ -92,9 +92,9 @@ export const sharpCodec: Codec = {
       if (!convert) image = image.keepIccProfile();
       // gray stays gray; everything else is RGB without alpha (dropped, not flattened)
       const space = String(meta.space);
-      const grey =
+      const gray =
         space === 'b-w' || space === 'grey16' || meta.channels === 1 || meta.channels === 2;
-      image = image.removeAlpha().toColourspace(grey ? 'b-w' : 'srgb');
+      image = image.removeAlpha().toColorspace(gray ? 'b-w' : 'srgb');
       const out = await image.raw({ depth: 'uchar' }).toBuffer({ resolveWithObject: true });
       return {
         width: out.info.width,
@@ -122,7 +122,7 @@ export const sharpCodec: Codec = {
         raw: { width: image.width, height: image.height, channels: image.channels },
       },
     )
-      .jpeg({ quality, chromaSubsampling: subsampling, mozjpeg: false, optimiseCoding: false })
+      .jpeg({ quality, chromaSubsampling: subsampling, mozjpeg: false, optimizeCoding: false })
       .toBuffer();
     return new Uint8Array(out.buffer, out.byteOffset, out.byteLength);
   },

@@ -153,7 +153,7 @@ export interface RefusedFile {
 }
 
 export type BridgeResult =
-  | { kind: 'cancelled' }
+  | { kind: 'canceled' }
   | { kind: 'error'; code: string; status?: number }
   | {
       kind: 'imported';
@@ -169,17 +169,17 @@ export type BridgeResult =
       /** The engine stopped before the last file: the counts stand, and this is why the rest didn't go. */
       error?: { code: string };
       /** The person pressed Cancel: the counts are what was imported before it took effect. */
-      stopped?: 'cancelled';
+      stopped?: 'canceled';
     }
   | { kind: 'exported'; counts: Record<string, number>; bytes: number; missingFiles: number }
   /** A canceled export: no file was written. */
-  | { kind: 'export-cancelled' }
+  | { kind: 'export-canceled' }
   | {
       kind: 'library-imported';
       counts: Record<string, number>;
       duplicates: number;
       skipped: Record<string, number>;
-      stopped?: 'cancelled';
+      stopped?: 'canceled';
     }
   | { kind: 'saved'; bytes: number }
   | { kind: 'restored' };
@@ -230,17 +230,17 @@ const whole = (value: unknown): number =>
 const isCount = (value: unknown): value is number =>
   typeof value === 'number' && Number.isInteger(value) && value >= 0;
 
-const cancelled = (body: unknown): boolean =>
+const canceled = (body: unknown): boolean =>
   typeof body === 'object' &&
   body !== null &&
-  (body as { stopped?: unknown }).stopped === 'cancelled';
+  (body as { stopped?: unknown }).stopped === 'canceled';
 
 /** What an import's answer says stopped it: a Cancel is what was asked for; anything else is an error. */
 function stoppedBy(body: unknown): {
-  stopped?: 'cancelled';
+  stopped?: 'canceled';
   error?: { code: string };
 } {
-  if (cancelled(body)) return { stopped: 'cancelled' };
+  if (canceled(body)) return { stopped: 'canceled' };
   const stopped = (body as { stopped?: unknown } | null)?.stopped;
   return typeof stopped === 'string' && CODE.test(stopped) ? { error: { code: stopped } } : {};
 }
@@ -461,10 +461,10 @@ export function createBridge(deps: BridgeDeps) {
     const parsed = parseImportImages(options);
     if (!parsed) return error('invalid_arguments');
     const picked = await deps.dialogs.pickImages();
-    if (!picked || picked.length === 0) return { kind: 'cancelled' };
+    if (!picked || picked.length === 0) return { kind: 'canceled' };
     if (!picked.every(isDialogPath)) return error('invalid_arguments');
     if (picked.length > MAX_IMPORT_FILES) return error('too_many_files');
-    if (running.cancel) return { ...nothingImported, stopped: 'cancelled' };
+    if (running.cancel) return { ...nothingImported, stopped: 'canceled' };
     return sendFiles(parsed, picked, running);
   }
 
@@ -520,9 +520,9 @@ export function createBridge(deps: BridgeDeps) {
     const parsed = parseImportImages(options);
     if (!parsed) return error('invalid_arguments');
     const folder = await deps.dialogs.pickFolder();
-    if (!folder) return { kind: 'cancelled' };
+    if (!folder) return { kind: 'canceled' };
     if (!isDialogPath(folder)) return error('invalid_arguments');
-    if (running.cancel) return { ...nothingImported, stopped: 'cancelled' };
+    if (running.cancel) return { ...nothingImported, stopped: 'canceled' };
     return sendFolder(parsed, folder, running);
   }
 
@@ -585,7 +585,7 @@ export function createBridge(deps: BridgeDeps) {
     const shares = [...new Set(paths.filter(isNetworkPath).map(shareRoot))];
     if (shares.length > MAX_DROPPED_FOLDERS) return error('too_many_locations');
     if (shares.length > 0 && !(await deps.dialogs.confirmDrop('network', shares.map(shownPath)))) {
-      return { kind: 'cancelled' };
+      return { kind: 'canceled' };
     }
     const files: string[] = [];
     const folders: string[] = [];
@@ -596,7 +596,7 @@ export function createBridge(deps: BridgeDeps) {
       folders.length > 0 &&
       !(await deps.dialogs.confirmDrop('folders', folders.map(shownPath)))
     ) {
-      return { kind: 'cancelled' };
+      return { kind: 'canceled' };
     }
 
     const parts: { folder?: string; send: () => Promise<BridgeResult> }[] = [
@@ -607,7 +607,7 @@ export function createBridge(deps: BridgeDeps) {
       ? { ...nothingImported, skipped: { not_on_disk: pathless } }
       : nothingImported;
     for (const [index, part] of parts.entries()) {
-      if (running.cancel) return { ...done, stopped: 'cancelled' };
+      if (running.cancel) return { ...done, stopped: 'canceled' };
       // Each request is a transfer of its own to the engine
       if (index > 0) Object.assign(running, { id: randomUUID(), told: false });
       const result = await part.send();
@@ -632,10 +632,10 @@ export function createBridge(deps: BridgeDeps) {
     const context = parseContext(options);
     if (!context) return error('invalid_arguments');
     let target = await deps.dialogs.pickExportTarget();
-    if (!target) return { kind: 'cancelled' };
+    if (!target) return { kind: 'canceled' };
     if (!isDialogPath(target)) return error('invalid_arguments');
     if (!target.toLowerCase().endsWith('.imageprep')) target += '.imageprep';
-    if (running.cancel) return { kind: 'export-cancelled' };
+    if (running.cancel) return { kind: 'export-canceled' };
     const request = { path: target, transfer: { id: running.id } };
     const answer = await watched(running, { done: 0, total: null }, () =>
       send(context, '/api/v1/library/export/', request, UNTIMED),
@@ -643,8 +643,8 @@ export function createBridge(deps: BridgeDeps) {
     if (isResult(answer)) return answer;
     const body = (answer.body ?? {}) as Record<string, unknown>;
     if (answer.status !== 200) {
-      return codeOf(body) === 'cancelled'
-        ? { kind: 'export-cancelled' }
+      return codeOf(body) === 'canceled'
+        ? { kind: 'export-canceled' }
         : error(codeOf(body), answer.status);
     }
     return {
@@ -659,7 +659,7 @@ export function createBridge(deps: BridgeDeps) {
     const context = parseContext(options);
     if (!context) return error('invalid_arguments');
     const file = await deps.dialogs.pickLibraryFile();
-    if (!file) return { kind: 'cancelled' };
+    if (!file) return { kind: 'canceled' };
     if (!isDialogPath(file)) return error('invalid_arguments');
     return sendLibrary(context, file, running);
   }
@@ -672,13 +672,13 @@ export function createBridge(deps: BridgeDeps) {
     const context = parseContext(options);
     if (!context) return error('invalid_arguments');
     const given = deps.opened?.take();
-    if (!given) return { kind: 'cancelled' };
+    if (!given) return { kind: 'canceled' };
     const { file, others } = given;
     const name = shownPath(path.basename(file));
     let how: Asked = 'left';
     const refuse = async (why: NotOpened): Promise<BridgeResult> => {
       await deps.dialogs.openFailed(name, why);
-      return { kind: 'cancelled' };
+      return { kind: 'canceled' };
     };
     try {
       // First, for a look at a network path already talks to its server
@@ -686,13 +686,13 @@ export function createBridge(deps: BridgeDeps) {
         isNetworkPath(file) &&
         !(await deps.dialogs.confirmDrop('network', [shownPath(shareRoot(file))]))
       )
-        return { kind: 'cancelled' };
+        return { kind: 'canceled' };
       const seen = await look(file);
       if (typeof seen === 'string') return await refuse(seen);
       const folder = shownPath(path.dirname(file));
       const { profile } = deps;
       const asked = { name, folder, bytes: seen.bytes, others, ...(profile ? { profile } : {}) };
-      if (!(await deps.dialogs.confirmLibrary(asked))) return { kind: 'cancelled' };
+      if (!(await deps.dialogs.confirmLibrary(asked))) return { kind: 'canceled' };
       // The file they were asked about, and no other put in its place meanwhile
       const now = await look(file);
       if (typeof now === 'string') return await refuse(now);
@@ -716,7 +716,7 @@ export function createBridge(deps: BridgeDeps) {
         counts: {},
         duplicates: 0,
         skipped: {},
-        stopped: 'cancelled',
+        stopped: 'canceled',
       };
     }
     const request = { path: file, transfer: { id: running.id } };
@@ -731,7 +731,7 @@ export function createBridge(deps: BridgeDeps) {
       counts: counts(body.counts),
       duplicates: whole(body.duplicates),
       skipped: counts(body.skipped),
-      ...(cancelled(body) ? { stopped: 'cancelled' as const } : {}),
+      ...(canceled(body) ? { stopped: 'canceled' as const } : {}),
     };
   }
 
@@ -788,7 +788,7 @@ export function createBridge(deps: BridgeDeps) {
       } finally {
         if (!target) source.discard();
       }
-      if (!target) return { kind: 'cancelled' };
+      if (!target) return { kind: 'canceled' };
       if (!isDialogPath(target) || (await insideOwn(target))) {
         source.discard();
         return told(error(isDialogPath(target) ? 'inside_library' : 'invalid_arguments'));
@@ -822,9 +822,9 @@ export function createBridge(deps: BridgeDeps) {
     const context = parseContext(options);
     if (!context) return error('invalid_arguments');
     const file = await deps.dialogs.pickBackup(path.join(deps.dataDir, 'backups'));
-    if (!file) return { kind: 'cancelled' };
+    if (!file) return { kind: 'canceled' };
     if (!isDialogPath(file)) return error('invalid_arguments');
-    if (!(await deps.dialogs.confirmRestore(safeName(file)))) return { kind: 'cancelled' };
+    if (!(await deps.dialogs.confirmRestore(safeName(file)))) return { kind: 'canceled' };
     const answer = await send(context, '/api/v1/library/restore/', { path: file });
     const restart = async (restored: boolean) => {
       try {
@@ -894,7 +894,7 @@ export function createBridge(deps: BridgeDeps) {
   /** The page asks this as it is unlocked, and when main says that a file came; mostly there is none, and nothing happens. */
   async function importOpened(event: IpcEventLike, options: unknown): Promise<BridgeResult> {
     if (!fromApp(event)) return error('refused');
-    if (!deps.opened?.waits() || refuseOpened()) return { kind: 'cancelled' };
+    if (!deps.opened?.waits() || refuseOpened()) return { kind: 'canceled' };
     return importWaiting(event, options);
   }
 
@@ -919,7 +919,7 @@ export function createBridge(deps: BridgeDeps) {
       say(held, held.at.done, held.at.total);
     }
     const result = await held.ended!.catch(() => null);
-    if (!result || result.kind === 'cancelled' || held.operation === null) return null;
+    if (!result || result.kind === 'canceled' || held.operation === null) return null;
     return { operation: held.operation, result };
   }
 

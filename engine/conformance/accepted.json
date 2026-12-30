@@ -256,7 +256,7 @@
     {
       "id": "A-J05",
       "test": "packages/jobs/test/supervisor.test.ts",
-      "reason": "A job's cancel aborts the running task's signal (TaskCancelled) at the supervisor's next look, once a second, and kills the worker it is waiting on; without the abort a task would find the cancel only at its next step or upscale tile. The 30 s grace (measured from the request) is kept for a task that ignores the signal. The history rows the task leaves are the task body's.",
+      "reason": "A job's cancel aborts the running task's signal (TaskCanceled) at the supervisor's next look, once a second, and kills the worker it is waiting on; without the abort a task would find the cancel only at its next step or upscale tile. The 30 s grace (measured from the request) is kept for a task that ignores the signal. The history rows the task leaves are the task body's.",
       "owner": "packages/jobs",
       "decision": "first version"
     },

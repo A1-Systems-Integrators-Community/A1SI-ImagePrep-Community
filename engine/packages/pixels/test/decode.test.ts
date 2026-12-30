@@ -32,11 +32,11 @@ describe('probe', () => {
     expect(p.hasAlpha).toBe(false);
     expect((await probe(fixture('gradient_icc_adobergb.jpg'))).icc?.length).toBeGreaterThan(100);
     expect(await probe(fixture('transparent.png'))).toMatchObject({ mode: 'RGBA', hasAlpha: true });
-    expect((await probe(fixture('grey.jpg'))).mode).toBe('L');
+    expect((await probe(fixture('gray.jpg'))).mode).toBe('L');
     expect((await probe(fixture('la.png'))).mode).toBe('LA');
     expect((await probe(fixture('palette_trans.png'))).mode).toBe('P');
     expect(await probe(fixture('cmyk_photo.jpg'))).toMatchObject({ mode: 'CMYK' });
-    expect(await probe(fixture('grey16.png'))).toMatchObject({ mode: 'I;16', bitDepth: 16 });
+    expect(await probe(fixture('gray16.png'))).toMatchObject({ mode: 'I;16', bitDepth: 16 });
     expect((await probe(fixture('float32.tiff'))).mode).toBe('F');
     expect(DECODE_FORMATS).toContain('AVIF');
   });
@@ -102,7 +102,7 @@ describe('decode', () => {
       height: 300,
       channels: 3,
       depth: 8,
-      colourSpace: 'srgb',
+      colorSpace: 'srgb',
     });
   });
 
@@ -120,7 +120,7 @@ describe('decode', () => {
     const png16 = await sharp({
       create: { width: 3, height: 2, channels: 3, background: { r: 200, g: 100, b: 50 } },
     })
-      .toColourspace('rgb16')
+      .toColorspace('rgb16')
       .png()
       .toBuffer();
     const d = await decode(new Uint8Array(png16));
@@ -129,13 +129,13 @@ describe('decode', () => {
   });
 
   it('turns gray, gray 16-bit, gray with alpha and palette images into RGB or RGBA', async () => {
-    expect((await decode(fixture('grey.jpg'))).change).toEqual({ from_mode: 'L', to_mode: 'RGB' });
+    expect((await decode(fixture('gray.jpg'))).change).toEqual({ from_mode: 'L', to_mode: 'RGB' });
     expect((await decode(fixture('la.png'))).raster.channels).toBe(4);
     expect((await decode(fixture('palette_trans.png'))).change).toEqual({
       from_mode: 'P',
       to_mode: 'RGBA',
     });
-    const g16 = await decode(fixture('grey16.png'));
+    const g16 = await decode(fixture('gray16.png'));
     expect(g16.change).toMatchObject({ from_mode: 'I;16', source_bits: 16, method: 'scaled' });
     expect(g16.raster.channels).toBe(3);
   });
@@ -175,7 +175,7 @@ describe('decode', () => {
     });
     const p3 = await decode(fixture('p3_tagged.jpg'), 'display_p3');
     expect(p3.change).toBeNull(); // already in the working space: left as it is
-    expect(p3.raster.colourSpace).toBe('display-p3');
+    expect(p3.raster.colorSpace).toBe('display-p3');
     const untagged = await decode(fixture('gradient.jpg'), 'adobe_rgb');
     expect(untagged.change).toMatchObject({
       icc_from: 'sRGB (untagged)',

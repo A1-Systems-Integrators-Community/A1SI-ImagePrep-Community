@@ -12,14 +12,14 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import { describe, expect, it } from 'vitest';
-import { createRng, filmGrain, pilBilinearGrey, type Raster } from '../src/index.js';
+import { createRng, filmGrain, pilBilinearGray, type Raster } from '../src/index.js';
 
 const root = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
   '../../../conformance/grain',
 );
 const spec = JSON.parse(readFileSync(path.join(root, 'cases.json'), 'utf8')) as {
-  cases: { id: string; input: string; intensity: number; size: number; colour: boolean }[];
+  cases: { id: string; input: string; intensity: number; size: number; color: boolean }[];
   resizes: { id: string; width: number; height: number }[];
 };
 
@@ -112,7 +112,7 @@ describe('film grain equals the reference in distribution (class R)', () => {
   it.each(spec.cases.map((c) => [c.id, c] as const))('%s', async (_id, c) => {
     const input = await load(path.join(root, c.input));
     const expected = await load(path.join(root, 'expected', `${c.id}.png`));
-    const out = await filmGrain(input, createRng('x'), c.intensity, c.size, c.colour);
+    const out = await filmGrain(input, createRng('x'), c.intensity, c.size, c.color);
     expect([out.width, out.height, out.channels]).toEqual([
       expected.width,
       expected.height,
@@ -150,10 +150,10 @@ describe("the coarse grain's enlargement is the reference bilinear resize, exact
   it.each(spec.resizes.map((c) => [c.id, c] as const))('%s', async (_id, c) => {
     const input = await load(path.join(root, 'expected', `${c.id}.in.png`));
     const expected = await load(path.join(root, 'expected', `${c.id}.png`));
-    const grey = (r: Raster) =>
+    const gray = (r: Raster) =>
       Uint8Array.from({ length: r.width * r.height }, (_, i) => r.data[i * r.channels]!);
-    const out = pilBilinearGrey(grey(input), input.width, input.height, c.width, c.height);
+    const out = pilBilinearGray(gray(input), input.width, input.height, c.width, c.height);
     expect([expected.width, expected.height]).toEqual([c.width, c.height]);
-    expect(Buffer.from(out).equals(Buffer.from(grey(expected)))).toBe(true);
+    expect(Buffer.from(out).equals(Buffer.from(gray(expected)))).toBe(true);
   });
 });

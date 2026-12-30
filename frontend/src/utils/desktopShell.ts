@@ -12,7 +12,7 @@ import { getSessionToken } from '@/utils/sessionToken';
  * a path. Absent in a plain browser, where nothing can be imported or saved.
  */
 export type ShellResult =
-  | { kind: 'cancelled' }
+  | { kind: 'canceled' }
   | { kind: 'error'; code: string; status?: number }
   | {
       kind: 'imported';
@@ -28,17 +28,17 @@ export type ShellResult =
       /** A later part failed; the counts above still happened. */
       error?: { code: string; status?: number };
       /** Cancel was pressed; the counts above are what was done before it took effect. */
-      stopped?: 'cancelled';
+      stopped?: 'canceled';
     }
   | { kind: 'exported'; counts: Record<string, number>; bytes: number; missingFiles: number }
   /** A canceled export: no file was written. */
-  | { kind: 'export-cancelled' }
+  | { kind: 'export-canceled' }
   | {
       kind: 'library-imported';
       counts: Record<string, number>;
       duplicates: number;
       skipped: Record<string, number>;
-      stopped?: 'cancelled';
+      stopped?: 'canceled';
     }
   | { kind: 'saved'; bytes: number }
   | { kind: 'restored' };

@@ -21,7 +21,7 @@ import {
 import { REASONS, planUpscale, type ReasonCode } from './estimate.js';
 import type { CalibrateReply, UpscaleReply, UpscaleRequest } from './handler.js';
 import { MODEL_SHA256 } from './model.js';
-import { TaskCancelled } from './progress.js';
+import { TaskCanceled } from './progress.js';
 import { acceleratorForSize, type Provider } from './session.js';
 import { tileCount } from './tiles.js';
 
@@ -97,7 +97,7 @@ export function upscaleMemoryBytes(
 
 export interface UpscaleCall {
   signal?: AbortSignal;
-  /** `(done, total)` for each tile and once at the end; a `TaskCancelled` it throws stops the run. */
+  /** `(done, total)` for each tile and once at the end; a `TaskCanceled` it throws stops the run. */
   onTile?: (done: number, total: number) => Promise<void> | void;
   log?: (message: string) => void;
 }
@@ -202,7 +202,7 @@ function checkReply(
 
 /**
  * Upscale `raster` (8-bit RGB or RGBA) by `scale`. Throws `StepError` for a scale the step does not have or an output
- * beyond the limits (before any work), `TaskCancelled` after a cancel, and the worker's `ProcError` for its deadline,
+ * beyond the limits (before any work), `TaskCanceled` after a cancel, and the worker's `ProcError` for its deadline,
  * budget or memory cap (the image fails; there is no Lanczos for time).
  */
 export async function runUpscale(
@@ -246,7 +246,7 @@ export async function runUpscale(
     const abort = () => controller.abort();
     call.signal?.addEventListener('abort', abort, { once: true });
     if (call.signal?.aborted) controller.abort();
-    let cancelled: unknown = null;
+    let canceled: unknown = null;
     let chain: Promise<void> = Promise.resolve();
     try {
       const data = raster.data as Uint8Array;
@@ -283,18 +283,18 @@ export async function runUpscale(
           const { done, total } = v;
           if (!isInt(done) || !isInt(total) || done < 0 || total < 1 || done > total) return;
           chain = chain.then(async () => {
-            if (cancelled) return;
+            if (canceled) return;
             try {
               await call.onTile!(done, total);
             } catch (error) {
-              cancelled = error;
+              canceled = error;
               controller.abort();
             }
           });
         },
       });
       await chain;
-      if (cancelled) throw cancelled;
+      if (canceled) throw canceled;
       const asked: Asked = model ? { model: true } : { model: false, code: code!, reason: reason! };
       const checked = checkReply(
         reply,
@@ -310,13 +310,13 @@ export async function runUpscale(
       }
       const bytes = readFileSync(file);
       // A cancel that came after the worker's answer still keeps nothing
-      if (cancelled) throw cancelled;
-      if (call.signal?.aborted) throw new TaskCancelled();
+      if (canceled) throw canceled;
+      if (call.signal?.aborted) throw new TaskCanceled();
       return { reply: checked, data: new Uint8Array(bytes.buffer, bytes.byteOffset, bytes.length) };
     } catch (error) {
       await chain;
-      if (cancelled) throw cancelled;
-      if (call.signal?.aborted) throw new TaskCancelled();
+      if (canceled) throw canceled;
+      if (call.signal?.aborted) throw new TaskCanceled();
       throw error;
     } finally {
       call.signal?.removeEventListener('abort', abort);

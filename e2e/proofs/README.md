@@ -11,7 +11,7 @@ lib/                   api client, library loader, scenario runner, oracles (siz
                        module.ts is what a module (a folder here with a lib/contrib.ts) may add
 manifest/              what is pinned and planned: sources, derived variants, curation buckets (committed)
 tools/                 library.mjs (fetch, plan, derive, verify, status, attribution), curate.mjs, seed-direct.mjs,
-                       catalogue.mjs, publish.mjs
+                       catalog.mjs, publish.mjs
 ui/                    the UI proofs (`make test-proofs-ui`)
 library/  runs/        the library and the run reports: NOT in git
 ```

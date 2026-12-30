@@ -36,7 +36,7 @@ interface TransfersState {
   /** What the shell says is running; null until its dialog has closed. */
   progress: TransferProgress | null;
   /** Cancel was pressed, and the work has not ended yet. */
-  cancelling: boolean;
+  canceling: boolean;
   outcome: TransferOutcome | null;
 
   run: (
@@ -95,7 +95,7 @@ export function transferStillRunning(): boolean {
 export const useTransfersStore = create<TransfersState>((set) => ({
   pending: null,
   progress: null,
-  cancelling: false,
+  canceling: false,
   outcome: null,
 
   run: async (operation, call) => {
@@ -106,7 +106,7 @@ export const useTransfersStore = create<TransfersState>((set) => ({
       set({ outcome: { title, result: { kind: 'error', code: 'refused' } } });
       return;
     }
-    set({ pending: operation, cancelling: false, outcome: null });
+    set({ pending: operation, canceling: false, outcome: null });
     let result: ShellResult;
     try {
       result = await call(context);
@@ -116,9 +116,9 @@ export const useTransfersStore = create<TransfersState>((set) => ({
     set({
       pending: null,
       progress: null,
-      cancelling: false,
+      canceling: false,
       // A closed native dialog needs no answer
-      outcome: result.kind === 'cancelled' ? null : { title, result },
+      outcome: result.kind === 'canceled' ? null : { title, result },
     });
     if (added(operation, result)) reload(operation);
   },
@@ -127,11 +127,11 @@ export const useTransfersStore = create<TransfersState>((set) => ({
     const call = getShell()?.importOpened;
     const context = shellContext();
     if (!call || !context) return;
-    const result = await call(context).catch((): ShellResult => ({ kind: 'cancelled' }));
-    if (result.kind === 'cancelled') return;
+    const result = await call(context).catch((): ShellResult => ({ kind: 'canceled' }));
+    if (result.kind === 'canceled') return;
     set({
       progress: null,
-      cancelling: false,
+      canceling: false,
       outcome: { title: TITLES['import-library'], result },
     });
     if (added('import-library', result)) reload('import-library');
@@ -143,19 +143,19 @@ export const useTransfersStore = create<TransfersState>((set) => ({
       .catch(() => null);
     if (!held) return;
     const { operation, result } = held;
-    set({ progress: null, cancelling: false, outcome: { title: TITLES[operation], result } });
+    set({ progress: null, canceling: false, outcome: { title: TITLES[operation], result } });
     if (added(operation, result)) reload(operation);
   },
 
   setProgress: (progress) =>
     set(({ pending, progress: before }) => {
-      if (!progress) return { progress: null, cancelling: false };
+      if (!progress) return { progress: null, canceling: false };
       // One this page didn't start (a library opened from the system): what an earlier one came to is over
       return pending || before ? { progress } : { progress, outcome: null };
     }),
 
   cancel: () => {
-    set({ cancelling: true });
+    set({ canceling: true });
     void getShell()?.cancelTransfer?.();
   },
 

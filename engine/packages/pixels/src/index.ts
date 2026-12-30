@@ -9,7 +9,7 @@ export { configureSharp, makeRaster, sharpOf, splitAlpha, joinAlpha } from './ra
 export * from './limits.js';
 export * from './decode.js';
 export * from './format.js';
-export * from './colour.js';
+export * from './color.js';
 export * from './orientation.js';
 export * from './resize.js';
 export * from './canvas.js';

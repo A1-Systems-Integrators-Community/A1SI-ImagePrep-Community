@@ -8,7 +8,7 @@ import type { JobStatus } from '@/types';
 
 const POLL_INTERVAL_MS = 3000;
 
-const TERMINAL_STATUSES: JobStatus[] = ['completed', 'failed', 'cancelled', 'partial'];
+const TERMINAL_STATUSES: JobStatus[] = ['completed', 'failed', 'canceled', 'partial'];
 
 function isTerminal(status: JobStatus): boolean {
   return TERMINAL_STATUSES.includes(status);

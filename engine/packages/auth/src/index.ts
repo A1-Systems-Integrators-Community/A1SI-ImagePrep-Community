@@ -19,7 +19,7 @@ export type { PasswordHasher, Argon2Params, HasherOptions } from './hasher.js';
 export {
   passwordProblems,
   newRecoveryCode,
-  normaliseRecoveryCode,
+  normalizeRecoveryCode,
   tokenDigest,
   newSessionToken,
   PASSWORD_MAX_LENGTH,

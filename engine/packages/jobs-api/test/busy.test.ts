@@ -63,7 +63,7 @@ describe('GET /library/busy/', () => {
     const ended = (at: string) => ({ completed_at: `2026-12-28 10:0${at}:00.000000` });
     // Long over, and canceled: neither has anything to do with what runs now
     await job('completed', '0', ended('1'));
-    await job('cancelled', '2', ended('6'));
+    await job('canceled', '2', ended('6'));
     expect(await share()).toBeNull();
     await job('running', '3', { completed_images: 4, failed_images: 1, image_progress: 0.5 });
     // One that waits doesn't know its number yet: it is the pictures it was given

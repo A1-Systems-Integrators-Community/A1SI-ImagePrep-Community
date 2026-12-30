@@ -20,7 +20,7 @@ import {
   profileBytes,
   profilePath,
   srgbToSpace,
-} from './colour.js';
+} from './color.js';
 import { getLimits, validateFileSize, validateImageDimensions } from './limits.js';
 import { applyExifOrientation, validOrientation } from './orientation.js';
 import { sourceOrientation } from '@imageprep/exif';
@@ -350,7 +350,7 @@ function asRaster(w: number, h: number, c: 3 | 4, data: Uint8Array, space: Space
 }
 
 /** Replicate gray (and alpha) samples to RGB(A). */
-function greyToRgb(data: Uint8Array, n: number, alpha: boolean): Uint8Array {
+function grayToRgb(data: Uint8Array, n: number, alpha: boolean): Uint8Array {
   const c = alpha ? 4 : 3;
   const out = new Uint8Array(n * c);
   const step = alpha ? 2 : 1;
@@ -431,10 +431,10 @@ export async function decode(input: Uint8Array, space: SpaceName = SRGB): Promis
       let pipe = open(input);
       if (space !== SRGB) {
         pipe = pipe
-          .pipelineColourspace('scrgb')
+          .pipelineColorspace('scrgb')
           .withIccProfile(profilePath(profileBytes(space)!), { attach: false });
       }
-      const raster = await rasterOf(pipe, c, { colourSpace: contractSpace(space) });
+      const raster = await rasterOf(pipe, c, { colorSpace: contractSpace(space) });
       Object.assign(change, {
         from_mode: p.mode,
         to_mode: p.mode,
@@ -455,7 +455,7 @@ export async function decode(input: Uint8Array, space: SpaceName = SRGB): Promis
         let pipe = open(input);
         if (space !== SRGB)
           pipe = pipe.withIccProfile(profilePath(profileBytes(space)!), { attach: false });
-        const raster = await rasterOf(pipe, 3, { colourSpace: contractSpace(space) });
+        const raster = await rasterOf(pipe, 3, { colorSpace: contractSpace(space) });
         const change: InputChange = { from_mode: 'CMYK', to_mode: 'RGB', method: 'icc' };
         if (space !== SRGB) change['icc_to'] = SPACE_NAMES[space];
         return finish(raster, change);
@@ -465,8 +465,8 @@ export async function decode(input: Uint8Array, space: SpaceName = SRGB): Promis
     }
     const { data, info } = await open(input)
       .keepIccProfile()
-      .pipelineColourspace('cmyk')
-      .toColourspace('cmyk')
+      .pipelineColorspace('cmyk')
+      .toColorspace('cmyk')
       .raw()
       .toBuffer({ resolveWithObject: true });
     const rgb = cmykToRgb(toU8(data), info.width, info.height);
@@ -479,7 +479,7 @@ export async function decode(input: Uint8Array, space: SpaceName = SRGB): Promis
 
   if (p.mode === 'I;16') {
     const s = await rawSamples(input, p, 1);
-    const rgb = greyToRgb(s.data, s.width * s.height, false);
+    const rgb = grayToRgb(s.data, s.width * s.height, false);
     return wide(asRaster(s.width, s.height, 3, rgb, SRGB), {
       from_mode: p.mode,
       to_mode: 'RGB',
@@ -491,10 +491,10 @@ export async function decode(input: Uint8Array, space: SpaceName = SRGB): Promis
 
   // L, LA, P, PA (and a 1-bit image, which libvips reads as L): gray and palette images become RGB, or RGBA with alpha
   const raster = await rasterOf(
-    open(input).keepIccProfile().toColourspace('srgb'),
+    open(input).keepIccProfile().toColorspace('srgb'),
     p.hasAlpha ? 4 : 3,
     {
-      colourSpace: 'srgb',
+      colorSpace: 'srgb',
     },
   );
   return wide(raster, { from_mode: p.mode, to_mode: p.hasAlpha ? 'RGBA' : 'RGB' });
@@ -571,7 +571,7 @@ export async function decodeResized(
       }
       if (p.orientation > 1) pipe = pipe.autoOrient();
       const raster = await rasterOf(applyResize(pipe, plan), c, {
-        colourSpace: contractSpace(space),
+        colorSpace: contractSpace(space),
       });
       return {
         raster,

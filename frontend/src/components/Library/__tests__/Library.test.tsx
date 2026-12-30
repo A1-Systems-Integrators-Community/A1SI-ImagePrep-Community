@@ -66,8 +66,8 @@ beforeEach(() => {
   window.imageprepShell = shell;
   shell.cancelTransfer.mockResolvedValue(true);
   shell.resumeTransfer.mockResolvedValue(null);
-  shell.importOpened.mockResolvedValue({ kind: 'cancelled' });
-  useTransfersStore.setState({ pending: null, progress: null, cancelling: false, outcome: null });
+  shell.importOpened.mockResolvedValue({ kind: 'canceled' });
+  useTransfersStore.setState({ pending: null, progress: null, canceling: false, outcome: null });
   useImagesStore.setState({ refetchImages, itemsFrom: null, activeBatchId: null });
   useFoldersStore.setState({ currentFolderId: null, fetchFolders });
   useBatchesStore.setState({ fetchBatches });
@@ -177,7 +177,7 @@ describe('ImportImagesButton', () => {
   });
 
   it('says nothing when the user cancels the dialog', async () => {
-    shell.importImages.mockReturnValue(answer({ kind: 'cancelled' }));
+    shell.importImages.mockReturnValue(answer({ kind: 'canceled' }));
     renderButtons();
     fireEvent.click(screen.getByRole('button', { name: 'Import images…' }));
     await waitFor(() => expect(shell.importImages).toHaveBeenCalled());
@@ -463,7 +463,7 @@ describe('a running import or export', () => {
     tell({ operation: 'export-library', done: 3, total: 9 });
     expect(panel()).toHaveTextContent('Canceling. Finishing the current file…');
     tell(null);
-    await work.finish({ kind: 'export-cancelled' });
+    await work.finish({ kind: 'export-canceled' });
     expect(panel()).toBeNull();
     expect(await screen.findByText('Export canceled. No file was written.')).toBeInTheDocument();
     expect(refetchImages).not.toHaveBeenCalled();
@@ -483,7 +483,7 @@ describe('a running import or export', () => {
     expect(shell.cancelTransfer).toHaveBeenCalled();
 
     tell(null);
-    await work.finish(imported({ imported: 2, stopped: 'cancelled' }));
+    await work.finish(imported({ imported: 2, stopped: 'canceled' }));
     // nothing is loaded behind the lock screen; the result waits for the person
     expect(refetchImages).not.toHaveBeenCalled();
     expect(screen.queryByRole('dialog')).toBeNull();
@@ -508,7 +508,7 @@ describe('a running import or export', () => {
     expect(shell.importFolder).not.toHaveBeenCalled();
     expect(shell.importLibrary).not.toHaveBeenCalled();
     expect(useNotificationsStore.getState().toasts[0]!.message).toMatch(/still running/);
-    await work.finish({ kind: 'cancelled' });
+    await work.finish({ kind: 'canceled' });
   });
 
   it('does not ask for a restore meanwhile, so no busy answer is left behind', async () => {
@@ -519,7 +519,7 @@ describe('a running import or export', () => {
     choose('restore-backup');
     expect(shell.restoreBackup).not.toHaveBeenCalled();
     expect(useNotificationsStore.getState().toasts[0]!.message).toMatch(/still running/);
-    await work.finish({ kind: 'cancelled' });
+    await work.finish({ kind: 'canceled' });
     expect(screen.queryByRole('dialog')).toBeNull();
   });
 
@@ -602,7 +602,7 @@ describe('what an import says when it ends', () => {
     [0, 'Import canceled before any image was imported.'],
     [1, 'Import canceled. 1 image was imported before you stopped it; it stays in your library.'],
   ])('that it was canceled after %i', (count, text) => {
-    show(imported({ imported: count, stopped: 'cancelled' }));
+    show(imported({ imported: count, stopped: 'canceled' }));
     expect(screen.getByRole('alert')).toHaveTextContent(text);
     expect(screen.getByText(/Import again to bring in the rest/)).toBeInTheDocument();
   });
@@ -627,7 +627,7 @@ describe('what an import says when it ends', () => {
       counts: { images: 2 },
       duplicates: 0,
       skipped: {},
-      stopped: 'cancelled',
+      stopped: 'canceled',
     });
     expect(screen.getByRole('alert')).toHaveTextContent(
       'Import canceled. Brought in before you stopped it: 2 images.',
@@ -646,7 +646,7 @@ describe('TransferResultDialog', () => {
     expect(screen.queryByRole('dialog')).toBeNull();
     rerender(
       <TransferResultDialog
-        state={{ phase: 'result', title: 'x', result: { kind: 'cancelled' } }}
+        state={{ phase: 'result', title: 'x', result: { kind: 'canceled' } }}
         onClose={vi.fn()}
       />,
     );

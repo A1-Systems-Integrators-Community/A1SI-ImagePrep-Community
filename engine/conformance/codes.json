@@ -5,7 +5,7 @@
       "test": "packages/library-api/test/bundle.test.ts",
       "why": "needs a second bundle import while one runs: a race over HTTP"
     },
-    "cancelled": {
+    "canceled": {
       "test": "packages/library-api/test/transfers.test.ts",
       "why": "needs a Cancel that arrives while an export runs: a race over HTTP"
     },

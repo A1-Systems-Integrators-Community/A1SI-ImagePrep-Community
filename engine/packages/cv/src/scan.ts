@@ -488,10 +488,10 @@ export function contentDewarp(r: Raster, strength = 50, signal?: AbortSignal): R
     out[0] = x;
     out[1] = f32(y + shifts[x]!);
   };
-  const colour = remapImage(src, w, h, c, coord, 'lanczos4', 'replicate', [0, 1, 2], signal);
+  const color = remapImage(src, w, h, c, coord, 'lanczos4', 'replicate', [0, 1, 2], signal);
   if (c === 4) {
     const alpha = remapImage(src, w, h, c, coord, 'linear', 'replicate', [3], signal);
-    for (let i = 3; i < colour.length; i += 4) colour[i] = alpha[i]!;
+    for (let i = 3; i < color.length; i += 4) color[i] = alpha[i]!;
   }
-  return withSamples(r, colour);
+  return withSamples(r, color);
 }

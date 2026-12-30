@@ -107,7 +107,7 @@ describe('job routes', () => {
       const job = await insertJob(api, { presetId: preset });
       const r = await api.json({ method: 'POST', url: `/api/v1/jobs/${dashed(job)}/cancel/` });
       expect(r.status).toBe(200);
-      expect(r.body.status).toBe('cancelled');
+      expect(r.body.status).toBe('canceled');
     });
 
     it('a finished job cannot be canceled: refused with a code', async () => {
@@ -117,7 +117,7 @@ describe('job routes', () => {
         status: 400,
         body: {
           detail: "Cannot cancel a job with status 'completed'.",
-          code: 'job_not_cancellable',
+          code: 'job_not_cancelable',
         },
       });
     });
@@ -138,7 +138,7 @@ describe('job routes', () => {
       const r = await api.json({ method: 'POST', url: `/api/v1/jobs/${dashed(job)}/cancel/` });
       expect(r.status).toBe(200);
       expect([r.body.status, r.body.stage, r.body.image_progress]).toEqual([
-        'cancelled',
+        'canceled',
         'Canceled',
         0,
       ]);
@@ -165,7 +165,7 @@ describe('job routes', () => {
           .execute();
       };
       const r = await api.json({ method: 'POST', url: `/api/v1/jobs/${dashed(job)}/cancel/` });
-      expect([r.status, r.body.code]).toEqual([400, 'job_not_cancellable']);
+      expect([r.status, r.body.code]).toEqual([400, 'job_not_cancelable']);
       expect((await jobRow(api, job))!.status).toBe('completed');
     });
 
@@ -407,7 +407,7 @@ describe('job routes', () => {
       expect(await api.lib.exists(key)).toBe(false);
     });
 
-    it.each(['failed', 'cancelled', 'partial'])('a %s job is deleted', async (status) => {
+    it.each(['failed', 'canceled', 'partial'])('a %s job is deleted', async (status) => {
       const job = await insertJob(api, { status });
       expect(
         (await api.call({ method: 'DELETE', url: `/api/v1/jobs/${dashed(job)}/` })).statusCode,
@@ -441,7 +441,7 @@ describe('job routes', () => {
       const jobs = [
         await insertJob(api, { status: 'completed' }),
         await insertJob(api, { status: 'failed' }),
-        await insertJob(api, { status: 'cancelled' }),
+        await insertJob(api, { status: 'canceled' }),
       ];
       expect(await bulk({ job_ids: jobs.map(dashed) })).toEqual({
         status: 200,

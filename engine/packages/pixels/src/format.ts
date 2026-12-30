@@ -207,7 +207,7 @@ async function encodeFrom(
     case 'jpeg':
       p = p.jpeg({
         quality,
-        optimiseCoding: true,
+        optimizeCoding: true,
         chromaSubsampling: quality < 95 ? '4:2:0' : '4:4:4',
         mozjpeg: false,
       });

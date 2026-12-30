@@ -78,12 +78,12 @@ describe('TagCreateDialog', () => {
   it('names each color swatch, marks the chosen one, and saves it', () => {
     const { props } = renderDialog();
     const swatches = within(screen.getByRole('group', { name: 'Select a color' }));
-    const grey = swatches.getByRole('button', { name: 'Gray' });
-    expect(grey).toHaveAttribute('aria-pressed', 'true');
+    const gray = swatches.getByRole('button', { name: 'Gray' });
+    expect(gray).toHaveAttribute('aria-pressed', 'true');
     const red = swatches.getByRole('button', { name: 'Red' });
     fireEvent.click(red);
     expect(red).toHaveAttribute('aria-pressed', 'true');
-    expect(grey).toHaveAttribute('aria-pressed', 'false');
+    expect(gray).toHaveAttribute('aria-pressed', 'false');
     fireEvent.change(screen.getByLabelText('Tag Name'), { target: { value: 'Urgent' } });
     fireEvent.click(screen.getByRole('button', { name: /create/i }));
     expect(props.onConfirm).toHaveBeenCalledWith('Urgent', '#EF4444');

@@ -93,7 +93,7 @@ const STEP_BYTES_PER_PIXEL: Record<string, number> = {
   geometry: 8, // input and output raster, 4 B/px each at worst
   canvas: 8,
   tone: 8,
-  colour: 12, // a float LAB or HSV plane is 4 B/px each
+  color: 12, // a float LAB or HSV plane is 4 B/px each
   effect: 16, // sharpen, clarity, film grain, denoise, lens, scan: under 16 B/px (cv at 12 MP: at most 14.5)
   restoration: 40, // wavelet and TV denoise, moire removal: float32 planes per channel (cv, macOS: 17.8 to 31 B/px at 50 MP)
   encode: 6, // the encoder's input view plus its output
@@ -137,7 +137,7 @@ const GROUPS: Array<[keyof typeof STEP_BYTES_PER_PIXEL, string[]]> = [
       'deskew',
     ],
   ],
-  ['colour', ['shadows', 'highlights', 'tone_curve_preset', 'vibrance', 'histogram_equalization']],
+  ['color', ['shadows', 'highlights', 'tone_curve_preset', 'vibrance', 'histogram_equalization']],
 ];
 
 function on(config: Options, key: string): boolean {

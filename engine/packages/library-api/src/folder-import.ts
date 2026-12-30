@@ -31,7 +31,7 @@ export interface FolderImport {
    * Why files after the last one counted were not tried: a full disk, a Cancel (or the app closing), or the folder
    * they were going into being deleted.
    */
-  stopped: 'insufficient_space' | 'cancelled' | 'folder_not_found' | null;
+  stopped: 'insufficient_space' | 'canceled' | 'folder_not_found' | null;
 }
 
 export async function importFolder(
@@ -53,11 +53,11 @@ export async function importFolder(
     dataDirs: ctx.dataDirs,
     extensions: new Set(ctx.kinds.flatMap((kind) => [...kind.extensions])),
     limits: input.limits,
-    gone: () => tracker.cancelled(),
+    gone: () => tracker.canceled(),
     onFound: (count) => tracker.report(count, null),
   });
   // A walk that was stopped has only part of the folder: none of it is imported.
-  const walkStopped = tracker.cancelled();
+  const walkStopped = tracker.canceled();
   const result: FolderImport = {
     found: scanned.files.length,
     imported: 0,
@@ -66,13 +66,13 @@ export async function importFolder(
     refused: [],
     refused_total: 0,
     skipped: scanned.skipped,
-    stopped: walkStopped ? 'cancelled' : null,
+    stopped: walkStopped ? 'canceled' : null,
   };
   if (walkStopped) return result;
   tracker.report(0, scanned.files.length);
   for (const [index, file] of scanned.files.entries()) {
-    if (tracker.cancelled()) {
-      result.stopped = 'cancelled';
+    if (tracker.canceled()) {
+      result.stopped = 'canceled';
       break;
     }
     if (await folderGone(ctx, input.orgId, input.folderId)) {

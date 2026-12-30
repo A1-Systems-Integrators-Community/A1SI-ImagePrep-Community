@@ -62,13 +62,13 @@ customTest('L01', 'Every pinned public source is on disk and is the file the man
 
 customTest('L02', 'Every source names its origin, author and license (the attribution the library is shared under)', 'quick', 60_000, async (rec) => {
   const sources = items.filter((i) => !i.derived && i.sha256);
-  const incomplete = sources.filter((i) => !i.licence || !i.author);
+  const incomplete = sources.filter((i) => !i.license || !i.author);
   rec.check('each source carries a license name and an author', incomplete.length === 0, incomplete.slice(0, 10).map((i) => i.id).join(', '));
-  const nonFree = sources.filter((i) => /\b(nc|nd)\b|all rights reserved|non-?free/i.test(`${i.licence}`));
-  rec.check('no source is under a license that forbids a use or a change', nonFree.length === 0, nonFree.map((i) => `${i.id}: ${i.licence}`).join('; '));
-  const byLicence = new Map<string, number>();
-  for (const i of sources) byLicence.set(i.licence ?? '?', (byLicence.get(i.licence ?? '?') ?? 0) + 1);
-  rec.table({ title: 'Sources by license', columns: ['License', 'Files'], rows: [...byLicence].sort((a, b) => b[1] - a[1]) });
+  const nonFree = sources.filter((i) => /\b(nc|nd)\b|all rights reserved|non-?free/i.test(`${i.license}`));
+  rec.check('no source is under a license that forbids a use or a change', nonFree.length === 0, nonFree.map((i) => `${i.id}: ${i.license}`).join('; '));
+  const byLicense = new Map<string, number>();
+  for (const i of sources) byLicense.set(i.license ?? '?', (byLicense.get(i.license ?? '?') ?? 0) + 1);
+  rec.table({ title: 'Sources by license', columns: ['License', 'Files'], rows: [...byLicense].sort((a, b) => b[1] - a[1]) });
 });
 
 customTest('L03', 'Every derived file is what its recipe promised', 'quick', 20 * 60_000, async (rec) => {
@@ -110,12 +110,12 @@ customTest('L03', 'Every derived file is what its recipe promised', 'quick', 20 
       const want = item.format === 'avif' ? 'heif' : item.format;
       rec.check(`is a ${item.format} file`, info.format === want, info.format, item.id);
     }
-    if (item.tags.includes('colour-mode')) {
+    if (item.tags.includes('color-mode')) {
       asserted.add('color mode');
       const spec = item.id.includes('cmyk') ? 'cmyk' : item.id.includes('gray16') ? 'grey16' : /rgb16|16bit/.test(item.id) ? 'rgb16' : 'b-w';
       rec.check(`is ${spec}`, info.space === spec || (spec === 'b-w' && ['b-w', 'grey16'].includes(info.space)), info.space, item.id);
     }
-    if (rows.length < 14 && (e.hasGps || e.orientation !== undefined || item.tags.includes('colour-mode'))) rows.push([item.id, info.format, `${info.width}x${info.height}`, info.space, info.depth, info.hasIcc ? (info.iccDescription ?? 'yes') : 'none', info.exif.make ?? '', info.exif.gps ? 'GPS' : '', info.orientation ?? '']);
+    if (rows.length < 14 && (e.hasGps || e.orientation !== undefined || item.tags.includes('color-mode'))) rows.push([item.id, info.format, `${info.width}x${info.height}`, info.space, info.depth, info.hasIcc ? (info.iccDescription ?? 'yes') : 'none', info.exif.make ?? '', info.exif.gps ? 'GPS' : '', info.orientation ?? '']);
   }
   rec.table({ title: 'A sample of derived files, as decoded', columns: ['Id', 'Format', 'Size', 'Space', 'Depth', 'ICC', 'Make', 'GPS', 'Orientation'], rows });
   rec.metric('properties asserted', [...asserted].join(', '));

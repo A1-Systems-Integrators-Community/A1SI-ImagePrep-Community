@@ -21,10 +21,10 @@ export class SoftTimeLimitExceeded extends Error {
 }
 
 /** The user canceled the job this task works for: its signal is aborted with this. */
-export class TaskCancelled extends Error {
+export class TaskCanceled extends Error {
   constructor() {
-    super('cancelled');
-    this.name = 'TaskCancelled';
+    super('canceled');
+    this.name = 'TaskCanceled';
   }
 }
 

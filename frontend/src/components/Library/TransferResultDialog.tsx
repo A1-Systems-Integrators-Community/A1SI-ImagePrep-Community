@@ -59,7 +59,7 @@ function skippedText(skipped: Record<string, number>): string {
     .join('; ');
 }
 
-function cancelledImport(added: number): string {
+function canceledImport(added: number): string {
   if (added === 0) return 'Import canceled before any image was imported.';
   const kept =
     added === 1
@@ -75,7 +75,7 @@ function finishedImport(added: number, present: number): string {
 
 function Body({ result }: { result: ShellResult }) {
   switch (result.kind) {
-    case 'cancelled':
+    case 'canceled':
     case 'saved':
       return null;
     case 'restored':
@@ -86,13 +86,13 @@ function Body({ result }: { result: ShellResult }) {
       // A picture the library has in another folder is imported again, under its name with "(Duplicate)"
       const added = result.imported + result.duplicates;
       const present = result.alreadyPresent ?? 0;
-      const stopped = result.stopped === 'cancelled';
+      const stopped = result.stopped === 'canceled';
       const refused = result.refused.length + (result.refusedMore ?? 0);
       const leftOut = skippedText(result.skipped ?? {});
       return (
         <>
           <Alert severity={added > 0 && !stopped ? 'success' : 'info'} sx={{ mb: 1 }}>
-            {stopped ? cancelledImport(added) : finishedImport(added, present)}
+            {stopped ? canceledImport(added) : finishedImport(added, present)}
           </Alert>
           {stopped && (
             <Typography variant="body2" sx={{ mb: 1 }}>
@@ -167,12 +167,12 @@ function Body({ result }: { result: ShellResult }) {
           )}
         </>
       );
-    case 'export-cancelled':
+    case 'export-canceled':
       return <Alert severity="info">Export canceled. No file was written.</Alert>;
     case 'library-imported':
       return (
         <>
-          {result.stopped === 'cancelled' ? (
+          {result.stopped === 'canceled' ? (
             <>
               <Alert severity="info" sx={{ mb: 1 }}>
                 Import canceled. Brought in before you stopped it: {countsText(result.counts)}.
@@ -211,7 +211,7 @@ interface Props {
 export default function TransferResultDialog({ state, onClose }: Props) {
   // A canceled dialog needs no result: the caller closes it.
   const open =
-    state.phase !== 'idle' && !(state.phase === 'result' && state.result.kind === 'cancelled');
+    state.phase !== 'idle' && !(state.phase === 'result' && state.result.kind === 'canceled');
   const working = state.phase === 'working';
   return (
     <Dialog open={open} onClose={working ? undefined : onClose} maxWidth="sm" fullWidth>

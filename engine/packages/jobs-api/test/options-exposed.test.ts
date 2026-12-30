@@ -94,16 +94,16 @@ describe('inline job options', () => {
   });
 
   it.each([[[]], [[10, 20, 30]], [[10, 20, 30, 0]]])('valid colors accepted %j', async (fill) => {
-    const colours = {
+    const colors = {
       rotation_fill_color: fill,
       aspect_ratio_pad_color: '#A0b1C2',
       border_color: '',
       watermark_color: '#ffffff',
     };
-    const { status, snapshot } = await postJob(colours);
+    const { status, snapshot } = await postJob(colors);
     expect(status).toBe(201);
     expect(snapshot!.rotation_fill_color).toEqual(fill);
-    expect((await postPreset(colours)).status).toBe(201);
+    expect((await postPreset(colors)).status).toBe(201);
   });
 
   it('hidden background options are dropped', async () => {

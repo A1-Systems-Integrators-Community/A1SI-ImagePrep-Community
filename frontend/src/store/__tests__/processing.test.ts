@@ -642,7 +642,7 @@ describe('useProcessingStore', () => {
       useProcessingStore.setState({ activeJobs: new Map([[job.id, job]]) });
       vi.mocked(api.cancelJob).mockResolvedValueOnce({ data: {} } as never);
       await useProcessingStore.getState().cancelJob('j-7');
-      expect(useProcessingStore.getState().activeJobs.get('j-7')?.status).toBe('cancelled');
+      expect(useProcessingStore.getState().activeJobs.get('j-7')?.status).toBe('canceled');
     });
 
     it('is a no-op for an unknown job id', async () => {

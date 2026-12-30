@@ -25,7 +25,7 @@ const OPEN = { failOn: 'none' as const, limitInputPixels: false };
 
 /** sRGB pixels, alpha flattened on mid gray, at most `edge` px on the long side (aspect kept). */
 export async function loadRgb(input: Buffer, edge?: number, background = '#808080'): Promise<Rgb> {
-  let pipeline = sharp(input, OPEN).rotate().toColourspace('srgb');
+  let pipeline = sharp(input, OPEN).rotate().toColorspace('srgb');
   if (edge) pipeline = pipeline.resize({ width: edge, height: edge, fit: 'inside', withoutEnlargement: true, kernel: 'lanczos3' });
   const { data, info } = await pipeline.flatten({ background }).removeAlpha().raw().toBuffer({ resolveWithObject: true });
   return { data: new Uint8Array(data.buffer, data.byteOffset, data.length), width: info.width, height: info.height };
@@ -33,7 +33,7 @@ export async function loadRgb(input: Buffer, edge?: number, background = '#80808
 
 /** The same picture at exactly `width` x `height` (for comparing an output with its source at the output's size). */
 export async function loadRgbAt(input: Buffer, width: number, height: number, background = '#808080'): Promise<Rgb> {
-  const { data, info } = await sharp(input, OPEN).rotate().toColourspace('srgb').resize(width, height, { fit: 'fill', kernel: 'lanczos3' }).flatten({ background }).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const { data, info } = await sharp(input, OPEN).rotate().toColorspace('srgb').resize(width, height, { fit: 'fill', kernel: 'lanczos3' }).flatten({ background }).removeAlpha().raw().toBuffer({ resolveWithObject: true });
   return { data: new Uint8Array(data.buffer, data.byteOffset, data.length), width: info.width, height: info.height };
 }
 
@@ -116,7 +116,7 @@ export function ssim(a: Rgb, b: Rgb): number {
 
 /** A 64-bit difference hash of the picture, as 8 bytes: two renderings of one picture are a few bits apart. */
 export async function dhash(input: Buffer, background = '#808080'): Promise<Uint8Array> {
-  const { data } = await sharp(input, OPEN).rotate().flatten({ background }).greyscale().resize(9, 8, { fit: 'fill' }).raw().toBuffer({ resolveWithObject: true });
+  const { data } = await sharp(input, OPEN).rotate().flatten({ background }).grayscale().resize(9, 8, { fit: 'fill' }).raw().toBuffer({ resolveWithObject: true });
   const out = new Uint8Array(8);
   for (let y = 0; y < 8; y++) {
     for (let x = 0; x < 8; x++) {
@@ -241,7 +241,7 @@ export function noiseSigma(gray: Gray): number {
  * is most peaked: a straight page has sharp text lines, a tilted one smears them.
  */
 export async function skewDegrees(input: Buffer): Promise<number> {
-  const small = await sharp(input, OPEN).rotate().flatten({ background: '#ffffff' }).greyscale().resize({ width: 700, withoutEnlargement: false }).normalise().toBuffer();
+  const small = await sharp(input, OPEN).rotate().flatten({ background: '#ffffff' }).grayscale().resize({ width: 700, withoutEnlargement: false }).normalize().toBuffer();
   let best = 0;
   let bestScore = -1;
   const score = async (angle: number): Promise<number> => {

@@ -38,8 +38,8 @@
       "class": "X"
     },
     {
-      "id": "decode-grey-jpeg",
-      "fixture": "grey.jpg",
+      "id": "decode-gray-jpeg",
+      "fixture": "gray.jpg",
       "options": {},
       "class": "X"
     },
@@ -56,13 +56,13 @@
       "class": "X"
     },
     {
-      "id": "decode-grey16",
-      "fixture": "grey16.png",
+      "id": "decode-gray16",
+      "fixture": "gray16.png",
       "options": {},
       "class": "X"
     },
     {
-      "id": "decode-grey16-gradient",
+      "id": "decode-gray16-gradient",
       "fixture": "gradient_16bit.png",
       "options": {},
       "class": "X"
@@ -136,8 +136,8 @@
       "class": "P"
     },
     {
-      "id": "decode-grey-to-p3",
-      "fixture": "grey.jpg",
+      "id": "decode-gray-to-p3",
+      "fixture": "gray.jpg",
       "options": {
         "color_profile": "display_p3"
       },
@@ -766,7 +766,7 @@
       "class": "P"
     },
     {
-      "id": "colour-temperature-warm",
+      "id": "color-temperature-warm",
       "fixture": "color_cast_warm.jpg",
       "options": {
         "color_temperature": 40
@@ -774,7 +774,7 @@
       "class": "X"
     },
     {
-      "id": "colour-temperature-cool",
+      "id": "color-temperature-cool",
       "fixture": "color_cast_warm.jpg",
       "options": {
         "color_temperature": -70
@@ -782,7 +782,7 @@
       "class": "X"
     },
     {
-      "id": "colour-tint-magenta",
+      "id": "color-tint-magenta",
       "fixture": "color_cast_warm.jpg",
       "options": {
         "tint_adjust": 50
@@ -790,7 +790,7 @@
       "class": "X"
     },
     {
-      "id": "colour-tint-green",
+      "id": "color-tint-green",
       "fixture": "color_cast_warm.jpg",
       "options": {
         "tint_adjust": -80
@@ -798,7 +798,7 @@
       "class": "X"
     },
     {
-      "id": "colour-vibrance-up",
+      "id": "color-vibrance-up",
       "fixture": "color_cast_warm.jpg",
       "options": {
         "vibrance": 60
@@ -806,7 +806,7 @@
       "class": "P"
     },
     {
-      "id": "colour-vibrance-down",
+      "id": "color-vibrance-down",
       "fixture": "color_cast_warm.jpg",
       "options": {
         "vibrance": -40
@@ -814,7 +814,7 @@
       "class": "P"
     },
     {
-      "id": "colour-saturation-up",
+      "id": "color-saturation-up",
       "fixture": "color_cast_warm.jpg",
       "options": {
         "saturation_adjust": 50
@@ -822,7 +822,7 @@
       "class": "X"
     },
     {
-      "id": "colour-saturation-grey",
+      "id": "color-saturation-gray",
       "fixture": "color_cast_warm.jpg",
       "options": {
         "saturation_adjust": -100

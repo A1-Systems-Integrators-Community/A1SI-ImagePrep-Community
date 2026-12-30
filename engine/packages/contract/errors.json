@@ -19,7 +19,7 @@
       ],
       "extra": []
     },
-    "cancelled": {
+    "canceled": {
       "statuses": [
         409
       ],
@@ -146,7 +146,7 @@
       ],
       "extra": []
     },
-    "job_not_cancellable": {
+    "job_not_cancelable": {
       "statuses": [
         400
       ],

@@ -14,7 +14,7 @@ import { compareGolden, formatGolden, type GoldenClass, type GoldenSpec } from '
 import {
   composePipeline,
   decode,
-  jobColourSpace,
+  jobColorSpace,
   registerEyeDetector,
   registerStep,
   runPipeline,
@@ -91,7 +91,7 @@ describe('cv goldens against the reference output', () => {
     // The NLM cases run the whole threaded pass: 0.5 s on macOS, 1.2 s on Linux and 2 s on a healthy Windows runner, but
     // 21 s on one that was starved. An explicit minute for them, the default for the rest.
     it(c.id, { timeout: c.id.includes('nlm') ? limit(60_000) : undefined }, async () => {
-      const decoded = await decode(fixtureBytes(c.fixture), jobColourSpace(c.options));
+      const decoded = await decode(fixtureBytes(c.fixture), jobColorSpace(c.options));
       const steps = composePipeline(c.options);
       const result = await runPipeline(decoded.raster, steps.slice(0, -1), context());
       const exp = index[c.id]!;

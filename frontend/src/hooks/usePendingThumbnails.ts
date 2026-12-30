@@ -43,10 +43,10 @@ export function usePendingThumbnails(items: Image[], apply: (fresh: Image[]) => 
   useEffect(() => {
     const batch = nextBatch(items, Date.now(), lastRound.lastAsked);
     if (batch.length === 0) return;
-    let cancelled = false;
+    let canceled = false;
     const timer = setTimeout(() => {
       void Promise.allSettled(batch.map((image) => getImage(image.id))).then((results) => {
-        if (cancelled) return;
+        if (canceled) return;
         apply(
           results.flatMap((result) => (result.status === 'fulfilled' ? [result.value.data] : [])),
         );
@@ -55,7 +55,7 @@ export function usePendingThumbnails(items: Image[], apply: (fresh: Image[]) => 
       });
     }, PENDING_POLL_MS);
     return () => {
-      cancelled = true;
+      canceled = true;
       clearTimeout(timer);
     };
   }, [items, lastRound, apply]);

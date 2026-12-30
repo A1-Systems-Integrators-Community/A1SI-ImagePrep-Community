@@ -230,7 +230,7 @@ def _run_stubbed(
     )
 
 
-class TestRunnerBehaviour:
+class TestRunnerBehavior:
     """Follow this run's live.log, never print `undefined`, summarize failed runs too."""
 
     def test_failed_run_follows_new_log_and_prints_its_summary(self, tmp_path: Path) -> None:

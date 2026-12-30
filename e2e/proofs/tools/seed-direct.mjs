@@ -34,7 +34,7 @@ for (let n = 1; n <= 24; n++) {
     ext: 'png',
     tags: ['test-suite', 'lossless', 'png', 'standard-image'],
     origin: { type: 'direct', url: `https://r0k.us/graphics/kodak/kodak/kodim${nn}.png`, page: 'https://r0k.us/graphics/kodak/' },
-    licence: { name: 'Released by Kodak for unrestricted usage', url: 'https://r0k.us/graphics/kodak/', author: 'Eastman Kodak Company' },
+    license: { name: 'Released by Kodak for unrestricted usage', url: 'https://r0k.us/graphics/kodak/', author: 'Eastman Kodak Company' },
   });
 }
 
@@ -75,7 +75,7 @@ for (const [q, tag] of NASA) {
         ext: ext === 'tif' ? 'tif' : ext,
         tags: ['photo', tag, 'nasa', 'space', 'public-domain'],
         origin: { type: 'nasa', url: orig.replace('http://', 'https://'), page: `https://images.nasa.gov/details/${data.nasa_id}`, nasaId: data.nasa_id, title: data.title },
-        licence: { name: 'NASA media (public domain; NASA Media Usage Guidelines)', url: 'https://www.nasa.gov/nasa-brand-center/images-and-media/', author: data.center ? `NASA (${data.center})` : 'NASA' },
+        license: { name: 'NASA media (public domain; NASA Media Usage Guidelines)', url: 'https://www.nasa.gov/nasa-brand-center/images-and-media/', author: data.center ? `NASA (${data.center})` : 'NASA' },
       });
       break;
     }

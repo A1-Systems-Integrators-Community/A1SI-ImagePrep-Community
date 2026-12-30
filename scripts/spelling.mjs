@@ -2,16 +2,13 @@
 // SPDX-FileCopyrightText: 2025-2026 A1 Systems Integrators LLC
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 
-// U.S. English: `node scripts/spelling.mjs` lists the British spellings in the documents, the comments and the text
-// people read, each with the U.S. one, and exits 1. `--root <dir>` runs it on another checkout.
+// U.S. English: `node scripts/spelling.mjs` lists the British spellings in the tracked files and their names, each with
+// the U.S. one, and exits 1. Third-party texts and the other files of EXEMPT are not read. `--root <dir>` runs it on
+// another checkout.
 //
-// It knows the words listed below, not every British one: add what is missing. `towards` and `afterwards` are left out,
-// since U.S. writers use them too.
-//
-// It reads prose, not names: whole documents, and of a source file the comments, the strings of several words, a label
-// (one capitalized word) and the text between JSX tags. A `code span`, a lowercase word in quotes of its own and a part
-// of a longer name are left alone, so an API value, a library's option and a file's name keep their spelling. It splits
-// source by patterns and does not parse it: put a name that it takes for a word in backquotes.
+// It reads names as well as prose: `jobColourSpace` is three words. It knows the words listed below, not every British
+// one: add what is missing. `towards` and `afterwards` are left out, since U.S. writers use them too. A name that is
+// somebody else's (a library's value or method) goes in KEPT.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -102,62 +99,37 @@ export function american(word) {
   return out === word ? null : out.replace(/(?<=center|maneuver|catalog)(?=[dr]$)/i, 'e');
 }
 
+/** Names of others, and the page the proofs write (`e2e/proofs/tools/catalog.mjs`). */
+const KEPT = [
+  /(['"`])grey16\1/g, // libvips: a 16-bit gray picture
+  /\bgrey(?=\.\d|\[)/g, // MUI's palette
+  /\bisCancelling\b/g, // Vitest
+  /\bcatalogue\.md\b/g,
+];
 /** Third-party text and names (the proofs' public sources), kept as they are, and data that is no prose. */
 const EXEMPT =
   /^(engine\/notices\/texts\/|LICENSE$|LICENSES\/|e2e\/proofs\/manifest\/(buckets|seeds|sources)\.json$|scripts\/spelling\.mjs$|scripts\/tests\/test_spelling\.py$)|(^|\/)(package-lock\.json|common-passwords\.ts|[\w-]+-LICENSE\.txt)$/;
 
-const STRINGS = String.raw`"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'`;
-const SLASH = new RegExp(String.raw`\/\*[\s\S]*?\*\/|(?<![:\\])\/\/[^\n]*|${STRINGS}|` + '`(?:[^`\\\\]|\\\\.)*`', 'g');
-const HASH = new RegExp(String.raw`"""[\s\S]*?"""|<#[\s\S]*?#>|(?<![\w$&])#[^\n]*|${STRINGS}`, 'g');
-const JSON_STRINGS = /"(?:[^"\\\n]|\\.)*"/g;
-const PIECES = {
-  ...Object.fromEntries(['.ts', '.tsx', '.mts', '.js', '.mjs'].map((ext) => [ext, SLASH])),
-  ...Object.fromEntries(['.py', '.sh', '.ps1'].map((ext) => [ext, HASH])),
-  '.json': JSON_STRINGS,
-};
-
-const isComment = (piece) => /^(\/[/*]|#|<#|""")/.test(piece);
-/** A word that stands by itself: no part of a name, a path or a call, and not alone in quotes. */
-const WORD = /(?<![\w$/.#@\\=]|["'`](?=[A-Za-z]+["'`\\]))(?:[A-Z]?[a-z]+|[A-Z]+)(?![\w$(]|\.\w|\/\w|=)/g;
-/** What of a piece is code: spans in backquotes (one may wrap to the next line) and the values put into a template. */
-const CODE = /```[\s\S]*?```|``[^\n]*?``|`[^`\n]+(?:\n[^`\n]+)?`|\$\{[^}]*\}/g;
-/** A string that is a label: `'Canceled'`, `'Canceling…'`. */
-const LABEL = /^(['"])[A-Z][a-z]+[.…]?\1$/;
-/** Text between JSX tags, or between a tag and a value. */
-const JSX_TEXT = /(?<=>)\s*[A-Z][^<>{}=;]*(?=[<{])/g;
-const blank = (s) => s.replace(/[^\n]/g, ' ');
-
-/** `[{line, word, us}]` for the British spellings of a file's prose. */
-export function findIn(text, rel) {
-  const ext = path.posix.extname(rel);
-  const found = new Map(); // by place: a comment can lie between JSX tags
-  // `prose` is as long as what it was made from, so that a place in it is a place in the file
-  const read = (prose, at) => {
-    for (const m of prose.matchAll(WORD)) {
-      const us = american(m[0]);
-      const place = at + m.index;
-      if (us) found.set(place, { line: text.slice(0, place).split('\n').length, word: m[0], us });
-    }
-  };
-  if (!PIECES[ext]) read(text.replace(CODE, blank), 0);
-  for (const { 0: piece, index } of PIECES[ext] ? text.matchAll(PIECES[ext]) : []) {
-    const inner = piece.slice(1, -1);
-    if (isComment(piece)) read(piece.replace(CODE, blank), index);
-    else if (LABEL.test(piece)) read(inner, index + 1);
-    // A template with a function in it is a script
-    else if (/\s/.test(inner.trim()) && !(piece[0] === '`' && inner.includes('=>')))
-      read(piece[0] + inner.replace(CODE, blank) + piece[0], index);
-  }
-  if (ext === '.tsx') for (const m of text.matchAll(JSX_TEXT)) read(m[0].replace(CODE, blank), m.index);
-  return [...found.entries()].sort(([a], [b]) => a - b).map(([, problem]) => problem);
+/** `[{line, word, us}]` for the British spellings of a text. */
+export function findIn(text) {
+  return text.split('\n').flatMap((line, i) => {
+    const ours = KEPT.reduce((s, name) => s.replace(name, ' '), line);
+    // The words of a name: `TaskCancelled`, `COLOUR_SPACES`
+    const words = ours.match(/[A-Z]?[a-z]+|[A-Z]+(?![a-z])/g) ?? [];
+    return words.flatMap((word) => {
+      const us = american(word);
+      return us ? [{ line: i + 1, word, us }] : [];
+    });
+  });
 }
 
-/** The same for every tracked text file of a checkout, with `file`. */
+/** The same for every tracked file of a checkout and its path (line 0), with `file`. */
 export function findProblems(root) {
   return trackedFiles(root).flatMap((file) => {
     if (EXEMPT.test(file)) return [];
     const buf = fs.readFileSync(path.join(root, file));
-    return buf.includes(0) ? [] : findIn(buf.toString('utf8'), file).map((p) => ({ file, ...p }));
+    const found = buf.includes(0) ? [] : findIn(buf.toString('utf8'));
+    return [...findIn(file).map((p) => ({ ...p, line: 0 })), ...found].map((p) => ({ file, ...p }));
   });
 }
 
@@ -165,7 +137,7 @@ function main(argv) {
   const rootAt = argv.indexOf('--root');
   const problems = findProblems(path.resolve(rootAt >= 0 ? argv[rootAt + 1] : path.join(here, '..')));
   if (!problems.length) {
-    console.log('spelling: no British spelling it knows in a document, a comment or a message');
+    console.log('spelling: no British spelling it knows in our files and their names');
     return 0;
   }
   console.error(`spelling: ${problems.length} British spelling(s); this project writes U.S. English`);

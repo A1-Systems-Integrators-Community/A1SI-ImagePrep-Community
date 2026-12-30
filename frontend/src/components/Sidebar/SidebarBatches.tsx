@@ -35,17 +35,17 @@ export default function SidebarBatches() {
 
   useEffect(() => {
     if (!orgId) return;
-    let cancelled = false;
+    let canceled = false;
     api
       .listBatches()
       .then(({ data }) => {
-        if (!cancelled) setBatches(data.results.slice(0, SIDEBAR_BATCHES));
+        if (!canceled) setBatches(data.results.slice(0, SIDEBAR_BATCHES));
       })
       .catch(() => {
         // A shortcut: the page shows the failure when it has one.
       });
     return () => {
-      cancelled = true;
+      canceled = true;
     };
   }, [orgId, pageBatches]);
 

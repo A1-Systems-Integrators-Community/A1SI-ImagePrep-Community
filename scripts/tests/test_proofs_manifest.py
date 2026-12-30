@@ -43,10 +43,10 @@ def check_sources(sources: list[dict]) -> None:
         assert re.fullmatch(r"[0-9a-f]{64}", s["sha256"]), f"{where}: no SHA-256 pin"
         assert s["bytes"] > 0, where
         assert s["origin"]["url"].startswith("https://"), f"{where}: origin is not https"
-        assert s["licence"].get("name"), f"{where}: no license"
-        assert s["licence"].get("author"), f"{where}: no author"
-        assert FREE.search(s["licence"]["name"]), f"{where}: license {s['licence']['name']!r} is not one the library allows"
-        assert not NOT_FREE.search(s["licence"]["name"].replace("SA", "")), f"{where}: its license forbids a use or a change"
+        assert s["license"].get("name"), f"{where}: no license"
+        assert s["license"].get("author"), f"{where}: no author"
+        assert FREE.search(s["license"]["name"]), f"{where}: license {s['license']['name']!r} is not one the library allows"
+        assert not NOT_FREE.search(s["license"]["name"].replace("SA", "")), f"{where}: its license forbids a use or a change"
         assert s["tier"] in TIERS, where
         assert s["file"].startswith("sources/"), where
 

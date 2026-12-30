@@ -120,7 +120,7 @@ describe('DropSheet', () => {
 
   it('hands a drop to the shell, which has its paths, with the folder it goes into', () => {
     const context = { sessionToken: 't'.repeat(43), organizationId: 'org-1' };
-    const importDropped = vi.fn().mockResolvedValue({ kind: 'cancelled' });
+    const importDropped = vi.fn().mockResolvedValue({ kind: 'canceled' });
     window.imageprepShell = { importImages: vi.fn(), importDropped } as never;
     runTransfer.mockImplementation((_operation, call) => call(context));
     render(<DropSheet folderId="folder-1" />);

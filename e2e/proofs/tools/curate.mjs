@@ -102,7 +102,7 @@ for (const bucket of buckets) {
   console.log(`[curate] ${bucket.id}: ${have.length}/${bucket.count}, looking for ${need}`);
   const taken = new Set(sources.map((s) => s.origin?.sha1).filter(Boolean));
   const authors = new Map();
-  for (const s of have) authors.set(s.licence?.author, (authors.get(s.licence?.author) ?? 0) + 1);
+  for (const s of have) authors.set(s.license?.author, (authors.get(s.license?.author) ?? 0) + 1);
   const pool = (await candidatesOf(bucket))
     .filter((f) => passes(bucket, f) && !taken.has(f.sha1))
     .sort((a, b) => a.sha1.localeCompare(b.sha1));
@@ -131,7 +131,7 @@ for (const bucket of buckets) {
     used.add(id);
     const [ext, format] = FILE_TYPES[f.mime] ?? ['bin', f.mime];
     const rel = `sources/${id}.${ext}`;
-    const line = `${id}  ${f.mime}  ${f.width}x${f.height}  ${(f.bytes / 1e6).toFixed(1)} MB  ${f.licence}  ${f.title}`;
+    const line = `${id}  ${f.mime}  ${f.width}x${f.height}  ${(f.bytes / 1e6).toFixed(1)} MB  ${f.license}  ${f.title}`;
     if (dryRun) {
       console.log(`[curate]   would add ${line}`);
       continue;
@@ -161,7 +161,7 @@ for (const bucket of buckets) {
       ...toolsFor(bucket).fields?.(bucket, f),
       ...(bucket.device ? { device: bucket.device } : {}),
       origin: { type: 'wikimedia-commons', title: f.title, page: f.pageUrl, url: f.url, sha1: f.sha1, timestamp: f.timestamp },
-      licence: { name: f.licence, url: f.licenceUrl, author: f.author, attributionRequired: f.attributionRequired },
+      license: { name: f.license, url: f.licenseUrl, author: f.author, attributionRequired: f.attributionRequired },
     };
     sources.push(added);
     save(added);

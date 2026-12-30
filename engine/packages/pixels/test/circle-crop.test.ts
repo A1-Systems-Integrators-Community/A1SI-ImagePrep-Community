@@ -49,16 +49,16 @@ describe('circle crop', () => {
     const png = await encodePng(circleCrop(noise(120, 90)));
     const { data } = await sharp(Buffer.from(png)).raw().toBuffer({ resolveWithObject: true });
     let outside = 0;
-    let coloured = 0;
+    let colored = 0;
     for (let i = 0; i < data.length; i += 4) {
       if (data[i + 3] !== 0) continue;
       outside++;
-      if (data[i] || data[i + 1] || data[i + 2]) coloured++;
+      if (data[i] || data[i + 1] || data[i + 2]) colored++;
     }
     expect(outside).toBeGreaterThan(0);
-    expect(coloured).toBe(0);
-    const centre = (45 * 90 + 45) * 4;
-    expect(data.subarray(centre, centre + 3).some((v) => v > 0)).toBe(true);
+    expect(colored).toBe(0);
+    const center = (45 * 90 + 45) * 4;
+    expect(data.subarray(center, center + 3).some((v) => v > 0)).toBe(true);
   });
 
   it('keeps an existing alpha inside', () => {

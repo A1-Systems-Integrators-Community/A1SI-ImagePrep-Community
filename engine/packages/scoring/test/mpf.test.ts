@@ -61,7 +61,7 @@ describe('the scorer on an MPO', () => {
   const base = async (space: 'srgb' | 'b-w' | 'cmyk'): Promise<Uint8Array> => {
     const noise = new Uint8Array(96 * 64 * 3).map((_, i) => (i * 7919) % 251);
     let img = sharp(noise, { raw: { width: 96, height: 64, channels: 3 } });
-    if (space !== 'srgb') img = img.toColourspace(space);
+    if (space !== 'srgb') img = img.toColorspace(space);
     return new Uint8Array(await img.jpeg({ quality: 85 }).toBuffer());
   };
 

@@ -63,11 +63,11 @@ const rows = fs.readdirSync(OUT).filter((f) => f.endsWith('.md') && f !== 'READM
 });
 /** Links to the pages of a name that there are, in the folder of the runs' and in those it is in, up to docs/. */
 const links = (name) => ['..', '../..'].map((up) => `${up}/${name}`).filter((to) => fs.existsSync(path.join(OUT, to))).map((to) => `[\`${to}\`](${to})`).join(' and ');
-const catalogue = links('catalogue.md');
+const catalog = links('catalogue.md');
 const findings = links('findings.md');
 const about = [
   'Each file is the report of one run of the proof suite (`make test-proofs`), published with `make proofs-publish`. Newest first. A run may hold only some of the scenarios (a re-run of one that was fixed, or a check on another platform of the ones whose checks changed): its summary counts what it ran.',
-  ...(catalogue ? [`Every scenario is in ${catalogue}.`] : []),
+  ...(catalog ? [`Every scenario is in ${catalog}.`] : []),
   ...(findings ? [`What the runs found, and what was fixed after them, is in ${findings}.`] : []),
 ].join(' ');
 fs.writeFileSync(path.join(OUT, 'README.md'), ['# Published proof runs', '', about, '', '| Run | Result | Summary | Machine |', '| --- | ------ | ------- | ------- |', ...rows, ''].join('\n'));

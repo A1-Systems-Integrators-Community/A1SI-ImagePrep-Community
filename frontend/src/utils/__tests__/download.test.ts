@@ -54,7 +54,7 @@ describe('saveDownload', () => {
   });
 
   it('treats a canceled dialog as done', async () => {
-    answers({ kind: 'cancelled' });
+    answers({ kind: 'canceled' });
     await expect(saveDownload(request)).resolves.toBeUndefined();
   });
 

@@ -173,7 +173,7 @@ describe('download', () => {
 
   it('writes nothing for a canceled dialog', async () => {
     const { download } = await bridge(whole, null);
-    expect(await download(event, image)).toEqual({ kind: 'cancelled' });
+    expect(await download(event, image)).toEqual({ kind: 'canceled' });
   });
 
   it('returns the code of a refusal and opens no dialog', async () => {
@@ -294,7 +294,7 @@ describe('download', () => {
       if (asked === 1) request.socket.destroy();
       else whole(request, response);
     }, null);
-    expect(await once.download(event, image)).toEqual({ kind: 'cancelled' });
+    expect(await once.download(event, image)).toEqual({ kind: 'canceled' });
     expect(asked).toBe(2);
     const made = await bridge((request) => request.socket.destroy(), null);
     expect(await made.download(event, image)).toEqual({ kind: 'error', code: 'engine_restarted' });

@@ -7,49 +7,49 @@
       "input": "input.png",
       "intensity": 25.0,
       "size": 1.5,
-      "colour": true
+      "color": true
     },
     {
       "id": "grain-fine-bw",
       "input": "input.png",
       "intensity": 50.0,
       "size": 1.0,
-      "colour": false
+      "color": false
     },
     {
-      "id": "grain-coarse-colour",
+      "id": "grain-coarse-color",
       "input": "input.png",
       "intensity": 60.0,
       "size": 3.0,
-      "colour": true
+      "color": true
     },
     {
       "id": "grain-coarse-bw",
       "input": "input.png",
       "intensity": 40.0,
       "size": 2.5,
-      "colour": false
+      "color": false
     },
     {
       "id": "grain-strong-small",
       "input": "input.png",
       "intensity": 100.0,
       "size": 0.5,
-      "colour": true
+      "color": true
     },
     {
       "id": "grain-rgba",
       "input": "input-rgba.png",
       "intensity": 30.0,
       "size": 1.5,
-      "colour": true
+      "color": true
     },
     {
       "id": "grain-none",
       "input": "input.png",
       "intensity": 0.0,
       "size": 1.5,
-      "colour": true
+      "color": true
     }
   ],
   "resizes": [

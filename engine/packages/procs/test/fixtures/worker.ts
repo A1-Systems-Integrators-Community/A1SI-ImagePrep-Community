@@ -214,7 +214,7 @@ serveWorker(async (raw, ctx) => {
     case 'ready-never':
       process.exit(3);
       return null;
-    case 'cancelled':
+    case 'canceled':
       return new Promise((resolve) => {
         ctx.signal.addEventListener('abort', () => resolve('aborted'));
         ctx.progress(0); // running, with the listener in place

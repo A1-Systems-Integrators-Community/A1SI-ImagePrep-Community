@@ -133,10 +133,10 @@ describe('the registry', () => {
   it('answers for the operation of that id alone, and only while it runs', () => {
     const registry = createTransfers();
     const one = registry.begin({ id: 'a' });
-    expect(registry.status('a')).toEqual({ done: 0, total: null, cancelling: false });
+    expect(registry.status('a')).toEqual({ done: 0, total: null, canceling: false });
     expect(registry.status('b')).toBeNull();
     registry.cancel('b');
-    expect(one.cancelled()).toBe(false);
+    expect(one.canceled()).toBe(false);
     one.end();
     expect(registry.status('a')).toBeNull();
   });
@@ -154,31 +154,31 @@ describe('the registry', () => {
   it('keeps a Cancel that arrives first, or between parts, and gives it to no other operation', () => {
     const registry = createTransfers();
     registry.cancel('early');
-    expect(registry.begin({ id: 'early' }).cancelled()).toBe(true);
-    expect(registry.begin({ id: 'next' }).cancelled()).toBe(false);
-    expect(registry.begin({}).cancelled()).toBe(false);
+    expect(registry.begin({ id: 'early' }).canceled()).toBe(true);
+    expect(registry.begin({ id: 'next' }).canceled()).toBe(false);
+    expect(registry.begin({}).canceled()).toBe(false);
 
     registry.begin({ id: 'done' }).end();
     registry.cancel('done');
-    expect(registry.begin({ id: 'done' }).cancelled()).toBe(true);
-    expect(registry.begin({ id: 'after' }).cancelled()).toBe(false);
+    expect(registry.begin({ id: 'done' }).canceled()).toBe(true);
+    expect(registry.begin({ id: 'after' }).canceled()).toBe(false);
   });
 
   it('keeps a bounded number of them, the newest', () => {
     const registry = createTransfers();
     registry.cancel('a');
     for (let i = 0; i < 63; i += 1) registry.cancel(`x${i}`);
-    expect(registry.begin({ id: 'a' }).cancelled()).toBe(true);
+    expect(registry.begin({ id: 'a' }).canceled()).toBe(true);
     registry.cancel('one more');
-    expect(registry.begin({ id: 'a' }).cancelled()).toBe(false);
-    expect(registry.begin({ id: 'x0' }).cancelled()).toBe(true);
+    expect(registry.begin({ id: 'a' }).canceled()).toBe(false);
+    expect(registry.begin({ id: 'x0' }).canceled()).toBe(true);
   });
 
   it('stops everything when the engine closes, and resolves once each has cleaned up', async () => {
     const registry = createTransfers();
     await registry.stop();
     const late = registry.begin({});
-    expect(late.cancelled()).toBe(true);
+    expect(late.canceled()).toBe(true);
     let resolved = false;
     const stopped = registry.stop().then(() => (resolved = true));
     await new Promise((resolve) => setImmediate(resolve));
@@ -191,9 +191,9 @@ describe('the registry', () => {
   it('counts a caller that has gone as a Cancel', () => {
     let gone = false;
     const one = createTransfers().begin({ gone: () => gone });
-    expect(one.cancelled()).toBe(false);
+    expect(one.canceled()).toBe(false);
     gone = true;
-    expect(one.cancelled()).toBe(true);
+    expect(one.canceled()).toBe(true);
   });
 });
 
@@ -211,16 +211,16 @@ describe('the progress and cancel routes', () => {
       expect((await api.call({ method, url, ...who })).statusCode).toBe(403);
     }
     const untouched = transfers.begin({ id: ID });
-    expect(untouched.cancelled()).toBe(false);
+    expect(untouched.canceled()).toBe(false);
     untouched.end();
   });
 
   it('answer by the main token alone: no session, as after a lock', async () => {
     const one = transfers.begin({ id: ID });
     one.report(1, 3);
-    expect(await status()).toEqual({ done: 1, total: 3, cancelling: false });
+    expect(await status()).toEqual({ done: 1, total: 3, canceling: false });
     expect((await cancel()).statusCode).toBe(204);
-    expect(await status()).toEqual({ done: 1, total: 3, cancelling: true });
+    expect(await status()).toEqual({ done: 1, total: 3, canceling: true });
     one.end();
   });
 
@@ -231,7 +231,7 @@ describe('the progress and cancel routes', () => {
     expect((await cancel(api, 'not-an-id')).statusCode).toBe(404);
     expect((await cancel()).statusCode).toBe(204);
     const answer = await post(PATHS, { paths: await pictures(2), ...named });
-    expect(answer.body).toEqual({ results: [], stopped: 'cancelled' });
+    expect(answer.body).toEqual({ results: [], stopped: 'canceled' });
     expect(await count(api, 'images_image')).toBe(0);
   });
 
@@ -264,11 +264,11 @@ describe('importing by path', () => {
       ...named,
     });
     expect(seen).toEqual([
-      { done: 2, total: 5, cancelling: false },
-      { done: 2, total: 5, cancelling: true },
+      { done: 2, total: 5, canceling: false },
+      { done: 2, total: 5, canceling: true },
     ]);
     // the current file is finished; the two after it are not touched, and are not refusals
-    expect(answer.body.stopped).toBe('cancelled');
+    expect(answer.body.stopped).toBe('canceled');
     expect(answer.body.results.map((r) => r.status)).toEqual(['ok', 'ok', 'ok']);
     expect(await count(api, 'images_image')).toBe(3);
     await consistent(api);
@@ -279,9 +279,9 @@ describe('importing by path', () => {
     const paths = [one!, ...Array.from({ length: 1199 }, (_, i) => path.join(out, `no-${i}.png`))];
     const seen = cancelAtRead(1);
     const answer = await post<{ results: unknown[]; stopped: string }>(PATHS, { paths, ...named });
-    expect(seen[0]).toEqual({ done: 0, total: 1200, cancelling: false });
+    expect(seen[0]).toEqual({ done: 0, total: 1200, canceling: false });
     expect(answer.body.results).toHaveLength(1);
-    expect(answer.body.stopped).toBe('cancelled');
+    expect(answer.body.stopped).toBe('canceled');
 
     const most = await post(PATHS, { paths: Array(10_001).fill(one) });
     expect(most).toMatchObject({
@@ -449,7 +449,7 @@ describe('a picture that is there already', () => {
     await pictures(4, folderPath);
     cancelAtRead(2);
     const first = await post(FOLDER, { path: folderPath, ...named });
-    expect(first.body).toMatchObject({ imported: 2, stopped: 'cancelled' });
+    expect(first.body).toMatchObject({ imported: 2, stopped: 'canceled' });
     onRead = null;
     const second = await post(FOLDER, { path: folderPath });
     expect(second.body).toMatchObject({
@@ -690,8 +690,8 @@ describe('importing a folder', () => {
     await pictures(4, folder);
     const seen = cancelAtRead(2);
     const answer = await post(FOLDER, { path: folder, ...named });
-    expect(seen[0]).toEqual({ done: 1, total: 4, cancelling: false });
-    expect(answer.body).toMatchObject({ found: 4, imported: 2, stopped: 'cancelled' });
+    expect(seen[0]).toEqual({ done: 1, total: 4, canceling: false });
+    expect(answer.body).toMatchObject({ found: 4, imported: 2, stopped: 'canceled' });
     expect(await count(api, 'images_image')).toBe(2);
     await consistent(api);
   });
@@ -710,7 +710,7 @@ describe('importing a folder', () => {
       folderId: null,
       tagIds: [],
       tracker: {
-        cancelled: () => stop,
+        canceled: () => stop,
         report: (done, total) => {
           reports.push([done, total]);
           if (done > 0) stop = true;
@@ -723,7 +723,7 @@ describe('importing a folder', () => {
       [0, null],
       [2, null],
     ]);
-    expect(result).toMatchObject({ found: 2, imported: 0, stopped: 'cancelled' });
+    expect(result).toMatchObject({ found: 2, imported: 0, stopped: 'canceled' });
   });
 });
 
@@ -880,9 +880,9 @@ describe('exporting the library', () => {
     expect((await post(EXPORT, { path: target() })).status).toBe(200);
   }
 
-  const exportCancelled = () => post(EXPORT, { path: target(), ...named });
+  const exportCanceled = () => post(EXPORT, { path: target(), ...named });
 
-  it('counts every file, and stops before the next one: a 409 `cancelled`', async () => {
+  it('counts every file, and stops before the next one: a 409 `canceled`', async () => {
     await exportedLibrary(3);
     const before = (await readdir(out)).sort();
     const open = api.lib.openSized.bind(api.lib);
@@ -898,9 +898,9 @@ describe('exporting the library', () => {
       }
       return open(key);
     });
-    const answer = await exportCancelled();
-    expect(seen).toEqual([{ done: 2, total: 6, cancelling: false }]);
-    expect(answer).toMatchObject({ status: 409, body: { code: 'cancelled' } });
+    const answer = await exportCanceled();
+    expect(seen).toEqual([{ done: 2, total: 6, canceling: false }]);
+    expect(answer).toMatchObject({ status: 409, body: { code: 'canceled' } });
     expect(files).toBe(3);
     await leftNothing(before);
   });
@@ -928,7 +928,7 @@ describe('exporting the library', () => {
       );
       return { ...real, stream: stream as unknown as typeof real.stream };
     });
-    expect((await exportCancelled()).status).toBe(409);
+    expect((await exportCanceled()).status).toBe(409);
     // the rest of that file is left unread, and no other is opened
     expect(chunks).toBeLessThan(10);
     expect(files).toBe(1);
@@ -950,7 +950,7 @@ describe('exporting the library', () => {
       await add.call(this, name, source, options);
       written.push(name);
     });
-    expect((await exportCancelled()).status).toBe(409);
+    expect((await exportCanceled()).status).toBe(409);
     expect(written).not.toContain('tables/images.jsonl');
     await leftNothing(before);
   });
@@ -963,7 +963,7 @@ describe('exporting the library', () => {
       await finish.call(this);
       await cancel();
     });
-    expect((await exportCancelled()).status).toBe(409);
+    expect((await exportCanceled()).status).toBe(409);
     await leftNothing(before);
   });
 
@@ -984,7 +984,7 @@ describe('exporting the library', () => {
     await started;
     let closed = false;
     const closing = api.app.close().then(() => (closed = true));
-    await vi.waitFor(() => expect(transfers.status(ID)!.cancelling).toBe(true));
+    await vi.waitFor(() => expect(transfers.status(ID)!.canceling).toBe(true));
     expect(closed).toBe(false);
     release();
     await closing;
@@ -1011,9 +1011,9 @@ describe('importing a library', () => {
       { path: file, ...named },
       fresh,
     );
-    expect(seen[0]).toEqual({ done: 1, total: 8, cancelling: false });
+    expect(seen[0]).toEqual({ done: 1, total: 8, canceling: false });
     expect(answer.body).toMatchObject({
-      stopped: 'cancelled',
+      stopped: 'canceled',
       counts: { images: 2, outputs: 0, history: 0, batch_images: 2 },
       skipped: {},
     });
@@ -1045,7 +1045,7 @@ describe('importing a library', () => {
     });
     const answer = await post(IMPORT, { path: file, ...named }, fresh);
     expect(answer.body).toMatchObject({
-      stopped: 'cancelled',
+      stopped: 'canceled',
       counts: { images: 3, outputs: 2, history: 0, batch_images: 3 },
     });
     await consistent(fresh);
@@ -1068,7 +1068,7 @@ describe('importing a library', () => {
     await cancel(fresh);
     const answer = await post(IMPORT, { path: file, ...named }, fresh);
     expect(answer.body).toMatchObject({
-      stopped: 'cancelled',
+      stopped: 'canceled',
       counts: { tags: 0, images: 0, batches: 0 },
       skipped: {},
     });

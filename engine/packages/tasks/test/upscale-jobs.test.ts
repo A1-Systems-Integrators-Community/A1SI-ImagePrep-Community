@@ -162,7 +162,7 @@ describe('a cancel between the two halves', () => {
         if ((payload as { phase?: string }).phase === 'head') {
           await ref
             .db!.updateTable('processing_processingjob')
-            .set({ status: 'cancelled' })
+            .set({ status: 'canceled' })
             .where('id', '=', jobId)
             .execute();
         }
@@ -175,7 +175,7 @@ describe('a cancel between the two halves', () => {
     await w.jobs.enqueue('processing.process_batch', [dashed(jobId), '1']);
     await w.jobs.runPending();
     const rows = await history(jobId);
-    expect(rows.map((r) => [r.operation, r.status])).toEqual([['cancelled', 'skipped']]);
+    expect(rows.map((r) => [r.operation, r.status])).toEqual([['canceled', 'skipped']]);
     expect(JSON.parse((await history(jobId))[0]!.parameters)).toEqual({ during: 'upscale' });
     const outputs = await w.db
       .selectFrom('images_outputimage')
@@ -183,7 +183,7 @@ describe('a cancel between the two halves', () => {
       .where('job_id', '=', jobId)
       .execute();
     expect(outputs).toEqual([]);
-    expect((await job(jobId)).status).toBe('cancelled');
+    expect((await job(jobId)).status).toBe('canceled');
   });
 });
 
@@ -242,7 +242,7 @@ describe('an upscale stopped by the queue, not by a cancel', () => {
     await ran;
     await vi.waitFor(async () => expect((await job(id)).status).toBe('failed'), limit(10_000));
     expect(JSON.parse((await member()).result!)).toMatchObject({ status: 'failed' });
-    expect((await history(id)).map((h) => h.operation)).not.toContain('cancelled');
+    expect((await history(id)).map((h) => h.operation)).not.toContain('canceled');
   });
 });
 
@@ -254,12 +254,12 @@ describe('discarding a canceled image', () => {
     const two = await w.addJob({ output_format: 'png', quality: 90 }, [a]);
     await start(one);
     await start(two);
-    await w.run.discardCancelled(dashed(one), 1, dashed('0'.repeat(32)), '');
-    await w.run.discardCancelled(dashed(one), 1, dashed(b), '');
-    await w.run.discardCancelled(dashed(one), 1, 'not an id', '');
+    await w.run.discardCanceled(dashed(one), 1, dashed('0'.repeat(32)), '');
+    await w.run.discardCanceled(dashed(one), 1, dashed(b), '');
+    await w.run.discardCanceled(dashed(one), 1, 'not an id', '');
     expect((await history(one)).map((h) => h.operation)).toEqual(['format_conversion']);
-    await w.run.discardCancelled(dashed(one), 1, dashed(a), 'x');
-    expect((await history(one)).map((h) => h.operation)).toEqual(['cancelled']);
+    await w.run.discardCanceled(dashed(one), 1, dashed(a), 'x');
+    expect((await history(one)).map((h) => h.operation)).toEqual(['canceled']);
     // the other job's output and history stay
     expect((await history(two)).map((h) => h.operation)).toEqual(['format_conversion']);
     const kept = await w.db

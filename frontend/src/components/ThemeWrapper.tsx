@@ -23,7 +23,7 @@ function useSystemAccent(platform: Platform, prefersDark: boolean): string | nul
     return own === null && getShell()?.getAccent ? undefined : own;
   });
   useEffect(() => {
-    let cancelled = false;
+    let canceled = false;
     const read = () => {
       const own = readSystemAccent(platform);
       const ask = getShell()?.getAccent;
@@ -33,13 +33,13 @@ function useSystemAccent(platform: Platform, prefersDark: boolean): string | nul
       }
       ask()
         .then((fromShell) => {
-          if (!cancelled)
+          if (!canceled)
             setAccent(
               typeof fromShell === 'string' && SHELL_ACCENT.test(fromShell) ? fromShell : null,
             );
         })
         .catch(() => {
-          if (!cancelled) setAccent(null);
+          if (!canceled) setAccent(null);
         });
     };
     read();
@@ -47,7 +47,7 @@ function useSystemAccent(platform: Platform, prefersDark: boolean): string | nul
     const patience = setTimeout(() => setAccent((now) => (now === undefined ? null : now)), 2000);
     window.addEventListener('focus', read);
     return () => {
-      cancelled = true;
+      canceled = true;
       clearTimeout(patience);
       window.removeEventListener('focus', read);
     };

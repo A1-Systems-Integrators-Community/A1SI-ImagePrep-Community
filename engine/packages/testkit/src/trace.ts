@@ -17,13 +17,13 @@ import { compareGolden, formatGolden, type GoldenResult, type GoldenSpec } from 
 import {
   diffJson,
   getPath,
-  Normaliser,
+  Normalizer,
   pickPaths,
   removePaths,
   sortArrays,
   type Difference,
   type Json,
-  type NormaliseOptions,
+  type NormalizeOptions,
 } from './json.js';
 
 export interface StepRequest {
@@ -67,7 +67,7 @@ export interface ScenarioSpec {
   start?: 'desktop' | 'development';
   /** Ignored in every step. */
   ignore?: string[];
-  normalise?: Pick<NormaliseOptions, 'rules' | 'secretKeys'>;
+  normalize?: Pick<NormalizeOptions, 'rules' | 'secretKeys'>;
   /** Files the run makes before the first step: `{{disk}}` is their folder, `{{data}}` the engine's data folder. */
   disk?: DiskEntry[];
   steps: StepSpec[];
@@ -229,7 +229,7 @@ export async function runSteps(
   ctx: RunContext,
   tolerant = false,
 ): Promise<StepOutcome[]> {
-  const normaliser = new Normaliser({ origins: ctx.origins, ...spec.normalise });
+  const normalizer = new Normalizer({ origins: ctx.origins, ...spec.normalize });
   const vars: Record<string, Json> = {};
   const disk = spec.disk
     ? materializeDisk(spec.disk, (f) => readFixture(ctx.root, f), ctx.dataDir ?? '')
@@ -237,7 +237,7 @@ export async function runSteps(
   if (disk) vars.disk = disk.dir;
   if (ctx.dataDir) vars.data = ctx.dataDir;
   try {
-    return await runAll(spec, ctx, vars, normaliser, tolerant);
+    return await runAll(spec, ctx, vars, normalizer, tolerant);
   } finally {
     disk?.cleanup();
   }
@@ -247,7 +247,7 @@ async function runAll(
   spec: ScenarioSpec,
   ctx: RunContext,
   vars: Record<string, Json>,
-  normaliser: Normaliser,
+  normalizer: Normalizer,
   tolerant: boolean,
 ): Promise<StepOutcome[]> {
   const outcomes: StepOutcome[] = [];
@@ -263,7 +263,7 @@ async function runAll(
       continue;
     }
     try {
-      outcomes.push(await runStep(step, spec, ctx, vars, normaliser));
+      outcomes.push(await runStep(step, spec, ctx, vars, normalizer));
     } catch (error) {
       if (!tolerant) throw error;
       outcomes.push({
@@ -284,7 +284,7 @@ async function runStep(
   spec: ScenarioSpec,
   ctx: RunContext,
   vars: Record<string, Json>,
-  normaliser: Normaliser,
+  normalizer: Normalizer,
 ): Promise<StepOutcome> {
   const request = buildRequest(step, vars, ctx.root);
   let res = await ctx.client.request(request);
@@ -313,7 +313,7 @@ async function runStep(
     if (name === 'session') ctx.client.session = String(found);
     if (name === 'org') ctx.client.org = String(found);
   }
-  return observe(step, res, body, spec, normaliser);
+  return observe(step, res, body, spec, normalizer);
 }
 
 function observe(
@@ -321,7 +321,7 @@ function observe(
   res: { status: number; headers: Record<string, string>; body: Buffer },
   json: Json | null,
   spec: ScenarioSpec,
-  normaliser: Normaliser,
+  normalizer: Normalizer,
 ): StepOutcome {
   const headers: Record<string, string> = {};
   for (const name of KEPT_HEADERS) {
@@ -338,7 +338,7 @@ function observe(
         .map((m) => m.trim())
         .sort()
         .join(', ');
-    else headers[name] = name === 'content-type' ? mediaType(value) : normaliser.string(value);
+    else headers[name] = name === 'content-type' ? mediaType(value) : normalizer.string(value);
   }
   for (const path of step.ignore ?? []) {
     const name = path.startsWith('headers.') ? path.slice(8) : null;
@@ -365,15 +365,15 @@ function observe(
       paths.filter((p) => !p.startsWith('headers.')),
     );
     if (step.pick) value = pickPaths(value, step.pick);
-    body = { kind: 'json', value: normaliser.value(value) };
+    body = { kind: 'json', value: normalizer.value(value) };
     checked.push(step.pick ? `body:json(${step.pick.length} fields)` : 'body:json');
   } else if (type.startsWith('text/')) {
-    body = { kind: 'text', value: normaliser.string(res.body.toString('utf8')) };
+    body = { kind: 'text', value: normalizer.string(res.body.toString('utf8')) };
     checked.push('body:text');
   } else {
     const names = type.includes('zip') ? zipNames(res.body) : null;
     if (names) {
-      body = { kind: 'zip', names: names.map((n) => normaliser.string(n)) };
+      body = { kind: 'zip', names: names.map((n) => normalizer.string(n)) };
       checked.push('body:zip names');
     } else {
       body = { kind: 'binary', contentType: type };

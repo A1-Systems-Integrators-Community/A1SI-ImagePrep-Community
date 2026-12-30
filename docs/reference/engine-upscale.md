@@ -94,10 +94,10 @@ output at 32 MP, inside the 50 MP limit.
 - **Progress:** the worker sends `{done, total}` before each tile and once at the end; the host hands them to the step's
   `onTile`, which the task points at `ImageProgress.tile` (a cancel check each tile, a write at most once a second, the
   seconds left from the step's own clock, the upscale 90% of the image). `ImageProgress` talks to the database through
-  two ports (`write`, `isCancelled`); a busy database skips a write and never fails the image. The task wires the ports.
-- **Cancel:** the job's signal, or an `onTile` that throws `TaskCancelled`, aborts the worker (it stops at its next tile,
+  two ports (`write`, `isCanceled`); a busy database skips a write and never fails the image. The task wires the ports.
+- **Cancel:** the job's signal, or an `onTile` that throws `TaskCanceled`, aborts the worker (it stops at its next tile,
   and is killed three seconds later if a tile is still running), the folder goes, nothing is kept, and the step throws
-  `TaskCancelled`. No Lanczos after a cancel.
+  `TaskCanceled`. No Lanczos after a cancel.
 - **Estimate:** `estimateUpscale` and `taskLimits` size a task from a measurement; the provider is part of the setting a
   measurement is valid for. `calibrate` is the measurement (a worker op: a warm-up and two timed padded
   tiles of gray); the route that queues it once in ten minutes and answers `calibrating` is `jobs-api`'s.

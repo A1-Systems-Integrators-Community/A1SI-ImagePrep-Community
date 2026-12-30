@@ -9,11 +9,11 @@ import {
   buildProfile,
   fromSrgb,
   iccDescription,
-  jobColourSpace,
+  jobColorSpace,
   profileBytes,
   profilePath,
   srgbToSpace,
-} from '../src/colour.js';
+} from '../src/color.js';
 import { makeRaster } from '../src/raster.js';
 
 const fixture = (name: string) => readFileSync(new URL(`./fixtures/icc/${name}`, import.meta.url));
@@ -47,11 +47,11 @@ describe('the bundled wide-gamut profiles', () => {
 
 describe('the working space', () => {
   it('is sRGB unless the option names another', () => {
-    expect(jobColourSpace({})).toBe('srgb');
-    expect(jobColourSpace({ color_profile: null })).toBe('srgb');
-    expect(jobColourSpace({ color_profile: 'weird' })).toBe('srgb');
-    expect(jobColourSpace({ color_profile: ' Display_P3 ' })).toBe('display_p3');
-    expect(jobColourSpace({ color_profile: 'adobe_rgb' })).toBe('adobe_rgb');
+    expect(jobColorSpace({})).toBe('srgb');
+    expect(jobColorSpace({ color_profile: null })).toBe('srgb');
+    expect(jobColorSpace({ color_profile: 'weird' })).toBe('srgb');
+    expect(jobColorSpace({ color_profile: ' Display_P3 ' })).toBe('display_p3');
+    expect(jobColorSpace({ color_profile: 'adobe_rgb' })).toBe('adobe_rgb');
   });
 
   it('knows a source already in it', () => {
@@ -77,7 +77,7 @@ describe('the working space', () => {
   it('converts an sRGB raster into it through libvips, without clipping', async () => {
     const r = makeRaster(2, 1, 3, 'srgb', Uint8Array.from([255, 0, 0, 128, 128, 128]));
     const p3 = await srgbToSpace(r, 'display_p3');
-    expect(p3.colourSpace).toBe('display-p3');
+    expect(p3.colorSpace).toBe('display-p3');
     const d = p3.data as Uint8Array;
     // the sRGB red is inside P3; the two values agree with the color helper within one level
     const expected = fromSrgb([255, 0, 0], 'display_p3')!;

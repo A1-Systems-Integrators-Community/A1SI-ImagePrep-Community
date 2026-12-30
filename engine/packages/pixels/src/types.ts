@@ -4,9 +4,9 @@
 
 // The pixels package's types. `Raster` and `Step` are the contract's; the pipeline works on 8-bit
 // RGB or RGBA rasters (channels 3 or 4), in the job's working color space, and every function returns a new one.
-import type { ColourSpace, Raster, StepContext } from '@imageprep/contract';
+import type { ColorSpace, Raster, StepContext } from '@imageprep/contract';
 
-export type { ColourSpace, Raster, StepContext };
+export type { ColorSpace, Raster, StepContext };
 
 /** An options snapshot: the ProcessingPreset field names. Unset options are `null` or missing (use `opt`). */
 export type Options = Record<string, unknown>;

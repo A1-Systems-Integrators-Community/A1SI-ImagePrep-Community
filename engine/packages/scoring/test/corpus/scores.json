@@ -914,7 +914,7 @@
       "vignetting": 0.7606
     }
   },
-  "syn_grey.jpg": {
+  "syn_gray.jpg": {
     "score": 0.6164,
     "tests": {
       "chromatic_aberration": 0.5,
@@ -929,7 +929,7 @@
       "vignetting": 0.1
     }
   },
-  "syn_grey.png": {
+  "syn_gray.png": {
     "score": 0.6432,
     "tests": {
       "chromatic_aberration": 0.5,

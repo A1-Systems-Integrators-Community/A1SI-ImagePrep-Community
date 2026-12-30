@@ -71,7 +71,7 @@ export function derivedPlan(sources) {
     const base = formatBases[i % formatBases.length];
     if (!base) return;
     const alpha = /alpha|rgba|palette/.test(variant);
-    add({ id: `fmt-${variant}-${base.id}`, from: base.id, op: 'format', params: { variant }, tier: variant.includes('q10') ? 'social' : 'prosumer', format: fmt, ext, tags: ['format', variant, ...(alpha ? ['alpha'] : []), ...(/16|cmyk|gray/.test(variant) ? ['colour-mode'] : [])] });
+    add({ id: `fmt-${variant}-${base.id}`, from: base.id, op: 'format', params: { variant }, tier: variant.includes('q10') ? 'social' : 'prosumer', format: fmt, ext, tags: ['format', variant, ...(alpha ? ['alpha'] : []), ...(/16|cmyk|gray/.test(variant) ? ['color-mode'] : [])] });
   });
   if (formatBases[0]) {
     add({ id: `refused-gif-${formatBases[0].id}`, from: formatBases[0].id, op: 'format', params: { variant: 'gif' }, tier: 'social', format: 'gif', ext: 'gif', tags: ['format', 'gif', 'unsupported'], expect: { refused: ['unsupported_type'] } });

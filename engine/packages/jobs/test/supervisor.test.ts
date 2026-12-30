@@ -21,7 +21,7 @@ import {
   SCHEDULES,
   workerMemoryCaps,
   SoftTimeLimitExceeded,
-  TaskCancelled,
+  TaskCanceled,
   type Jobs,
   type JobsInternals,
   type JobsOptions,
@@ -656,7 +656,7 @@ describe('cancel', () => {
       .where('id', '=', id)
       .execute();
 
-  it('test_a_cancelled_task_that_does_not_stop_has_its_worker_killed', async () => {
+  it('test_a_canceled_task_that_does_not_stop_has_its_worker_killed', async () => {
     const j = make();
     // the cancel's grace passed an hour ago and the body ignores its signal
     j.defineTask(
@@ -676,7 +676,7 @@ describe('cancel', () => {
     await until(finished(id));
     expect([(await row(id)).status, await result(id)]).toEqual([
       'failed',
-      { status: 'failed', reason: 'cancelled' },
+      { status: 'failed', reason: 'canceled' },
     ]);
     expect(Date.now() - started).toBeLessThan(15_000);
   });
@@ -691,7 +691,7 @@ describe('cancel', () => {
     expect(await result(id)).toBe(8);
   });
 
-  it('A-J05: a cancel aborts the signal with TaskCancelled, and a body that stops on it is recorded as canceled', async () => {
+  it('A-J05: a cancel aborts the signal with TaskCanceled, and a body that stops on it is recorded as canceled', async () => {
     const j = make();
     j.defineTask(
       { name: 'sample.stops', queue: 'quick', ...hook },
@@ -711,17 +711,17 @@ describe('cancel', () => {
       .execute();
     expect(await j.requestCancel('sample.stops', 'job-1')).toBe(1);
     await until(finished(id));
-    expect(await result(id)).toEqual({ status: 'failed', reason: 'cancelled' });
+    expect(await result(id)).toEqual({ status: 'failed', reason: 'canceled' });
   });
 
-  it('a body that handles TaskCancelled itself finishes normally (the job cancel path)', async () => {
+  it('a body that handles TaskCanceled itself finishes normally (the job cancel path)', async () => {
     const j = make();
     j.defineTask(
       { name: 'sample.cleans_up', queue: 'quick' },
       (_a, ctx) =>
         new Promise((resolve) =>
           ctx.signal.addEventListener('abort', () =>
-            resolve(ctx.signal.reason instanceof TaskCancelled ? 'cleaned up' : 'other'),
+            resolve(ctx.signal.reason instanceof TaskCanceled ? 'cleaned up' : 'other'),
           ),
         ),
     );
@@ -759,7 +759,7 @@ describe('cancel', () => {
     await working();
     await j.cancel(id);
     await until(finished(id));
-    expect(await result(id)).toEqual({ status: 'failed', reason: 'cancelled' });
+    expect(await result(id)).toEqual({ status: 'failed', reason: 'canceled' });
   });
 
   it('a body that handles the cancel finishes normally when its worker had to be killed', async () => {

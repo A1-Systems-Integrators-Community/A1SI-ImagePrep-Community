@@ -22,7 +22,7 @@ import { unusablePassword, type PasswordHasher } from './hasher.js';
 import {
   newRecoveryCode,
   newSessionToken,
-  normaliseRecoveryCode,
+  normalizeRecoveryCode,
   passwordProblems,
   tokenDigest,
 } from './secrets.js';
@@ -247,7 +247,7 @@ export function createAuth({ db, hasher, clock = systemClock, secretsInFile = fa
     const reservation = await reserveAttempt(a.id);
     if (
       a.recovery_hash &&
-      (await judged(reservation, a.recovery_hash, normaliseRecoveryCode(code)))
+      (await judged(reservation, a.recovery_hash, normalizeRecoveryCode(code)))
     ) {
       await succeeded(a.id);
       return true;
@@ -369,7 +369,7 @@ export function createAuth({ db, hasher, clock = systemClock, secretsInFile = fa
         checkNewPassword(input.password);
         code = newRecoveryCode();
         passwordHash = await hasher.hash(input.password);
-        recoveryHash = await hasher.hash(normaliseRecoveryCode(code));
+        recoveryHash = await hasher.hash(normalizeRecoveryCode(code));
       }
       const name = trimSpace(input.name) || DEFAULT_NAME;
       const session = await tx(db, async (trx) => {
@@ -448,7 +448,7 @@ export function createAuth({ db, hasher, clock = systemClock, secretsInFile = fa
       const code = newRecoveryCode();
       const [passwordHash, recoveryHash] = await Promise.all([
         hasher.hash(newPassword),
-        hasher.hash(normaliseRecoveryCode(code)),
+        hasher.hash(normalizeRecoveryCode(code)),
       ]);
       const session = await tx(db, async (trx) => {
         await trx
@@ -535,7 +535,7 @@ export function createAuth({ db, hasher, clock = systemClock, secretsInFile = fa
         if (a.password_protected) recoveryHash = a.recovery_hash;
         else {
           code = newRecoveryCode();
-          recoveryHash = await hasher.hash(normaliseRecoveryCode(code));
+          recoveryHash = await hasher.hash(normalizeRecoveryCode(code));
         }
       }
       const protectedNow = input.newPassword !== null;
@@ -568,7 +568,7 @@ export function createAuth({ db, hasher, clock = systemClock, secretsInFile = fa
         throw refusal(400, 'not_protected', 'This account has no password.');
       await requireCurrentPassword(a, currentPassword);
       const code = newRecoveryCode();
-      const hash = await hasher.hash(normaliseRecoveryCode(code));
+      const hash = await hasher.hash(normalizeRecoveryCode(code));
       await db
         .updateTable('accounts_localaccount')
         .set({ recovery_hash: hash })

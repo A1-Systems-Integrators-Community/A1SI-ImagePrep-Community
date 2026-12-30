@@ -258,7 +258,7 @@ export type ProcessingPresetSummary = Pick<
   | 'circle_crop'
 >;
 
-export type JobStatus = 'pending' | 'running' | 'completed' | 'failed' | 'cancelled' | 'partial';
+export type JobStatus = 'pending' | 'running' | 'completed' | 'failed' | 'canceled' | 'partial';
 
 export interface JobError {
   image_id?: string;

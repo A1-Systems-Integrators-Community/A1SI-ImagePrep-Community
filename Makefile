@@ -89,7 +89,7 @@ spdx-check: ## Fail, listing them, when a source file lacks the SPDX header
 spdx: ## Add or refresh the SPDX header on every source file (idempotent)
 	$(SPDX) --write
 
-spelling-check: ## Fail, listing them, on a British spelling in a document, a comment or a message (U.S. English)
+spelling-check: ## Fail, listing them, on a British spelling in a file or a file name (U.S. English)
 	node scripts/spelling.mjs
 
 ci: engine-check engine-build lint-frontend test-frontend build-frontend desktop-check e2e-typecheck test-scripts spdx-check spelling-check ## Every local gate (E2E and proofs apart)

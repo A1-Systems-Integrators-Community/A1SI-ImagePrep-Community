@@ -137,8 +137,8 @@ describe('red-eye removal', () => {
 
   it('leaves pixels that are not red dominant', async () => {
     registerEyeDetector(async () => [[10, 10, 30, 30]]);
-    const grey = solid(60, 60, [100, 100, 100]);
-    expect(sample(await removeRedEye(grey), 25, 25)).toEqual([100, 100, 100]);
+    const gray = solid(60, 60, [100, 100, 100]);
+    expect(sample(await removeRedEye(gray), 25, 25)).toEqual([100, 100, 100]);
   });
 });
 
@@ -148,7 +148,7 @@ describe('the text watermark', () => {
     const out = await textWatermark(base, {
       text: 'Hello',
       position: 'bottom_right',
-      colour: [255, 255, 255],
+      color: [255, 255, 255],
       opacity: 1,
     });
     expect(out.channels).toBe(3);
@@ -163,7 +163,7 @@ describe('the text watermark', () => {
     const topLeft = await textWatermark(base, {
       text: 'Hello',
       position: 'top_left',
-      colour: [255, 255, 255],
+      color: [255, 255, 255],
       opacity: 1,
     });
     expect(sample(topLeft, 150, 80)).toEqual([0, 0, 0]);
@@ -177,7 +177,7 @@ describe('the text watermark', () => {
       position: 'center',
       opacity: 0.5,
       fontSize: 30,
-      colour: [255, 0, 0],
+      color: [255, 0, 0],
     });
     expect(out.channels).toBe(4);
     const alphas = new Set<number>();
@@ -241,10 +241,10 @@ describe('thumbnails', () => {
   it('go through decode for sources libvips cannot turn straight into sRGB', async () => {
     const cmyk = await thumbnailsFromFile(fixture('cmyk_photo.jpg'), [100]);
     expect([cmyk[0]!.width, cmyk[0]!.height]).toEqual([100, 75]);
-    const grey16 = await thumbnailsFromFile(fixture('grey16.png'), [64]);
-    expect(grey16[0]!.width).toBe(64);
-    const grey = await thumbnailsFromFile(fixture('grey.jpg'), [64]);
-    expect((await sharp(Buffer.from(grey[0]!.bytes)).metadata()).channels).toBeGreaterThanOrEqual(
+    const gray16 = await thumbnailsFromFile(fixture('gray16.png'), [64]);
+    expect(gray16[0]!.width).toBe(64);
+    const gray = await thumbnailsFromFile(fixture('gray.jpg'), [64]);
+    expect((await sharp(Buffer.from(gray[0]!.bytes)).metadata()).channels).toBeGreaterThanOrEqual(
       3,
     );
   });

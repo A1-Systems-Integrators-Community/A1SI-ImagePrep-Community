@@ -40,7 +40,7 @@ recorded from them, and are frozen.
 
 | Files                                                                                    | Made from                        |
 | ---------------------------------------------------------------------------------------- | -------------------------------- |
-| `fixtures/pixels/`: `orient_1` to `orient_8`, `grey`, `p3_tagged`, `la`, `palette_trans` | `hazy_landscape`                 |
+| `fixtures/pixels/`: `orient_1` to `orient_8`, `gray`, `p3_tagged`, `la`, `palette_trans` | `hazy_landscape`                 |
 | `fixtures/cv/`: `hazy`, `moire`, `vignetted`                                             | the photograph each is named for |
 | `fixtures/cv/`: `noisy`, `speckled`                                                      | `noisy_lowlight`                 |
 | `fixtures/cv/`: `faded`, `dusty`                                                         | `faded_vintage`                  |

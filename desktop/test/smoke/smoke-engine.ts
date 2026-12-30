@@ -254,7 +254,7 @@ async function droppedImport(shell: Shell): Promise<void> {
 }
 
 /** A folder big enough to be watched: it shows how far it is, stays in view on another page, and stops on Cancel. */
-async function cancelledImport(shell: Shell): Promise<void> {
+async function canceledImport(shell: Shell): Promise<void> {
   const files = 150;
   const folder = path.join(work, 'many');
   mkdirSync(folder);
@@ -449,7 +449,7 @@ async function scenario(): Promise<void> {
     fixtures,
   });
 
-  await cancelledImport(shell);
+  await canceledImport(shell);
 
   // What the tray asks: the real engine, by the main token, with the scoring of all those still queued
   check(

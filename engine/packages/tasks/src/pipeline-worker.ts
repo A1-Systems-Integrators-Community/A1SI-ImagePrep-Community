@@ -32,7 +32,7 @@ import {
   createRng,
   decode,
   getLimits,
-  jobColourSpace,
+  jobColorSpace,
   makeRaster,
   probe,
   profileBytes,
@@ -223,7 +223,7 @@ function rasterFrom(bytes: Uint8Array, meta: RasterMeta, options: Options): Rast
   if (bytes.length !== meta.width * meta.height * meta.channels) {
     throw new Error('the raster is not as long as its header says');
   }
-  const space = jobColourSpace(options);
+  const space = jobColorSpace(options);
   const raster = makeRaster(meta.width, meta.height, meta.channels, contractSpace(space), bytes);
   return { ...raster, icc: profileBytes(space) };
 }
@@ -320,7 +320,7 @@ async function processOp(
     // Pre-admission: the header's size and the planned peak, before a pixel is decoded (`limits.check_*`)
     const head = await probe(bytes, payload.maxFileBytes);
     admit(head.width, head.height, options, payload.memoryBytes, plans);
-    const decoded = await decode(bytes, jobColourSpace(options));
+    const decoded = await decode(bytes, jobColorSpace(options));
     raster = decoded.raster;
     change = decoded.change;
     orientation = decoded.orientation;

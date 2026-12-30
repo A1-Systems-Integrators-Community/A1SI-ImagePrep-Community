@@ -72,7 +72,7 @@ export function shrink(rgb: Rgb, k: number): Rgb {
  * SSIM of two pictures that differ in canvas size by a pixel or two (an expanded rotation): both are cropped to their common
  * center and shrunk until a one-pixel shift is a fraction of a pixel, then compared.
  */
-export function ssimCentred(a: Rgb, b: Rgb, target = 220): number {
+export function ssimCentered(a: Rgb, b: Rgb, target = 220): number {
   const w = Math.min(a.width, b.width);
   const h = Math.min(a.height, b.height);
   const cut = (r: Rgb): Rgb => {

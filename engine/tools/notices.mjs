@@ -74,14 +74,14 @@ export function textsOf(key, version, dirs = [NOTICES]) {
   return known.files.map((file) => fs.readFileSync(path.join(texts, file), 'utf8'));
 }
 
-const LICENCE_FILE = /^(licen[sc]e|copying|notice|copyright)([-._].*)?$/i;
+const LICENSE_FILE = /^(licen[sc]e|copying|notice|copyright)([-._].*)?$/i;
 
-/** `{name, version, licence, texts}` of the package in `dir`; `override` is its committed text when it ships none. */
+/** `{name, version, license, texts}` of the package in `dir`; `override` is its committed text when it ships none. */
 export function npmPackage(dir, override = path.join(TEXTS, 'npm')) {
   const { name, version, license } = readJson(path.join(dir, 'package.json'));
   let texts = fs
     .readdirSync(dir, { withFileTypes: true })
-    .filter((entry) => entry.isFile() && LICENCE_FILE.test(entry.name))
+    .filter((entry) => entry.isFile() && LICENSE_FILE.test(entry.name))
     .map((entry) => fs.readFileSync(path.join(dir, entry.name), 'utf8'))
     .sort();
   if (!texts.length) {
@@ -90,7 +90,7 @@ export function npmPackage(dir, override = path.join(TEXTS, 'npm')) {
       throw new Error(`${name}@${version} ships no license file: add ${file}`);
     texts = [fs.readFileSync(file, 'utf8')];
   }
-  return { name, version, licence: license ?? 'see the text', texts };
+  return { name, version, license: license ?? 'see the text', texts };
 }
 
 /** The installed production packages of the npm project at `dir` (what its lockfile does not mark `dev`). */
@@ -148,7 +148,7 @@ export async function bundledPackages() {
 /** The text: a contents list, then each component's license texts. */
 export function render(sections, preamble) {
   const rule = '='.repeat(100);
-  const title = (s) => `${s.name}${s.version ? ` ${s.version}` : ''} - ${s.licence}`;
+  const title = (s) => `${s.name}${s.version ? ` ${s.version}` : ''} - ${s.license}`;
   return [
     preamble,
     rule,
@@ -186,7 +186,7 @@ export async function writeNotices({ out, os, context = {}, log = console.log })
     const entry = components.extra[key];
     const version = versionOf(entry, hooks, context);
     const texts = textsOf(key, entry.textVersion ?? version, dirs);
-    return { name: entry.title, version, licence: entry.licence, texts };
+    return { name: entry.title, version, license: entry.license, texts };
   };
   const sections = [];
   for (const hook of hooks)
@@ -196,7 +196,7 @@ export async function writeNotices({ out, os, context = {}, log = console.log })
   sections.push({
     name: 'Node.js (node/) and the libraries it contains',
     version: nodeVersion,
-    licence: 'MIT and others, below',
+    license: 'MIT and others, below',
     texts: [fs.readFileSync(path.join(out, 'node', 'LICENSE'), 'utf8')],
   });
 
@@ -211,7 +211,7 @@ export async function writeNotices({ out, os, context = {}, log = console.log })
   sections.push({
     name: 'Electron',
     version: readJson(path.join(electron, 'package.json')).version,
-    licence: 'MIT; Chromium and its parts in notices/electron/LICENSES.chromium.html',
+    license: 'MIT; Chromium and its parts in notices/electron/LICENSES.chromium.html',
     texts: [fs.readFileSync(path.join(electron, 'dist', 'LICENSE'), 'utf8')],
   });
 
@@ -233,7 +233,7 @@ export async function writeNotices({ out, os, context = {}, log = console.log })
     sections.push({
       name: `${entry.title} (in libvips)`,
       version,
-      licence: entry.licence,
+      license: entry.license,
       texts: textsOf(name, version, dirs),
     });
   }
@@ -261,9 +261,9 @@ export async function writeNotices({ out, os, context = {}, log = console.log })
   const owed = hooks.flatMap((h) => h.notices?.extra ?? []);
   for (const key of [...owed, 'realesrgan', 'opencv', 'pillow', 'django'])
     sections.push(extra(key));
-  const asset = (file, name, licence) => ({
+  const asset = (file, name, license) => ({
     name,
-    licence,
+    license,
     texts: [fs.readFileSync(path.join(out, 'dist', 'assets', file), 'utf8')],
   });
   sections.push(

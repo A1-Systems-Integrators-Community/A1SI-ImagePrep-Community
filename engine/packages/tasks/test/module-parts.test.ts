@@ -229,7 +229,7 @@ describe("a module's steps in a job", () => {
           const onProgress = (fraction: number) => {
             flipped ??= ref
               .db!.updateTable('processing_processingjob')
-              .set({ status: 'cancelled' })
+              .set({ status: 'canceled' })
               .execute();
             void flipped.then(() => limits.onProgress?.(fraction));
           };
@@ -240,7 +240,7 @@ describe("a module's steps in a job", () => {
     ref.db = w.db;
     const { history, outputs } = await runJob({ stamp: 'blue' }, [await w.addImage()]);
     expect(history.map((h) => [h.operation, JSON.parse(h.parameters)])).toEqual([
-      ['cancelled', { during: 'stamp' }],
+      ['canceled', { during: 'stamp' }],
     ]);
     expect(outputs).toEqual([]);
   });

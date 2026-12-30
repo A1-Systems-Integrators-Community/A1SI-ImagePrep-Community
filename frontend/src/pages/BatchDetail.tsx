@@ -63,19 +63,19 @@ export default function BatchDetail() {
   // Fetch batch details. A response for a batch the page has left is dropped.
   useEffect(() => {
     if (!id) return;
-    let cancelled = false;
+    let canceled = false;
     api
       .getBatch(id)
       .then(({ data }) => {
-        if (!cancelled) setLoaded({ id, batch: data });
+        if (!canceled) setLoaded({ id, batch: data });
       })
       .catch(() => {
-        if (cancelled) return;
+        if (canceled) return;
         addToast({ message: 'Failed to load batch', severity: 'error' });
         setLoaded({ id, batch: null });
       });
     return () => {
-      cancelled = true;
+      canceled = true;
     };
   }, [id, addToast]);
 

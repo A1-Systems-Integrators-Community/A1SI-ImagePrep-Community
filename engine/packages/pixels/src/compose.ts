@@ -41,7 +41,7 @@ import {
 } from './adjust.js';
 import { addBorder, aspectRatioPad, circleCrop } from './canvas.js';
 import { filmGrain, removeRedEye } from './compositing.js';
-import { fromSrgb, jobColourSpace, profileBytes } from './colour.js';
+import { fromSrgb, jobColorSpace, profileBytes } from './color.js';
 import {
   SIZE_TARGET_FORMATS,
   convertFormat,
@@ -157,8 +157,8 @@ export function composePipeline(
   plans: readonly PipelinePlan[] = [],
 ): PipelineStep[] {
   const steps: PipelineStep[] = [];
-  const space: SpaceName = jobColourSpace(config);
-  const srgbColour = (hex: unknown) => fromSrgb(hexToRgb(hex), space)!;
+  const space: SpaceName = jobColorSpace(config);
+  const srgbColor = (hex: unknown) => fromSrgb(hexToRgb(hex), space)!;
 
   // 1. Orientation
   if (bool(config, 'auto_orient')) {
@@ -241,18 +241,18 @@ export function composePipeline(
       String(opt(config, 'output_format', 'jpeg')).toLowerCase(),
     );
     const background = opt(config, 'circle_crop_background', '') || '#ffffff';
-    const colour = flatten ? srgbColour(background) : null;
-    steps.push(own('circle_crop', 'canvas', (r) => circleCrop(r, colour)));
+    const color = flatten ? srgbColor(background) : null;
+    steps.push(own('circle_crop', 'canvas', (r) => circleCrop(r, color)));
   }
   const borderWidth = num(config, 'border_width');
   if (borderWidth && borderWidth > 0) {
-    const colour = srgbColour(opt(config, 'border_color', '#000000'));
-    steps.push(own('border', 'canvas', (r) => addBorder(r, borderWidth, colour)));
+    const color = srgbColor(opt(config, 'border_color', '#000000'));
+    steps.push(own('border', 'canvas', (r) => addBorder(r, borderWidth, color)));
   }
   const pad = config['aspect_ratio_pad'];
   if (pad) {
-    const colour = srgbColour(config['aspect_ratio_pad_color'] || '#000000');
-    steps.push(own('aspect_ratio_pad', 'canvas', (r) => aspectRatioPad(r, String(pad), colour)));
+    const color = srgbColor(config['aspect_ratio_pad_color'] || '#000000');
+    steps.push(own('aspect_ratio_pad', 'canvas', (r) => aspectRatioPad(r, String(pad), color)));
   }
 
   // 5. Tone
@@ -397,10 +397,10 @@ export function composePipeline(
   if (wmText) {
     const position = opt(config, 'watermark_position', 'bottom_right');
     const opacity = opt(config, 'watermark_opacity', 0.5);
-    const colour = srgbColour(opt(config, 'watermark_color', '#ffffff'));
+    const color = srgbColor(opt(config, 'watermark_color', '#ffffff'));
     steps.push(
       own('text_watermark', 'watermark', (r) =>
-        textWatermark(r, { text: String(wmText), position, opacity, colour }),
+        textWatermark(r, { text: String(wmText), position, opacity, color }),
       ),
     );
   }
@@ -409,7 +409,7 @@ export function composePipeline(
   if (bool(config, 'background_replacement')) {
     steps.push(
       externalStep('background_replacement', 'background', {
-        colour: srgbColour(opt(config, 'background_color', '#ffffff')),
+        color: srgbColor(opt(config, 'background_color', '#ffffff')),
         blurRadius: config['background_blur_radius'] || 0,
       }),
     );
@@ -421,9 +421,9 @@ export function composePipeline(
   if (bool(config, 'film_grain')) {
     const intensity = opt(config, 'film_grain_intensity', 25);
     const size = opt(config, 'film_grain_size', 1.5);
-    const colourGrain = opt(config, 'film_grain_color', true);
+    const colorGrain = opt(config, 'film_grain_color', true);
     steps.push(
-      own('film_grain', 'effects', (r, ctx) => filmGrain(r, ctx.rng, intensity, size, colourGrain)),
+      own('film_grain', 'effects', (r, ctx) => filmGrain(r, ctx.rng, intensity, size, colorGrain)),
     );
   }
   if (bool(config, 'red_eye_removal'))

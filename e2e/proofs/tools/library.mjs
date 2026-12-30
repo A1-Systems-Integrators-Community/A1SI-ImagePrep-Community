@@ -240,7 +240,7 @@ function attribution() {
 }
 
 function attributionPage(sources, title, manifest, page) {
-  const bare = sources.filter((s) => !s.origin?.url || !s.licence?.name || !s.licence?.author);
+  const bare = sources.filter((s) => !s.origin?.url || !s.license?.name || !s.license?.author);
   if (!sources.length || bare.length) throw new Error(`${manifest}: ${sources.length ? `no address, license or author for ${bare.map((s) => s.id).join(', ')}` : 'no pinned source'}`);
   const lines = [
     title,
@@ -264,8 +264,8 @@ function attributionPage(sources, title, manifest, page) {
       const address = s.origin.page ?? s.origin.url;
       const [text, link] = s.origin.title ? [s.origin.title.replace(/^File:/, ''), address] : (toolsFor(s).credit?.(s) ?? [s.id, address]);
       const what = `[${esc(text)}](${link})`;
-      const licence = s.licence?.url ? `[${esc(s.licence.name)}](${s.licence.url})` : esc(s.licence?.name);
-      lines.push(`| ${s.id} | ${what} | ${esc(s.licence?.author).slice(0, 80)} | ${licence} | \`${s.sha256.slice(0, 12)}\` | ${MB(s.bytes)} |`);
+      const license = s.license?.url ? `[${esc(s.license.name)}](${s.license.url})` : esc(s.license?.name);
+      lines.push(`| ${s.id} | ${what} | ${esc(s.license?.author).slice(0, 80)} | ${license} | \`${s.sha256.slice(0, 12)}\` | ${MB(s.bytes)} |`);
     }
     lines.push('');
   }

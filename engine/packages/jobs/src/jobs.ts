@@ -16,8 +16,8 @@
 // - **Crashes:** a worker that dies (a signal, a crash in native code) is a crash of the run, whatever the body did
 //   with the error: the row is queued again, at most `MAX_CRASHES` times. Rows left `running` by a host that died are
 //   queued again the same way at the next start (`recover`).
-// - **Cancel:** a row's `cancel_requested_at` aborts its signal with `TaskCancelled` at the supervisor's next look
-//   (once a second); a run still going `cancelGraceMs` later is recorded as `cancelled`.
+// - **Cancel:** a row's `cancel_requested_at` aborts its signal with `TaskCanceled` at the supervisor's next look
+//   (once a second); a run still going `cancelGraceMs` later is recorded as `canceled`.
 import os from 'node:os';
 import { randomUUID } from 'node:crypto';
 import {
@@ -33,7 +33,7 @@ import {
 import { fromDbDate, toDbDate, tx, type Db, type TaskqueueQueuedtaskTable } from '@imageprep/db';
 import { awake, ProcError } from '@imageprep/procs';
 import type { Selectable } from 'kysely';
-import { AppStopping, Retry, SoftTimeLimitExceeded, TaskCancelled } from './errors.js';
+import { AppStopping, Retry, SoftTimeLimitExceeded, TaskCanceled } from './errors.js';
 import {
   DEFAULT_HARD_SECONDS,
   DEFAULT_RETRY_DELAY_SECONDS,
@@ -101,7 +101,7 @@ const message = (error: unknown): string =>
   error instanceof Error ? error.message : String(error);
 
 /** What ended a run from outside its body. */
-type Kill = 'timeout' | 'memory' | 'crashed' | 'cancelled' | 'stopped';
+type Kill = 'timeout' | 'memory' | 'crashed' | 'canceled' | 'stopped';
 
 interface Run {
   row: QueuedRow;
@@ -303,7 +303,7 @@ export function createJobs(options: JobsOptions): Jobs {
     const at = toDbDate(now());
     const queued = await db
       .updateTable('taskqueue_queuedtask')
-      .set({ kill_reason: 'cancelled' })
+      .set({ kill_reason: 'canceled' })
       .where('id', '=', id)
       .where('status', '=', 'queued')
       .executeTakeFirst();
@@ -537,7 +537,7 @@ export function createJobs(options: JobsOptions): Jobs {
       if (error instanceof Retry) return await requeue(row, error.countdownSeconds);
       if (run.controller.signal.aborted) {
         if (reason instanceof AppStopping) return await putBack(row);
-        if (reason instanceof TaskCancelled) return await failed(row, 'cancelled');
+        if (reason instanceof TaskCanceled) return await failed(row, 'canceled');
         log(`Task ${row.name} ${row.id} ran past its soft time limit`);
         return await failed(row, 'timeout');
       }
@@ -611,7 +611,7 @@ export function createJobs(options: JobsOptions): Jobs {
         run.cancelStamp = fromDbDate(asked.cancel_requested_at).getTime();
         if (!run.cancelSent) {
           run.cancelSent = true;
-          run.controller.abort(new TaskCancelled());
+          run.controller.abort(new TaskCanceled());
         }
       }
     }
@@ -623,7 +623,7 @@ export function createJobs(options: JobsOptions): Jobs {
       !run.settled
     ) {
       log(`Task ${run.row.name} ${run.row.id} killed: canceled limit`);
-      await settleKill(run, 'cancelled');
+      await settleKill(run, 'canceled');
       slot.run = null;
     }
   }

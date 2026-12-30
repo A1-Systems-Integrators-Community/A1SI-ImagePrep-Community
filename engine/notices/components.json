@@ -3,7 +3,7 @@
   "libvips": {
     "aom": {
       "title": "libaom",
-      "licence": "BSD-2-Clause and Alliance for Open Media Patent License 1.0",
+      "license": "BSD-2-Clause and Alliance for Open Media Patent License 1.0",
       "base64": true,
       "urls": [
         "https://aomedia.googlesource.com/aom/+/refs/tags/v{v}/LICENSE?format=TEXT",
@@ -12,12 +12,12 @@
     },
     "archive": {
       "title": "libarchive",
-      "licence": "BSD-2-Clause",
+      "license": "BSD-2-Clause",
       "urls": ["https://raw.githubusercontent.com/libarchive/libarchive/v{v}/COPYING"]
     },
     "cairo": {
       "title": "cairo",
-      "licence": "MPL-1.1",
+      "license": "MPL-1.1",
       "urls": [
         "https://gitlab.freedesktop.org/cairo/cairo/-/raw/{v}/COPYING",
         "https://gitlab.freedesktop.org/cairo/cairo/-/raw/{v}/COPYING-MPL-1.1"
@@ -25,72 +25,72 @@
     },
     "cgif": {
       "title": "cgif",
-      "licence": "MIT",
+      "license": "MIT",
       "urls": ["https://raw.githubusercontent.com/dloebl/cgif/v{v}/LICENSE"]
     },
     "exif": {
       "title": "libexif",
-      "licence": "LGPL-2.1-or-later",
+      "license": "LGPL-2.1-or-later",
       "urls": ["https://raw.githubusercontent.com/libexif/libexif/v{v}/COPYING"]
     },
     "expat": {
       "title": "Expat",
-      "licence": "MIT",
+      "license": "MIT",
       "urls": ["https://raw.githubusercontent.com/libexpat/libexpat/R_{v_}/expat/COPYING"]
     },
     "ffi": {
       "title": "libffi",
-      "licence": "MIT",
+      "license": "MIT",
       "urls": ["https://raw.githubusercontent.com/libffi/libffi/v{v}/LICENSE"]
     },
     "fontconfig": {
       "title": "fontconfig",
-      "licence": "HPND-style (fontconfig)",
+      "license": "HPND-style (fontconfig)",
       "urls": ["https://gitlab.freedesktop.org/fontconfig/fontconfig/-/raw/{v}/COPYING"]
     },
     "freetype": {
       "title": "FreeType",
-      "licence": "FTL",
+      "license": "FTL",
       "urls": ["https://gitlab.freedesktop.org/freetype/freetype/-/raw/VER-{v-}/docs/FTL.TXT"]
     },
     "fribidi": {
       "title": "FriBidi",
-      "licence": "LGPL-2.1-or-later",
+      "license": "LGPL-2.1-or-later",
       "urls": ["https://raw.githubusercontent.com/fribidi/fribidi/v{v}/COPYING"]
     },
     "glib": {
       "title": "GLib",
-      "licence": "LGPL-2.1-or-later",
+      "license": "LGPL-2.1-or-later",
       "urls": ["https://gitlab.gnome.org/GNOME/glib/-/raw/{v}/LICENSES/LGPL-2.1-or-later.txt"]
     },
     "harfbuzz": {
       "title": "HarfBuzz",
-      "licence": "MIT",
+      "license": "MIT",
       "urls": ["https://raw.githubusercontent.com/harfbuzz/harfbuzz/{v}/COPYING"]
     },
     "heif": {
       "title": "libheif",
-      "licence": "LGPL-3.0-or-later",
+      "license": "LGPL-3.0-or-later",
       "urls": ["https://raw.githubusercontent.com/strukturag/libheif/v{v}/COPYING"]
     },
     "highway": {
       "title": "Highway",
-      "licence": "Apache-2.0 or BSD-3-Clause",
+      "license": "Apache-2.0 or BSD-3-Clause",
       "urls": ["https://raw.githubusercontent.com/google/highway/{v}/LICENSE"]
     },
     "imagequant": {
       "title": "libimagequant",
-      "licence": "BSD-2-Clause",
+      "license": "BSD-2-Clause",
       "urls": ["https://raw.githubusercontent.com/lovell/libimagequant/v{v}/COPYRIGHT"]
     },
     "lcms": {
       "title": "Little CMS",
-      "licence": "MIT",
+      "license": "MIT",
       "urls": ["https://raw.githubusercontent.com/mm2/Little-CMS/lcms{v}/LICENSE"]
     },
     "mozjpeg": {
       "title": "mozjpeg",
-      "licence": "IJG, BSD-3-Clause and Zlib",
+      "license": "IJG, BSD-3-Clause and Zlib",
       "urls": [
         "https://raw.githubusercontent.com/mozilla/mozjpeg/{v}/LICENSE.md",
         "https://raw.githubusercontent.com/mozilla/mozjpeg/{v}/README.ijg"
@@ -98,42 +98,42 @@
     },
     "pango": {
       "title": "Pango",
-      "licence": "LGPL-2.0-or-later",
+      "license": "LGPL-2.0-or-later",
       "urls": ["https://gitlab.gnome.org/GNOME/pango/-/raw/{v}/COPYING"]
     },
     "pixman": {
       "title": "pixman",
-      "licence": "MIT",
+      "license": "MIT",
       "urls": ["https://gitlab.freedesktop.org/pixman/pixman/-/raw/pixman-{v}/COPYING"]
     },
     "png": {
       "title": "libpng",
-      "licence": "libpng-2.0",
+      "license": "libpng-2.0",
       "urls": ["https://raw.githubusercontent.com/pnggroup/libpng/v{v}/LICENSE"]
     },
     "proxy-libintl": {
       "title": "proxy-libintl",
-      "licence": "LGPL-2.0-or-later",
+      "license": "LGPL-2.0-or-later",
       "urls": ["https://raw.githubusercontent.com/frida/proxy-libintl/{v}/COPYING"]
     },
     "rsvg": {
       "title": "librsvg",
-      "licence": "LGPL-2.1-or-later",
+      "license": "LGPL-2.1-or-later",
       "urls": ["https://gitlab.gnome.org/GNOME/librsvg/-/raw/{v}/COPYING.LIB"]
     },
     "tiff": {
       "title": "libtiff",
-      "licence": "libtiff",
+      "license": "libtiff",
       "urls": ["https://gitlab.com/libtiff/libtiff/-/raw/v{v}/LICENSE.md"]
     },
     "uhdr": {
       "title": "libultrahdr",
-      "licence": "MIT and Apache-2.0",
+      "license": "MIT and Apache-2.0",
       "urls": ["https://raw.githubusercontent.com/google/libultrahdr/v{v}/LICENSE"]
     },
     "vips": {
       "title": "libvips (and the libnsgif inside it)",
-      "licence": "LGPL-2.1-or-later (libnsgif: MIT)",
+      "license": "LGPL-2.1-or-later (libnsgif: MIT)",
       "urls": [
         "https://raw.githubusercontent.com/libvips/libvips/v{v}/LICENSE",
         "https://raw.githubusercontent.com/libvips/libvips/v{v}/libvips/foreign/libnsgif/COPYING"
@@ -141,7 +141,7 @@
     },
     "webp": {
       "title": "libwebp",
-      "licence": "BSD-3-Clause and a patent grant",
+      "license": "BSD-3-Clause and a patent grant",
       "urls": [
         "https://raw.githubusercontent.com/webmproject/libwebp/v{v}/COPYING",
         "https://raw.githubusercontent.com/webmproject/libwebp/v{v}/PATENTS"
@@ -149,19 +149,19 @@
     },
     "xml2": {
       "title": "libxml2",
-      "licence": "MIT",
+      "license": "MIT",
       "urls": ["https://gitlab.gnome.org/GNOME/libxml2/-/raw/v{v}/Copyright"]
     },
     "zlib-ng": {
       "title": "zlib-ng",
-      "licence": "Zlib",
+      "license": "Zlib",
       "urls": ["https://raw.githubusercontent.com/zlib-ng/zlib-ng/{v}/LICENSE.md"]
     }
   },
   "extra": {
     "gnu": {
       "title": "GNU General Public License 3 and Lesser General Public License 3 (the libraries of libvips used under \"any later version\")",
-      "licence": "LGPL-3.0-or-later (with the GPL-3.0 text it extends)",
+      "license": "LGPL-3.0-or-later (with the GPL-3.0 text it extends)",
       "version": "3",
       "urls": [
         "https://raw.githubusercontent.com/spdx/license-list-data/main/text/LGPL-3.0-only.txt",
@@ -170,7 +170,7 @@
     },
     "onnxruntime": {
       "title": "ONNX Runtime (onnxruntime-node, onnxruntime-common) and what it bundles",
-      "licence": "MIT; third-party notices below",
+      "license": "MIT; third-party notices below",
       "versionFrom": "engine:onnxruntime-node",
       "urls": [
         "https://raw.githubusercontent.com/microsoft/onnxruntime/v{v}/LICENSE",
@@ -179,25 +179,25 @@
     },
     "realesrgan": {
       "title": "Real-ESRGAN x4plus model (dist/models)",
-      "licence": "BSD-3-Clause",
+      "license": "BSD-3-Clause",
       "version": "0.2.5.0",
       "urls": ["https://raw.githubusercontent.com/xinntao/Real-ESRGAN/v{v}/LICENSE"]
     },
     "opencv": {
       "title": "OpenCV (algorithms ported to TypeScript in the engine)",
-      "licence": "Apache-2.0",
+      "license": "Apache-2.0",
       "version": "5.1.0",
       "urls": ["https://raw.githubusercontent.com/opencv/opencv/{v}/LICENSE"]
     },
     "pillow": {
       "title": "Pillow (algorithms ported to TypeScript in the engine)",
-      "licence": "MIT-CMU",
+      "license": "MIT-CMU",
       "version": "13.0.0",
       "urls": ["https://raw.githubusercontent.com/python-pillow/Pillow/{v}/LICENSE"]
     },
     "django": {
       "title": "Django (its list of common passwords is embedded in the engine)",
-      "licence": "BSD-3-Clause",
+      "license": "BSD-3-Clause",
       "version": "5.2",
       "urls": ["https://raw.githubusercontent.com/django/django/{v}/LICENSE"]
     }

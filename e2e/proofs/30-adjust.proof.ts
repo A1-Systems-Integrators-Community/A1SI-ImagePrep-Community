@@ -37,7 +37,7 @@ interface Direction {
   label: string;
   options: Json;
   /** The setting changes color: a black-and-white source has none to change, and is not asked to. */
-  needsColour?: boolean;
+  needsColor?: boolean;
   /** What must be true of the output's statistics relative to the source's. */
   holds: (before: ToneStats, after: ToneStats) => { ok: boolean; detail: string };
 }
@@ -71,7 +71,7 @@ function directional(id: string, title: string, needs: JobScenario['needs'], lis
         r.m.dLuma = after.meanLuma - before.meanLuma;
         r.m.dSpread = after.stdLuma - before.stdLuma;
         r.m.dSat = (after.meanSaturation - before.meanSaturation) * 100;
-        if (d.needsColour && before.meanSaturation < 0.02) {
+        if (d.needsColor && before.meanSaturation < 0.02) {
           rec.note(`${r.item.id}: a black-and-white picture has no color to change; not asked`);
           return;
         }
@@ -106,15 +106,15 @@ const toneScenario = directional('T01', 'Tone: brightness, contrast, exposure, g
   { label: 'tone curve darken_highlights', options: { tone_curve_preset: 'darken_highlights' }, holds: down('mean luma', luma, 1) },
 ]);
 
-const colourScenario = directional('T02', 'Color: saturation, vibrance, temperature and tint move the colors the way their names say', undefined, [
-  { label: 'saturation +60', needsColour: true, options: { saturation_adjust: 60 }, holds: up('saturation %', sat, 2) },
-  { label: 'saturation -60', needsColour: true, options: { saturation_adjust: -60 }, holds: down('saturation %', sat, 2) },
-  { label: 'saturation -100 (gray)', needsColour: true, options: { saturation_adjust: -100 }, holds: (_a, b) => ({ ok: b.meanSaturation < 0.04, detail: `saturation ${f2(b.meanSaturation * 100, 1)} %` }) },
-  { label: 'vibrance +60', needsColour: true, options: { vibrance: 60 }, holds: up('saturation %', sat, 0.5) },
-  { label: 'warmer (temperature +40)', needsColour: true, options: { color_temperature: 40 }, holds: (a, b) => ({ ok: red(b) - red(a) >= 3 && blue(a) - blue(b) >= 3, detail: `red ${f2(red(a), 0)}->${f2(red(b), 0)}, blue ${f2(blue(a), 0)}->${f2(blue(b), 0)}` }) },
-  { label: 'cooler (temperature -40)', needsColour: true, options: { color_temperature: -40 }, holds: (a, b) => ({ ok: blue(b) - blue(a) >= 3 && red(a) - red(b) >= 3, detail: `red ${f2(red(a), 0)}->${f2(red(b), 0)}, blue ${f2(blue(a), 0)}->${f2(blue(b), 0)}` }) },
-  { label: 'tint +40 (toward magenta: less green)', needsColour: true, options: { tint_adjust: 40 }, holds: (a, b) => ({ ok: green(a) - green(b) >= 2, detail: `green ${f2(green(a), 1)}->${f2(green(b), 1)}` }) },
-  { label: 'tint -40 (toward green: more green)', needsColour: true, options: { tint_adjust: -40 }, holds: (a, b) => ({ ok: green(b) - green(a) >= 2, detail: `green ${f2(green(a), 1)}->${f2(green(b), 1)}` }) },
+const colorScenario = directional('T02', 'Color: saturation, vibrance, temperature and tint move the colors the way their names say', undefined, [
+  { label: 'saturation +60', needsColor: true, options: { saturation_adjust: 60 }, holds: up('saturation %', sat, 2) },
+  { label: 'saturation -60', needsColor: true, options: { saturation_adjust: -60 }, holds: down('saturation %', sat, 2) },
+  { label: 'saturation -100 (gray)', needsColor: true, options: { saturation_adjust: -100 }, holds: (_a, b) => ({ ok: b.meanSaturation < 0.04, detail: `saturation ${f2(b.meanSaturation * 100, 1)} %` }) },
+  { label: 'vibrance +60', needsColor: true, options: { vibrance: 60 }, holds: up('saturation %', sat, 0.5) },
+  { label: 'warmer (temperature +40)', needsColor: true, options: { color_temperature: 40 }, holds: (a, b) => ({ ok: red(b) - red(a) >= 3 && blue(a) - blue(b) >= 3, detail: `red ${f2(red(a), 0)}->${f2(red(b), 0)}, blue ${f2(blue(a), 0)}->${f2(blue(b), 0)}` }) },
+  { label: 'cooler (temperature -40)', needsColor: true, options: { color_temperature: -40 }, holds: (a, b) => ({ ok: blue(b) - blue(a) >= 3 && red(a) - red(b) >= 3, detail: `red ${f2(red(a), 0)}->${f2(red(b), 0)}, blue ${f2(blue(a), 0)}->${f2(blue(b), 0)}` }) },
+  { label: 'tint +40 (toward magenta: less green)', needsColor: true, options: { tint_adjust: 40 }, holds: (a, b) => ({ ok: green(a) - green(b) >= 2, detail: `green ${f2(green(a), 1)}->${f2(green(b), 1)}` }) },
+  { label: 'tint -40 (toward green: more green)', needsColor: true, options: { tint_adjust: -40 }, holds: (a, b) => ({ ok: green(b) - green(a) >= 2, detail: `green ${f2(green(a), 1)}->${f2(green(b), 1)}` }) },
 ]);
 
 // -- corrections measured against the clean reference -----------------------------------------------------------------
@@ -410,7 +410,7 @@ const effects: JobScenario[] = [
     variants: [
       { label: 'bottom right', options: { watermark_text: 'A1SI PROOF', watermark_position: 'bottom_right', watermark_opacity: 0.7, watermark_color: '#ffffff' } },
       { label: 'top left, black', options: { watermark_text: 'A1SI PROOF', watermark_position: 'top_left', watermark_opacity: 0.7, watermark_color: '#000000' } },
-      { label: 'centre', options: { watermark_text: 'A1SI PROOF', watermark_position: 'center', watermark_opacity: 0.5, watermark_color: '#ffff00' } },
+      { label: 'center', options: { watermark_text: 'A1SI PROOF', watermark_position: 'center', watermark_opacity: 0.5, watermark_color: '#ffff00' } },
     ].map((v): Variant => ({
       ...v,
       options: { ...v.options, target_width: 1000, target_height: 1000, resize_mode: 'fit_down', ...PNG },
@@ -491,4 +491,4 @@ const effects: JobScenario[] = [
   },
 ];
 
-for (const s of [toneScenario, colourScenario, ...corrections, ...scanScenarios, ...effects]) scenarioTest(s);
+for (const s of [toneScenario, colorScenario, ...corrections, ...scanScenarios, ...effects]) scenarioTest(s);

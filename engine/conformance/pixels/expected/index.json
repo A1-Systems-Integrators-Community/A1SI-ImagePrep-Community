@@ -100,7 +100,7 @@
     "size": [800, 450],
     "sourceMode": "RGB"
   },
-  "colour-saturation-grey": {
+  "color-saturation-gray": {
     "change": null,
     "mode": "RGB",
     "orientation": 1,
@@ -108,7 +108,7 @@
     "size": [800, 526],
     "sourceMode": "RGB"
   },
-  "colour-saturation-up": {
+  "color-saturation-up": {
     "change": null,
     "mode": "RGB",
     "orientation": 1,
@@ -116,7 +116,7 @@
     "size": [800, 526],
     "sourceMode": "RGB"
   },
-  "colour-temperature-cool": {
+  "color-temperature-cool": {
     "change": null,
     "mode": "RGB",
     "orientation": 1,
@@ -124,7 +124,7 @@
     "size": [800, 526],
     "sourceMode": "RGB"
   },
-  "colour-temperature-warm": {
+  "color-temperature-warm": {
     "change": null,
     "mode": "RGB",
     "orientation": 1,
@@ -132,7 +132,7 @@
     "size": [800, 526],
     "sourceMode": "RGB"
   },
-  "colour-tint-green": {
+  "color-tint-green": {
     "change": null,
     "mode": "RGB",
     "orientation": 1,
@@ -140,7 +140,7 @@
     "size": [800, 526],
     "sourceMode": "RGB"
   },
-  "colour-tint-magenta": {
+  "color-tint-magenta": {
     "change": null,
     "mode": "RGB",
     "orientation": 1,
@@ -148,7 +148,7 @@
     "size": [800, 526],
     "sourceMode": "RGB"
   },
-  "colour-vibrance-down": {
+  "color-vibrance-down": {
     "change": null,
     "mode": "RGB",
     "orientation": 1,
@@ -156,7 +156,7 @@
     "size": [800, 526],
     "sourceMode": "RGB"
   },
-  "colour-vibrance-up": {
+  "color-vibrance-up": {
     "change": null,
     "mode": "RGB",
     "orientation": 1,
@@ -235,7 +235,7 @@
     "size": [400, 300],
     "sourceMode": "CMYK"
   },
-  "decode-grey-jpeg": {
+  "decode-gray-jpeg": {
     "change": {
       "from_mode": "L",
       "to_mode": "RGB"
@@ -246,7 +246,7 @@
     "size": [160, 100],
     "sourceMode": "L"
   },
-  "decode-grey-to-p3": {
+  "decode-gray-to-p3": {
     "change": {
       "from_mode": "L",
       "icc_from": "sRGB (untagged)",
@@ -259,7 +259,7 @@
     "size": [160, 100],
     "sourceMode": "L"
   },
-  "decode-grey16": {
+  "decode-gray16": {
     "change": {
       "bits": 8,
       "from_mode": "I;16",
@@ -273,7 +273,7 @@
     "size": [160, 100],
     "sourceMode": "I;16"
   },
-  "decode-grey16-gradient": {
+  "decode-gray16-gradient": {
     "change": {
       "bits": 8,
       "from_mode": "I;16",

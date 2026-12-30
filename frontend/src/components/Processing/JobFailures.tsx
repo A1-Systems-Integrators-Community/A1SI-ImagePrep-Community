@@ -38,7 +38,7 @@ export default function JobFailures({ jobId, failed }: { jobId: string; failed: 
   } | null>(null);
 
   useEffect(() => {
-    let cancelled = false;
+    let canceled = false;
     api
       .getJob(jobId)
       .then(async ({ data }) => {
@@ -52,13 +52,13 @@ export default function JobFailures({ jobId, failed }: { jobId: string; failed: 
             error,
           })),
         );
-        if (!cancelled) setLoaded({ jobId, failures, more: entries.length - failures.length });
+        if (!canceled) setLoaded({ jobId, failures, more: entries.length - failures.length });
       })
       .catch(() => {
-        if (!cancelled) setLoaded({ jobId, failures: null, more: 0 });
+        if (!canceled) setLoaded({ jobId, failures: null, more: 0 });
       });
     return () => {
-      cancelled = true;
+      canceled = true;
     };
   }, [jobId, failed]);
 

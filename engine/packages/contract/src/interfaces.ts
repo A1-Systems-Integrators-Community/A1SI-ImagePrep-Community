@@ -53,8 +53,8 @@ export function makeEngineConfig(input: EngineConfig): EngineConfig {
 export type QueueName = 'quick' | 'pipeline' | (string & {});
 
 /** Why a run ended without a result: `error` (it threw), `timeout`, `memory`, `crashed` (its worker or the host
- *  died under it, three times) or `cancelled` (a cancel the task did not obey within the grace period). */
-export type FailureReason = 'error' | 'timeout' | 'memory' | 'crashed' | 'cancelled';
+ *  died under it, three times) or `canceled` (a cancel the task did not obey within the grace period). */
+export type FailureReason = 'error' | 'timeout' | 'memory' | 'crashed' | 'canceled';
 
 /** `RunIn` as a task sees it: the limits default to the task's own (the time left before its hard limit, the
  *  queue's memory limit, its abort signal). */
@@ -186,8 +186,8 @@ export type RunIn = <P, R>(kind: WorkerKind, payload: P, limits: RunLimits) => P
 
 // ---- Pixels (pixels) -----------------------------------------------------------------------------------------
 
-export type ColourSpace =
-  'srgb' | 'display-p3' | 'adobe-rgb' | 'rec2020' | 'cmyk' | 'grey' | 'linear';
+export type ColorSpace =
+  'srgb' | 'display-p3' | 'adobe-rgb' | 'rec2020' | 'cmyk' | 'gray' | 'linear';
 
 export interface Raster {
   width: number;
@@ -195,7 +195,7 @@ export interface Raster {
   channels: 1 | 2 | 3 | 4;
   depth: 8 | 16 | 32;
   data: Uint8Array | Uint16Array | Float32Array;
-  colourSpace: ColourSpace;
+  colorSpace: ColorSpace;
   icc: Uint8Array | null;
 }
 

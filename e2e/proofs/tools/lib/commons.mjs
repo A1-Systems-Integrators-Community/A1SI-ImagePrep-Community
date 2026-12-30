@@ -40,8 +40,8 @@ function flatten(page) {
     bytes: info.size,
     sha1: info.sha1,
     timestamp: info.timestamp,
-    licence: value('LicenseShortName'),
-    licenceUrl: value('LicenseUrl'),
+    license: value('LicenseShortName'),
+    licenseUrl: value('LicenseUrl'),
     author: value('Artist') || value('Credit'),
     nonFree: value('NonFree') === 'true',
     restrictions: value('Restrictions'),
@@ -109,7 +109,7 @@ export async function filesOfType(mime, { minBytes = 0, maxBytes = 50_000_000, l
 }
 
 /** The licenses a library entry may carry: free to use, copy and modify for testing. */
-export const FREE_LICENCE = /^(public domain|pd[- ]|cc0|cc[- ]by(?!-nc)|cc[- ]by-sa|attribution|gfdl|no restrictions|copyrighted free use)/i;
+export const FREE_LICENSE = /^(public domain|pd[- ]|cc0|cc[- ]by(?!-nc)|cc[- ]by-sa|attribution|gfdl|no restrictions|copyrighted free use)/i;
 
 export const usable = (file) =>
-  !file.nonFree && FREE_LICENCE.test(file.licence) && !/nc|nd\b/i.test(file.licence.replace(/\bsa\b/i, ''));
+  !file.nonFree && FREE_LICENSE.test(file.license) && !/nc|nd\b/i.test(file.license.replace(/\bsa\b/i, ''));

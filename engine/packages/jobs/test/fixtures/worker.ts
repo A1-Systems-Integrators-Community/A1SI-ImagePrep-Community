@@ -39,7 +39,7 @@ serveWorker(async (raw, ctx) => {
       );
       return { size: input.length, cwd: process.cwd() };
     }
-    case 'cancellable':
+    case 'cancelable':
       return await new Promise((resolve) => {
         ctx.signal.addEventListener('abort', () => resolve('stopped'));
       });

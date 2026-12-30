@@ -179,7 +179,7 @@ export function diffJson(
   return out;
 }
 
-export interface NormaliseOptions {
+export interface NormalizeOptions {
   /** Origins (`http://127.0.0.1:8003`) the server writes into links; replaced by `<origin>`. */
   origins?: readonly string[];
   /** Object keys whose string value is a secret and is replaced by a marker of its length and alphabet. */
@@ -228,11 +228,11 @@ export const DEFAULT_SECRET_KEYS = ['token', 'recovery_code', 'secret', 'passwor
  * appearance in the trace, so two runs that relate ids the same way agree), timestamps, `?sig=` values, the server's
  * origin and secret fields. One instance is used for a whole trace.
  */
-export class Normaliser {
+export class Normalizer {
   private readonly uuids = new Map<string, number>();
-  private readonly options: NormaliseOptions;
+  private readonly options: NormalizeOptions;
 
-  constructor(options: NormaliseOptions = {}) {
+  constructor(options: NormalizeOptions = {}) {
     this.options = options;
   }
 

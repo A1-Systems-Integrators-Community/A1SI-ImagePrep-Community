@@ -142,19 +142,19 @@ export default function ImageView() {
 
   useEffect(() => {
     if (!id || !previewPending || previewGaveUp) return;
-    let cancelled = false;
+    let canceled = false;
     const timer = setTimeout(() => {
       getImage(id)
         .then(({ data }) => {
-          if (!cancelled) setImage(data);
+          if (!canceled) setImage(data);
         })
         .catch(() => undefined)
         .finally(() => {
-          if (!cancelled) setPreviewPolls({ id, count: previewPollCount + 1 });
+          if (!canceled) setPreviewPolls({ id, count: previewPollCount + 1 });
         });
     }, PREVIEW_POLL_MS);
     return () => {
-      cancelled = true;
+      canceled = true;
       clearTimeout(timer);
     };
   }, [id, previewPending, previewGaveUp, previewPollCount]);
@@ -165,19 +165,19 @@ export default function ImageView() {
   useEffect(() => {
     if (!id || variantsLoaded) return;
     if (activeTab !== 'compare' && activeTab !== 'variants') return;
-    let cancelled = false;
+    let canceled = false;
     listImageOutputs(id)
       .then(({ data }) => {
-        if (cancelled) return;
+        if (canceled) return;
         setVariants(data);
         setVariantsLoaded(true);
         setCompareVariant((chosen) => chosen ?? data[0] ?? null);
       })
       .catch(() => {
-        if (!cancelled) addToast({ message: 'Failed to load variants', severity: 'error' });
+        if (!canceled) addToast({ message: 'Failed to load variants', severity: 'error' });
       });
     return () => {
-      cancelled = true;
+      canceled = true;
     };
   }, [id, activeTab, variantsLoaded, addToast]);
 

@@ -51,7 +51,7 @@ export interface ApiOutput {
 }
 export interface ApiJob {
   id: string;
-  status: 'pending' | 'running' | 'completed' | 'failed' | 'cancelled' | 'partial';
+  status: 'pending' | 'running' | 'completed' | 'failed' | 'canceled' | 'partial';
   total_images: number;
   completed_images: number;
   failed_images: number;
@@ -321,7 +321,7 @@ export class Api {
     return waitFor(`job ${id}`, async () => {
       const { body } = await this.job(id);
       onProgress?.(body);
-      return ['completed', 'failed', 'cancelled', 'partial'].includes(body.status) ? body : null;
+      return ['completed', 'failed', 'canceled', 'partial'].includes(body.status) ? body : null;
     }, { timeoutMs, intervalMs: 500 });
   }
 

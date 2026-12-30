@@ -199,7 +199,7 @@
           "completed",
           "failed",
           "partial",
-          "cancelled"
+          "canceled"
         ]
       },
       "pick": [
@@ -338,7 +338,7 @@
           "completed",
           "failed",
           "partial",
-          "cancelled"
+          "canceled"
         ]
       },
       "pick": [
@@ -478,7 +478,7 @@
           "completed",
           "failed",
           "partial",
-          "cancelled"
+          "canceled"
         ]
       },
       "pick": [
@@ -622,7 +622,7 @@
           "completed",
           "failed",
           "partial",
-          "cancelled"
+          "canceled"
         ]
       },
       "pick": [
@@ -762,7 +762,7 @@
           "completed",
           "failed",
           "partial",
-          "cancelled"
+          "canceled"
         ]
       },
       "pick": [
@@ -900,7 +900,7 @@
           "completed",
           "failed",
           "partial",
-          "cancelled"
+          "canceled"
         ]
       },
       "pick": [
@@ -1011,7 +1011,7 @@
           "completed",
           "failed",
           "partial",
-          "cancelled"
+          "canceled"
         ]
       },
       "pick": [
@@ -1305,7 +1305,7 @@
           "kind": "json",
           "value": {
             "detail": "Cannot cancel a job with status 'completed'.",
-            "code": "job_not_cancellable"
+            "code": "job_not_cancelable"
           }
         }
       }

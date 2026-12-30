@@ -18,7 +18,7 @@ import { roundHalfEven, stripControls } from './util.js';
 export const SRGB: SpaceName = 'srgb';
 export const DISPLAY_P3: SpaceName = 'display_p3';
 export const ADOBE_RGB: SpaceName = 'adobe_rgb';
-export const COLOUR_SPACES: readonly SpaceName[] = [SRGB, DISPLAY_P3, ADOBE_RGB];
+export const COLOR_SPACES: readonly SpaceName[] = [SRGB, DISPLAY_P3, ADOBE_RGB];
 
 /** The name recorded in history (`icc_to`) and shown to people. */
 export const SPACE_NAMES: Readonly<Record<SpaceName, string>> = {
@@ -27,16 +27,16 @@ export const SPACE_NAMES: Readonly<Record<SpaceName, string>> = {
   adobe_rgb: 'Adobe RGB (1998)',
 };
 
-/** The contract's `ColourSpace` name for a job space. */
-export function contractSpace(space: SpaceName): Raster['colourSpace'] {
+/** The contract's `ColorSpace` name for a job space. */
+export function contractSpace(space: SpaceName): Raster['colorSpace'] {
   return space === 'display_p3' ? 'display-p3' : space === 'adobe_rgb' ? 'adobe-rgb' : 'srgb';
 }
 
-export function jobColourSpace(config: Options): SpaceName {
+export function jobColorSpace(config: Options): SpaceName {
   const value = String(config['color_profile'] ?? '')
     .trim()
     .toLowerCase();
-  return (COLOUR_SPACES as readonly string[]).includes(value) ? (value as SpaceName) : SRGB;
+  return (COLOR_SPACES as readonly string[]).includes(value) ? (value as SpaceName) : SRGB;
 }
 
 type Vec = [number, number, number];
@@ -368,17 +368,17 @@ function rgbToXyz(space: SpaceName): Mat {
  * the same whatever the working space. An alpha value is kept. null stays null.
  */
 export function fromSrgb(
-  colour: readonly number[] | null | undefined,
+  color: readonly number[] | null | undefined,
   space: SpaceName,
 ): number[] | null {
-  if (!colour) return null;
-  if (space === SRGB) return [...colour];
-  const lin = colour.slice(0, 3).map((v) => decodeCurve(v / 255, 'srgb')) as Vec;
+  if (!color) return null;
+  if (space === SRGB) return [...color];
+  const lin = color.slice(0, 3).map((v) => decodeCurve(v / 255, 'srgb')) as Vec;
   const xyzD50 = apply(rgbToXyz('srgb'), lin);
   const out = apply(inverse(rgbToXyz(space)), xyzD50).map((v) =>
     roundHalfEven(encodeCurve(v, space) * 255),
   );
-  return [...out, ...colour.slice(3)];
+  return [...out, ...color.slice(3)];
 }
 
 /** Convert an sRGB raster into the wide-gamut `space` (no clipping: sRGB is inside), through libvips and scRGB. */
@@ -386,8 +386,8 @@ export async function srgbToSpace(r: Raster, space: SpaceName): Promise<Raster> 
   const icc = space === SRGB ? null : profileBytes(space);
   if (!icc) return r;
   const piped = sharpOf(r)
-    .pipelineColourspace('scrgb')
+    .pipelineColorspace('scrgb')
     .withIccProfile(profilePath(icc), { attach: false });
-  const out = await rasterOf(piped, chans(r), { colourSpace: contractSpace(space) });
+  const out = await rasterOf(piped, chans(r), { colorSpace: contractSpace(space) });
   return out;
 }

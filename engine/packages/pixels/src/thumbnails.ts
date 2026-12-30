@@ -7,7 +7,7 @@
 // never held at full size; a source libvips cannot turn straight into sRGB (CMYK, 16-bit) goes through `decode`.
 import type { Raster } from './types.js';
 import { decode, openChecked, probe } from './decode.js';
-import { iccDescription } from './colour.js';
+import { iccDescription } from './color.js';
 import { sharpOf } from './raster.js';
 
 export const THUMBNAIL_SIZES: readonly number[] = [96, 200, 400];
@@ -85,7 +85,7 @@ export async function thumbnailsFromFile(
     const [w, h] = thumbnailSize(upright[0], upright[1], size);
     const { data, info } = await openChecked(input)
       .autoOrient()
-      .toColourspace('srgb')
+      .toColorspace('srgb')
       .resize(w, h, { fit: 'fill', kernel: 'lanczos3' })
       .webp({ quality: THUMBNAIL_QUALITY, effort: 4 })
       .toBuffer({ resolveWithObject: true });

@@ -14,13 +14,13 @@ import { bodyUuid, isRecord, newId, nowDb, pathUuid, type LibraryContext } from 
 import { cleanDisplayName, displayNameField } from '../ingest.js';
 import { folderJson, tagJson, type FolderRow } from '../serialize.js';
 
-const HEX_COLOUR = /^#[0-9A-Fa-f]{6}$/;
-const COLOUR_MESSAGE = 'Must be a valid hex color (e.g. #FF5733)';
+const HEX_COLOR = /^#[0-9A-Fa-f]{6}$/;
+const COLOR_MESSAGE = 'Must be a valid hex color (e.g. #FF5733)';
 
 const TagBody = z.object({
   name: displayNameField(100),
   color: coerceChar({ max: 7 })
-    .refine((v) => HEX_COLOUR.test(v), { message: COLOUR_MESSAGE })
+    .refine((v) => HEX_COLOR.test(v), { message: COLOR_MESSAGE })
     .optional(),
 });
 

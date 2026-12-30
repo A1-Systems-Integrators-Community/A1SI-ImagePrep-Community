@@ -1598,7 +1598,7 @@
           "completed",
           "failed",
           "partial",
-          "cancelled"
+          "canceled"
         ]
       },
       "pick": [

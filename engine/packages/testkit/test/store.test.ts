@@ -222,7 +222,7 @@ describe('writeRecording and checkData', () => {
       path.join(engine, 'pinned', 'comment.test.ts'),
       "// A-9 here\n/* and A-9\n there */\nit('x', () => {}); // A-9\n",
     );
-    const behaviour = {
+    const behavior = {
       id: 'A-9',
       test: 'pinned/a.test.ts',
       reason: 'r',
@@ -231,23 +231,23 @@ describe('writeRecording and checkData', () => {
     };
     const writeTo = (accepted: object[]) =>
       fs.writeFileSync(path.join(conformance, 'accepted.json'), JSON.stringify({ accepted }));
-    writeTo([behaviour]);
+    writeTo([behavior]);
     expect(checkData(conformance)).toEqual([]);
-    writeTo([{ ...behaviour, test: 'pinned/gone.test.ts' }]);
+    writeTo([{ ...behavior, test: 'pinned/gone.test.ts' }]);
     expect(checkData(conformance).join('\n')).toMatch(/test pinned\/gone.test.ts does not exist/);
-    writeTo([{ ...behaviour, test: 'pinned' }]); // a folder is not a test
+    writeTo([{ ...behavior, test: 'pinned' }]); // a folder is not a test
     expect(checkData(conformance).join('\n')).toMatch(/test pinned does not exist/);
     // the test must name the entry, so an entry cannot point at any test that happens to exist
-    writeTo([{ ...behaviour, test: 'pinned/other.test.ts' }]);
+    writeTo([{ ...behavior, test: 'pinned/other.test.ts' }]);
     expect(checkData(conformance).join('\n')).toMatch(
       /test pinned\/other.test.ts does not name A-9/,
     );
-    writeTo([{ ...behaviour, test: 'pinned/comment.test.ts' }]);
+    writeTo([{ ...behavior, test: 'pinned/comment.test.ts' }]);
     expect(checkData(conformance).join('\n')).toMatch(/does not name A-9 outside a comment/);
     // a numeric entry also names its file and a positive maxDiff
-    writeTo([{ ...behaviour, file: 'x.png', maxDiff: 0.02 }]);
+    writeTo([{ ...behavior, file: 'x.png', maxDiff: 0.02 }]);
     expect(checkData(conformance)).toEqual([]);
-    writeTo([{ ...behaviour, file: 'x.png', maxDiff: 0.02, maxTestDiff: { noise: 0.5 } }]);
+    writeTo([{ ...behavior, file: 'x.png', maxDiff: 0.02, maxTestDiff: { noise: 0.5 } }]);
     expect(checkData(conformance)).toEqual([]);
     for (const loose of [
       { maxDiff: 0.02 },
@@ -257,7 +257,7 @@ describe('writeRecording and checkData', () => {
       { file: 'x.png', maxDiff: 0.02, maxTestDiff: null },
       { maxTestDiff: { noise: 0.5 } },
     ]) {
-      writeTo([{ ...behaviour, ...loose }]);
+      writeTo([{ ...behavior, ...loose }]);
       expect(checkData(conformance).join('\n'), JSON.stringify(loose)).toMatch(
         /needs a (file|positive maxDiff)|maxTestDiff needs/,
       );

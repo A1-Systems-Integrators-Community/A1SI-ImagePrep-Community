@@ -24,7 +24,7 @@ export const MAX_IMPORT_BODY = 16 * 1024 * 1024;
 const BUNDLE_STATUS: Record<string, number> = {
   busy: 409,
   exists: 409,
-  cancelled: 409,
+  canceled: 409,
   schema_too_new: 409,
   insufficient_space: 507,
   not_found: 404,
@@ -173,11 +173,11 @@ export function registerMain(app: FastifyInstance, ctx: LibraryContext): void {
     try {
       transfer.report(0, data.paths.length);
       const results = [];
-      let stopped: 'cancelled' | 'folder_not_found' | null = null;
+      let stopped: 'canceled' | 'folder_not_found' | null = null;
       // One result for each path that was tried, in order: a stopped import has fewer results than paths.
       for (const [index, path] of data.paths.entries()) {
-        if (transfer.cancelled()) {
-          stopped = 'cancelled';
+        if (transfer.canceled()) {
+          stopped = 'canceled';
           break;
         }
         if (await folderGone(ctx, orgId, folderId)) {
@@ -277,7 +277,7 @@ export function registerMain(app: FastifyInstance, ctx: LibraryContext): void {
         throw new HttpError(
           BUNDLE_STATUS[error.code] ?? 400,
           error.code,
-          error.code === 'cancelled'
+          error.code === 'canceled'
             ? 'The export was canceled. No file was written.'
             : `The library bundle was refused (${error.code}).`,
         );

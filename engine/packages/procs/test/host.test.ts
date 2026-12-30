@@ -136,7 +136,7 @@ describe('a worker child', () => {
 
   it('can be told to cancel a request', async () => {
     const worker = spawnWorker(options());
-    const pending = worker.call({ op: 'cancelled' });
+    const pending = worker.call({ op: 'canceled' });
     await worker.ready;
     worker.cancel(1);
     expect(await pending).toBe('aborted');

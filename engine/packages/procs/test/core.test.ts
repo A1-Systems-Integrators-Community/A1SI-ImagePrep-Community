@@ -384,7 +384,7 @@ describe('probeFile, runWorker and createRunIn', () => {
     const controller = new AbortController();
     const polite = runWorker({
       entry: files.worker,
-      payload: { op: 'cancelled' },
+      payload: { op: 'canceled' },
       deadlineMs: limit(20_000),
       memoryBytes: 2 ** 32,
       signal: controller.signal,
@@ -461,7 +461,7 @@ describe('probeFile, runWorker and createRunIn', () => {
     expect(
       await runIn(
         'parse',
-        { op: 'cancelled' },
+        { op: 'canceled' },
         {
           deadlineMs: limit(20_000),
           memoryBytes: 2 ** 32,

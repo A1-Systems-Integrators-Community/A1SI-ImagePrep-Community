@@ -16,7 +16,7 @@ import {
   composePipeline,
   createRng,
   decode,
-  jobColourSpace,
+  jobColorSpace,
   runPipeline,
   type Options,
   type Raster,
@@ -68,7 +68,7 @@ const png = (r: Pick<Raster, 'width' | 'height' | 'channels' | 'data'>, visible 
 
 async function run(c: Case) {
   const data = readFileSync(path.join(fixtures, c.fixture));
-  const decoded = await decode(new Uint8Array(data), jobColourSpace(c.options));
+  const decoded = await decode(new Uint8Array(data), jobColorSpace(c.options));
   const steps = composePipeline(c.options);
   const ctx = {
     seedKey: 'x',

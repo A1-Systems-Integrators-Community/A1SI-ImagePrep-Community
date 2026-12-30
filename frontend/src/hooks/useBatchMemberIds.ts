@@ -20,13 +20,13 @@ export function useBatchMemberIds(batchId: string | undefined, wanted: boolean):
 
   useEffect(() => {
     if (!batchId || !wanted) return;
-    let cancelled = false;
+    let canceled = false;
     const read = async () => {
       const ids: string[] = [];
       let cursor: string | null = null;
       for (let page = 0; page < MAX_PAGES; page += 1) {
         const { data } = await listBatchImages(batchId, cursor ? { cursor } : undefined);
-        if (cancelled) return;
+        if (canceled) return;
         ids.push(...data.results.map((member) => member.image.id));
         setLoaded({ batchId, ids: [...ids] });
         cursor = extractCursor(data.next);
@@ -36,7 +36,7 @@ export function useBatchMemberIds(batchId: string | undefined, wanted: boolean):
     // A failed page leaves the rest unmarked; adding a picture that is already there adds nothing.
     read().catch(() => {});
     return () => {
-      cancelled = true;
+      canceled = true;
     };
   }, [batchId, wanted]);
 

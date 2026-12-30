@@ -92,15 +92,15 @@ export default function Batches() {
 
   useEffect(() => {
     if (!orgId) return;
-    let cancelled = false;
+    let canceled = false;
     listTags()
       .then(({ data }) => {
-        if (!cancelled) setAvailableTags(data);
+        if (!canceled) setAvailableTags(data);
       })
       // Without them the Tags filter offers nothing; the rest of the page works.
       .catch(() => {});
     return () => {
-      cancelled = true;
+      canceled = true;
     };
   }, [orgId]);
 

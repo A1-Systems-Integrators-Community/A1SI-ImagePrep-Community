@@ -170,7 +170,7 @@ describe('the handler', () => {
     const controller = new AbortController();
     controller.abort();
     await expect(handler(base(), ctx(controller.signal))).rejects.toMatchObject({
-      code: 'cancelled',
+      code: 'canceled',
     });
   });
 

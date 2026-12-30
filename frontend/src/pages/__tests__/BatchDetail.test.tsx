@@ -163,8 +163,8 @@ vi.mock('@/components/Processing/JobList', () => ({
       </button>
       <button
         type="button"
-        data-testid="job-complete-cancelled"
-        onClick={() => onJobComplete?.('job-1', 'cancelled')}
+        data-testid="job-complete-canceled"
+        onClick={() => onJobComplete?.('job-1', 'canceled')}
       >
         canceled
       </button>
@@ -693,12 +693,12 @@ describe('BatchDetail page', () => {
     expect(addToast).toHaveBeenCalledWith(expect.objectContaining({ severity: 'error' }));
   });
 
-  it('handleJobComplete with status=cancelled does NOT emit a toast (no branch)', async () => {
+  it('handleJobComplete with status=canceled does NOT emit a toast (no branch)', async () => {
     renderPage();
     await waitFor(() => screen.getByText('My Batch'));
     addToast.mockClear();
     fetchBatchImages.mockClear();
-    fireEvent.click(screen.getByTestId('job-complete-cancelled'));
+    fireEvent.click(screen.getByTestId('job-complete-canceled'));
     // canceled is not in the if/else if chain → no toast
     expect(addToast).not.toHaveBeenCalled();
     // But fetchBatchImages should still be called

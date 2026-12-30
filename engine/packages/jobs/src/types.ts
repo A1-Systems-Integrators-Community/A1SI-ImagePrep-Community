@@ -50,7 +50,7 @@ export interface Jobs extends JobsApi {
   ): Promise<string>;
   /**
    * The job cancel's stamp: every RUNNING row of `name` whose first argument is `firstArg` gets
-   * `cancel_requested_at` (the supervisor aborts its signal at its next look, and records it as `cancelled` if it is
+   * `cancel_requested_at` (the supervisor aborts its signal at its next look, and records it as `canceled` if it is
    * still running `CANCEL_GRACE_MS` later). Returns how many rows.
    */
   requestCancel(name: string, firstArg: string, options?: { db?: Db }): Promise<number>;

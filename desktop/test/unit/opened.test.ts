@@ -214,22 +214,22 @@ describe('the file that waits', () => {
 
   it('is left for two seconds after a Cancel, and for ten minutes after the third in ten', () => {
     const { state, opened } = setup();
-    const cancelled = () => {
+    const canceled = () => {
       opened.arrive('/a/1.imageprep');
       const asked = opened.take() !== null;
       if (asked) opened.asked('left');
       return asked;
     };
-    expect(cancelled()).toBe(true);
+    expect(canceled()).toBe(true);
     state.at += 1_999;
-    expect(cancelled()).toBe(false);
+    expect(canceled()).toBe(false);
     state.at += 1;
-    expect(cancelled()).toBe(true);
+    expect(canceled()).toBe(true);
     state.at += 2_000;
-    expect(cancelled()).toBe(true);
+    expect(canceled()).toBe(true);
     state.at += 10 * 60_000 - 1;
-    expect(cancelled()).toBe(false);
+    expect(canceled()).toBe(false);
     state.at += 1;
-    expect(cancelled()).toBe(true);
+    expect(canceled()).toBe(true);
   });
 });

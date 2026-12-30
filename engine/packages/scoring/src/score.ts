@@ -191,14 +191,14 @@ export function checkFrequencySpectrum(gray: Uint8Array, cols: number, rows: num
     for (let x = 0; x < n; x++)
       re[y * n + x] = gray[(cy - half + y) * cols + (cx - half + x)] as number;
   fft2Float64(re, im, n, n);
-  const centre = n >> 1;
-  const maxRadius = centre;
+  const center = n >> 1;
+  const maxRadius = center;
   const sums = new Float64Array(maxRadius + 1);
   const counts = new Float64Array(maxRadius + 1);
   for (let sy = 0; sy < n; sy++) {
     const uy = (sy + n - (n >> 1)) % n;
     for (let sx = 0; sx < n; sx++) {
-      const radius = Math.trunc(Math.sqrt((sy - centre) ** 2 + (sx - centre) ** 2));
+      const radius = Math.trunc(Math.sqrt((sy - center) ** 2 + (sx - center) ** 2));
       if (radius >= maxRadius) continue;
       const ux = (sx + n - (n >> 1)) % n;
       const k = uy * n + ux;
@@ -321,9 +321,9 @@ export function checkChromaticAberration(image: PixelImage): number {
   const peripheral = (top + bottom + left + right) / 4;
   const ch = Math.floor(h / 4);
   const cw = Math.floor(w / 4);
-  const centre = edgeOffset(ch, h - ch, cw, w - cw);
-  if (centre === 0) return 0.5;
-  return sigmoidScore(peripheral / (centre + 1e-8), 1, 6, 0.1, 0.85, true);
+  const center = edgeOffset(ch, h - ch, cw, w - cw);
+  if (center === 0) return 0.5;
+  return sigmoidScore(peripheral / (center + 1e-8), 1, 6, 0.1, 0.85, true);
 }
 
 export function checkVignetting(gray: Uint8Array, cols: number, rows: number): number {
@@ -342,9 +342,9 @@ export function checkVignetting(gray: Uint8Array, cols: number, rows: number): n
     4;
   const ch = Math.floor(rows / 4);
   const cw = Math.floor(cols / 4);
-  const centre = regionMean(ch, rows - ch, cw, cols - cw);
-  if (centre === 0) return 0.5;
-  return sigmoidScore((centre - corners) / centre, 0.04, 50, 0.1, 0.85, true);
+  const center = regionMean(ch, rows - ch, cw, cols - cw);
+  if (center === 0) return 0.5;
+  return sigmoidScore((center - corners) / center, 0.04, 50, 0.1, 0.85, true);
 }
 
 export function checkEdgeConsistency(gray: Uint8Array, cols: number, rows: number): number {

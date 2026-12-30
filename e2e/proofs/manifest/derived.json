@@ -1218,7 +1218,7 @@
     "tags": [
       "format",
       "png-gray",
-      "colour-mode"
+      "color-mode"
     ]
   },
   {
@@ -1234,7 +1234,7 @@
     "tags": [
       "format",
       "png-gray16",
-      "colour-mode"
+      "color-mode"
     ]
   },
   {
@@ -1250,7 +1250,7 @@
     "tags": [
       "format",
       "png-rgb16",
-      "colour-mode"
+      "color-mode"
     ]
   },
   {
@@ -1434,7 +1434,7 @@
     "tags": [
       "format",
       "tiff-none-16bit",
-      "colour-mode"
+      "color-mode"
     ]
   },
   {
@@ -1450,7 +1450,7 @@
     "tags": [
       "format",
       "tiff-cmyk",
-      "colour-mode"
+      "color-mode"
     ]
   },
   {
@@ -1466,7 +1466,7 @@
     "tags": [
       "format",
       "tiff-gray",
-      "colour-mode"
+      "color-mode"
     ]
   },
   {
@@ -1512,7 +1512,7 @@
     "tags": [
       "format",
       "jpeg-gray",
-      "colour-mode"
+      "color-mode"
     ]
   },
   {
@@ -1528,7 +1528,7 @@
     "tags": [
       "format",
       "jpeg-cmyk",
-      "colour-mode"
+      "color-mode"
     ]
   },
   {

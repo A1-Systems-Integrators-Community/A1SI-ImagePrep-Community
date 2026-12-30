@@ -155,7 +155,7 @@ export async function processAll(page: Page, count: number, minutes = 5, expecte
       const job = (await r.json().catch(() => null)) as { status?: string; total_images?: number } | null;
       status = job?.status ?? '';
       total = job?.total_images ?? 0;
-      return ['completed', 'partial', 'failed', 'cancelled'].includes(status);
+      return ['completed', 'partial', 'failed', 'canceled'].includes(status);
     },
     { timeout: minutes * 60_000 },
   );

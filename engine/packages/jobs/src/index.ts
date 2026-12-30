@@ -16,7 +16,7 @@ export {
   type JobsInternals,
   type QueuedRow,
 } from './jobs.js';
-export { AppStopping, Retry, SoftTimeLimitExceeded, TaskCancelled } from './errors.js';
+export { AppStopping, Retry, SoftTimeLimitExceeded, TaskCanceled } from './errors.js';
 export {
   DEFAULT_HARD_SECONDS,
   DEFAULT_SOFT_SECONDS,

@@ -20,11 +20,11 @@ export const LABELS: Readonly<Record<string, string>> = {
   format: 'Encoding',
 };
 
-/** The job was canceled: the image stops and keeps nothing (`TaskCancelled`). */
-export class TaskCancelled extends Error {
+/** The job was canceled: the image stops and keeps nothing (`TaskCanceled`). */
+export class TaskCanceled extends Error {
   constructor() {
     super('Canceled by the user.');
-    this.name = 'TaskCancelled';
+    this.name = 'TaskCanceled';
   }
 }
 
@@ -52,7 +52,7 @@ export interface ProgressPorts {
    */
   write(stage: string, value: number, etaSeconds: number | null): Promise<boolean>;
   /** Whether the job (within its organization) is canceled; a busy database answers false. */
-  isCancelled(): Promise<boolean>;
+  isCanceled(): Promise<boolean>;
   /** Monotonic milliseconds. */
   now?: () => number;
 }
@@ -80,13 +80,13 @@ export class ImageProgress {
     this.now = ports.now ?? awake.now;
   }
 
-  async checkCancelled(): Promise<void> {
-    if (await this.ports.isCancelled()) throw new TaskCancelled();
+  async checkCanceled(): Promise<void> {
+    if (await this.ports.isCanceled()) throw new TaskCanceled();
   }
 
   /** A step starts: check for a cancel, and name it on the job. */
   async begin(stepName: string): Promise<void> {
-    await this.checkCancelled();
+    await this.checkCanceled();
     if (this.index >= 0) this.base += this.weights[this.index] ?? 0;
     this.index += 1;
     this.stepStarted = this.now();
@@ -95,7 +95,7 @@ export class ImageProgress {
 
   /** The upscale has done `done` of `total` tiles. */
   async tile(done: number, total: number): Promise<void> {
-    await this.checkCancelled();
+    await this.checkCanceled();
     const fraction = total ? done / total : 1;
     const eta = done
       ? roundHalfEven(((this.now() - this.stepStarted) / 1000 / done) * (total - done))

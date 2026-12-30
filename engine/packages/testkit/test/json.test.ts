@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 import {
   diffJson,
   getPath,
-  Normaliser,
+  Normalizer,
   parsePath,
   pickPaths,
   removePaths,
@@ -112,7 +112,7 @@ describe('the normalizer', () => {
   const other = '7c9e6679-7425-40de-944b-e07fc1f90ae7';
 
   it('numbers ids by first appearance and replaces origins, signatures, timestamps and secrets', () => {
-    const n = new Normaliser({ origins: ['http://127.0.0.1:1'] });
+    const n = new Normalizer({ origins: ['http://127.0.0.1:1'] });
     const out = n.value({
       url: `http://127.0.0.1:1/api/v1/images/${id}/file/?sig=.abc%3Adef&x=1`,
       again: id,
@@ -142,7 +142,7 @@ describe('the normalizer', () => {
   });
 
   it('keeps the timestamp form, the fraction digits and the secret shape, so a swapped form fails', () => {
-    const n = (v: string) => new Normaliser().string(v);
+    const n = (v: string) => new Normalizer().string(v);
     expect(n('2026-12-09T10:11:12.123456Z')).toBe('<ts:Z.6>');
     expect(n('2026-12-09T10:11:12.123456+00:00')).toBe('<ts:+00:00.6>');
     // a whole second: isoformat drops a zero microsecond, so no fraction is the six-digit form
@@ -151,7 +151,7 @@ describe('the normalizer', () => {
     expect(n('2026-12-09T10:11:12.123Z')).toBe('<ts:Z.3>');
     expect(n('2026-12-09T10:11:12')).toBe('<ts:none.6>');
     expect(n('2026-12-09T10:11:12.123456')).toBe('<ts:none.6>');
-    const secret = (v: string) => (new Normaliser().value({ token: v }) as { token: string }).token;
+    const secret = (v: string) => (new Normalizer().value({ token: v }) as { token: string }).token;
     expect(secret('')).toBe('<secret:0 empty>');
     expect(secret('abc-DEF_123')).toBe('<secret:11 b64url>');
     expect(secret('a b')).toBe('<secret:3 other>');
@@ -160,7 +160,7 @@ describe('the normalizer', () => {
   });
 
   it('applies a scenario rule', () => {
-    const n = new Normaliser({ rules: [{ pattern: 'job-[0-9a-f]{8}_', replace: 'job-<short>_' }] });
+    const n = new Normalizer({ rules: [{ pattern: 'job-[0-9a-f]{8}_', replace: 'job-<short>_' }] });
     expect(n.string('job-deadbeef_outputs.zip')).toBe('job-<short>_outputs.zip');
   });
 });

@@ -66,9 +66,9 @@ suite when you change sign-in, import or processing.
 - **No network calls**, and no analytics or telemetry. User content never leaves the machine.
 - **No secrets** in files, logs, tests or commit messages.
 - **The theme is the platform's own.** Colors live in `frontend/src/theme/`, never as a hex literal in a component.
-- **U.S. English** in every document, comment, commit message and text the app shows (`color`, `license`, `canceled`).
-  `make spelling-check` (part of `make ci`) finds the common British spellings. A name in code keeps the spelling it has:
-  write it in backquotes.
+- **U.S. English** in every document, comment, name in code, commit message and text the app shows (`color`, `license`,
+  `canceled`). `make spelling-check` (part of `make ci`) finds the common British spellings. A library's own name keeps its
+  spelling: list it in `scripts/spelling.mjs`.
 - **SPDX headers.** Every source file starts with the three-line SPDX header; `make spdx` adds it to a new file and
   `make spdx-check` (part of `make ci`) fails without it. Do not add a copyright line of your own: your copyright stays
   yours under the DCO and the license, and the contributor line records authorship in git.

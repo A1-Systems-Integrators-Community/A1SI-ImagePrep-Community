@@ -110,15 +110,15 @@ export default function AttributePanel({
 
   useEffect(() => {
     if (hasPropTags || !open) return;
-    let cancelled = false;
+    let canceled = false;
     api
       .listTags()
       .then(({ data }) => {
-        if (!cancelled) setFetchedTags(data);
+        if (!canceled) setFetchedTags(data);
       })
       .catch(() => {});
     return () => {
-      cancelled = true;
+      canceled = true;
     };
   }, [hasPropTags, open]);
 
@@ -135,16 +135,16 @@ export default function AttributePanel({
   );
   useEffect(() => {
     if (!imageId || !open) return;
-    let cancelled = false;
+    let canceled = false;
     const settle = (batches: Batch[]) => {
-      if (!cancelled) setImageBatches({ imageId, batches });
+      if (!canceled) setImageBatches({ imageId, batches });
     };
     api
       .getImageBatches(imageId)
       .then(({ data }) => settle(data))
       .catch(() => settle([]));
     return () => {
-      cancelled = true;
+      canceled = true;
     };
   }, [imageId, open]);
   const loadedForThisImage = imageBatches !== null && imageBatches.imageId === imageId;

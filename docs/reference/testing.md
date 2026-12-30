@@ -13,7 +13,7 @@ What is tested, where each suite runs, the gates, and the rules for new tests.
 | The installable packages (audit, install, start, jobs) | `make desktop-package` then `make desktop-package-check` | `CI Package` on three OSes |
 | Scripts (pytest, `scripts/tests/`): the shell scripts, the Makefile, the SPDX header codemod (`test_spdx.py`) and the spelling check (`test_spelling.py`) | `make test-scripts` | `Scripts Tests` |
 | SPDX headers: every source file starts with the three SPDX lines (`scripts/lib/spdx-header.mjs`) | `make spdx-check` (`make spdx` writes them); part of `make ci` | none (local gate) |
-| U.S. English: none of the British spellings `scripts/spelling.mjs` knows in a document, a comment or a message | `make spelling-check`; part of `make ci` | `Scripts Tests` runs it on the tree |
+| U.S. English: none of the British spellings `scripts/spelling.mjs` knows in our files and their names (third-party texts apart) | `make spelling-check`; part of `make ci` | `Scripts Tests` runs it on the tree |
 | API check (Playwright, `e2e/engine/*.check.ts`, no browser) against the sidecar or the stub | `make test-e2e-engine ENGINE=ts\|stub` | none |
 | Proofs (Playwright without a browser, `e2e/proofs/*.proof.ts`): public images, social-media to professional quality, in every format, through batches and jobs on the real engine, measured by tools outside the app; the report is the evidence (`e2e/proofs/README.md`) | `make proofs-library` once, then `make test-proofs PROFILE=quick\|standard\|full` | none (the library is large and not in git) |
 | E2E (Playwright, Chromium; one spec per product surface) | `make test-e2e-report` (it starts its own native stack: `e2e/stack/start.mjs`) | `E2E Typecheck` only: the suite runs on your machine |

@@ -53,7 +53,7 @@ describe('decodeResized', () => {
   it('records the conversion into a working space, tagged or not, and leaves a source already in it', async () => {
     const untagged = await decodeResized(fixture('gradient.jpg'), 'display_p3', opts);
     expect(untagged.change).toMatchObject({ icc_from: 'sRGB (untagged)', icc_to: 'Display P3' });
-    expect(untagged.raster.colourSpace).toBe('display-p3');
+    expect(untagged.raster.colorSpace).toBe('display-p3');
     const adobe = await decodeResized(fixture('gradient_icc_adobergb.jpg'), 'srgb', opts);
     expect(adobe.change).toMatchObject({ icc_to: 'sRGB' });
     expect(adobe.fused).toBe(true);

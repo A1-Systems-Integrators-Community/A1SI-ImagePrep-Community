@@ -7,7 +7,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   ImageProgress,
-  TaskCancelled,
+  TaskCanceled,
   label,
   weights,
   type ProgressPorts,
@@ -15,14 +15,14 @@ import {
 
 function job(options: { busyWrite?: boolean; now?: () => number } = {}) {
   const rows: Array<{ stage: string; value: number; eta: number | null }> = [];
-  const state = { cancelled: false };
+  const state = { canceled: false };
   const ports: ProgressPorts = {
     write: async (stage, value, eta) => {
       if (options.busyWrite) return false;
       rows.push({ stage, value, eta });
       return true;
     },
-    isCancelled: async () => state.cancelled,
+    isCanceled: async () => state.canceled,
     now: options.now,
   };
   return { rows, state, ports };
@@ -99,15 +99,15 @@ describe('progress', () => {
     await expect(p.tile(1, 2)).resolves.toBeUndefined();
   });
 
-  it('stops with TaskCancelled at the next tile or step once the job is canceled', async () => {
+  it('stops with TaskCanceled at the next tile or step once the job is canceled', async () => {
     const { state, ports } = job();
     const p = new ImageProgress(['upscale', 'format'], ports);
     await p.begin('upscale');
     await p.tile(0, 3);
-    state.cancelled = true;
-    await expect(p.tile(1, 3)).rejects.toBeInstanceOf(TaskCancelled);
+    state.canceled = true;
+    await expect(p.tile(1, 3)).rejects.toBeInstanceOf(TaskCanceled);
     await expect(p.begin('format')).rejects.toThrow('Canceled by the user.');
-    await expect(p.checkCancelled()).rejects.toBeInstanceOf(TaskCancelled);
+    await expect(p.checkCanceled()).rejects.toBeInstanceOf(TaskCanceled);
   });
 
   it('reads the monotonic clock by default', async () => {

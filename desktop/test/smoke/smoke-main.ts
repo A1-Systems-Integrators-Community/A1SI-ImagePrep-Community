@@ -674,7 +674,7 @@ async function bridgeChecks(shell: Shell, mode: string): Promise<void> {
   check(`${mode}: a forged main token from the page gets 403`, page.forged === 403);
   check(
     `${mode}: asked for a library opened from the system when none was, main asks nobody`,
-    same(page.opened, '{"kind":"cancelled"}'),
+    same(page.opened, '{"kind":"canceled"}'),
   );
   check(
     `${mode}: a path from the page is refused before a dialog`,
@@ -756,9 +756,9 @@ async function bridgeChecks(shell: Shell, mode: string): Promise<void> {
       const first = window.imageprepShell.exportLibrary(context);
       const second = await window.imageprepShell.exportLibrary(context);
       const third = await window.imageprepShell.importLibrary(context);
-      const cancelled = await window.imageprepShell.cancelTransfer();
+      const canceled = await window.imageprepShell.cancelTransfer();
       window.__first = first;
-      return { second, third, cancelled };
+      return { second, third, canceled };
     })()`,
   );
   release();
@@ -773,7 +773,7 @@ async function bridgeChecks(shell: Shell, mode: string): Promise<void> {
   );
   check(
     `${mode}: a canceled export writes nothing`,
-    stacked.cancelled === true && same(ended, '{"kind":"export-cancelled"}'),
+    stacked.canceled === true && same(ended, '{"kind":"export-canceled"}'),
   );
   check(
     `${mode}: the Cancel reached the sidecar from main, with no session`,

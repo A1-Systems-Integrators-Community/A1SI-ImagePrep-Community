@@ -112,7 +112,7 @@ export type ImageUpdate = {
 
 export type LibraryBusy = { busy: boolean; progress: number | null };
 
-export type LibraryTransfer = { cancelling: boolean; done: number; total: number | null };
+export type LibraryTransfer = { canceling: boolean; done: number; total: number | null };
 
 export type NullEnum = null;
 
@@ -506,7 +506,7 @@ export type ProcessingJobCreateResizeModeEnum = 'fit' | 'fit_down' | 'fill' | 'e
 export type ProcessingJobRequest = { name?: string };
 
 export type ProcessingJobStatusEnum =
-  'pending' | 'running' | 'completed' | 'failed' | 'cancelled' | 'partial';
+  'pending' | 'running' | 'completed' | 'failed' | 'canceled' | 'partial';
 
 export type ProcessingPreset = {
   aspect_ratio_pad?: string;
@@ -1154,7 +1154,7 @@ export interface ContractErrors {
   account_exists: { statuses: readonly [409]; extra: readonly [] };
   bad_extension: { statuses: readonly [400]; extra: readonly [] };
   busy: { statuses: readonly [409]; extra: readonly [] };
-  cancelled: { statuses: readonly [409]; extra: readonly [] };
+  canceled: { statuses: readonly [409]; extra: readonly [] };
   changed: { statuses: readonly []; extra: readonly [] };
   decompression_bomb: { statuses: readonly [400]; extra: readonly [] };
   dimension_too_large: { statuses: readonly [400, 413]; extra: readonly [] };
@@ -1175,7 +1175,7 @@ export interface ContractErrors {
   invalid_path: { statuses: readonly [400]; extra: readonly [] };
   invalid_row: { statuses: readonly []; extra: readonly [] };
   invalid_size: { statuses: readonly [400]; extra: readonly [] };
-  job_not_cancellable: { statuses: readonly [400]; extra: readonly [] };
+  job_not_cancelable: { statuses: readonly [400]; extra: readonly [] };
   launch_refused: { statuses: readonly [403]; extra: readonly [] };
   no_account: { statuses: readonly [409]; extra: readonly [] };
   not_a_folder: { statuses: readonly [400]; extra: readonly [] };

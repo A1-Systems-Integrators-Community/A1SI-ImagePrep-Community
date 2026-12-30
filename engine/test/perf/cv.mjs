@@ -74,7 +74,7 @@ function makePhoto(width, height) {
       data[i + 2] = base * 0.8 + n;
     }
   }
-  return { width, height, channels: 3, depth: 8, data, colourSpace: 'srgb', icc: null };
+  return { width, height, channels: 3, depth: 8, data, colorSpace: 'srgb', icc: null };
 }
 
 if (args.includes('--child')) {

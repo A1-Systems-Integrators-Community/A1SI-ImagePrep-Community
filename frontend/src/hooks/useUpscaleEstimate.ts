@@ -38,18 +38,18 @@ export function useUpscaleEstimate(
 
   useEffect(() => {
     if (!width || !height || !scale || !key) return;
-    let cancelled = false;
+    let canceled = false;
     let timer: ReturnType<typeof setTimeout> | undefined;
     const ask = () => {
       api
         .getUpscaleEstimate({ width, height, scale })
         .then(({ data }) => {
-          if (cancelled) return;
+          if (canceled) return;
           setState({ key, status: 'ready', estimate: data });
           if (data.calibrating) timer = setTimeout(ask, ESTIMATE_POLL_MS);
         })
         .catch((error: unknown) => {
-          if (cancelled) return;
+          if (canceled) return;
           setState({
             key,
             status: 'error',
@@ -60,7 +60,7 @@ export function useUpscaleEstimate(
     };
     ask();
     return () => {
-      cancelled = true;
+      canceled = true;
       clearTimeout(timer);
     };
   }, [width, height, scale, key]);

@@ -64,20 +64,20 @@ export default function JobList({ batchId, refreshTrigger, onJobComplete }: JobL
   // On mount, a batch change or a refresh: the same request, its result applied only while this
   // effect is current (state set in the promise, never synchronously in the effect).
   useEffect(() => {
-    let cancelled = false;
+    let canceled = false;
     api
       .listBatchRuns(batchId)
       .then(({ data }) => {
-        if (!cancelled) setBatchRuns(data);
+        if (!canceled) setBatchRuns(data);
       })
       .catch(() => {
         // Non-critical
       })
       .finally(() => {
-        if (!cancelled) setRunsFetchedFor(batchId);
+        if (!canceled) setRunsFetchedFor(batchId);
       });
     return () => {
-      cancelled = true;
+      canceled = true;
     };
   }, [batchId, refreshTrigger]);
 

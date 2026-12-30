@@ -154,7 +154,7 @@ describe('DifferencesPanel', () => {
     const scored = (score: number) => [
       { key: 'noise', label: 'Noise Residual', score, weight: 0.1 },
     ];
-    const colours = (from: number, to: number, change: string) => {
+    const colors = (from: number, to: number, change: string) => {
       const { unmount } = render(
         <DifferencesPanel
           original={{ ...baseImage, ai_detection_score: from, ai_score_details: scored(from) }}
@@ -167,7 +167,7 @@ describe('DifferencesPanel', () => {
       unmount();
       return seen;
     };
-    expect(colours(0.7, 0.5, '(-20)')).toEqual(colours(0.5, 0.7, '(+20)'));
+    expect(colors(0.7, 0.5, '(-20)')).toEqual(colors(0.5, 0.7, '(+20)'));
   });
 
   it('renders a "not yet scored" message when only original has AI score', () => {

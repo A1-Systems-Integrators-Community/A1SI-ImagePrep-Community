@@ -221,7 +221,7 @@ test.describe.serial('Processing lifecycle', () => {
     test.setTimeout(60_000);
     const assertNoErrors = trackConsoleErrors(page);
     const fakeJobId = '00000000-0000-4000-8000-000000000001';
-    let fakeStatus: 'pending' | 'running' | 'cancelled' = 'pending';
+    let fakeStatus: 'pending' | 'running' | 'canceled' = 'pending';
     let posted = false;
     let cancelCalled = false;
     const buildJob = () => ({
@@ -269,7 +269,7 @@ test.describe.serial('Processing lifecycle', () => {
     });
     await page.route(`**/api/v1/jobs/${fakeJobId}/cancel/`, async (route) => {
       cancelCalled = true;
-      fakeStatus = 'cancelled';
+      fakeStatus = 'canceled';
       return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(buildJob()) });
     });
     // Hide the real run history, so the only job on the page is the stubbed one
@@ -317,7 +317,7 @@ test.describe.serial('Processing lifecycle', () => {
 
     // This job (PL4's is Completed too) is followed by id to its end on the worker; if anything below fails first,
     // the finally cancels it, so no work outlives the spec
-    const TERMINAL = /^(completed|partial|failed|cancelled)$/;
+    const TERMINAL = /^(completed|partial|failed|canceled)$/;
     let final: { status?: string; completed_images?: number; failed_images?: number } = {};
     try {
       expect(job.options_snapshot).toMatchObject({ crop_mode: 'aspect_ratio', crop_aspect_ratio: '1:1' });

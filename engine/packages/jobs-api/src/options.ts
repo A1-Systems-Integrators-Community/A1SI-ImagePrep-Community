@@ -10,7 +10,7 @@ import { HttpError } from '@imageprep/contract';
 import type { Db } from '@imageprep/db';
 import { FieldErrors, parse, type ActiveOrg } from '@imageprep/http';
 import { uuidOut } from '@imageprep/library-api';
-import { COLOUR_SPACES, parseAspectRatio, StepError } from '@imageprep/pixels';
+import { COLOR_SPACES, parseAspectRatio, StepError } from '@imageprep/pixels';
 import { inChunks } from './chunks.js';
 import {
   bound,
@@ -266,8 +266,8 @@ export function validateHexColor(value: unknown): string {
 /** `validate_color_profile`: blank, srgb, display_p3 or adobe_rgb. */
 export function validateColorProfile(value: unknown): string {
   const text = typeof value === 'string' ? value.trim() : '';
-  if (text && !(COLOUR_SPACES as readonly string[]).includes(text)) {
-    throw invalid(`color_profile must be blank or one of ${COLOUR_SPACES.join(', ')}.`);
+  if (text && !(COLOR_SPACES as readonly string[]).includes(text)) {
+    throw invalid(`color_profile must be blank or one of ${COLOR_SPACES.join(', ')}.`);
   }
   return text;
 }

@@ -187,11 +187,11 @@
       "goldens": [
         {
           "data": "engine/conformance/pixels/cases.json",
-          "id": "colour-temperature-warm"
+          "id": "color-temperature-warm"
         },
         {
           "data": "engine/conformance/pixels/cases.json",
-          "id": "colour-temperature-cool"
+          "id": "color-temperature-cool"
         }
       ]
     },
@@ -421,7 +421,7 @@
         },
         {
           "data": "engine/conformance/grain/cases.json",
-          "id": "grain-coarse-colour"
+          "id": "grain-coarse-color"
         },
         {
           "data": "engine/conformance/grain/cases.json",
@@ -756,11 +756,11 @@
       "goldens": [
         {
           "data": "engine/conformance/pixels/cases.json",
-          "id": "colour-saturation-up"
+          "id": "color-saturation-up"
         },
         {
           "data": "engine/conformance/pixels/cases.json",
-          "id": "colour-saturation-grey"
+          "id": "color-saturation-gray"
         }
       ]
     },
@@ -804,11 +804,11 @@
       "goldens": [
         {
           "data": "engine/conformance/pixels/cases.json",
-          "id": "colour-tint-magenta"
+          "id": "color-tint-magenta"
         },
         {
           "data": "engine/conformance/pixels/cases.json",
-          "id": "colour-tint-green"
+          "id": "color-tint-green"
         }
       ]
     },
@@ -867,11 +867,11 @@
       "goldens": [
         {
           "data": "engine/conformance/pixels/cases.json",
-          "id": "colour-vibrance-up"
+          "id": "color-vibrance-up"
         },
         {
           "data": "engine/conformance/pixels/cases.json",
-          "id": "colour-vibrance-down"
+          "id": "color-vibrance-down"
         }
       ]
     }

@@ -220,9 +220,9 @@ describe('importImages', () => {
   it('is canceled by an empty choice', async () => {
     const { bridge, dialogs, call } = setup();
     dialogs.pickImages.mockResolvedValue(null);
-    expect(await bridge.importImages(event(), context)).toEqual({ kind: 'cancelled' });
+    expect(await bridge.importImages(event(), context)).toEqual({ kind: 'canceled' });
     dialogs.pickImages.mockResolvedValue([]);
-    expect(await bridge.importImages(event(), context)).toEqual({ kind: 'cancelled' });
+    expect(await bridge.importImages(event(), context)).toEqual({ kind: 'canceled' });
     expect(call).not.toHaveBeenCalled();
   });
 
@@ -260,7 +260,7 @@ describe('importImages', () => {
   });
 
   it.each([
-    ['cancelled', { stopped: 'cancelled' }],
+    ['canceled', { stopped: 'canceled' }],
     ['folder_not_found', { error: { code: 'folder_not_found' } }],
     ['../../secret', {}],
   ])('counts what was tried when the engine says %s stopped it', async (stopped, end) => {
@@ -286,8 +286,8 @@ describe('importImages', () => {
     await vi.waitFor(() => expect(call).toHaveBeenCalled());
     expect(await bridge.importImages(event(), context)).toEqual({ kind: 'error', code: 'busy' });
     expect(await bridge.restoreBackup(event(), context)).toEqual({ kind: 'error', code: 'busy' });
-    answered({ status: 200, body: { results: [], stopped: 'cancelled' } });
-    expect(await first).toMatchObject({ imported: 0, stopped: 'cancelled' });
+    answered({ status: 200, body: { results: [], stopped: 'canceled' } });
+    expect(await first).toMatchObject({ imported: 0, stopped: 'canceled' });
   });
 
   it('turns a refusal into a code, never the server message', async () => {
@@ -363,7 +363,7 @@ describe('the library', () => {
       code: 'invalid_arguments',
     });
     dialogs.pickExportTarget.mockResolvedValue(null);
-    expect(await bridge.exportLibrary(event(), context)).toEqual({ kind: 'cancelled' });
+    expect(await bridge.exportLibrary(event(), context)).toEqual({ kind: 'canceled' });
     dialogs.pickExportTarget.mockResolvedValue('/out/a.imageprep');
     call.mockResolvedValue({ status: 409, body: { detail: '/out/a.imageprep', code: 'exists' } });
     expect(await bridge.exportLibrary(event(), context)).toEqual({
@@ -391,7 +391,7 @@ describe('the library', () => {
     });
     expect(call.mock.calls[0]?.[4]).toEqual({ timeoutMs: null });
     dialogs.pickLibraryFile.mockResolvedValue(null);
-    expect(await bridge.importLibrary(event(), context)).toEqual({ kind: 'cancelled' });
+    expect(await bridge.importLibrary(event(), context)).toEqual({ kind: 'canceled' });
     dialogs.pickLibraryFile.mockResolvedValue('relative');
     expect(await bridge.importLibrary(event(), context)).toEqual({
       kind: 'error',
@@ -561,7 +561,7 @@ describe('importFolder', () => {
   it('does nothing when the dialog is canceled, and refuses a relative folder', async () => {
     const { bridge, dialogs, call } = setup();
     dialogs.pickFolder.mockResolvedValueOnce(null);
-    expect(await bridge.importFolder(event(), context)).toEqual({ kind: 'cancelled' });
+    expect(await bridge.importFolder(event(), context)).toEqual({ kind: 'canceled' });
     dialogs.pickFolder.mockResolvedValueOnce('rel');
     expect(await bridge.importFolder(event(), context)).toEqual({
       kind: 'error',
@@ -601,7 +601,7 @@ describe('a canceled call', () => {
     const { bridge, call } = setup();
     call.mockResolvedValue({
       status: 200,
-      body: { imported: 4, duplicates: 0, refused: [], refused_total: 0, stopped: 'cancelled' },
+      body: { imported: 4, duplicates: 0, refused: [], refused_total: 0, stopped: 'canceled' },
     });
     expect(await bridge.importFolder(event(), context)).toEqual({
       kind: 'imported',
@@ -609,28 +609,28 @@ describe('a canceled call', () => {
       duplicates: 0,
       refused: [],
       skipped: {},
-      stopped: 'cancelled',
+      stopped: 'canceled',
     });
   });
 
   it('an export says that nothing was written', async () => {
     const { bridge, call } = setup();
-    call.mockResolvedValue({ status: 409, body: { code: 'cancelled', detail: '/secret' } });
-    expect(await bridge.exportLibrary(event(), context)).toEqual({ kind: 'export-cancelled' });
+    call.mockResolvedValue({ status: 409, body: { code: 'canceled', detail: '/secret' } });
+    expect(await bridge.exportLibrary(event(), context)).toEqual({ kind: 'export-canceled' });
   });
 
   it('a library import returns what it had brought in', async () => {
     const { bridge, call } = setup();
     call.mockResolvedValue({
       status: 200,
-      body: { counts: { images: 2 }, duplicates: 0, skipped: {}, stopped: 'cancelled' },
+      body: { counts: { images: 2 }, duplicates: 0, skipped: {}, stopped: 'canceled' },
     });
     expect(await bridge.importLibrary(event(), context)).toEqual({
       kind: 'library-imported',
       counts: { images: 2 },
       duplicates: 0,
       skipped: {},
-      stopped: 'cancelled',
+      stopped: 'canceled',
     });
   });
 });
@@ -669,7 +669,7 @@ describe('one call at a time', () => {
       expect(await bridge[name](event(), context)).toEqual({ kind: 'error', code: 'busy' });
       expect(dialogs[dialog]).toHaveBeenCalledTimes(1);
       gate.release(null);
-      expect(await first).toEqual({ kind: 'cancelled' });
+      expect(await first).toEqual({ kind: 'canceled' });
       expect(call).not.toHaveBeenCalled();
       // The flag is released: the next call opens a dialog again
       await bridge[name](event(), context);
@@ -813,10 +813,10 @@ describe('cancel', () => {
   );
 
   it.each([
-    ['importImages', 'pickImages', { kind: 'imported', imported: 0, stopped: 'cancelled' }],
-    ['importFolder', 'pickFolder', { kind: 'imported', imported: 0, stopped: 'cancelled' }],
-    ['exportLibrary', 'pickExportTarget', { kind: 'export-cancelled' }],
-    ['importLibrary', 'pickLibraryFile', { kind: 'library-imported', stopped: 'cancelled' }],
+    ['importImages', 'pickImages', { kind: 'imported', imported: 0, stopped: 'canceled' }],
+    ['importFolder', 'pickFolder', { kind: 'imported', imported: 0, stopped: 'canceled' }],
+    ['exportLibrary', 'pickExportTarget', { kind: 'export-canceled' }],
+    ['importLibrary', 'pickLibraryFile', { kind: 'library-imported', stopped: 'canceled' }],
   ] as const)('%s: one that comes before the request sends nothing', async (name, picker, end) => {
     const { bridge, call, dialogs, transferCall } = setup();
     transferCall.mockResolvedValue({ status: 204, body: null });
@@ -847,15 +847,15 @@ describe('cancel', () => {
     const rounds = transferCall.mock.calls.length;
     await vi.waitFor(() => expect(transferCall.mock.calls.length).toBeGreaterThan(rounds + 3));
     expect(posts).toBe(2);
-    work.answer({ status: 409, body: { code: 'cancelled' } });
-    expect(await running).toEqual({ kind: 'export-cancelled' });
+    work.answer({ status: 409, body: { code: 'canceled' } });
+    expect(await running).toEqual({ kind: 'export-canceled' });
   });
 });
 
 describe('progress', () => {
   it('tells which of the four, how many and of how many, once each, then that nothing runs', async () => {
     const { bridge, call, transferCall, progress } = setup();
-    let status = { done: 0, total: null as number | null, cancelling: false, name: 'secret.png' };
+    let status = { done: 0, total: null as number | null, canceling: false, name: 'secret.png' };
     transferCall.mockImplementation(async () => ({ status: 200, body: status }));
     const work = held();
     call.mockReturnValueOnce(work.promise);
@@ -1080,17 +1080,17 @@ describe('a result that has to be seen', () => {
     [{ ...imported, refused: [{ name: 'a.jpg', code: 'invalid_image' }] }, true],
     [{ ...imported, refusedMore: 2 }, true],
     [{ ...imported, error: { code: 'locked' } }, true],
-    [{ ...imported, stopped: 'cancelled' }, true],
+    [{ ...imported, stopped: 'canceled' }, true],
     [{ ...imported, skipped: { unsupported: 3 } }, false],
     [
-      { kind: 'library-imported', counts: {}, duplicates: 0, skipped: {}, stopped: 'cancelled' },
+      { kind: 'library-imported', counts: {}, duplicates: 0, skipped: {}, stopped: 'canceled' },
       true,
     ],
     [{ kind: 'library-imported', counts: {}, duplicates: 0, skipped: {} }, false],
     [{ kind: 'exported', counts: {}, bytes: 1, missingFiles: 1 }, true],
     [{ kind: 'exported', counts: {}, bytes: 1, missingFiles: 0 }, false],
     [{ kind: 'saved', bytes: 1 }, false],
-    [{ kind: 'cancelled' }, false],
+    [{ kind: 'canceled' }, false],
   ] as const)('%#', (result, seen) => {
     expect(needsSeeing(result as never)).toBe(seen);
   });
@@ -1140,13 +1140,13 @@ describe('a library file the system gave the app', () => {
       { path: file, transfer: { id: expect.any(String) as string } },
     ]);
     // Asked about once, imported once: the page can't have it again
-    expect(await bridge.importOpened(event(), context)).toEqual({ kind: 'cancelled' });
+    expect(await bridge.importOpened(event(), context)).toEqual({ kind: 'canceled' });
     expect(call).toHaveBeenCalledTimes(1);
   });
 
   it('is nothing to a page that asks with none there, that may not ask, or that names one', async () => {
     const { bridge, opened, dialogs, call } = opening();
-    expect(await bridge.importOpened(event(), context)).toEqual({ kind: 'cancelled' });
+    expect(await bridge.importOpened(event(), context)).toEqual({ kind: 'canceled' });
     opened.arrive(file);
     const frameless = event({ senderFrame: null });
     expect(await bridge.importOpened(frameless, context)).toMatchObject({ code: 'refused' });
@@ -1161,7 +1161,7 @@ describe('a library file the system gave the app', () => {
     const { bridge, opened, dialogs, call } = opening();
     dialogs.confirmLibrary.mockResolvedValue(false);
     opened.arrive(file);
-    expect(await bridge.importOpened(event(), context)).toEqual({ kind: 'cancelled' });
+    expect(await bridge.importOpened(event(), context)).toEqual({ kind: 'canceled' });
     expect(call).not.toHaveBeenCalled();
     // And the next one, at once, isn't even asked about
     opened.arrive(file);
@@ -1175,7 +1175,7 @@ describe('a library file the system gave the app', () => {
       return true;
     });
     opened.arrive(file);
-    expect(await bridge.importOpened(event(), context)).toEqual({ kind: 'cancelled' });
+    expect(await bridge.importOpened(event(), context)).toEqual({ kind: 'canceled' });
     expect(dialogs.openFailed).toHaveBeenCalledWith('Holiday.imageprep', 'changed');
     expect(call).not.toHaveBeenCalled();
   });
@@ -1183,7 +1183,7 @@ describe('a library file the system gave the app', () => {
   it('is said to be gone, before any question', async () => {
     const { bridge, opened, dialogs } = opening();
     opened.arrive(path.join(dir, 'gone.imageprep'));
-    expect(await bridge.importOpened(event(), context)).toEqual({ kind: 'cancelled' });
+    expect(await bridge.importOpened(event(), context)).toEqual({ kind: 'canceled' });
     expect(dialogs.openFailed).toHaveBeenCalledWith('gone.imageprep', 'missing');
     expect(dialogs.confirmLibrary).not.toHaveBeenCalled();
   });
@@ -1194,7 +1194,7 @@ describe('a library file the system gave the app', () => {
     const { bridge, dialogs } = opening({ opened });
     dialogs.confirmDrop.mockResolvedValue(false);
     opened.arrive(share);
-    expect(await bridge.importOpened(event(), context)).toEqual({ kind: 'cancelled' });
+    expect(await bridge.importOpened(event(), context)).toEqual({ kind: 'canceled' });
     expect(dialogs.confirmDrop).toHaveBeenCalledWith('network', ['\\\\server\\share']);
     expect(dialogs.openFailed).not.toHaveBeenCalled();
     expect(dialogs.confirmLibrary).not.toHaveBeenCalled();
@@ -1207,7 +1207,7 @@ describe('a library file the system gave the app', () => {
     call.mockReturnValue(new Promise((resolve) => (end = resolve)));
     const running = bridge.exportLibrary(event(), context);
     opened.arrive(file);
-    expect(await bridge.importOpened(event(), context)).toEqual({ kind: 'cancelled' });
+    expect(await bridge.importOpened(event(), context)).toEqual({ kind: 'canceled' });
     expect(dialogs.openFailed.mock.calls).toEqual([['Holiday.imageprep', 'busy']]);
     expect(bridge.refuseOpened()).toBe(true);
     expect(dialogs.openFailed).toHaveBeenCalledTimes(1);
@@ -1330,9 +1330,9 @@ describe('restoreBackup', () => {
   it('does nothing when the user cancels either dialog, or the app is closing', async () => {
     const { bridge, call, dialogs, restart } = setup();
     dialogs.pickBackup.mockResolvedValueOnce(null);
-    expect(await bridge.restoreBackup(event(), context)).toEqual({ kind: 'cancelled' });
+    expect(await bridge.restoreBackup(event(), context)).toEqual({ kind: 'canceled' });
     dialogs.confirmRestore.mockResolvedValueOnce(false);
-    expect(await bridge.restoreBackup(event(), context)).toEqual({ kind: 'cancelled' });
+    expect(await bridge.restoreBackup(event(), context)).toEqual({ kind: 'canceled' });
     expect(call).not.toHaveBeenCalled();
     expect(restart).not.toHaveBeenCalled();
     const closing = setup({ session: () => null, ready: async () => null });
@@ -1368,7 +1368,7 @@ describe('restoreBackup', () => {
     expect(await bridge.restoreBackup(event(), context)).toMatchObject({ code: 'busy' });
     expect(await bridge.importLibrary(event(), context)).toMatchObject({ code: 'busy' });
     release(null);
-    expect(await restoring).toEqual({ kind: 'cancelled' });
+    expect(await restoring).toEqual({ kind: 'canceled' });
   });
 });
 
@@ -1474,7 +1474,7 @@ describe.each([
     const { bridge, call, dialogs } = setup({ isFolder, platform });
     dialogs.confirmDrop.mockResolvedValue(false);
     await expect(run(bridge, [at('/pics/a.jpg'), at('/pics/one-dir')])).resolves.toEqual({
-      kind: 'cancelled',
+      kind: 'canceled',
     });
     expect(call).not.toHaveBeenCalled();
   });
@@ -1486,7 +1486,7 @@ describe.each([
     const looked = vi.fn().mockResolvedValue(false);
     const { bridge, call, dialogs } = setup({ isFolder: looked, platform });
     dialogs.confirmDrop.mockResolvedValue(false);
-    await expect(run(bridge, [at('/pics/a.jpg'), network])).resolves.toEqual({ kind: 'cancelled' });
+    await expect(run(bridge, [at('/pics/a.jpg'), network])).resolves.toEqual({ kind: 'canceled' });
     expect(dialogs.confirmDrop).toHaveBeenCalledWith('network', [location]);
     expect(looked).not.toHaveBeenCalled();
     expect(call).not.toHaveBeenCalled();
@@ -1604,7 +1604,7 @@ describe.each([
     });
     await expect(run(bridge, [at('/pics/a.jpg'), at('/pics/one-dir')])).resolves.toMatchObject({
       imported: 1,
-      stopped: 'cancelled',
+      stopped: 'canceled',
     });
     expect(call).toHaveBeenCalledTimes(1);
   });

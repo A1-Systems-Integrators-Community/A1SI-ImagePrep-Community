@@ -22,7 +22,7 @@ import {
   type UpscaleConfig,
 } from '../src/host.js';
 import { REASONS } from '../src/estimate.js';
-import { TaskCancelled } from '../src/progress.js';
+import { TaskCanceled } from '../src/progress.js';
 import type { Provider } from '../src/session.js';
 import { here, noise, ort, tinyModel } from './helpers.js';
 import { limit } from '../../../test/machine.mjs';
@@ -125,7 +125,7 @@ describe('the upscale worker', () => {
     expect(out.observedSecondsPerTile).toBeNull(); // one tile: no measured speed
   });
 
-  it('stops on a cancel: TaskCancelled, nothing kept, no Lanczos', async () => {
+  it('stops on a cancel: TaskCanceled, nothing kept, no Lanczos', async () => {
     const controller = new AbortController();
     const seen: number[] = [];
     await expect(
@@ -136,7 +136,7 @@ describe('the upscale worker', () => {
           if (done === 2) controller.abort();
         },
       }),
-    ).rejects.toBeInstanceOf(TaskCancelled);
+    ).rejects.toBeInstanceOf(TaskCanceled);
     expect(Math.max(...seen)).toBeLessThan(48);
     expect(leftovers()).toEqual([]);
   });
@@ -145,10 +145,10 @@ describe('the upscale worker', () => {
     await expect(
       runUpscale(raster(1024, 512), 2, config(), {
         onTile: (done) => {
-          if (done === 1) throw new TaskCancelled();
+          if (done === 1) throw new TaskCanceled();
         },
       }),
-    ).rejects.toBeInstanceOf(TaskCancelled);
+    ).rejects.toBeInstanceOf(TaskCanceled);
     expect(leftovers()).toEqual([]);
   });
 
@@ -157,7 +157,7 @@ describe('the upscale worker', () => {
     controller.abort();
     await expect(
       runUpscale(raster(20, 20), 2, config(), { signal: controller.signal }),
-    ).rejects.toBeInstanceOf(TaskCancelled);
+    ).rejects.toBeInstanceOf(TaskCanceled);
   });
 
   it('uses Lanczos without a model, and says why', async () => {
@@ -326,7 +326,7 @@ describe('the host against a worker that misbehaves', () => {
           if (done === total) controller.abort();
         },
       }),
-    ).rejects.toBeInstanceOf(TaskCancelled);
+    ).rejects.toBeInstanceOf(TaskCanceled);
     expect(leftovers()).toEqual([]);
   });
 
