@@ -852,7 +852,7 @@ describe('Images page', () => {
     expect(screen.queryByTestId('dragdrop-provider')).not.toBeInTheDocument();
   });
 
-  it('opening then cancelling the New Folder dialog removes it from the DOM', async () => {
+  it('opening then canceling the New Folder dialog removes it from the DOM', async () => {
     await renderPage();
     fireEvent.click(screen.getByRole('button', { name: /new folder/i }));
     expect(screen.getByTestId('new-folder-dialog')).toBeInTheDocument();
@@ -1073,7 +1073,7 @@ describe('Images page', () => {
     expect(addToast).toHaveBeenCalledWith(expect.objectContaining({ severity: 'error' }));
   });
 
-  it('cancelling the New Folder dialog does NOT call createFolder', async () => {
+  it('canceling the New Folder dialog does NOT call createFolder', async () => {
     createFolder.mockClear();
     await renderPage();
     fireEvent.click(screen.getByRole('button', { name: /new folder/i }));

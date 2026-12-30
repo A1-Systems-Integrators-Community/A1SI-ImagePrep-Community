@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: 2025-2026 A1 Systems Integrators LLC
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 
-// A Kysely dialect over `node:sqlite`: one connection per process, serialised, every transaction `BEGIN IMMEDIATE`.
+// A Kysely dialect over `node:sqlite`: one connection per process, serialized, every transaction `BEGIN IMMEDIATE`.
 //
 // `DatabaseSync` is synchronous, so the connection lock (a mutex held from acquire to release) is what keeps one
 // request's transaction from being joined by another request's statement while the first awaits something.
@@ -139,7 +139,7 @@ class Driver_ implements Driver {
 }
 
 /** Kysely's own single-connection mutex sits before the driver, where a re-entrant query cannot be refused; saying
- *  "multiple connections" turns it off, and this driver's own mutex (with the re-entry guard) serialises instead. */
+ *  "multiple connections" turns it off, and this driver's own mutex (with the re-entry guard) serializes instead. */
 class Adapter extends SqliteAdapter {
   override get supportsMultipleConnections(): boolean {
     return true;

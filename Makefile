@@ -7,7 +7,7 @@
 # IMAGEPREP is a desktop app: the TypeScript engine (engine/) on SQLite, a React UI and the
 # Electron shell. First time: make setup. Then make desktop-dev.
 
-.PHONY: setup frontend-install backend frontend test test-frontend format lint-frontend test-scripts build-frontend e2e-typecheck spdx spdx-check test-e2e \
+.PHONY: setup frontend-install backend frontend test test-frontend format lint-frontend test-scripts build-frontend e2e-typecheck spdx spdx-check spelling-check test-e2e \
         test-e2e-report ci desktop-token desktop-install desktop-dev desktop-check desktop-package \
         desktop-package-check engine-install engine-check engine-test engine-build engine-node engine-model \
         engine-dev engine-conformance test-e2e-engine \
@@ -89,7 +89,10 @@ spdx-check: ## Fail, listing them, when a source file lacks the SPDX header
 spdx: ## Add or refresh the SPDX header on every source file (idempotent)
 	$(SPDX) --write
 
-ci: engine-check engine-build lint-frontend test-frontend build-frontend desktop-check e2e-typecheck test-scripts spdx-check ## Every local gate (E2E and proofs apart)
+spelling-check: ## Fail, listing them, on a British spelling in a document, a comment or a message (U.S. English)
+	node scripts/spelling.mjs
+
+ci: engine-check engine-build lint-frontend test-frontend build-frontend desktop-check e2e-typecheck test-scripts spdx-check spelling-check ## Every local gate (E2E and proofs apart)
 
 # -- Desktop shell (desktop/) -------------------------------------------------
 # Node 22.
@@ -182,7 +185,7 @@ engine-dev: engine-node engine-model engine-build ## A runnable engine in engine
 engine-node: ## Fetch the pinned Node to .dev/node/ and verify its SHA-256
 	node scripts/fetch-node.mjs
 
-# Conformance: the stored traces and goldens (the engine's behaviour contract),
+# Conformance: the stored traces and goldens (the engine's behavior contract),
 # against the built sidecar. ENGINE=stub is the stub that proves the harness (docs/reference/testing.md).
 ENGINE_CONFORMANCE := $(ON_PINNED_NODE)node engine/tools/conformance.mjs
 

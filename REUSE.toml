@@ -44,11 +44,11 @@ SPDX-License-Identifier = "Apache-2.0"
 
 # -- Third parties --------------------------------------------------------------------------------------------------
 
-# Licence texts and notices of the software the application builds on, kept unmodified.
+# License texts and notices of the software the application builds on, kept unmodified.
 [[annotations]]
 path = ["engine/notices/**"]
 SPDX-FileCopyrightText = "the authors of the components the texts describe"
-SPDX-License-Identifier = "LicenseRef-Third-Party-Licence-Text"
+SPDX-License-Identifier = "LicenseRef-Third-Party-License-Text"
 
 # Django's list of common passwords, encoded in the file.
 [[annotations]]
@@ -67,7 +67,7 @@ path = ["engine/packages/pixels/assets/**"]
 SPDX-FileCopyrightText = "2003 Bitstream, Inc.; Tavmjong Bah; the DejaVu authors"
 SPDX-License-Identifier = "Bitstream-Vera"
 
-# The licence as the installers show it.
+# The license as the installers show it.
 [[annotations]]
 path = ["desktop/build/terms.txt"]
 SPDX-FileCopyrightText = "2025-2026 A1 Systems Integrators LLC"

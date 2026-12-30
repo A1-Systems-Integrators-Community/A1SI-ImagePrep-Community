@@ -336,7 +336,7 @@ test.describe.serial('Platform presets', () => {
       await waitForJobCompleted(page, jobId);
     });
 
-    // Filled to 300x320, then cut to the centred circle of the 300 px square: a crop that ran
+    // Filled to 300x320, then cut to the centered circle of the 300 px square: a crop that ran
     expect(await outputOf('test-photo.jpg', jobId)).toMatchObject({ width: 300, height: 300, format: 'png' });
     // The run card lists it, as the form does
     await page.getByRole('button', { name: 'Toggle details' }).first().click();

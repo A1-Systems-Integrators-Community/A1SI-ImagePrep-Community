@@ -399,7 +399,7 @@ class ComprehensiveReporter implements Reporter {
       const t = this.allTests.get(id);
       if (!t || t.status !== 'skipped') continue;
 
-      // Walk backwards looking for a failure in the same spec with overlapping describe path
+      // Walk backward looking for a failure in the same spec with overlapping describe path
       let cascadeFromId: string | undefined;
       const myIdx = orderIdx.get(id)!;
       for (let i = myIdx - 1; i >= 0; i--) {

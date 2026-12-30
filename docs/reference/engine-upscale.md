@@ -100,7 +100,7 @@ output at 32 MP, inside the 50 MP limit.
   `TaskCancelled`. No Lanczos after a cancel.
 - **Estimate:** `estimateUpscale` and `taskLimits` size a task from a measurement; the provider is part of the setting a
   measurement is valid for. `calibrate` is the measurement (a worker op: a warm-up and two timed padded
-  tiles of grey); the route that queues it once in ten minutes and answers `calibrating` is `jobs-api`'s.
+  tiles of gray); the route that queues it once in ten minutes and answers `calibrating` is `jobs-api`'s.
 
 ## Differences from the recording
 

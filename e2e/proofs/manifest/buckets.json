@@ -1,5 +1,5 @@
 {
-  "$comment": "What tools/curate.mjs picks from Wikimedia Commons. Every bucket becomes entries in sources.json (pinned: URL, licence, author, SHA-1 from Commons, SHA-256 of the bytes). Tiers: social, consumer, prosumer, professional (README.md beside this folder).",
+  "$comment": "What tools/curate.mjs picks from Wikimedia Commons. Every bucket becomes entries in sources.json (pinned: URL, license, author, SHA-1 from Commons, SHA-256 of the bytes). Tiers: social, consumer, prosumer, professional (README.md beside this folder).",
   "buckets": [
     {
       "id": "landscape",

@@ -3,8 +3,8 @@
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 
 /**
- * Size, shape, format and colour: resize modes and resampling, crops, rotation and flips, canvas, output formats,
- * quality, file-size targets, DPI, colour profiles, orientation, alpha and colour modes. Small batches of library files
+ * Size, shape, format and color: resize modes and resampling, crops, rotation and flips, canvas, output formats,
+ * quality, file-size targets, DPI, color profiles, orientation, alpha and color modes. Small batches of library files
  * go through the app as a batch and a job. Sizes are checked against the documented arithmetic (lib/oracle.ts), pixels
  * against pictures made independently with sharp (lib/pixels.ts): on a lossless source a pure geometric job must match
  * to the pixel.
@@ -56,7 +56,7 @@ const scenarios: JobScenario[] = [
   {
     id: 'G03',
     group: 'geometry',
-    title: 'Fill 1080x1080 (cover and centre-crop) as JPEG: always exactly square',
+    title: 'Fill 1080x1080 (cover and center-crop) as JPEG: always exactly square',
     needs: 'quick',
     items: (lib) => mixed(lib, 8),
     options: { target_width: 1080, target_height: 1080, resize_mode: 'fill', output_format: 'jpeg', quality: 85 },
@@ -123,7 +123,7 @@ const scenarios: JobScenario[] = [
   {
     id: 'G08',
     group: 'geometry',
-    title: 'Crop to 1:1, 4:5, 16:9, 9:16 and 3:2: the largest centred crop, pixel for pixel',
+    title: 'Crop to 1:1, 4:5, 16:9, 9:16 and 3:2: the largest centered crop, pixel for pixel',
     items: (lib) => kodak(lib, 4),
     variants: ['1:1', '4:5', '16:9', '9:16', '3:2'].map((ratio) => ({
       label: ratio,
@@ -133,7 +133,7 @@ const scenarios: JobScenario[] = [
         const out = r.out!;
         const left = Math.floor((src.width - out.width) / 2);
         const top = Math.floor((src.height - out.height) / 2);
-        await exactVs((p) => p.extract({ left, top, width: out.width, height: out.height }), `the centred ${ratio} crop`)(r, rec, undefined as never);
+        await exactVs((p) => p.extract({ left, top, width: out.width, height: out.height }), `the centered ${ratio} crop`)(r, rec, undefined as never);
       },
     })),
   },
@@ -157,7 +157,7 @@ const scenarios: JobScenario[] = [
   {
     id: 'G10',
     group: 'geometry',
-    title: 'Arbitrary rotation: expanded canvas with a fill colour, and in place; the picture matches a rotation made with sharp',
+    title: 'Arbitrary rotation: expanded canvas with a fill color, and in place; the picture matches a rotation made with sharp',
     items: (lib) => [...kodak(lib, 3), ...photos(lib, 2, { maxMP: 6 })],
     variants: [
       { label: '+15 expand, red fill', options: { rotation_angle: 15, rotation_expand: true, rotation_fill_color: [255, 0, 0], ...PNG } },
@@ -173,9 +173,9 @@ const scenarios: JobScenario[] = [
         if (v.options.rotation_expand === false) rec.check('the canvas keeps the source size', r.out!.width === up.w && r.out!.height === up.h, `${r.out!.width}x${r.out!.height}`, r.item.id);
         else rec.check('the canvas grew to hold the rotated picture', r.out!.width > up.w || r.out!.height > up.h, `${r.out!.width}x${r.out!.height} from ${up.w}x${up.h}`, r.item.id);
         const [corner] = await pixelAt(r.bytes!, [[1, 1]]);
-        rec.check(`the corner shows the fill colour ${fill.join(',')}`, near(corner!, fill, 10), `${corner!.slice(0, 3).join(',')}`, r.item.id);
+        rec.check(`the corner shows the fill color ${fill.join(',')}`, near(corner!, fill, 10), `${corner!.slice(0, 3).join(',')}`, r.item.id);
         // sharp rotates clockwise and always expands the canvas; the app's positive angle is counter-clockwise. The oracle for the
-        // in-place variant is the expanded rotation cut back to the source's size around its centre.
+        // in-place variant is the expanded rotation cut back to the source's size around its center.
         const background = { r: fill[0]!, g: fill[1]!, b: fill[2]!, alpha: 1 };
         const source = sourceBuf(r);
         const oracleFor = async (clockwise: number): Promise<Rgb> => {
@@ -210,7 +210,7 @@ const scenarios: JobScenario[] = [
           rec.check('the PNG keeps an alpha channel', r.out!.hasAlpha, undefined, r.item.id);
           const [corner, centre] = await pixelAt(r.bytes!, [[0, 0], [Math.floor(w / 2), Math.floor(w / 2)]]);
           rec.check('the corner outside the circle is transparent', corner![3]! === 0, `alpha ${corner![3]}`, r.item.id);
-          rec.check('the centre is opaque', centre![3]! === 255, `alpha ${centre![3]}`, r.item.id);
+          rec.check('the center is opaque', centre![3]! === 255, `alpha ${centre![3]}`, r.item.id);
         },
       },
       {
@@ -218,7 +218,7 @@ const scenarios: JobScenario[] = [
         options: { circle_crop: true, circle_crop_background: '#336699', output_format: 'jpeg', quality: 92 },
         verify: async (r: ItemResult, rec: Recorder) => {
           const [corner] = await pixelAt(r.bytes!, [[1, 1]]);
-          rec.check('outside the circle is the background colour', near(corner!, [51, 102, 153], 10), corner!.slice(0, 3).join(','), r.item.id);
+          rec.check('outside the circle is the background color', near(corner!, [51, 102, 153], 10), corner!.slice(0, 3).join(','), r.item.id);
         },
       },
       {
@@ -360,7 +360,7 @@ const scenarios: JobScenario[] = [
   {
     id: 'G16',
     group: 'colour',
-    title: 'Colour profiles: sRGB writes none; Display P3 and Adobe RGB write theirs; colours stay right',
+    title: 'Color profiles: sRGB writes none; Display P3 and Adobe RGB write theirs; colors stay right',
     items: (lib) => [...lib.select({ idPrefix: 'phone-iphone-p3-', limit: 2 }), ...fmt(lib, 'jpeg-p3').slice(0, 1), ...fmt(lib, 'jpeg-cmyk').slice(0, 1), ...fmt(lib, 'tiff-cmyk').slice(0, 1), ...kodak(lib, 2)],
     variants: [
       { label: 'srgb', options: { color_profile: 'srgb', target_width: 1200, target_height: 1200, resize_mode: 'fit_down', output_format: 'png' } },
@@ -372,12 +372,12 @@ const scenarios: JobScenario[] = [
         const want = v.label;
         if (want === 'srgb') rec.check('an sRGB job writes no ICC profile', !r.out!.hasIcc, r.out!.iccDescription, r.item.id);
         else rec.check(`the output carries a ${want === 'display_p3' ? 'Display P3' : 'Adobe RGB'} profile`, r.out!.hasIcc && new RegExp(want === 'display_p3' ? 'P3' : 'Adobe', 'i').test(r.out!.iccDescription ?? ''), r.out!.iccDescription ?? 'none', r.item.id);
-        // Colours: converted to sRGB through whatever profile the output carries, the picture matches the source converted to sRGB.
+        // Colors: converted to sRGB through whatever profile the output carries, the picture matches the source converted to sRGB.
         const expected = await oracleRgb(sourceBuf(r), (p) => p.resize(r.out!.width, r.out!.height, { fit: 'fill', kernel: 'lanczos3' }));
         const back = await sharp(r.bytes!).withIccProfile('srgb').png().toBuffer();
         const close = await closeTo(back, expected);
         r.m.psnr = close.psnr;
-        rec.check('the colours are the source\'s (PSNR >= 30 dB after conversion to sRGB)', close.psnr >= 30, `${f2(close.psnr, 1)} dB`, r.item.id);
+        rec.check('the colors are the source\'s (PSNR >= 30 dB after conversion to sRGB)', close.psnr >= 30, `${f2(close.psnr, 1)} dB`, r.item.id);
       },
     })),
   },
@@ -410,7 +410,7 @@ const scenarios: JobScenario[] = [
         rec.check('the output has an alpha channel', r.out!.hasAlpha, undefined, r.item.id);
         const [corner, centre] = await pixelAt(r.bytes!, [[1, 1], [Math.floor(r.out!.width / 2), Math.floor(r.out!.height / 2)]]);
         rec.check('the corner is still (nearly) transparent', corner![3]! <= 40, `alpha ${corner![3]}`, r.item.id);
-        rec.check('the centre is still opaque', centre![3]! >= 215, `alpha ${centre![3]}`, r.item.id);
+        rec.check('the center is still opaque', centre![3]! >= 215, `alpha ${centre![3]}`, r.item.id);
       },
     })).concat([
       {
@@ -427,7 +427,7 @@ const scenarios: JobScenario[] = [
   {
     id: 'G19',
     group: 'colour',
-    title: 'Colour modes: grey, 16-bit, CMYK and palette sources come out as ordinary RGB with the same tones',
+    title: 'Color modes: gray, 16-bit, CMYK and palette sources come out as ordinary RGB with the same tones',
     items: (lib) => ['png-gray', 'png-gray16', 'png-rgb16', 'png-palette', 'jpeg-gray', 'jpeg-cmyk', 'tiff-cmyk', 'tiff-gray', 'tiff-none-16bit', 'tiff-lzw'].flatMap((v) => fmt(lib, v).slice(0, 1)),
     options: { target_width: 1000, target_height: 1000, resize_mode: 'fit_down', ...PNG },
     similar: 20,

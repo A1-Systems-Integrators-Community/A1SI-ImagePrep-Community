@@ -44,7 +44,7 @@ and red-eye jobs through the API and checks their pixels, and runs an upscale wi
 
 - On macOS the signing hook reads `IMAGEPREP_SIGN_IDENTITY` and nothing else.
 - **Third-party notices** (`engine/tools/notices.mjs`, run by `package-stage.mjs`): `notices/THIRD-PARTY-NOTICES.txt` and Electron's and
-  Chromium's files. The stage fails on a bundled library with no licence text of its version; after a dependency bump that changes one,
+  Chromium's files. The stage fails on a bundled library with no license text of its version; after a dependency bump that changes one,
   `node engine/tools/notices.mjs --update` fetches the texts again (commit them).
 
 ## Releasing: check the native decoders
@@ -74,7 +74,7 @@ Dependabot's alert on `electron` starts the clock; read the release's notes the 
 
 | What it fixes | Out within |
 | --- | --- |
-| Something known to be used in attacks; the decoding of pictures, colours or fonts; the GPU process; a way out of the sandbox | 7 days, as a release of its own |
+| Something known to be used in attacks; the decoding of pictures, colors or fonts; the GPU process; a way out of the sandbox | 7 days, as a release of its own |
 | Any other security fix | 30 days, with the next release |
 
 **The major:** Electron supports its newest three and brings one about every eight weeks. Move up before the pinned one leaves, and read

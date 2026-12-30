@@ -315,8 +315,8 @@ async function runStripes(
         error ? reject(error) : resolve(),
       );
     };
-    const onAbort = () => settle(new StepError('The job was cancelled.'));
-    if (signal?.aborted) return settle(new StepError('The job was cancelled.'));
+    const onAbort = () => settle(new StepError('The job was canceled.'));
+    if (signal?.aborted) return settle(new StepError('The job was canceled.'));
     signal?.addEventListener('abort', onAbort, { once: true });
     for (const [y0, y1] of stripes) {
       const params: StripeParams = { ...p, width, cn, y0, y1 };
@@ -368,7 +368,7 @@ export async function fastNlMeansThreaded(
   h: number,
   options: NlmOptions = {},
 ): Promise<Uint8Array> {
-  if (options.signal?.aborted) throw new StepError('The job was cancelled.');
+  if (options.signal?.aborted) throw new StepError('The job was canceled.');
   const threads = options.threads ?? nlmThreads({ width, height });
   const stripes = stripeRows(height, Math.max(1, Math.min(MAX_NLM_THREADS, Math.floor(threads))));
   const p = prepareNlm(src, width, height, cn, h);

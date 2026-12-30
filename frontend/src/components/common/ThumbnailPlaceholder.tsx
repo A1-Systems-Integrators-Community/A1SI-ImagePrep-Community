@@ -15,7 +15,7 @@ interface ThumbnailPlaceholderProps {
 
 /**
  * Stands in for the thumbnail of an image that has none (its `thumbnail_url` is null): a neutral icon in theme
- * colours instead of a broken image. Nothing loads, so nothing can fail or ask for fresh links.
+ * colors instead of a broken image. Nothing loads, so nothing can fail or ask for fresh links.
  */
 export default function ThumbnailPlaceholder({
   label,

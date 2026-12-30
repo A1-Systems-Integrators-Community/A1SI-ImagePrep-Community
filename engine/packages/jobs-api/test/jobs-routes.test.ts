@@ -102,7 +102,7 @@ describe('job routes', () => {
     });
   });
 
-  describe('cancelling a job', () => {
+  describe('canceling a job', () => {
     it('cancel pending job', async () => {
       const job = await insertJob(api, { presetId: preset });
       const r = await api.json({ method: 'POST', url: `/api/v1/jobs/${dashed(job)}/cancel/` });
@@ -110,7 +110,7 @@ describe('job routes', () => {
       expect(r.body.status).toBe('cancelled');
     });
 
-    it('a finished job cannot be cancelled: refused with a code', async () => {
+    it('a finished job cannot be canceled: refused with a code', async () => {
       const job = await insertJob(api, { presetId: preset, status: 'completed' });
       const r = await api.json({ method: 'POST', url: `/api/v1/jobs/${dashed(job)}/cancel/` });
       expect(r).toEqual({
@@ -139,7 +139,7 @@ describe('job routes', () => {
       expect(r.status).toBe(200);
       expect([r.body.status, r.body.stage, r.body.image_progress]).toEqual([
         'cancelled',
-        'Cancelled',
+        'Canceled',
         0,
       ]);
       expect(r.body.completed_at).not.toBeNull();
@@ -155,7 +155,7 @@ describe('job routes', () => {
       expect(await stamp(theirs)).toBeNull();
     });
 
-    it('a job that finishes between the load and the update is not cancelled', async () => {
+    it('a job that finishes between the load and the update is not canceled', async () => {
       const job = await insertJob(api, { status: 'running' });
       jobSeams.afterLoad = async () => {
         await api.db

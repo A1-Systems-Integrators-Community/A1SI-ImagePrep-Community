@@ -14,7 +14,7 @@ import { ENGINE_PORT, RUNS_DIR, newRunId } from './lib/env';
 // This run's folder: made once by the process that loads this file first; the web server and the workers inherit it.
 if (!process.env.PROOF_RUN_DIR) {
   const dir = path.join(RUNS_DIR, newRunId());
-  // `--list` (the catalogue) loads this file too: it must not leave an empty run folder behind.
+  // `--list` (the catalog) loads this file too: it must not leave an empty run folder behind.
   if (!process.argv.includes('--list')) fs.mkdirSync(dir, { recursive: true });
   process.env.PROOF_RUN_DIR = dir;
 }

@@ -4,7 +4,7 @@
 
 /**
  * The only code the page gets from the shell: functions that each ask main to open a native dialog, the import of what
- * the person just dropped on the window, Cancel for the import or export that is running, the window's appearance, menu button and accent colour, and listeners for the menu
+ * the person just dropped on the window, Cancel for the import or export that is running, the window's appearance, menu button and accent color, and listeners for the menu
  * bar and for how far an import or export has got. A path is never an argument or a result of the page's, and neither
  * token is here.
  * Sandboxed preloads can't import local files, so the names repeat `bridge/channels.ts`, `bridge/progress.ts`,
@@ -36,7 +36,7 @@ const trusted = (type: string, listener: (event: PageEvent) => void) =>
 trusted('dragstart', () => (fromPage = true));
 trusted('dragend', () => (fromPage = false));
 trusted('pointerdown', () => (fromPage = false));
-// A drag the page cancelled as it started (its own cards do) ends with no `dragend`; a real one has no `pointerup`
+// A drag the page canceled as it started (its own cards do) ends with no `dragend`; a real one has no `pointerup`
 trusted('pointerup', () => (fromPage = false));
 trusted('drop', (event) => {
   dropped = null;

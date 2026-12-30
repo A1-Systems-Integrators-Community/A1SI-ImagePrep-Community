@@ -39,7 +39,7 @@ function isInputFocused(): boolean {
   const tag = el.tagName.toLowerCase();
   if (tag === 'input') {
     // A focused checkbox or radio takes no typing, so shortcuts still apply: Delete works right
-    // after ticking images in the list view.
+    // after checking images in the list view.
     const type = (el as HTMLInputElement).type;
     return type !== 'checkbox' && type !== 'radio';
   }

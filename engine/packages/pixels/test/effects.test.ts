@@ -100,7 +100,7 @@ describe('film grain', () => {
     ).toBe(false);
   });
 
-  it('draws grey grain once per pixel for black and white film, coarse grain at a lower resolution', async () => {
+  it('draws gray grain once per pixel for black and white film, coarse grain at a lower resolution', async () => {
     const r = solid(24, 24, [100, 100, 100]);
     const bw = (await filmGrain(r, createRng('g'), 50, 1, false)).data as Uint8Array;
     for (let i = 0; i < 24 * 24; i++) expect(bw[i * 3]).toBe(bw[i * 3 + 1]);

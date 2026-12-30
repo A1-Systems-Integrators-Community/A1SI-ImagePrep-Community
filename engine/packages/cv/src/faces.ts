@@ -284,8 +284,8 @@ export async function detectEyes(rgb: Raster, log?: (message: string) => void): 
 }
 
 /**
- * The window `face_aware_crop` cuts: `cw` x `ch` centred on the largest face's centre (the box's own integer
- * half-sizes) and clamped to the image, or the centre of the image when there is no face.
+ * The window `face_aware_crop` cuts: `cw` x `ch` centered on the largest face's center (the box's own integer
+ * half-sizes) and clamped to the image, or the center of the image when there is no face.
  */
 export function faceCropWindow(
   faces: ReadonlyArray<Pick<Face, 'x' | 'y' | 'width' | 'height'>>,
@@ -307,8 +307,8 @@ export function faceCropWindow(
 }
 
 /**
- * `face_aware_crop`: a `targetWidth` x `targetHeight` crop (clamped to the image) centred on the largest face, or
- * the centre crop when there is none. Alpha is kept.
+ * `face_aware_crop`: a `targetWidth` x `targetHeight` crop (clamped to the image) centered on the largest face, or
+ * the center crop when there is none. Alpha is kept.
  */
 export async function faceAwareCrop(
   r: Raster,

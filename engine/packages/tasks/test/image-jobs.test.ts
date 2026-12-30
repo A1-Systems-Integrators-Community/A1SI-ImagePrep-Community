@@ -66,7 +66,7 @@ async function single(jobId: string, imageId: string) {
 const PNG = { output_format: 'png', quality: 90 };
 
 describe('a job runs end to end', () => {
-  it('queues one task per image, runs the pipeline, stores the output and finalises the job', async () => {
+  it('queues one task per image, runs the pipeline, stores the output and finalizes the job', async () => {
     const a = await w.addImage();
     const b = await w.addImage({ data: await photo(80, 80, 'png'), name: 'square.png' });
     const id = await w.addJob(
@@ -215,8 +215,8 @@ describe('a job runs end to end', () => {
   });
 });
 
-describe('a cancelled job keeps nothing', () => {
-  it('skips an image of a cancelled job, and never queues a cancelled job', async () => {
+describe('a canceled job keeps nothing', () => {
+  it('skips an image of a canceled job, and never queues a canceled job', async () => {
     const a = await w.addImage();
     const id = await w.addJob(PNG, [a], 1, 'cancelled');
     await runJob(id);
@@ -224,7 +224,7 @@ describe('a cancelled job keeps nothing', () => {
     expect([done.status, done.total_images]).toEqual(['cancelled', 0]);
     expect(await outputs(id)).toEqual([]);
     const r = await single(id, a);
-    expect(r).toEqual({ status: 'skipped', image_id: dashed(a), error: 'Job cancelled' });
+    expect(r).toEqual({ status: 'skipped', image_id: dashed(a), error: 'Job canceled' });
   });
 
   it('discards the half-run: output, file and history go, one "cancelled" row stays', async () => {
@@ -237,7 +237,7 @@ describe('a cancelled job keeps nothing', () => {
     expect(await w.files.exists(out!.file)).toBe(false);
     const rows = await history(id);
     expect(rows.map((r) => [r.operation, r.status, r.error_message])).toEqual([
-      ['cancelled', 'skipped', 'Cancelled by the user.'],
+      ['cancelled', 'skipped', 'Canceled by the user.'],
     ]);
     expect(JSON.parse(rows[0]!.parameters)).toEqual({ during: 'resize' });
   });
@@ -254,7 +254,7 @@ describe('a cancelled job keeps nothing', () => {
           payload: never,
           limits: { onProgress?: (f: number) => void },
         ) => {
-          // the job is cancelled between the worker's start and its first step's report: the host learns it there
+          // the job is canceled between the worker's start and its first step's report: the host learns it there
           const report = limits.onProgress;
           let flipped: Promise<unknown> | null = null;
           return inner(kind, payload, {
@@ -274,7 +274,7 @@ describe('a cancelled job keeps nothing', () => {
     const a = await w.addImage();
     const id = await w.addJob({ ...PNG, target_width: 40 }, [a], 1, 'running');
     const r = await single(id, a);
-    expect(r).toEqual({ status: 'skipped', image_id: dashed(a), error: 'Job cancelled' });
+    expect(r).toEqual({ status: 'skipped', image_id: dashed(a), error: 'Job canceled' });
     expect(await outputs(id)).toEqual([]);
     const rows = await history(id);
     expect(rows.map((x) => [x.operation, x.status])).toEqual([['cancelled', 'skipped']]);

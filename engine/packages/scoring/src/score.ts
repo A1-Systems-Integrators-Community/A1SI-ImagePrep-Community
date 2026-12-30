@@ -66,7 +66,7 @@ export function testScore(raw: number): number {
 
 // ---- Pixel views ---------------------------------------------------------------------------------------------------
 
-/** The grey plane of an image, ITU-R 601-2 luma (grey stays as it is). */
+/** The gray plane of an image, ITU-R 601-2 luma (gray stays as it is). */
 export function grayOf(image: PixelImage): Uint8Array {
   if (image.channels === 1) return image.data;
   const n = image.width * image.height;
@@ -81,7 +81,7 @@ function rgbChannel(image: PixelImage, c: number): number {
   return image.channels === 1 ? 0 : c;
 }
 
-/** Pixel (x, y) channel c of an image as an RGB triple view (grey repeats). */
+/** Pixel (x, y) channel c of an image as an RGB triple view (gray repeats). */
 function px(image: PixelImage, i: number, c: number): number {
   return image.data[image.channels === 1 ? i : i * 3 + c] as number;
 }
@@ -453,7 +453,7 @@ export async function checkJpegDoubleCompression(
       let squared = 0;
       const a = original.data;
       const b = back.data;
-      // both sides compared as RGB: a grey source repeats its channel, so the mean over three channels equals the grey's
+      // both sides compared as RGB: a gray source repeats its channel, so the mean over three channels equals the gray's
       if (original.channels === back.channels)
         for (let i = 0; i < a.length; i++) squared += ((a[i] as number) - (b[i] as number)) ** 2;
       else

@@ -1,5 +1,5 @@
 {
-  "//": "The third-party components of a package that carry no licence file of their own in it. `urls` are the upstream licence texts; {v} is the version, {v_} with underscores, {v-} with hyphens. A module keeps its own components in its `notices/` folder. `node tools/notices.mjs --update` fetches them into texts/ and records the version each was taken from in texts/index.json; notices.mjs refuses to stage a package whose version differs. `libvips` is keyed by the names in @img/sharp-libvips-*/versions.json: a library it names that is missing here stops the stage. npm packages, Node and Electron bring their own texts.",
+  "//": "The third-party components of a package that carry no license file of their own in it. `urls` are the upstream license texts; {v} is the version, {v_} with underscores, {v-} with hyphens. A module keeps its own components in its `notices/` folder. `node tools/notices.mjs --update` fetches them into texts/ and records the version each was taken from in texts/index.json; notices.mjs refuses to stage a package whose version differs. `libvips` is keyed by the names in @img/sharp-libvips-*/versions.json: a library it names that is missing here stops the stage. npm packages, Node and Electron bring their own texts.",
   "libvips": {
     "aom": {
       "title": "libaom",

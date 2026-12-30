@@ -195,7 +195,7 @@ describe('serveWorker and the right to start threads', () => {
 });
 
 describe('serveWorker waits for its watchdog', () => {
-  it('runs nothing before the watchdog thread is up, then the held requests in order; a held one cancelled never runs', async () => {
+  it('runs nothing before the watchdog thread is up, then the held requests in order; a held one canceled never runs', async () => {
     let up: () => void = () => {};
     const t = childIo(new Promise<void>((resolve) => (up = resolve)));
     const ran: unknown[] = [];
@@ -215,12 +215,12 @@ describe('serveWorker waits for its watchdog', () => {
     expect(t.watchdogs).toHaveLength(1);
     up();
     await flush();
-    // the cancelled one never started
+    // the canceled one never started
     expect(ran).toEqual(['early']);
     const out = t.written.join('');
     expect(out).toContain('"type":"ready"');
     expect(out).toContain('"id":1,"value":"early"');
-    expect(out).toContain('"id":2,"message":"cancelled before it started","code":"cancelled"');
+    expect(out).toContain('"id":2,"message":"canceled before it started","code":"cancelled"');
     t.stdin.write(`${encode({ type: 'request', id: 3, payload: 'later' })}`);
     await flush();
     expect(ran).toEqual(['early', 'later']);

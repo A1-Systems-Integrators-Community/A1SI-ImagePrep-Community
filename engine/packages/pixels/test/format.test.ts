@@ -84,7 +84,7 @@ describe('convertFormat', () => {
   });
 
   it('writes exactly one pHYs for a DPI and none without one (read by chunk, not by sharp)', async () => {
-    // libvips writes its own pHYs (1000 pixels per metre), so a second one would shadow the value in a reader that
+    // libvips writes its own pHYs (1000 pixels per meter), so a second one would shadow the value in a reader that
     // takes the last; sharp's metadata takes the first and would not show it
     const physOf = (png: Uint8Array) => {
       const b = Buffer.from(png);
@@ -101,7 +101,7 @@ describe('convertFormat', () => {
     expect(none.found).toEqual([]);
     for (const dpi of [72, 150, 300]) {
       const out = physOf((await convertFormat(pattern(16, 16), { format: 'png', dpi })).bytes);
-      expect(out.found).toEqual([Math.trunc(dpi / 0.0254 + 0.5), 1]); // one chunk, in pixels per metre
+      expect(out.found).toEqual([Math.trunc(dpi / 0.0254 + 0.5), 1]); // one chunk, in pixels per meter
       expect(out.order.startsWith('IHDR pHYs ')).toBe(true);
       expect(out.order.endsWith('IDAT IEND ')).toBe(true);
     }

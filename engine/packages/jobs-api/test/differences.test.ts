@@ -3,7 +3,7 @@
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 
 /* eslint-disable @typescript-eslint/no-explicit-any -- response bodies in tests are untyped JSON */
-// The behaviours kept on purpose, each with its entry in engine/conformance/accepted.json (the
+// The behaviors kept on purpose, each with its entry in engine/conformance/accepted.json (the
 // entry's `test` is this file, and `checkData` requires the id to appear in a title here).
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { dbTime, hex, insertImage, makeJobsApp, type TestApi } from './helpers.js';

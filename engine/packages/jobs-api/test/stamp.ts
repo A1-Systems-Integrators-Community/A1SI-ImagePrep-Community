@@ -26,7 +26,7 @@ function styleOf(value: unknown): Record<string, unknown> {
   const { ink, ...rest } = value as { ink?: unknown };
   if (Object.keys(rest).length) throw invalid('stamp_style knows ink only.');
   if (ink === undefined || ink === '') return {};
-  if (typeof ink !== 'string') throw invalid('stamp_style.ink must be a colour.');
+  if (typeof ink !== 'string') throw invalid('stamp_style.ink must be a color.');
   return { ink: ink.toLowerCase() };
 }
 

@@ -365,7 +365,7 @@ async function baselineChecks(v: Variant, r: ItemResult, rec: Recorder, wantForm
     // A resize, a tone change or a format change leaves the picture the same. Two measures, either of which is enough: the
     // difference hash (a few bits apart) and the SSIM of both at 128 px (a near-flat picture, such as a cut-out on a
     // transparent background, makes the hash unstable). An opaque output is compared with the source flattened on black,
-    // which is what a JPEG's transparency becomes; one that keeps alpha, flattened on grey.
+    // which is what a JPEG's transparency becomes; one that keeps alpha, flattened on gray.
     const sourceBytes = r.srcBuf();
     // Only the question "can sharp read the source?" may fail quietly: anything that fails below is the check's own error and
     // is recorded by the caller.

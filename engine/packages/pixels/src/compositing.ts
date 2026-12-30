@@ -45,9 +45,9 @@ function pilBilinearCoefficients(
 }
 
 /**
- * A bilinear resize of one 8-bit grey plane, after Pillow's: the coefficients in 22-bit fixed point, the horizontal
+ * A bilinear resize of one 8-bit gray plane, after Pillow's: the coefficients in 22-bit fixed point, the horizontal
  * pass first into 8 bits, then the vertical. libvips' linear enlargement is not it (its grain is far smoother:
- * neighbouring pixels correlate 0.85 against 0.55 here, at size 1.5).
+ * neighboring pixels correlate 0.85 against 0.55 here, at size 1.5).
  */
 export function pilBilinearGrey(
   src: Uint8Array,
@@ -88,7 +88,7 @@ export function pilBilinearGrey(
 }
 
 /**
- * `film_grain`: gaussian noise per channel (colour film) or one layer shared by the three (B&W), `intensity` 0-100,
+ * `film_grain`: gaussian noise per channel (color film) or one layer shared by the three (B&W), `intensity` 0-100,
  * `grainSize` 0.5-5: above 1 the noise is drawn at a lower resolution and enlarged bilinearly, so the grain is
  * coarser. Seeded by the job's `rng` (a new baseline).
  */

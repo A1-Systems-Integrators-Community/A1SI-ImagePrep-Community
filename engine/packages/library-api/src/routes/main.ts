@@ -278,7 +278,7 @@ export function registerMain(app: FastifyInstance, ctx: LibraryContext): void {
           BUNDLE_STATUS[error.code] ?? 400,
           error.code,
           error.code === 'cancelled'
-            ? 'The export was cancelled. No file was written.'
+            ? 'The export was canceled. No file was written.'
             : `The library bundle was refused (${error.code}).`,
         );
       }

@@ -3,7 +3,7 @@
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 
 // The pixels package's types. `Raster` and `Step` are the contract's; the pipeline works on 8-bit
-// RGB or RGBA rasters (channels 3 or 4), in the job's working colour space, and every function returns a new one.
+// RGB or RGBA rasters (channels 3 or 4), in the job's working color space, and every function returns a new one.
 import type { ColourSpace, Raster, StepContext } from '@imageprep/contract';
 
 export type { ColourSpace, Raster, StepContext };
@@ -14,7 +14,7 @@ export type Options = Record<string, unknown>;
 /** What a step records in its history row's parameters. */
 export type StepParams = Record<string, unknown>;
 
-/** The job's working colour spaces (the names as stored in `color_profile`). */
+/** The job's working color spaces (the names as stored in `color_profile`). */
 export type SpaceName = 'srgb' | 'display_p3' | 'adobe_rgb';
 
 /** A box `[left, top, right, bottom]` in pixels. */

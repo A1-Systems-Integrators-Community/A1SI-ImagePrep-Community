@@ -5,7 +5,7 @@
 // A stand-in `upscale` worker for the host's failure paths, chosen by the model file's name: `crash.onnx` dies,
 // `slowcrash.onnx` dies after 700 ms, `hang.onnx` never answers, `fail.onnx` throws, `bad.onnx` answers with the wrong
 // size, `oversize.onnx` and `dir.onnx` leave a wrong output file, `lie.onnx` answers with text the host did not ask
-// for, `unusable.onnx` says the model cannot be used. A Lanczos request (no model) writes a grey output of the right
+// for, `unusable.onnx` says the model cannot be used. A Lanczos request (no model) writes a gray output of the right
 // size, as the real worker would (a request for a 1500 px wide input also claims the model is unusable: it must not count).
 import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';

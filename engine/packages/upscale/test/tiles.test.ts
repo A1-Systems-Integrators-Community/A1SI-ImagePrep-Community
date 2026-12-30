@@ -62,7 +62,7 @@ describe('tiles', () => {
     }
   });
 
-  it('shows every tile at one size when asked, moved inwards at the edges, and gives the same picture', async () => {
+  it('shows every tile at one size when asked, moved inward at the edges, and gives the same picture', async () => {
     // 257 x 130: the reference's grid ends in tiles 11 and 12 px narrow
     for (const [width, height, size] of [
       [257, 130, '148x130'],

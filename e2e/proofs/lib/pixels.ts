@@ -12,11 +12,11 @@ const OPEN = { failOn: 'none' as const, limitInputPixels: false };
 type Op = (p: Sharp) => Sharp;
 
 /**
- * sRGB pixels of `buf` (EXIF orientation applied, the embedded ICC profile honoured, no alpha) after each operation in
+ * sRGB pixels of `buf` (EXIF orientation applied, the embedded ICC profile honored, no alpha) after each operation in
  * turn. Operations are applied one at a time, through a lossless buffer, so their order is exactly the one given.
  */
 export async function oracleRgb(buf: Buffer, ops: Op | Op[] = [], background = '#808080'): Promise<Rgb> {
-  // Transparency is flattened on `background`: grey, as `loadRgb` does, or black, which is what a JPEG's transparency becomes.
+  // Transparency is flattened on `background`: gray, as `loadRgb` does, or black, which is what a JPEG's transparency becomes.
   let current = await sharp(buf, OPEN).rotate().withIccProfile('srgb').flatten({ background }).png({ compressionLevel: 1 }).toBuffer();
   for (const op of Array.isArray(ops) ? ops : [ops]) current = await op(sharp(current, OPEN)).png({ compressionLevel: 1 }).toBuffer();
   const { data, info } = await sharp(current, OPEN).removeAlpha().raw().toBuffer({ resolveWithObject: true });
@@ -70,7 +70,7 @@ export function shrink(rgb: Rgb, k: number): Rgb {
 
 /**
  * SSIM of two pictures that differ in canvas size by a pixel or two (an expanded rotation): both are cropped to their common
- * centre and shrunk until a one-pixel shift is a fraction of a pixel, then compared.
+ * center and shrunk until a one-pixel shift is a fraction of a pixel, then compared.
  */
 export function ssimCentred(a: Rgb, b: Rgb, target = 220): number {
   const w = Math.min(a.width, b.width);

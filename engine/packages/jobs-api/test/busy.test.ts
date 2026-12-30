@@ -61,7 +61,7 @@ describe('GET /library/busy/', () => {
       });
     const share = async () => (await ask(main)).json<{ progress: number | null }>().progress;
     const ended = (at: string) => ({ completed_at: `2026-12-28 10:0${at}:00.000000` });
-    // Long over, and cancelled: neither has anything to do with what runs now
+    // Long over, and canceled: neither has anything to do with what runs now
     await job('completed', '0', ended('1'));
     await job('cancelled', '2', ended('6'));
     expect(await share()).toBeNull();

@@ -56,7 +56,7 @@ const STATUS_LABELS: Record<JobStatus, string> = {
   running: 'Running',
   completed: 'Completed',
   failed: 'Failed',
-  cancelled: 'Cancelled',
+  cancelled: 'Canceled',
   partial: 'Partial',
 };
 

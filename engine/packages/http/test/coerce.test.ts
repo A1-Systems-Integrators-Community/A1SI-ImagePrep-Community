@@ -260,7 +260,7 @@ describe('secrets', () => {
 });
 
 describe('the app logger', () => {
-  it('stays off: a request with ?sig= is not serialised anywhere', async () => {
+  it('stays off: a request with ?sig= is not serialized anywhere', async () => {
     const api = await makeApp();
     const lines: string[] = [];
     const write = process.stdout.write.bind(process.stdout);

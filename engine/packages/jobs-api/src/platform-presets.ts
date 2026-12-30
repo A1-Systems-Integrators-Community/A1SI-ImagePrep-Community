@@ -192,7 +192,7 @@ export const PLATFORM_PRESETS: readonly PlatformPreset[] = [
     output_format: 'jpeg',
     max_file_bytes: 6 * MB,
     notes:
-      "YouTube's minimum. Keep text and logos inside the centred 1235 x 338 safe area, all that every device " +
+      "YouTube's minimum. Keep text and logos inside the centered 1235 x 338 safe area, all that every device " +
       'shows; YouTube recommends 2560 x 1440 for TV',
   }),
   entry('Facebook Cover', 'banner', 'facebook', 820, 312, {
@@ -286,7 +286,7 @@ export const PLATFORM_PRESETS: readonly PlatformPreset[] = [
   entry('Android Adaptive Icon Layer', 'app_icon', 'android', 432, 432, {
     source:
       'Android adaptive icons: https://developer.android.com/develop/ui/views/launch/icon_design_adaptive',
-    notes: '108 dp at xxxhdpi; the centred 66 dp (264 px) is never masked',
+    notes: '108 dp at xxxhdpi; the centered 66 dp (264 px) is never masked',
   }),
   entry('Android Launcher Icon xxxhdpi', 'app_icon', 'android', 192, 192, {
     source: ANDROID_DENSITY,
@@ -303,13 +303,13 @@ export const PLATFORM_PRESETS: readonly PlatformPreset[] = [
   entry('Android Splash Icon', 'splash', 'android', 1152, 1152, {
     source: ANDROID_SPLASH,
     notes:
-      '288 dp at xxxhdpi, without an icon background; keep the artwork inside the centred 192 dp circle. ' +
+      '288 dp at xxxhdpi, without an icon background; keep the artwork inside the centered 192 dp circle. ' +
       'Android asks for a vector drawable; this is the raster size',
   }),
   entry('Android Splash Icon (with background)', 'splash', 'android', 960, 960, {
     source: ANDROID_SPLASH,
     notes:
-      '240 dp at xxxhdpi, with an icon background; keep the artwork inside the centred 160 dp circle',
+      '240 dp at xxxhdpi, with an icon background; keep the artwork inside the centered 160 dp circle',
   }),
   entry('Android Splash Branding Image', 'splash', 'android', 800, 320, {
     source: ANDROID_SPLASH,

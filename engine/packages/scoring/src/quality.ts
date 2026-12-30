@@ -13,7 +13,7 @@ import { reflect, percentileSorted } from './numeric.js';
 export interface Rgb8 {
   width: number;
   height: number;
-  /** 1 (grey), 3 or 4 (alpha ignored). */
+  /** 1 (gray), 3 or 4 (alpha ignored). */
   channels: 1 | 3 | 4;
   data: Uint8Array;
 }
@@ -156,7 +156,7 @@ export function estimateNoiseLevel(img: Rgb8): number {
   return Number.isNaN(mean) ? 0 : mean;
 }
 
-/** `is_low_contrast(rgb, fraction_threshold)`: the 1st to 99th percentile span of the grey image (0-1) over 2. */
+/** `is_low_contrast(rgb, fraction_threshold)`: the 1st to 99th percentile span of the gray image (0-1) over 2. */
 export function checkLowContrast(img: Rgb8, fractionThreshold = 0.05): boolean {
   const n = img.width * img.height;
   // rgb2gray: 0.2125 R + 0.7154 G + 0.0721 B on 0-1 floats

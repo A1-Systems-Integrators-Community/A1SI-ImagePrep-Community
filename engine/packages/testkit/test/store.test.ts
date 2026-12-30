@@ -210,7 +210,7 @@ describe('writeRecording and checkData', () => {
     expect(text).toMatch(/needs paths/);
     expect(text).toMatch(/trace nope does not exist/);
     expect(text).toMatch(/trace t has no step "missing"/);
-    // a behaviour entry names an engine test that exists (relative to engine/, the conformance root's parent)
+    // a behavior entry names an engine test that exists (relative to engine/, the conformance root's parent)
     const engine = temp('engine-');
     const conformance = path.join(engine, 'conformance');
     fs.mkdirSync(conformance);

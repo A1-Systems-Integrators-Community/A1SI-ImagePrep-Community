@@ -60,12 +60,12 @@ function skippedText(skipped: Record<string, number>): string {
 }
 
 function cancelledImport(added: number): string {
-  if (added === 0) return 'Import cancelled before any image was imported.';
+  if (added === 0) return 'Import canceled before any image was imported.';
   const kept =
     added === 1
       ? 'was imported before you stopped it; it stays'
       : 'were imported before you stopped it; they stay';
-  return `Import cancelled. ${plural(added, 'image')} ${kept} in your library.`;
+  return `Import canceled. ${plural(added, 'image')} ${kept} in your library.`;
 }
 
 function finishedImport(added: number, present: number): string {
@@ -168,14 +168,14 @@ function Body({ result }: { result: ShellResult }) {
         </>
       );
     case 'export-cancelled':
-      return <Alert severity="info">Export cancelled. No file was written.</Alert>;
+      return <Alert severity="info">Export canceled. No file was written.</Alert>;
     case 'library-imported':
       return (
         <>
           {result.stopped === 'cancelled' ? (
             <>
               <Alert severity="info" sx={{ mb: 1 }}>
-                Import cancelled. Brought in before you stopped it: {countsText(result.counts)}.
+                Import canceled. Brought in before you stopped it: {countsText(result.counts)}.
               </Alert>
               <Typography variant="body2" sx={{ mb: 1 }}>
                 Import the same file again to bring in the rest.
@@ -209,7 +209,7 @@ interface Props {
 
 /** The result of a native-dialog call (image or folder import, library export or import, restore), and a restore's wait. */
 export default function TransferResultDialog({ state, onClose }: Props) {
-  // A cancelled dialog needs no result: the caller closes it.
+  // A canceled dialog needs no result: the caller closes it.
   const open =
     state.phase !== 'idle' && !(state.phase === 'result' && state.result.kind === 'cancelled');
   const working = state.phase === 'working';

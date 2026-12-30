@@ -9,7 +9,7 @@ on something that does not fit.
 ## Sign your work: the Developer Certificate of Origin
 
 There is **no CLA**. You keep the copyright in what you write, and you license it to everyone under the project's
-licence (Apache-2.0, section 5: contributions are under the terms of the licence). Instead of a contract, every commit
+license (Apache-2.0, section 5: contributions are under the terms of the license). Instead of a contract, every commit
 carries a sign-off that says you have the right to submit it:
 
 ```bash
@@ -47,7 +47,7 @@ You need Node 22 or 24 and `make`; for the scripts tests also [`uv`](https://doc
 ```bash
 make setup         # first time, and after a pull that changes a lockfile
 make desktop-dev   # run the desktop application with hot reload
-make ci            # engine (graph, lint, format, typecheck, tests), frontend, scripts tests, SPDX headers
+make ci            # engine (graph, lint, format, typecheck, tests), frontend, scripts tests, SPDX headers, spelling
 ```
 
 Narrower targets: `make test` (the engine's tests, with a 95% line-coverage floor per package), `make test-frontend`,
@@ -65,10 +65,13 @@ suite when you change sign-in, import or processing.
   contained worker processes. The interface has no Node access.
 - **No network calls**, and no analytics or telemetry. User content never leaves the machine.
 - **No secrets** in files, logs, tests or commit messages.
-- **The theme is the platform's own.** Colours live in `frontend/src/theme/`, never as a hex literal in a component.
+- **The theme is the platform's own.** Colors live in `frontend/src/theme/`, never as a hex literal in a component.
+- **U.S. English** in every document, comment, commit message and text the app shows (`color`, `license`, `canceled`).
+  `make spelling-check` (part of `make ci`) finds the common British spellings. A name in code keeps the spelling it has:
+  write it in backquotes.
 - **SPDX headers.** Every source file starts with the three-line SPDX header; `make spdx` adds it to a new file and
   `make spdx-check` (part of `make ci`) fails without it. Do not add a copyright line of your own: your copyright stays
-  yours under the DCO and the licence, and the contributor line records authorship in git.
+  yours under the DCO and the license, and the contributor line records authorship in git.
 - **Documentation describes the current state:** change the matching reference document in the same pull request.
 - Small, focused pull requests with a clear description; one logical change per commit. Commit subject: the area, a
   colon, what changed (`engine: refuse a zero-width crop`).
@@ -79,4 +82,4 @@ suite when you change sign-in, import or processing.
 - **A security problem: do not open an issue**; follow [`SECURITY.md`](SECURITY.md).
 - Conduct: see [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
 
-The name and logo are not covered by the code licence: see [`TRADEMARK.md`](TRADEMARK.md) before you publish a fork.
+The name and logo are not covered by the code license: see [`TRADEMARK.md`](TRADEMARK.md) before you publish a fork.

@@ -328,7 +328,7 @@ describe('supervisor', () => {
     await until(() => states.length > 1 && sidecar.pid === undefined);
     await sidecar.stop();
     const seen = states.length;
-    // Past the delay: a restart that was not cancelled would have started a process by now.
+    // Past the delay: a restart that was not canceled would have started a process by now.
     await new Promise((resolve) => setTimeout(resolve, 900));
     expect(states).toHaveLength(seen);
     expect(sidecar.pid).toBeUndefined();

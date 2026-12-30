@@ -73,7 +73,7 @@ export function showProfiles(
     width: 520,
     height: 600,
     icon: options.icon,
-    // Chromium's own page colour (`Canvas`), which the picker's page is drawn on
+    // Chromium's own page color (`Canvas`), which the picker's page is drawn on
     background: nativeTheme.shouldUseDarkColors ? '#121212' : '#ffffff',
     html: profilesPage(profiles.list()),
     onNavigate: (url) => void act(url),

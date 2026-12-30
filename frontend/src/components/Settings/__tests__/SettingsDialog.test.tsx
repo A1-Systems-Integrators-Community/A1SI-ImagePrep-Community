@@ -45,7 +45,7 @@ describe('Settings', () => {
     expect(screen.queryByText(/Danger Zone|Delete|Logout|Email|Role|local-fixture/)).toBeNull();
   });
 
-  it('sets the colour scheme, and ignores a click on the one already chosen', () => {
+  it('sets the color scheme, and ignores a click on the one already chosen', () => {
     renderDialog();
     fireEvent.click(screen.getByRole('button', { name: 'Dark' }));
     expect(useAppStore.getState().colorScheme).toBe('dark');

@@ -15,7 +15,7 @@ interface Props {
   partial?: boolean;
 }
 
-/** What the upscale will take, shown before the job starts. Always labelled an estimate. */
+/** What the upscale will take, shown before the job starts. Always labeled an estimate. */
 export default function UpscaleEstimateNotice({
   state,
   acknowledged,

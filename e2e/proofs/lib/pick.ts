@@ -5,7 +5,7 @@
 // Standard selections of library items, so scenarios say what they need ("six varied files") rather than which ids.
 import type { LibItem, Library } from './library';
 
-/** What the app should process: not an over-limit file, not a mislabelled one, not damaged (those belong to the S scenarios). */
+/** What the app should process: not an over-limit file, not a mislabeled one, not damaged (those belong to the S scenarios). */
 const usable = (lib: Library, q: Parameters<Library['select']>[0]): LibItem[] => {
   const { limit, ...rest } = q;
   const items = lib.accepted(rest).filter((i) => !i.expect?.damaged);

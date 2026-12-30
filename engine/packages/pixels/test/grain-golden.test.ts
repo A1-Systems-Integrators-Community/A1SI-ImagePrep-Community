@@ -5,7 +5,7 @@
 // Film grain against the reference output (class R, docs/reference/testing.md, "Conformance classes"): the engine's
 // seeded stream is its own (a new seeded baseline), so no pixel is compared. What must equal the reference
 // film_grain is the distribution of the noise it adds: its mean and standard deviation per channel, whether the three
-// channels share it (black and white film) and how coarse it is (the correlation of neighbouring pixels), plus the
+// channels share it (black and white film) and how coarse it is (the correlation of neighboring pixels), plus the
 // untouched alpha. Cases and expected images: engine/conformance/grain (frozen data).
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -39,13 +39,13 @@ async function load(file: string): Promise<Raster> {
 interface Noise {
   mean: number[];
   std: number[];
-  /** Correlation of the grain of horizontal neighbours, per channel. */
+  /** Correlation of the grain of horizontal neighbors, per channel. */
   lag1: number[];
   /** Correlation of the grain between channel 0 and 1 (1 for black and white film). */
   channels: number;
 }
 
-/** Statistics of `out - input` over the colour channels. */
+/** Statistics of `out - input` over the color channels. */
 function noise(input: Raster, out: Raster): Noise {
   const n = input.width * input.height;
   const c = input.channels;

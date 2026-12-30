@@ -65,7 +65,7 @@ describe('the scorer on an MPO', () => {
     return new Uint8Array(await img.jpeg({ quality: 85 }).toBuffer());
   };
 
-  it('reads an RGB or grey MPO as format mpo, and a CMYK one as other (convert drops it)', async () => {
+  it('reads an RGB or gray MPO as format mpo, and a CMYK one as other (convert drops it)', async () => {
     const rgb = await base('srgb');
     expect((await sharpCodec.decode(rgb)).format).toBe('jpeg');
     expect((await sharpCodec.decode(withMpf(rgb))).format).toBe('mpo');

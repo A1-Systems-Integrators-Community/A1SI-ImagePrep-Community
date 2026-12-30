@@ -104,7 +104,7 @@ describe('JobCard', () => {
       ['running', 'Running'],
       ['completed', 'Completed'],
       ['failed', 'Failed'],
-      ['cancelled', 'Cancelled'],
+      ['cancelled', 'Canceled'],
       ['partial', 'Partial'],
     ])('renders the %s status chip with label %s', (status, label) => {
       render(<JobCard job={makeJob({ status })} />);
@@ -175,7 +175,7 @@ describe('JobCard', () => {
       expect(screen.getByRole('checkbox')).toBeInTheDocument();
     });
 
-    it('asks before cancelling, and cancels on confirm', async () => {
+    it('asks before canceling, and cancels on confirm', async () => {
       mockCancelJob.mockResolvedValueOnce(undefined);
       render(<JobCard job={makeJob({ id: 'j1', status: 'running' })} />);
       fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
@@ -215,7 +215,7 @@ describe('JobCard', () => {
     it('shows no stage for a job that is not running', () => {
       render(<JobCard job={makeJob({ status: 'cancelled', stage: 'upscale' })} />);
       expect(screen.queryByText(/Upscaling/)).toBeNull();
-      expect(screen.getByText('Cancelled')).toBeInTheDocument();
+      expect(screen.getByText('Canceled')).toBeInTheDocument();
     });
 
     it('words an unknown stage', () => {
@@ -356,10 +356,10 @@ describe('JobCard', () => {
     });
   });
 
-  describe('cancelled jobs', () => {
-    it('renders the Cancelled status chip and dims the card', () => {
+  describe('canceled jobs', () => {
+    it('renders the Canceled status chip and dims the card', () => {
       render(<JobCard job={makeJob({ status: 'cancelled' })} />);
-      expect(screen.getByText('Cancelled')).toBeInTheDocument();
+      expect(screen.getByText('Canceled')).toBeInTheDocument();
     });
   });
 

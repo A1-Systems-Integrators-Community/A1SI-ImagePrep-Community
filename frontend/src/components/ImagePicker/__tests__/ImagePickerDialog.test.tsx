@@ -146,7 +146,7 @@ describe('ImagePickerDialog', () => {
     } as never);
     renderPicker({ excludeImageIds: new Set(['img-1']) });
     expect(await screen.findByRole('img', { name: 'photo2.png' })).toBeInTheDocument();
-    // The image already in the batch is greyed out with the same placeholder.
+    // The image already in the batch is grayed out with the same placeholder.
     expect(screen.getByRole('img', { name: 'photo1.jpg' })).toBeInTheDocument();
     expect(document.querySelector('img')).toBeNull();
   });
@@ -174,7 +174,7 @@ describe('ImagePickerDialog', () => {
     expect(searchInput).toBeInTheDocument();
   });
 
-  it('shows excluded images as greyed out with "Already in batch" label', async () => {
+  it('shows excluded images as grayed out with "Already in batch" label', async () => {
     renderPicker({ excludeImageIds: new Set(['img-1']) });
     await waitFor(() => {
       expect(screen.getByText('Already in batch')).toBeInTheDocument();

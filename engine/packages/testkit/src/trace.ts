@@ -5,7 +5,7 @@
 // Scenarios, recorded traces and their replay.
 //
 // A scenario is data (`engine/conformance/scenarios/*.json`): ordered HTTP steps with captured variables. Recording runs
-// it against a running engine and stores each step with its normalised response as a trace
+// it against a running engine and stores each step with its normalized response as a trace
 // (`engine/conformance/traces/*.json`). Replay runs the same steps against another engine and diffs every response
 // against the trace. Recording and replay share `runSteps`, so they cannot drift apart.
 import fs from 'node:fs';
@@ -96,7 +96,7 @@ export interface RunContext {
   client: ApiClient;
   /** Fixture paths in scenarios are relative to this folder (`engine/conformance`). */
   root: string;
-  /** Origins the server writes into links, normalised to `<origin>`. */
+  /** Origins the server writes into links, normalized to `<origin>`. */
   origins?: string[];
   /** The engine's data folder, for a scenario with `disk` entries inside it. */
   dataDir?: string;
@@ -223,7 +223,7 @@ function buildRequest(spec: StepSpec, vars: Record<string, Json>, root: string):
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-/** Run every step against `ctx.client`; each response is observed (normalised) as the trace stores it. */
+/** Run every step against `ctx.client`; each response is observed (normalized) as the trace stores it. */
 export async function runSteps(
   spec: ScenarioSpec,
   ctx: RunContext,
@@ -326,7 +326,7 @@ function observe(
   const headers: Record<string, string> = {};
   for (const name of KEPT_HEADERS) {
     const value = res.headers[name];
-    // An empty body has no type worth comparing (a recorded empty preflight is labelled text/html).
+    // An empty body has no type worth comparing (a recorded empty preflight is labeled text/html).
     if (name === 'content-type' && res.body.length === 0) continue;
     if (value === undefined) continue;
     // Allow is required on a 405 only (recorded responses carry it on every answer: noise); it is a set, in no fixed
@@ -402,7 +402,7 @@ export async function recordScenario(
   return { trace, goldens };
 }
 
-/** A known, decided difference between the engine and the recorded behaviour (`engine/conformance/accepted.json`). */
+/** A known, decided difference between the engine and the recorded behavior (`engine/conformance/accepted.json`). */
 export interface AcceptedDifference {
   id: string;
   /** The trace and step it covers (HTTP differences); a pixel entry names `golden` cases instead. */
@@ -418,7 +418,7 @@ export interface AcceptedDifference {
   golden?: string[];
   /** Case ids of `conformance/cv/cases.json` this entry loosens; may come with a `test`. */
   cvGolden?: string[];
-  /** A behaviour no trace or golden can show (a refusal the recorded behaviour does not have): the engine test, relative to
+  /** A behavior no trace or golden can show (a refusal the recorded behavior does not have): the engine test, relative to
    * `engine/`, that pins it. */
   test?: string;
   /** With `test`, a numeric case (the scorer's corpus): the file it loosens... */

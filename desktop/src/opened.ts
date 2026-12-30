@@ -175,7 +175,7 @@ export function openedFiles(deps: OpenedDeps) {
       return taken;
     },
     /**
-     * The question is over. Whatever ended without an import counts towards the quiet. One that came during a question
+     * The question is over. Whatever ended without an import counts toward the quiet. One that came during a question
      * that ended with an import is offered now: it is told that something else runs, rather than lost without a word.
      */
     asked(how: Asked): void {

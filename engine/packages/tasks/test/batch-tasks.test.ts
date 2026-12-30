@@ -50,7 +50,7 @@ describe('processing.batch_complete', () => {
     const id = await w.addJob({}, [], 1, 'running');
     await complete(id, [
       ok(1),
-      { status: 'skipped', image_id: 'i2', error: 'Job cancelled' },
+      { status: 'skipped', image_id: 'i2', error: 'Job canceled' },
       'weird',
       bad(3),
     ]);
@@ -62,7 +62,7 @@ describe('processing.batch_complete', () => {
     ]);
   });
 
-  it('leaves a cancelled job cancelled, ignores a job that does not exist or belongs to another organization', async () => {
+  it('leaves a canceled job canceled, ignores a job that does not exist or belongs to another organization', async () => {
     const cancelled = await w.addJob({}, [], 1, 'cancelled');
     await complete(cancelled, [ok(1)]);
     expect((await job(cancelled)).status).toBe('cancelled');
@@ -134,7 +134,7 @@ describe('processing.process_batch', () => {
     expect((await queued()).map((r) => JSON.parse(r.args)[1])).toEqual([dashed(a)]);
   });
 
-  it("queues nothing for a cancelled job, for another organization's, or for one that does not exist", async () => {
+  it("queues nothing for a canceled job, for another organization's, or for one that does not exist", async () => {
     const a = await w.addImage();
     const cancelled = await w.addJob({}, [a], 1, 'cancelled');
     await start(cancelled);

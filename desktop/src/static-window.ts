@@ -66,7 +66,7 @@ export function showStatic(options: StaticWindowOptions): StaticWindow {
   const contents = window.webContents;
   contents.setWindowOpenHandler(() => ({ action: 'deny' }));
   contents.on('will-attach-webview', (event) => event.preventDefault());
-  // On each event: `will-frame-navigate` comes first, and once it is cancelled the others don't
+  // On each event: `will-frame-navigate` comes first, and once it is canceled the others don't
   const hold = (event: { preventDefault(): void; url: string }) => {
     event.preventDefault();
     options.onNavigate(event.url);

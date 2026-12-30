@@ -14,7 +14,7 @@
 # lost: commit from here. What the Windows side builds for itself is never touched: node_modules, .dev (pinned Node,
 # launch token, data), build outputs and models/ are excluded from the copy and from the purge.
 #
-# Text files stay LF (.gitattributes). The Windows scripts (.ps1, .cmd) are made CRLF afterwards, because Windows
+# Text files stay LF (.gitattributes). The Windows scripts (.ps1, .cmd) are made CRLF afterward, because Windows
 # PowerShell 5.1 and cmd.exe misparse LF-only files; they are plain ASCII, so no BOM is needed.
 #
 # A module's part of the mirror is its tools/windows-mirror.sh: options of its own, and what it copies.

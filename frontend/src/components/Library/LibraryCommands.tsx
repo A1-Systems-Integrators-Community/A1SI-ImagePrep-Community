@@ -12,7 +12,7 @@ import { useTransfer } from './useTransfer';
 
 /**
  * The File menu's library commands: import pictures or a folder of them, export the whole library to a `.imageprep`
- * file, import one, and restore a database backup (the app restarts afterwards). The file dialogs
+ * file, import one, and restore a database backup (the app restarts afterward). The file dialogs
  * belong to the shell's main process. The imports and exports run in `useTransfersStore` (their progress is
  * `TransferPanel`'s); this shows what came of them, and of a restore.
  */

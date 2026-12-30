@@ -41,7 +41,7 @@ describe('the scorer against the reference scores on the corpus (class S)', () =
   let worstAll = 0;
 
   it('names each accepted difference it replays, and each names a corpus file', () => {
-    // S-02 (16-bit grey scaled, not clipped). The AVIF and Adobe RGB files are within the default limits
+    // S-02 (16-bit gray scaled, not clipped). The AVIF and Adobe RGB files are within the default limits
     // (largest test difference 0.012)
     expect(accepted.map((a) => a.id)).toEqual(['S-02']);
     for (const a of accepted) expect(expected[a.file], a.id).toBeDefined();

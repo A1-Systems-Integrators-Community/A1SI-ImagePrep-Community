@@ -60,7 +60,7 @@ export function write(file, title, intro, rows, groups = GROUPS) {
   }
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, `${L.join('\n')}\n`);
-  console.log(`[catalogue] ${rows.length} scenarios -> ${path.relative(REPO, file)}`);
+  console.log(`[catalog] ${rows.length} scenarios -> ${path.relative(REPO, file)}`);
 }
 
 export const writeCatalogue = ({ rows, counts }) =>

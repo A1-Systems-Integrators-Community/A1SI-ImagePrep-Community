@@ -3,7 +3,7 @@
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 
 // Plane helpers: one channel of an interleaved 8-bit raster at a time (the memory rule: no full-size float64 buffer,
-// one channel's planes at most), the OpenCV grey conversion, and the raster checks every step makes.
+// one channel's planes at most), the OpenCV gray conversion, and the raster checks every step makes.
 import { StepError, type Raster } from '@imageprep/pixels';
 import { grayCv } from '@imageprep/scoring';
 
@@ -14,11 +14,11 @@ export function samples(r: Raster): Uint8Array {
   return r.data;
 }
 
-/** An 8-bit RGB raster's samples: colour-only steps get RGB (the pipeline sets the alpha aside first). */
+/** An 8-bit RGB raster's samples: color-only steps get RGB (the pipeline sets the alpha aside first). */
 export function rgbSamples(r: Raster): Uint8Array {
   const data = samples(r);
   if (r.channels !== 3)
-    throw new StepError('a colour-only step works on RGB: the pipeline sets the alpha aside');
+    throw new StepError('a color-only step works on RGB: the pipeline sets the alpha aside');
   return data;
 }
 
@@ -86,8 +86,8 @@ export function strengthOf(value: number): number {
 
 /**
  * The abort check a step makes at its entry. The loops are synchronous: a cancel is a message the event loop never
- * reads while one runs, so a check inside a loop could not fire; the host's kill ends a cancelled worker.
+ * reads while one runs, so a check inside a loop could not fire; the host's kill ends a canceled worker.
  */
 export function checkSignal(signal: AbortSignal | undefined): void {
-  if (signal?.aborted) throw new StepError('The job was cancelled.');
+  if (signal?.aborted) throw new StepError('The job was canceled.');
 }

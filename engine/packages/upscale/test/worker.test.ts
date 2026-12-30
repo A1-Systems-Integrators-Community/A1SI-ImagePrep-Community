@@ -141,7 +141,7 @@ describe('the upscale worker', () => {
     expect(leftovers()).toEqual([]);
   });
 
-  it('stops when the tile callback finds the job cancelled', async () => {
+  it('stops when the tile callback finds the job canceled', async () => {
     await expect(
       runUpscale(raster(1024, 512), 2, config(), {
         onTile: (done) => {

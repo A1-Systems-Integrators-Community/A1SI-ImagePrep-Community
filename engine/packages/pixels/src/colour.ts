@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: 2025-2026 A1 Systems Integrators LLC
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 
-// The working colour space of a job (`color_space`): sRGB (the default, no profile in the output),
+// The working color space of a job (`color_space`): sRGB (the default, no profile in the output),
 // Display P3 or Adobe RGB (1998). The two wide-gamut ICC v2 matrix profiles are built here from the published
 // primaries, byte for byte equal to the reference files (a test compares them with the committed ones), so no
 // asset file ships. Conversions go through libvips with `scrgb` as the pipeline space, which does not clip wide
@@ -256,8 +256,8 @@ const MAX_ICC_TAGS = 100;
 const DESCRIPTION_CHARS = 256;
 
 /**
- * Whether the bytes are a structurally sound ICC profile for RGB, grey or CMYK: the header's size field is at most
- * the length (which is at most 8 MiB), the signature is there, the version, colour space and connection space are
+ * Whether the bytes are a structurally sound ICC profile for RGB, gray or CMYK: the header's size field is at most
+ * the length (which is at most 8 MiB), the signature is there, the version, color space and connection space are
  * known, there are at most 100 tags and every tag lies after the tag table and inside the header's size. An invalid
  * profile is never handed to lcms: callers treat it as absent (`icc_ignored`).
  */
@@ -340,7 +340,7 @@ export function alreadyIn(space: SpaceName, icc: Uint8Array, description: string
   return description.toLowerCase().startsWith(SAME_SPACE[space]);
 }
 
-// ---- Colours the user gives are sRGB ---------------------------------------------------------------------------
+// ---- Colors the user gives are sRGB ---------------------------------------------------------------------------
 
 const decodeCurve = (v: number, space: SpaceName): number =>
   space === 'adobe_rgb'
@@ -364,7 +364,7 @@ function rgbToXyz(space: SpaceName): Mat {
 }
 
 /**
- * A colour the user gave as sRGB (`#rrggbb`, a fill colour) as values in `space`, so a border, pad or watermark looks
+ * A color the user gave as sRGB (`#rrggbb`, a fill color) as values in `space`, so a border, pad or watermark looks
  * the same whatever the working space. An alpha value is kept. null stays null.
  */
 export function fromSrgb(

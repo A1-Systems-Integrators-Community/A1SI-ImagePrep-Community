@@ -62,7 +62,7 @@ describe('the OpenCV ports equal OpenCV', () => {
     }
   });
 
-  it('bilateralFilter on 8-bit colour is within a level', () => {
+  it('bilateralFilter on 8-bit color is within a level', () => {
     for (const [d, s, name] of [
       [9, 75, 'bilateral_9_75'],
       [5, 10, 'bilateral_5_10'],
@@ -74,7 +74,7 @@ describe('the OpenCV ports equal OpenCV', () => {
     }
   });
 
-  it('fastNlMeansDenoising of a grey plane is exact', () => {
+  it('fastNlMeansDenoising of a gray plane is exact', () => {
     const out = fastNlMeans(gray, W, H, 1, 12);
     expect(diff(out, kitImage('nlm_gray_h12.png').data)).toEqual({ count: 0, max: 0 });
   });
@@ -152,7 +152,7 @@ describe('the OpenCV ports equal OpenCV', () => {
     const plane = (d: Uint8Array, c: number) => d.filter((_, i) => i % 3 === c);
     expect(diff(plane(ours, 0), plane(hsv, 0)).count, 'hue').toBe(0);
     expect(diff(plane(ours, 2), plane(hsv, 2)).count, 'value').toBe(0);
-    // where saturation differs, ours is the higher by one, on colours whose largest channel is 14 or 18
+    // where saturation differs, ours is the higher by one, on colors whose largest channel is 14 or 18
     const off: { by: number; value: number }[] = [];
     for (let i = 0; i < N; i++) {
       const by = ours[i * 3 + 1]! - hsv[i * 3 + 1]!;

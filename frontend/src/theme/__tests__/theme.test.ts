@@ -144,7 +144,7 @@ describe('readSystemAccent', () => {
     } as unknown as Document;
   }
 
-  it('reads the resolved colour as hex', () => {
+  it('reads the resolved color as hex', () => {
     expect(readSystemAccent('macos', doc('rgb(165, 80, 167)'))).toBe('#A550A7');
     expect(readSystemAccent('windows', doc('rgb(16, 137, 62)'))).toBe('#10893E');
   });
@@ -341,7 +341,7 @@ describe('createPlatformTheme', () => {
     expect(theme.shape.borderRadius).toBe(radius);
   });
 
-  it('uses the OS accent as the primary colour', () => {
+  it('uses the OS accent as the primary color', () => {
     expect(createPlatformTheme('macos', 'light', '#A550A7').palette.primary.main).toBe('#A550A7');
     expect(createPlatformTheme('windows', 'dark', '#FFB900').palette.primary).toMatchObject({
       main: '#FFB900',
@@ -349,7 +349,7 @@ describe('createPlatformTheme', () => {
     });
   });
 
-  it('carries neither brand colour', () => {
+  it('carries neither brand color', () => {
     for (const [p, m] of COMBINATIONS) {
       const text = JSON.stringify(createPlatformTheme(p, m)).toUpperCase();
       expect(text).not.toContain('#1C3856');

@@ -10,7 +10,7 @@ below means that output.
 | ------------------------------------------------------- | ------------------------------------------------------------- | -------------------------------------------------- |
 | Denoise: bilateral, NLM, Gaussian, median, wavelet, TV  | `denoise.ts`, `nlm.ts`, `restoration.ts`, `blur.ts`, `median.ts` | goldens (10 cases), kit                        |
 | Dehaze, chromatic aberration, vignette, distortion, purple fringe | `lens.ts`, `remap.ts`                               | goldens (9 cases), kit                             |
-| Despeckle, dust, moire, descreen, auto trim, colour cast, faded photos, binarize, negative, dewarp | `scan.ts`, `threshold.ts`, `morph.ts` | goldens (20 cases), kit                          |
+| Despeckle, dust, moire, descreen, auto trim, color cast, faded photos, binarize, negative, dewarp | `scan.ts`, `threshold.ts`, `morph.ts` | goldens (20 cases), kit                          |
 | Deskew                                                  | `deskew.ts`, `hough.ts`                                       | goldens (3 cases), kit (Hough segments)            |
 | Faces, eyes, face-aware crop                            | `faces.ts` (YuNet on ONNX Runtime)                            | `faces.test.ts`; A-C01, A-C02                      |
 
@@ -24,14 +24,14 @@ by running it). The recording was made with OpenCV 5.1.0 and scikit-image 0.26.
 
 | Call the steps make                                       | In opencv-js 5.0 | The engine                                                         | Against OpenCV 5.1                                                  |
 | --------------------------------------------------------- | ---------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------- |
-| `cvtColor` RGB/BGR to grey                                | yes              | `scoring.grayCv`, the fixed-point coefficients                     | exact                                                               |
-| `cvtColor` to and from HSV                                | yes              | `pixels.rgbToHsv8`, `hsv8ToRgb`                                    | exact, but for a level of saturation on a few colours (A-P07)       |
+| `cvtColor` RGB/BGR to gray                                | yes              | `scoring.grayCv`, the fixed-point coefficients                     | exact                                                               |
+| `cvtColor` to and from HSV                                | yes              | `pixels.rgbToHsv8`, `hsv8ToRgb`                                    | exact, but for a level of saturation on a few colors (A-P07)        |
 | `cvtColor` to and from Lab (sRGB)                         | yes              | `pixels.rgbToLab8`, `lab8ToRgb`                                    | forward exact; back within 3 levels on 0.3% of values (A-P02)       |
 | `cvtColor` `LBGR2Lab` and `Lab2LBGR` (NLM)                | yes              | the same pair with a linear-light table (`linear`)                 | forward exact; back within 1 level                                  |
 | `split`, `merge`                                          | yes              | channel planes (`planes.ts`)                                       | n/a                                                                 |
 | `GaussianBlur` (uint8, float)                             | yes              | `blur.gaussianBlur8` (fixed point), `scoring.gaussianBlur` (float) | uint8 exact                                                         |
 | `medianBlur` (3 to 21)                                    | yes              | `median.ts`, a sliding histogram                                   | exact                                                               |
-| `bilateralFilter` (8-bit colour, float plane)             | yes              | `blur.bilateral8`, `bilateralFloat`                                | within 1 level on under 1% of samples                               |
+| `bilateralFilter` (8-bit color, float plane)              | yes              | `blur.bilateral8`, `bilateralFloat`                                | within 1 level on under 1% of samples                               |
 | `fastNlMeansDenoisingColored` (and `fastNlMeansDenoising`) | **no**          | `nlm.ts`: OpenCV's integer algorithm, loops reordered              | the L and ab planes exact; the Lab round trip within 1 level        |
 | `getStructuringElement`, `erode`, `dilate`, `morphologyEx` | yes             | `morph.ts`: rectangles (van Herk), the 3 x 3 ellipse (a cross)    | exact                                                               |
 | `Canny`                                                   | yes              | `scoring.canny`                                                    | exact                                                               |
@@ -48,7 +48,7 @@ by running it). The recording was made with OpenCV 5.1.0 and scikit-image 0.26.
 | scikit-image `denoise_wavelet` (Haar, BayesShrink, soft)  | n/a              | `restoration.denoiseWaveletPlane`                                  | the golden (identical samples)                                      |
 | scikit-image `denoise_tv_chambolle`                       | n/a              | `restoration.denoiseTvPlane`                                       | the golden (one sample in a level)                                  |
 | scikit-image `threshold_sauvola`                          | n/a              | `threshold.sauvola`, exact window sums                             | exact                                                               |
-| Autocontrast, colour enhance, invert                      | n/a              | `pixels.autoLevels`, `scan.enhanceColor`, `255 - v`                | exact                                                               |
+| Autocontrast, color enhance, invert                       | n/a              | `pixels.autoLevels`, `scan.enhanceColor`, `255 - v`                | exact                                                               |
 
 The table is closed: every row has a port with its measure. The 5.0 build lacks four of the calls (NLM, `createCLAHE`,
 `initUndistortRectifyMap`, `CascadeClassifier`); the engine would have needed ports for those either way.
@@ -105,7 +105,7 @@ every core is faster still (not timed here): A-C05. A `deskew` that would turn a
 | A-C06 | A `strength` outside 0 to 100 is clamped to it (unbounded, 1e12 would ask for a kernel of 6e9 taps); a distortion coefficient saturates in the remap as OpenCV's does. |
 | A-C05 | Non-local means in 4 threads is 1.5 s per megapixel (50 MP in 74 s); OpenCV's SIMD and all its cores are faster (not timed here). With fewer threads it is slower, one thread about 5.7 s per megapixel; an image task's soft limit is 18 s a megapixel (A-J09). |
 
-Also in the goldens, within class V and not worth an entry: the float32 means of the grey-world cast, float32 storage in
+Also in the goldens, within class V and not worth an entry: the float32 means of the gray-world cast, float32 storage in
 wavelet and TV (a sample on the truncation edge goes the other way), and the argmax of the dewarp's smoothed projection
 on exact ties.
 

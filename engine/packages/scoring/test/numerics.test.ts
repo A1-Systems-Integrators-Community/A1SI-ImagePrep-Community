@@ -57,7 +57,7 @@ describe('the OpenCV calls', () => {
     expect(gaussianKsize(0.5, false)).toBe(5);
   });
 
-  it('converts colour to grey with the two integer formulas', () => {
+  it('converts color to gray with the two integer formulas', () => {
     expect(grayCv(255, 255, 255)).toBe(255);
     expect(grayPil(255, 255, 255)).toBe(255);
     expect(grayCv(255, 0, 0)).toBe(76);

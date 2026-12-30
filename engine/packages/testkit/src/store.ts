@@ -245,7 +245,7 @@ export function checkAccepted(file: AcceptedFile, root: string): string[] {
       continue;
     }
     if (a.test) {
-      // A behaviour entry: the engine test that pins it exists (the root is engine/conformance) and names the entry
+      // A behavior entry: the engine test that pins it exists (the root is engine/conformance) and names the entry
       const test = path.join(root, '..', a.test);
       if (!fs.existsSync(test) || !fs.statSync(test).isFile())
         problems.push(`${who}: test ${a.test} does not exist`);

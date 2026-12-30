@@ -314,7 +314,7 @@ describe('zipStream', () => {
     expect(dosTime(new Date(1970, 0, 1)).date >> 9).toBe(0);
   });
 
-  it('honours backpressure of a slow reader', async () => {
+  it('honors backpressure of a slow reader', async () => {
     const big = Buffer.alloc(1 << 20, 7);
     const stream = zipStream([{ name: 'big', open: async () => [big, big, big], method: 'store' }]);
     let n = 0;

@@ -622,7 +622,7 @@ export function createJobs(options: JobsOptions): Jobs {
       now().getTime() - run.cancelStamp > cancelGraceMs &&
       !run.settled
     ) {
-      log(`Task ${run.row.name} ${run.row.id} killed: cancelled limit`);
+      log(`Task ${run.row.name} ${run.row.id} killed: canceled limit`);
       await settleKill(run, 'cancelled');
       slot.run = null;
     }

@@ -110,10 +110,10 @@ customTest('P03', 'A preset a person makes gives the same pixels as the same opt
     rec.check('the two outputs are the same pixels (SSIM 1)', same || (await closeTo(fa.bytes, await loadRgb(fb.bytes))).ssim === 1, `${oa.width}x${oa.height}`, id);
   }
   rec.metric('byte-identical outputs', `${identical} of ${ids.length}`);
-  // A job freezes its options: changing the preset afterwards must not change the finished job's snapshot.
+  // A job freezes its options: changing the preset afterward must not change the finished job's snapshot.
   const patched = await api.call(`/api/v1/presets/${made.body.id}/`, { method: 'PATCH', json: { quality: 50, target_width: 100 } });
   const after = await api.job(a.id);
-  rec.check('changing the preset afterwards leaves the finished job\'s frozen options alone', patched.status === 200 && (after.body.options_snapshot as Json).target_width === 900, `${patched.status} width ${(after.body.options_snapshot as Json).target_width}`);
+  rec.check('changing the preset afterward leaves the finished job\'s frozen options alone', patched.status === 200 && (after.body.options_snapshot as Json).target_width === 900, `${patched.status} width ${(after.body.options_snapshot as Json).target_width}`);
   const removed = await api.call(`/api/v1/presets/${made.body.id}/`, { method: 'DELETE' });
   rec.check('the preset deletes (204)', removed.status === 204, `${removed.status}`);
 });

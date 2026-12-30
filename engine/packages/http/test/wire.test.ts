@@ -236,7 +236,7 @@ describe('what the server logs and holds', () => {
     expect(lines.join('\n')).not.toContain('zz');
   });
 
-  it('keeps the app logger off: a URL with ?sig= is never serialised', async () => {
+  it('keeps the app logger off: a URL with ?sig= is never serialized', async () => {
     const before = lines.length;
     const logged: string[] = [];
     const spy = (chunk: unknown) => logged.push(String(chunk));

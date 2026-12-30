@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: 2025-2026 A1 Systems Integrators LLC
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 //
-// Colour maths for the platform themes: parsing, WCAG contrast, mixing. Pure functions, no DOM.
+// Color math for the platform themes: parsing, WCAG contrast, mixing. Pure functions, no DOM.
 
 export interface Rgba {
   r: number;
@@ -45,7 +45,7 @@ export function toHex({ r, g, b }: Pick<Rgba, 'r' | 'g' | 'b'>): string {
 
 function rgbOf(color: string): Rgba {
   const parsed = parseColor(color);
-  if (!parsed) throw new Error(`Not a colour: ${color}`);
+  if (!parsed) throw new Error(`Not a color: ${color}`);
   return parsed;
 }
 
@@ -59,7 +59,7 @@ export function luminance(color: string): number {
   return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
 }
 
-/** WCAG contrast ratio, 1 to 21, of two opaque colours. */
+/** WCAG contrast ratio, 1 to 21, of two opaque colors. */
 export function contrast(a: string, b: string): number {
   const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
   return (hi + 0.05) / (lo + 0.05);

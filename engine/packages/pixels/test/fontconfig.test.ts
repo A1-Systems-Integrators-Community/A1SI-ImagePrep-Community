@@ -62,7 +62,7 @@ describe('which fontconfig a process renders under', () => {
     return files[file] as string;
   };
 
-  it('recognises the engine configuration by its text and folder, alone', () => {
+  it('recognizes the engine configuration by its text and folder, alone', () => {
     expect(hasEngineFontconfig({ FONTCONFIG_FILE: engineFile }, read)).toBe(true);
     expect(hasEngineFontconfig({ FONTCONFIG_FILE: '/etc/fonts/fonts.conf' }, read)).toBe(false);
     expect(hasEngineFontconfig({ FONTCONFIG_FILE: '/moved/fonts.conf' }, read)).toBe(false);
@@ -214,7 +214,7 @@ process.stdout.write(Buffer.from(out.data as Uint8Array).toString('base64'));
       bare,
       `<?xml version="1.0"?><fontconfig><cachedir>${work}</cachedir></fontconfig>`,
     );
-    // what a distribution's /etc/fonts can say: its own fonts, full hinting, sub-pixel colour, no anti-aliasing
+    // what a distribution's /etc/fonts can say: its own fonts, full hinting, sub-pixel color, no anti-aliasing
     const hostile = path.join(work, 'hostile.conf');
     writeFileSync(
       hostile,

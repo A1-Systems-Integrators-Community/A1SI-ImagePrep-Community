@@ -259,7 +259,7 @@ const HEX_COLOR = /^#[0-9a-fA-F]{6}$/;
 /** `validate_hex_color`: "#rrggbb" or blank (the step's default). */
 export function validateHexColor(value: unknown): string {
   const text = typeof value === 'string' ? value.trim() : '';
-  if (text && !HEX_COLOR.test(text)) throw invalid('Use a hex colour like #ff8800.');
+  if (text && !HEX_COLOR.test(text)) throw invalid('Use a hex color like #ff8800.');
   return text;
 }
 

@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: 2025-2026 A1 Systems Integrators LLC
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 
-// Wikimedia Commons through its public API: the files of a category with their size, licence, author and hash.
+// Wikimedia Commons through its public API: the files of a category with their size, license, author and hash.
 import { getJson } from './http.mjs';
 
 const API = 'https://commons.wikimedia.org/w/api.php';
@@ -108,7 +108,7 @@ export async function filesOfType(mime, { minBytes = 0, maxBytes = 50_000_000, l
   return out;
 }
 
-/** The licences a library entry may carry: free to use, copy and modify for testing. */
+/** The licenses a library entry may carry: free to use, copy and modify for testing. */
 export const FREE_LICENCE = /^(public domain|pd[- ]|cc0|cc[- ]by(?!-nc)|cc[- ]by-sa|attribution|gfdl|no restrictions|copyrighted free use)/i;
 
 export const usable = (file) =>

@@ -2,7 +2,7 @@
 
 **"A1SI", "A1SI ImagePrep" and the A1SI ImagePrep logo and icons are trademarks of A1 Systems Integrators LLC.**
 The Apache License 2.0 under which the source code is published covers the code. It grants no right to these names or
-marks (section 6 of the licence), and nothing in this repository does.
+marks (section 6 of the license), and nothing in this repository does.
 
 This policy says what you may do without asking. When in doubt, write to support@a1si.com.
 
@@ -15,7 +15,7 @@ This policy says what you may do without asking. When in doubt, write to support
 - **Distribute an unmodified build** of a release from this repository under its own name, with its notices (LICENSE,
   NOTICE, the third-party notices) intact.
 - **Build for your own use**, or for your team's, from any version of the source, under any name that is not ours.
-- **Keep the source file headers**, the licence and the copyright notices when you redistribute the code.
+- **Keep the source file headers**, the license and the copyright notices when you redistribute the code.
 
 ## You may not, without written permission
 

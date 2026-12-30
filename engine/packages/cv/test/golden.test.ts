@@ -47,7 +47,7 @@ const accepted = read<{ accepted: { id: string; cvGolden?: string[] }[] }>(
   'accepted.json',
 ).accepted;
 
-/** PNG bytes of a raster; `visible` compares the colour over black (under full transparency it is undefined). */
+/** PNG bytes of a raster; `visible` compares the color over black (under full transparency it is undefined). */
 async function png(r: Pick<Raster, 'width' | 'height' | 'channels' | 'data'>, visible = false) {
   let data = Buffer.from(r.data as Uint8Array);
   if (visible && r.channels === 4) {

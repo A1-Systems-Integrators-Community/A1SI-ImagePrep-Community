@@ -247,7 +247,7 @@ export default function AttributePanel({
           },
         }}
       >
-        {/* The panel reaches the top of the window: a band for the window buttons, in the toolbar's colour.
+        {/* The panel reaches the top of the window: a band for the window buttons, in the toolbar's color.
             Sticky, so a long panel never scrolls its text under them. */}
         {!belowToolbar && (
           <Box

@@ -275,7 +275,7 @@ describe('restore', () => {
     }
     await restoreBackup({ backup: oldest, databasePath, dataDir, now: at(5) });
     expect(orgName(databasePath)).toBe('original');
-    // and the three newest are what is left afterwards
+    // and the three newest are what is left afterward
     expect(existsSync(oldest)).toBe(false);
   });
 

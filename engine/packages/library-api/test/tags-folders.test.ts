@@ -3,7 +3,7 @@
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 
 /* eslint-disable @typescript-eslint/no-explicit-any -- response bodies in tests are untyped JSON */
-// Tag colours, folder views, folder actions and the tag routes: organization scoping, validation messages, moves and
+// Tag colors, folder views, folder actions and the tag routes: organization scoping, validation messages, moves and
 // copies.
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { makeLibraryApp, type TestApi } from './helpers.js';
@@ -68,7 +68,7 @@ describe('tags', () => {
     expect((await get(`/api/v1/tags/${id}/`)).status).toBe(404);
   });
 
-  it('refuses a bad colour with the message, a blank or a long name, and a duplicate', async () => {
+  it('refuses a bad color with the message, a blank or a long name, and a duplicate', async () => {
     for (const color of ['red', '#12345', '#GGGGGG', '123456']) {
       const r = await post('/api/v1/tags/', { name: 'x', color });
       expect(r.status).toBe(400);

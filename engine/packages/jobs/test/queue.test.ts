@@ -422,14 +422,14 @@ describe('groups', () => {
 });
 
 describe('cancel and the plain-name API', () => {
-  it('a queued row is recorded as cancelled when it is claimed, through its hook', async () => {
+  it('a queued row is recorded as canceled when it is claimed, through its hook', async () => {
     const id = await jobs.enqueue('sample.raises', []);
     expect(await jobs.cancel(id)).toBe(true);
     await jobs.runPending();
     expect(JSON.parse((await row(id)).result!)).toEqual({ status: 'failed', reason: 'cancelled' });
   });
 
-  it('cancelling a running row stamps it; a finished or unknown one answers false', async () => {
+  it('canceling a running row stamps it; a finished or unknown one answers false', async () => {
     const id = await jobs.enqueue('sample.double', [1]);
     await jobs.internals.claim(['quick']);
     expect(await jobs.cancel(id)).toBe(true);

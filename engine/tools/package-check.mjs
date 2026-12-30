@@ -64,7 +64,7 @@ export function locate(release, install, work) {
     execFileSync(
       'hdiutil',
       ['attach', '-nobrowse', '-readonly', '-noverify', '-mountpoint', mount, dmg],
-      // The DMG shows the licence as an agreement, which hdiutil asks about on stdin (without a pager).
+      // The DMG shows the license as an agreement, which hdiutil asks about on stdin (without a pager).
       {
         input: 'Y\n',
         stdio: ['pipe', 'inherit', 'inherit'],

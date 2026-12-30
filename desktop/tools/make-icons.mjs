@@ -10,7 +10,7 @@
 //   icon.icns          macOS: the tile inset to Apple's 824/1024 grid with a soft shadow, via `iconutil`
 //   icon.ico           Windows: 16/24/32/48/64/128/256 PNG frames, full-bleed tile
 //   png/NxN.png        Linux (electron-builder's icon directory) and the window icon: 16..512 and 1024, full-bleed
-//   tray/              macOS's menu bar icon, 18 and 36 px: black and see-through, coloured by the system ("Template")
+//   tray/              macOS's menu bar icon, 18 and 36 px: black and see-through, colored by the system ("Template")
 //   dock.png           the dev Dock icon on macOS (512, inset like the icns)
 //
 // At 32 px and below the mark is a single card (the fan turns to mud at that size).
@@ -39,7 +39,7 @@ const SMALL =
   <circle cx="652" cy="382" r="76" fill="#00D4FF"/>
 </svg>`);
 
-// The same card for macOS's menu bar: a shape, no colour. The picture is cut out of the card.
+// The same card for macOS's menu bar: a shape, no color. The picture is cut out of the card.
 const TRAY =
   Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="36" height="36">
   <mask id="m">
@@ -60,7 +60,7 @@ async function tile(size) {
     .toBuffer();
 }
 
-// Apple's grid: the tile is 824 of 1024, centred, with a soft shadow below it.
+// Apple's grid: the tile is 824 of 1024, centered, with a soft shadow below it.
 async function inset(size) {
   if (size <= 32) return tile(size);
   const art = Math.round((size * 824) / 1024);

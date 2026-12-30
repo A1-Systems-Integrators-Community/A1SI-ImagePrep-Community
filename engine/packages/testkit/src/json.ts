@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: 2025-2026 A1 Systems Integrators LLC
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 
-// JSON helpers of the conformance harness: a small path language, normalisation of the values that differ on every
+// JSON helpers of the conformance harness: a small path language, normalization of the values that differ on every
 // run (ids, timestamps, tokens, signatures), and a readable structural diff.
 
 export type Json = null | boolean | number | string | Json[] | { [key: string]: Json };
@@ -219,7 +219,7 @@ export function secretMarker(value: string): string {
   return `<secret:${value.length} ${kind}>`;
 }
 const SIGNATURE = /([?&]sig=)[^&"\s]+/g;
-/** What every scenario normalises: the local account's random user name (`local-<16 hex>`). */
+/** What every scenario normalizes: the local account's random user name (`local-<16 hex>`). */
 export const DEFAULT_RULES = [{ pattern: 'local-[0-9a-f]{16}', replace: 'local-<id>' }];
 export const DEFAULT_SECRET_KEYS = ['token', 'recovery_code', 'secret', 'password'];
 

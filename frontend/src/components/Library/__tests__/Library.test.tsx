@@ -445,7 +445,7 @@ describe('a running import or export', () => {
     expect(panel()).toHaveTextContent('0 of 1 file');
   });
 
-  it('is cancelled by its button, once, and says so until it ends', async () => {
+  it('is canceled by its button, once, and says so until it ends', async () => {
     const work = held();
     shell.exportLibrary.mockReturnValue(work.promise);
     render(
@@ -458,14 +458,14 @@ describe('a running import or export', () => {
     tell({ operation: 'export-library', done: 2, total: 9 });
     fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
     expect(shell.cancelTransfer).toHaveBeenCalledWith();
-    expect(screen.getByRole('button', { name: 'Cancelling…' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Canceling…' })).toBeDisabled();
     // progress that was already on its way does not bring the button back
     tell({ operation: 'export-library', done: 3, total: 9 });
-    expect(panel()).toHaveTextContent('Cancelling. Finishing the file in hand…');
+    expect(panel()).toHaveTextContent('Canceling. Finishing the current file…');
     tell(null);
     await work.finish({ kind: 'export-cancelled' });
     expect(panel()).toBeNull();
-    expect(await screen.findByText('Export cancelled. No file was written.')).toBeInTheDocument();
+    expect(await screen.findByText('Export canceled. No file was written.')).toBeInTheDocument();
     expect(refetchImages).not.toHaveBeenCalled();
   });
 
@@ -491,7 +491,7 @@ describe('a running import or export', () => {
     render(<LibraryCommands />);
     expect(
       await screen.findByText(
-        'Import cancelled. 2 images were imported before you stopped it; they stay in your library.',
+        'Import canceled. 2 images were imported before you stopped it; they stay in your library.',
       ),
     ).toBeInTheDocument();
   });
@@ -599,9 +599,9 @@ describe('what an import says when it ends', () => {
   });
 
   it.each([
-    [0, 'Import cancelled before any image was imported.'],
-    [1, 'Import cancelled. 1 image was imported before you stopped it; it stays in your library.'],
-  ])('that it was cancelled after %i', (count, text) => {
+    [0, 'Import canceled before any image was imported.'],
+    [1, 'Import canceled. 1 image was imported before you stopped it; it stays in your library.'],
+  ])('that it was canceled after %i', (count, text) => {
     show(imported({ imported: count, stopped: 'cancelled' }));
     expect(screen.getByRole('alert')).toHaveTextContent(text);
     expect(screen.getByText(/Import again to bring in the rest/)).toBeInTheDocument();
@@ -621,7 +621,7 @@ describe('what an import says when it ends', () => {
     expect(screen.getByRole('alert')).toHaveTextContent('Pick at most 10,000 pictures at a time.');
   });
 
-  it('what a cancelled library import brought in', () => {
+  it('what a canceled library import brought in', () => {
     show({
       kind: 'library-imported',
       counts: { images: 2 },
@@ -630,7 +630,7 @@ describe('what an import says when it ends', () => {
       stopped: 'cancelled',
     });
     expect(screen.getByRole('alert')).toHaveTextContent(
-      'Import cancelled. Brought in before you stopped it: 2 images.',
+      'Import canceled. Brought in before you stopped it: 2 images.',
     );
     expect(
       screen.getByText('Import the same file again to bring in the rest.'),
@@ -639,7 +639,7 @@ describe('what an import says when it ends', () => {
 });
 
 describe('TransferResultDialog', () => {
-  it('shows nothing while idle or after a cancelled result', () => {
+  it('shows nothing while idle or after a canceled result', () => {
     const { rerender } = render(
       <TransferResultDialog state={{ phase: 'idle' }} onClose={vi.fn()} />,
     );

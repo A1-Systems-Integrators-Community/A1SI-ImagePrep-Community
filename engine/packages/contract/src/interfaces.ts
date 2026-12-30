@@ -133,7 +133,7 @@ export interface JobsApi {
     callback: { name: string; kwargs?: Record<string, unknown> },
     options?: Pick<EnqueueOptions, 'limits'>,
   ): Promise<string>;
-  /** A queued row is recorded as cancelled when claimed; a running one has its signal aborted. */
+  /** A queued row is recorded as canceled when claimed; a running one has its signal aborted. */
   cancel(id: string): Promise<boolean>;
 }
 

@@ -114,7 +114,7 @@ export function validOrientation(value: unknown): number {
 }
 
 /**
- * Canvas and matrix of a rotation (after Pillow's `Image.rotate`): the map from output pixel centres to source ones.
+ * Canvas and matrix of a rotation (after Pillow's `Image.rotate`): the map from output pixel centers to source ones.
  */
 export function rotationMatrix(
   width: number,
@@ -202,7 +202,7 @@ export function rotateArbitrary(
     v2 +
     0.5 * d * (v3 - v1 + d * (2 * v1 - 5 * v2 + 4 * v3 - v4 + d * (-v1 + 3 * v2 - 3 * v3 + v4)));
   for (let y = 0; y < h; y++) {
-    if ((y & 255) === 0 && signal?.aborted) throw new StepError('The job was cancelled.');
+    if ((y & 255) === 0 && signal?.aborted) throw new StepError('The job was canceled.');
     for (let x = 0; x < w; x++) {
       const xo = x + 0.5;
       const yo = y + 0.5;

@@ -2,12 +2,12 @@
 // SPDX-FileCopyrightText: 2025-2026 A1 Systems Integrators LLC
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 
-// Binarisation as the scan step calls it: OpenCV's `threshold` with Otsu, its `adaptiveThreshold` (Gaussian, C = 2) and
+// Binarization as the scan step calls it: OpenCV's `threshold` with Otsu, its `adaptiveThreshold` (Gaussian, C = 2) and
 // scikit-image's `threshold_sauvola`. All three give 0 or 255 per sample.
 import { StepError } from '@imageprep/pixels';
 import { gaussianMean8, replicate } from './blur.js';
 
-/** OpenCV's `getThreshVal_Otsu_8u`: the level that maximises the between-class variance. */
+/** OpenCV's `getThreshVal_Otsu_8u`: the level that maximizes the between-class variance. */
 export function otsuLevel(gray: Uint8Array): number {
   const h = new Float64Array(256);
   for (let i = 0; i < gray.length; i++) h[gray[i]!]!++;
@@ -47,7 +47,7 @@ export function thresholdOtsu(gray: Uint8Array): { level: number; binary: Uint8A
 
 /**
  * OpenCV's `adaptiveThreshold(gray, 255, ADAPTIVE_THRESH_GAUSSIAN_C, THRESH_BINARY, block, c)`: 255 where the sample is
- * above its Gaussian-weighted neighbourhood mean (float kernel, replicated border, rounded to uint8) less `c`.
+ * above its Gaussian-weighted neighborhood mean (float kernel, replicated border, rounded to uint8) less `c`.
  */
 export function adaptiveGaussian(
   gray: Uint8Array,

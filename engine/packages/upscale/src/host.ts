@@ -42,7 +42,7 @@ export interface UpscaleConfig {
   deadlineMs: number;
   /** The worker's resident-memory cap (`upscaleMemoryBytes`). */
   memoryBytes: number;
-  /** How long a cancelled worker may take to stop before it is killed (a tile runs to its end). */
+  /** How long a canceled worker may take to stop before it is killed (a tile runs to its end). */
   cancelGraceMs?: number;
 }
 

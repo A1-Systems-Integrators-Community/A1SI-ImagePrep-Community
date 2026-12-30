@@ -4,7 +4,7 @@
 
 // Probe and decode. `probe` reads only the header and
 // refuses by format, size and dimensions before any pixel is decoded; `decode` brings the image into the mode the
-// steps work in: 8 bits per channel, RGB or RGBA, in the job's working colour space, upright. Every change comes back
+// steps work in: 8 bits per channel, RGB or RGBA, in the job's working color space, upright. Every change comes back
 // as a dict (`change`) the task records as an `input_mode_convert` history row: nothing converts silently.
 import { constants as zlibConstants, crc32, inflateSync } from 'node:zlib';
 import sharp, { type Metadata, type Sharp } from 'sharp';
@@ -336,7 +336,7 @@ async function rawSamples(
   p: Probe,
   channels: 1 | 2 | 3 | 4,
 ): Promise<{ data: Uint8Array; width: number; height: number }> {
-  // a grey source may come out as three equal channels: keep one
+  // a gray source may come out as three equal channels: keep one
   const pipe =
     channels === 1 ? open(input).keepIccProfile().extractChannel(0) : open(input).keepIccProfile();
   // libvips reduces a 16-bit source to its high byte (`>> 8`) when it writes 8-bit samples
@@ -349,7 +349,7 @@ function asRaster(w: number, h: number, c: 3 | 4, data: Uint8Array, space: Space
   return makeRaster(w, h, c, contractSpace(space), data);
 }
 
-/** Replicate grey (and alpha) samples to RGB(A). */
+/** Replicate gray (and alpha) samples to RGB(A). */
 function greyToRgb(data: Uint8Array, n: number, alpha: boolean): Uint8Array {
   const c = alpha ? 4 : 3;
   const out = new Uint8Array(n * c);
@@ -489,7 +489,7 @@ export async function decode(input: Uint8Array, space: SpaceName = SRGB): Promis
     });
   }
 
-  // L, LA, P, PA (and a 1-bit image, which libvips reads as L): grey and palette images become RGB, or RGBA with alpha
+  // L, LA, P, PA (and a 1-bit image, which libvips reads as L): gray and palette images become RGB, or RGBA with alpha
   const raster = await rasterOf(
     open(input).keepIccProfile().toColourspace('srgb'),
     p.hasAlpha ? 4 : 3,
@@ -528,9 +528,9 @@ export interface DecodedResized extends Decoded {
 /**
  * Decode and resize in one libvips pass: the decoder shrinks while it reads (JPEG shrink-on-load, sequential access),
  * so a 48 MP photo is never held at full size: the peak is the decoder's strip buffers, not 4 bytes a pixel. Meant
- * for a job whose first pixel step is the resize (the common case). The result is the same size and colour as
+ * for a job whose first pixel step is the resize (the common case). The result is the same size and color as
  * `decode` followed by `resize`; the pixels agree within the resize goldens' class (the shrink-on-load differs from
- * a full-size Lanczos by a level or so). A source this does not handle (CMYK, grey, palette, 16-bit, an unreadable or
+ * a full-size Lanczos by a level or so). A source this does not handle (CMYK, gray, palette, 16-bit, an unreadable or
  * unusable profile) falls back to `decode` then `resize`, so the answer is always right and only the memory differs.
  */
 export async function decodeResized(

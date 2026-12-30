@@ -4,7 +4,7 @@
 
 /**
  * What a file really is, read from its bytes by a decoder that is not the app's own pipeline code (sharp's metadata and
- * a small container walker): format, size, colour mode, ICC profile, EXIF fields, XMP, IPTC and text.
+ * a small container walker): format, size, color mode, ICC profile, EXIF fields, XMP, IPTC and text.
  * The proofs trust this, not the API's account of the file.
  */
 import sharp from 'sharp';
@@ -141,7 +141,7 @@ export async function inspect(bytes: Buffer): Promise<Inspected> {
       else if (s.marker === 0xe1 && head.startsWith('Exif')) exifBlock = s.data;
       else if (s.marker === 0xed) iptc = true;
       // A comment, and every application segment that has no place of its own (APP2 is the profile, APP13 the IPTC above,
-      // APP14 Adobe's colour transform)
+      // APP14 Adobe's color transform)
       else if (s.marker === 0xfe) textKeys.push('COM');
       else if (s.marker >= 0xe3 && s.marker <= 0xef && s.marker !== 0xee) textKeys.push(`APP${s.marker - 0xe0}`);
     }

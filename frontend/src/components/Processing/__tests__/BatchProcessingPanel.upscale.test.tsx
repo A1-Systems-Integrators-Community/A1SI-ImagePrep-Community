@@ -76,7 +76,7 @@ describe('BatchProcessingPanel upscale estimate', () => {
     expect(screen.queryByText(/Estimate/)).toBeNull();
   });
 
-  it('shows the estimate, labelled, for the largest image after the resize', async () => {
+  it('shows the estimate, labeled, for the largest image after the resize', async () => {
     mockOptions = {
       ...mockOptions,
       resize_mode: 'fit_down',
@@ -157,7 +157,7 @@ describe('BatchProcessingPanel upscale estimate', () => {
     expect(await screen.findByText(/Based on the images loaded so far/)).toBeInTheDocument();
   });
 
-  it('ends a Lanczos reason with one full stop, whatever it had', async () => {
+  it('ends a Lanczos reason with one period, whatever it had', async () => {
     mockEstimate.mockResolvedValue(
       estimate({ backend: 'lanczos', reason: 'The input is over the model’s limit ' }),
     );

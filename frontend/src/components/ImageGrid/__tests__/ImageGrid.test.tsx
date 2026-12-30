@@ -564,7 +564,7 @@ describe('ImageGrid', () => {
     expect(addToast).toHaveBeenCalledWith(expect.objectContaining({ severity: 'success' }));
   });
 
-  it('cancelling the RenameDialog closes it without calling the API', async () => {
+  it('canceling the RenameDialog closes it without calling the API', async () => {
     const api = await import('@/api/endpoints');
     vi.mocked(api.updateImage).mockClear();
     items = [makeImage('i1', { filename: 'photo.jpg' })];
@@ -626,7 +626,7 @@ describe('ImageGrid', () => {
     expect(addToast).toHaveBeenCalledWith(expect.objectContaining({ severity: 'success' }));
   });
 
-  it('cancelling the Delete Image dialog closes it without calling the API', async () => {
+  it('canceling the Delete Image dialog closes it without calling the API', async () => {
     const api = await import('@/api/endpoints');
     vi.mocked(api.deleteImage).mockClear();
     items = [makeImage('i1', { filename: 'photo.jpg' })];

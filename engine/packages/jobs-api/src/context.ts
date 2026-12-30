@@ -25,7 +25,7 @@ export interface UpscaleEstimatePort {
 export type RoutesContribution = (app: FastifyInstance, ctx: JobsApiContext) => void;
 
 export interface JobsApiOptions {
-  /** The task queue (the sidecar's one `createJobs`): jobs are queued and cancelled through it. */
+  /** The task queue (the sidecar's one `createJobs`): jobs are queued and canceled through it. */
   jobs: Jobs;
   /** The library: the job's ZIP reads outputs through it. */
   files: LibraryFiles;

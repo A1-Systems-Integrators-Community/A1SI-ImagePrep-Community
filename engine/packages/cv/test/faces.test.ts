@@ -171,7 +171,7 @@ describe('the decoding', () => {
       ]),
     );
     expect(found.map((f) => Math.round(f.score * 100))).toEqual([95, 100]);
-    // anchor 85 on a 80-column grid: column 5, row 1; centre (5 + 0.5) x 8, (1 + 0.5) x 8; width 4 x 8, height 5 x 8
+    // anchor 85 on a 80-column grid: column 5, row 1; center (5 + 0.5) x 8, (1 + 0.5) x 8; width 4 x 8, height 5 x 8
     [5.5 * 8 - 16, 1.5 * 8 - 20, 32, 40].forEach((v, i) =>
       expect(found[0]!.box[i]).toBeCloseTo(v, 4),
     );
@@ -200,7 +200,7 @@ describe('eye boxes', () => {
     landmarks: [re, le, [0, 0], [0, 0], [0, 0]] as Array<[number, number]>,
   });
 
-  it('are squares of 0.6 x the distance between the eyes, centred on the landmarks, the largest first', () => {
+  it('are squares of 0.6 x the distance between the eyes, centered on the landmarks, the largest first', () => {
     const boxes = eyeBoxes([face([30, 40], [70, 40]), face([130, 40], [150, 40])], 200, 100);
     expect(boxes[0]).toEqual([
       18,
@@ -221,7 +221,7 @@ describe('eye boxes', () => {
 });
 
 describe('the face-aware crop', () => {
-  it('centres on the largest face, clamped to the image; the centre crop when there is none', () => {
+  it('centers on the largest face, clamped to the image; the center crop when there is none', () => {
     const f = { x: 100, y: 200, width: 50, height: 60 };
     expect(faceCropWindow([f], 400, 500, 160, 160)).toEqual({ left: 45, top: 150 });
     expect(faceCropWindow([{ ...f, x: 0, y: 0 }], 400, 500, 160, 160)).toEqual({ left: 0, top: 0 });
@@ -313,7 +313,7 @@ describe('red-eye', () => {
   });
 
   // The recorder painted a red disc on each eye landmark of OpenCV's YuNet, so the pupils are read there, not at ours.
-  // `haarEyes` and `haarPupils`: the cascade's boxes, and the painted pupils whose centre is in one
+  // `haarEyes` and `haarPupils`: the cascade's boxes, and the painted pupils whose center is in one
   for (const { name, count, haarEyes, haarPupils } of [
     { name: 'redeye_group.png', count: 16, haarEyes: 8, haarPupils: 6 },
     { name: 'redeye_threequarter.png', count: 2, haarEyes: 0, haarPupils: 0 },

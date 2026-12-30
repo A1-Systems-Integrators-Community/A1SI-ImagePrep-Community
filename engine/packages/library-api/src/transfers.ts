@@ -31,7 +31,7 @@ export interface Transfer extends Tracker {
   end(): void;
 }
 
-/** Cancelled ids remembered: for a Cancel that arrives before its request. */
+/** Canceled ids remembered: for a Cancel that arrives before its request. */
 const REMEMBERED = 64;
 
 export function createTransfers() {

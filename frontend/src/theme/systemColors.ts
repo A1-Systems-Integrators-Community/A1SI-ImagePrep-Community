@@ -5,9 +5,9 @@
 /**
  * What the person asked the system for, over the theme's own look.
  *
- * A Windows contrast theme (`forced-colors`): the browser replaces every colour by the person's few and drops shadows, so
+ * A Windows contrast theme (`forced-colors`): the browser replaces every color by the person's few and drops shadows, so
  * whatever was said by a background alone (what is selected, how far along, how much) is gone. Here it is said again with
- * the system's own colours. `forcedColorAdjust: 'none'` is what lets a background through, and `!important` what puts it
+ * the system's own colors. `forcedColorAdjust: 'none'` is what lets a background through, and `!important` what puts it
  * over the component's own.
  */
 const chosen = {

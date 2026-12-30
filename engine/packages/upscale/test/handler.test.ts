@@ -166,7 +166,7 @@ describe('the handler', () => {
     expect(reply).not.toHaveProperty('model_unusable');
   });
 
-  it('throws a coded cancel, not Lanczos, when the job is cancelled between tiles', async () => {
+  it('throws a coded cancel, not Lanczos, when the job is canceled between tiles', async () => {
     const controller = new AbortController();
     controller.abort();
     await expect(handler(base(), ctx(controller.signal))).rejects.toMatchObject({

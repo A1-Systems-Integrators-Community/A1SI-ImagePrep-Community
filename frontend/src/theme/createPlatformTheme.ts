@@ -3,7 +3,7 @@
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 //
 // One MUI theme per platform and mode: the platform's fonts, surfaces, corner radii, control density, button style,
-// focus rings and scrollbars, with the OS accent (accent.ts) as the only brand-free colour.
+// focus rings and scrollbars, with the OS accent (accent.ts) as the only brand-free color.
 import { createTheme, type Components, type Theme, type ThemeOptions } from '@mui/material/styles';
 import { accentOnSurface, resolveAccent } from './accent';
 import { contrast, withAlpha } from './color';
@@ -196,7 +196,7 @@ export function createPlatformTheme(
         },
         // The standard button of each platform: neutral, so the one accent button on a screen reads as the action.
         outlined: {
-          // GNOME's buttons are a wash of the text colour, so they show on the sidebar as well as on a card.
+          // GNOME's buttons are a wash of the text color, so they show on the sidebar as well as on a card.
           backgroundColor: isGnome ? withAlpha(P.text, 0.09) : P.control,
           color: P.text,
           border: isGnome ? '1px solid transparent' : `1px solid ${P.divider}`,
@@ -347,7 +347,7 @@ export function createPlatformTheme(
           height: 24,
           fontSize: '0.8125rem',
           // Variants, not `.MuiChip-colorDefault` selectors: two classes would beat a chip's own `sx`
-          // colour, and a tag chip is filled with its tag's colour.
+          // color, and a tag chip is filled with its tag's color.
           variants: [
             {
               props: { variant: 'filled', color: 'default' },
@@ -508,7 +508,7 @@ export function createPlatformTheme(
         },
         switchBase: {
           padding: isGnome ? 3 : 2,
-          // Fluent's knob is dark on an empty track and takes the accent's text colour on a filled one.
+          // Fluent's knob is dark on an empty track and takes the accent's text color on a filled one.
           ...(isWin ? { '& .MuiSwitch-thumb': { backgroundColor: P.textSecondary } } : {}),
           '&.Mui-checked': {
             transform: `translateX(${isGnome ? 20 : 18}px)`,

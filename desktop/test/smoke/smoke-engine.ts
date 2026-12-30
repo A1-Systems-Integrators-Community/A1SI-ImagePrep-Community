@@ -5,7 +5,7 @@
 /**
  * `npm run smoke:engine`: the shell's own code in a real Electron against the real TypeScript engine and the built UI,
  * driven by clicks, with only the native dialogs faked: import, download, export, restore a backup, a folder import
- * cancelled and run again, restore with a database the engine cannot open, the crash dialog.
+ * canceled and run again, restore with a database the engine cannot open, the crash dialog.
  * Needs `make engine-node engine-build`, `npm --prefix frontend run build` and a display. Exits 1 on any failure.
  * `-- --dev` runs it as `make desktop-dev` does instead: the UI from a Vite dev server already running on 127.0.0.1:3005.
  */
@@ -279,7 +279,7 @@ async function cancelledImport(shell: Shell): Promise<void> {
     (await panel(shell)).includes(`of ${files} files`),
   );
   await click(shell, 'Cancel');
-  await sees(shell, 'Import cancelled.');
+  await sees(shell, 'Import canceled.');
   const kept = await run<string>(shell, `document.querySelector('[role="alert"]').textContent`);
   const count = Number(/(\d+) images? (was|were) imported/.exec(kept)?.[1]);
   check(

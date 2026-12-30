@@ -376,13 +376,13 @@ export function registerJobs(app: FastifyInstance, ctx: JobsApiContext): void {
       const job = await findJob(request, request.params.id);
       await jobSeams.afterLoad?.();
       const now = toDbDate(ctx.deps.clock.now());
-      // One conditional UPDATE decides: a job that finished (or was cancelled) since it was loaded changes nothing
+      // One conditional UPDATE decides: a job that finished (or was canceled) since it was loaded changes nothing
       const changed = await db
         .updateTable('processing_processingjob')
         .set({
           status: 'cancelled',
           completed_at: now,
-          stage: 'Cancelled',
+          stage: 'Canceled',
           image_progress: 0,
           image_eta_seconds: null,
         })
@@ -401,7 +401,7 @@ export function registerJobs(app: FastifyInstance, ctx: JobsApiContext): void {
       // The task's own check stops it; the stamp also has the supervisor abort the task's signal at its next look
       await ctx.jobs.requestCancel('processing.process_single_image', uuidOut(job.id));
       ctx.deps.log(
-        `Processing job ${uuidOut(job.id)} cancelled by user ${request.principal!.userId}`,
+        `Processing job ${uuidOut(job.id)} canceled by user ${request.principal!.userId}`,
       );
       return (await serialize([fresh]))[0];
     },

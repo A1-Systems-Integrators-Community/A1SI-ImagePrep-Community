@@ -83,7 +83,7 @@ export interface JobsOptions {
   schedules?: Record<string, number>;
   /** How often the supervisor looks at the queue (default 100 ms). */
   pollMs?: number;
-  /** The time a cancelled task has to stop by itself before it is recorded as cancelled (default 30 s). */
+  /** The time a canceled task has to stop by itself before it is recorded as canceled (default 30 s). */
   cancelGraceMs?: number;
   now?: () => Date;
   log?: (line: string) => void;

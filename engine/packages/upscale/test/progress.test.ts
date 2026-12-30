@@ -99,14 +99,14 @@ describe('progress', () => {
     await expect(p.tile(1, 2)).resolves.toBeUndefined();
   });
 
-  it('stops with TaskCancelled at the next tile or step once the job is cancelled', async () => {
+  it('stops with TaskCancelled at the next tile or step once the job is canceled', async () => {
     const { state, ports } = job();
     const p = new ImageProgress(['upscale', 'format'], ports);
     await p.begin('upscale');
     await p.tile(0, 3);
     state.cancelled = true;
     await expect(p.tile(1, 3)).rejects.toBeInstanceOf(TaskCancelled);
-    await expect(p.begin('format')).rejects.toThrow('Cancelled by the user.');
+    await expect(p.begin('format')).rejects.toThrow('Canceled by the user.');
     await expect(p.checkCancelled()).rejects.toBeInstanceOf(TaskCancelled);
   });
 

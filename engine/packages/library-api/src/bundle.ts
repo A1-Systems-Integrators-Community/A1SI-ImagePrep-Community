@@ -954,7 +954,7 @@ async function runImport(
     counts,
   );
   ctx.deps.log(
-    `Library imported into org ${orgId}: ${JSON.stringify(counts)}, ${duplicates} duplicates, skipped ${JSON.stringify(skipped)} (schema ${String(manifest.schema_version)}${state.stopped ? ', cancelled' : ''})`,
+    `Library imported into org ${orgId}: ${JSON.stringify(counts)}, ${duplicates} duplicates, skipped ${JSON.stringify(skipped)} (schema ${String(manifest.schema_version)}${state.stopped ? ', canceled' : ''})`,
   );
   return { counts, duplicates, skipped, stopped: state.stopped };
 }

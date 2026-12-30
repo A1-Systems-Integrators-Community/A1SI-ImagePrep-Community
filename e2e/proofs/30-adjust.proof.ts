@@ -3,7 +3,7 @@
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 
 /**
- * Tone, colour, noise, sharpness, lens and scan corrections, effects and the watermark. Where the library holds a
+ * Tone, color, noise, sharpness, lens and scan corrections, effects and the watermark. Where the library holds a
  * damaged copy of a picture beside its clean reference (library/derived/defect-*, ref-*), a correction is measured
  * against the truth: the damaged file goes through the job, and the output must be closer to the reference by a
  * measurement that does not depend on the app (noise estimate, sharpness, tone statistics, tilt of a page of text).
@@ -31,12 +31,12 @@ async function pair(r: ItemResult): Promise<{ src: Rgb; out: Rgb }> {
   return { src, out };
 }
 
-// -- direction of change: tone and colour (no reference needed) ------------------------------------------------------
+// -- direction of change: tone and color (no reference needed) ------------------------------------------------------
 
 interface Direction {
   label: string;
   options: Json;
-  /** The setting changes colour: a black-and-white source has none to change, and is not asked to. */
+  /** The setting changes color: a black-and-white source has none to change, and is not asked to. */
   needsColour?: boolean;
   /** What must be true of the output's statistics relative to the source's. */
   holds: (before: ToneStats, after: ToneStats) => { ok: boolean; detail: string };
@@ -72,7 +72,7 @@ function directional(id: string, title: string, needs: JobScenario['needs'], lis
         r.m.dSpread = after.stdLuma - before.stdLuma;
         r.m.dSat = (after.meanSaturation - before.meanSaturation) * 100;
         if (d.needsColour && before.meanSaturation < 0.02) {
-          rec.note(`${r.item.id}: a black-and-white picture has no colour to change; not asked`);
+          rec.note(`${r.item.id}: a black-and-white picture has no color to change; not asked`);
           return;
         }
         const verdict = first.get(d.label)!.holds(before, after);
@@ -98,7 +98,7 @@ const toneScenario = directional('T01', 'Tone: brightness, contrast, exposure, g
   { label: 'highlights -60', options: { highlights: -60 }, holds: down('brightest 1% of the picture (luma)', (s) => s.p99, 1) },
   { label: 'auto levels', options: { auto_levels: true }, holds: up('used range', range, 0) },
   { label: 'auto contrast', options: { auto_contrast: true }, holds: up('used range', range, 0) },
-  { label: 'histogram equalisation', options: { histogram_equalization: true }, holds: up('used range', range, 0) },
+  { label: 'histogram equalization', options: { histogram_equalization: true }, holds: up('used range', range, 0) },
   { label: 'tone curve s_curve', options: { tone_curve_preset: 's_curve' }, holds: up('luma spread', spread, 1) },
   { label: 'tone curve high_contrast', options: { tone_curve_preset: 'high_contrast' }, holds: up('luma spread', spread, 2) },
   { label: 'tone curve low_contrast', options: { tone_curve_preset: 'low_contrast' }, holds: down('luma spread', spread, 2) },
@@ -106,15 +106,15 @@ const toneScenario = directional('T01', 'Tone: brightness, contrast, exposure, g
   { label: 'tone curve darken_highlights', options: { tone_curve_preset: 'darken_highlights' }, holds: down('mean luma', luma, 1) },
 ]);
 
-const colourScenario = directional('T02', 'Colour: saturation, vibrance, temperature and tint move the colours the way their names say', undefined, [
+const colourScenario = directional('T02', 'Color: saturation, vibrance, temperature and tint move the colors the way their names say', undefined, [
   { label: 'saturation +60', needsColour: true, options: { saturation_adjust: 60 }, holds: up('saturation %', sat, 2) },
   { label: 'saturation -60', needsColour: true, options: { saturation_adjust: -60 }, holds: down('saturation %', sat, 2) },
-  { label: 'saturation -100 (grey)', needsColour: true, options: { saturation_adjust: -100 }, holds: (_a, b) => ({ ok: b.meanSaturation < 0.04, detail: `saturation ${f2(b.meanSaturation * 100, 1)} %` }) },
+  { label: 'saturation -100 (gray)', needsColour: true, options: { saturation_adjust: -100 }, holds: (_a, b) => ({ ok: b.meanSaturation < 0.04, detail: `saturation ${f2(b.meanSaturation * 100, 1)} %` }) },
   { label: 'vibrance +60', needsColour: true, options: { vibrance: 60 }, holds: up('saturation %', sat, 0.5) },
   { label: 'warmer (temperature +40)', needsColour: true, options: { color_temperature: 40 }, holds: (a, b) => ({ ok: red(b) - red(a) >= 3 && blue(a) - blue(b) >= 3, detail: `red ${f2(red(a), 0)}->${f2(red(b), 0)}, blue ${f2(blue(a), 0)}->${f2(blue(b), 0)}` }) },
   { label: 'cooler (temperature -40)', needsColour: true, options: { color_temperature: -40 }, holds: (a, b) => ({ ok: blue(b) - blue(a) >= 3 && red(a) - red(b) >= 3, detail: `red ${f2(red(a), 0)}->${f2(red(b), 0)}, blue ${f2(blue(a), 0)}->${f2(blue(b), 0)}` }) },
-  { label: 'tint +40 (towards magenta: less green)', needsColour: true, options: { tint_adjust: 40 }, holds: (a, b) => ({ ok: green(a) - green(b) >= 2, detail: `green ${f2(green(a), 1)}->${f2(green(b), 1)}` }) },
-  { label: 'tint -40 (towards green: more green)', needsColour: true, options: { tint_adjust: -40 }, holds: (a, b) => ({ ok: green(b) - green(a) >= 2, detail: `green ${f2(green(a), 1)}->${f2(green(b), 1)}` }) },
+  { label: 'tint +40 (toward magenta: less green)', needsColour: true, options: { tint_adjust: 40 }, holds: (a, b) => ({ ok: green(a) - green(b) >= 2, detail: `green ${f2(green(a), 1)}->${f2(green(b), 1)}` }) },
+  { label: 'tint -40 (toward green: more green)', needsColour: true, options: { tint_adjust: -40 }, holds: (a, b) => ({ ok: green(b) - green(a) >= 2, detail: `green ${f2(green(a), 1)}->${f2(green(b), 1)}` }) },
 ]);
 
 // -- corrections measured against the clean reference -----------------------------------------------------------------
@@ -190,13 +190,13 @@ const sharpOf = (rgb: Rgb): number => sharpness(toGray(rgb));
 const corrections: JobScenario[] = [
   correction({
     id: 'C01',
-    title: 'Denoise: six methods remove the noise added to a clean photograph and move it back towards the original',
+    title: 'Denoise: six methods remove the noise added to a clean photograph and move it back toward the original',
     kind: 'noise',
     needs: 'quick',
     variants: ['bilateral', 'nlm', 'gaussian', 'median', 'wavelet', 'tv'].map((m) => ({ label: m, options: { denoise_method: m, denoise_strength: 35 } })),
     measure: { name: 'noise estimate', of: sigma, better: 'lower' },
     gain: 0.25,
-    // The edge-preserving methods must move the picture towards the original; a plain blur or median removes the noise
+    // The edge-preserving methods must move the picture toward the original; a plain blur or median removes the noise
     // and detail alike, so for those the noise estimate is the whole rule (the table shows what they cost).
     noWorseThanDb: (label) => (['bilateral', 'nlm', 'wavelet', 'tv'].includes(label) ? 1.5 : undefined),
   }),
@@ -239,7 +239,7 @@ const corrections: JobScenario[] = [
   }),
   correction({
     id: 'C05',
-    title: 'Faded photograph: restore-faded, levels and saturation recover contrast and colour',
+    title: 'Faded photograph: restore-faded, levels and saturation recover contrast and color',
     kind: 'faded',
     variants: [
       { label: 'restore faded', options: { restore_faded: true, restore_faded_strength: 70 } },
@@ -261,12 +261,12 @@ const corrections: JobScenario[] = [
   }),
   correction({
     id: 'C07',
-    title: 'Colour cast: auto white balance and cast removal level the channels',
+    title: 'Color cast: auto white balance and cast removal level the channels',
     kind: 'cast',
     needs: 'quick',
     variants: [
       { label: 'auto white balance', options: { auto_white_balance: true } },
-      { label: 'remove colour cast (auto)', options: { remove_color_cast: true, color_cast_target: 'auto' } },
+      { label: 'remove color cast (auto)', options: { remove_color_cast: true, color_cast_target: 'auto' } },
     ],
     measure: { name: 'spread of the channel means', of: (rgb) => toneStats(rgb).castSpread, better: 'lower' },
     gain: 0.3,
@@ -300,7 +300,7 @@ const corrections: JobScenario[] = [
     kind: 'vignette',
     variants: [{ label: 'vignette correction 70', options: { lens_vignette_correction: true, lens_vignette_strength: 70 } }],
     measure: {
-      name: 'corner brightness / centre brightness',
+      name: 'corner brightness / center brightness',
       of: (rgb) => {
         const g = toGray(rgb);
         const at = (x0: number, y0: number, w: number, h: number): number => {
@@ -365,7 +365,7 @@ const scanScenarios: JobScenario[] = [
   {
     id: 'C12',
     group: 'corrections',
-    title: 'A poor scan of a page: binarise gives black text on white, despeckle and auto-contrast clean it',
+    title: 'A poor scan of a page: binarize gives black text on white, despeckle and auto-contrast clean it',
     items: (lib) => lib.select({ idPrefix: 'doc-page-scan' }),
     variants: [
       {
@@ -388,7 +388,7 @@ const scanScenarios: JobScenario[] = [
           const damaged = await loadRgbAt(r.srcBuf(), out.width, out.height);
           rec.check('the noise estimate is lower', noiseSigma(toGray(out)) < noiseSigma(toGray(damaged)), `${f2(noiseSigma(toGray(damaged)), 2)} -> ${f2(noiseSigma(toGray(out)), 2)}`, r.item.id);
         } },
-      { label: 'remove colour cast + auto contrast', options: { remove_color_cast: true, auto_contrast: true, ...PNG }, verify: async (r: ItemResult, rec: Recorder) => {
+      { label: 'remove color cast + auto contrast', options: { remove_color_cast: true, auto_contrast: true, ...PNG }, verify: async (r: ItemResult, rec: Recorder) => {
           const out = toneStats(await loadRgb(r.bytes!));
           rec.check('the yellow paper cast is gone (channel means within 25 of each other)', out.castSpread <= 25, f2(out.castSpread, 1), r.item.id);
         } },
@@ -417,7 +417,7 @@ const effects: JobScenario[] = [
       similar: 18,
       verify: async (r, rec) => {
         const { src, out } = await pair(r);
-        // Where the picture changed: the centre of the pixels that differ by more than 40 levels (a resampling difference on a
+        // Where the picture changed: the center of the pixels that differ by more than 40 levels (a resampling difference on a
         // sharp edge is smaller than that, text drawn at 50% opacity over most pictures is not).
         let changed = 0;
         let sx = 0;
@@ -439,7 +439,7 @@ const effects: JobScenario[] = [
         const cx = changed ? sx / changed / out.width : 0.5;
         const cy = changed ? sy / changed / out.height : 0.5;
         const where = v.label.startsWith('bottom') ? cx > 0.55 && cy > 0.55 : v.label.startsWith('top') ? cx < 0.45 && cy < 0.45 : Math.abs(cx - 0.5) < 0.15 && Math.abs(cy - 0.5) < 0.15;
-        rec.check(`it sits at ${v.label}`, where, `centre at ${f2(cx, 2)}, ${f2(cy, 2)} of the picture`, r.item.id);
+        rec.check(`it sits at ${v.label}`, where, `center at ${f2(cx, 2)}, ${f2(cy, 2)} of the picture`, r.item.id);
         r.m.share = share * 100;
       },
     })),

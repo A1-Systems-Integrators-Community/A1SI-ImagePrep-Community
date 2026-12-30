@@ -292,7 +292,7 @@ export function casefold(text: string): string {
 
 const key = (path: string): string => casefold(path.normalize('NFC'));
 
-/** Hands out a ZIP's entry names, each unique in that ZIP (compared NFC-normalised and case-folded). */
+/** Hands out a ZIP's entry names, each unique in that ZIP (compared NFC-normalized and case-folded). */
 export class ArchiveNames {
   private readonly taken = new Set<string>();
   private readonly next = new Map<string, number>();

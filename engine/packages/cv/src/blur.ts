@@ -6,7 +6,7 @@
 // - `gaussianBlur8`: OpenCV's `GaussianBlur` of uint8 data, the bit-exact fixed-point path (a kernel of 8 fraction
 //   bits made by error diffusion, a uint16 row pass, a 16-bit vertical pass rounded once), reflect-101 border.
 // - `gaussianMean8`: the float path with an explicit kernel size (`adaptiveThreshold`), any border.
-// - `bilateral8`: OpenCV's `bilateralFilter` of 8-bit RGB (the L1 colour distance through a 256*cn table).
+// - `bilateral8`: OpenCV's `bilateralFilter` of 8-bit RGB (the L1 color distance through a 256*cn table).
 // - `bilateralFloat`: OpenCV's `bilateralFilter` of a float32 plane (the exp table with linear interpolation).
 import { gaussianKsize, reflect101 } from '@imageprep/scoring';
 
@@ -201,7 +201,7 @@ const bilateralRadius = (d: number, sigmaSpace: number) =>
 
 /**
  * OpenCV's `bilateralFilter(rgb, d, sigmaColor, sigmaSpace)` of interleaved 8-bit RGB (3 channels), reflect-101 border.
- * The colour weight is indexed by the L1 distance |dr| + |dg| + |db|, as OpenCV's.
+ * The color weight is indexed by the L1 distance |dr| + |dg| + |db|, as OpenCV's.
  */
 export function bilateral8(
   src: Uint8Array,

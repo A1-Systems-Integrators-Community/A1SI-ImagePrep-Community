@@ -17,7 +17,7 @@ export const kit = JSON.parse(
   readFileSync(path.join(conformance, 'cv', 'kit.json'), 'utf8'),
 ) as Record<string, unknown>;
 
-/** A kit PNG as interleaved samples: grey PNGs as one channel, colour as three (the kit's decoder gives RGBA). */
+/** A kit PNG as interleaved samples: gray PNGs as one channel, color as three (the kit's decoder gives RGBA). */
 export function kitImage(name: string): {
   width: number;
   height: number;
@@ -26,7 +26,7 @@ export function kitImage(name: string): {
 } {
   const bytes = new Uint8Array(readFileSync(path.join(kitDir, name)));
   const img = decodeImage(bytes);
-  const grey = bytes[25] === 0; // the IHDR colour type
+  const grey = bytes[25] === 0; // the IHDR color type
   const cn = grey ? 1 : 3;
   const n = img.width * img.height;
   const data = new Uint8Array(n * cn);

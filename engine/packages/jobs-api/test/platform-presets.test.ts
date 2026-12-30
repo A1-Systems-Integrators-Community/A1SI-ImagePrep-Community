@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: 2025-2026 A1 Systems Integrators LLC
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 
-// The platform size presets: the catalogue against the sizes below, the seed, the API and a width-only
+// The platform size presets: the catalog against the sizes below, the seed, the API and a width-only
 // preset's download name. The circle crop's tests are `pixels`' (`circle-crop.test.ts`), the jobs made from presets are
 // `platform-presets-api.test.ts`, and the task's history row is `tasks`' (`image-jobs.test.ts`).
 import { readFileSync } from 'node:fs';
@@ -66,7 +66,7 @@ const NAMES_BEFORE = [
 
 const BREAKPOINTS = [320, 640, 768, 1024, 1280, 1536, 1920];
 
-describe('the catalogue', () => {
+describe('the catalog', () => {
   it('names are unique and the stable ones are present', () => {
     const names = PLATFORM_PRESETS.map((e) => e.name);
     expect(new Set(names).size).toBe(names.length);
@@ -156,7 +156,7 @@ describe('the catalogue', () => {
   });
 });
 
-describe('width-only presets (the catalogue)', () => {
+describe('width-only presets (the catalog)', () => {
   it('the breakpoints', () => {
     const entries = PLATFORM_PRESETS.filter((e) => e.category === 'responsive');
     expect(entries.map((e) => e.width)).toEqual(BREAKPOINTS);

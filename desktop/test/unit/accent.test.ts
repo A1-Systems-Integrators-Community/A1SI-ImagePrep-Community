@@ -6,14 +6,14 @@ import { describe, expect, it } from 'vitest';
 import { parseAccent } from '../../src/accent';
 
 describe('parseAccent', () => {
-  it('turns the OS’s rrggbbaa into #rrggbb, for an opaque colour', () => {
+  it('turns the OS’s rrggbbaa into #rrggbb, for an opaque color', () => {
     expect(parseAccent('0078D4FF')).toBe('#0078d4');
     expect(parseAccent('0078d4ff')).toBe('#0078d4');
     expect(parseAccent('#FF8800')).toBe('#ff8800');
     expect(parseAccent('ff8800')).toBe('#ff8800');
   });
 
-  it('refuses a colour that is see-through', () => {
+  it('refuses a color that is see-through', () => {
     expect(parseAccent('0078d480')).toBeNull();
     expect(parseAccent('0078d400')).toBeNull();
   });

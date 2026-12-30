@@ -219,7 +219,7 @@ export interface ProcessingPreset {
   border_color: string;
   aspect_ratio_pad: string;
   aspect_ratio_pad_color: string;
-  // The centred circle, transparent outside (JPEG: filled with circle_crop_background, blank is white)
+  // The centered circle, transparent outside (JPEG: filled with circle_crop_background, blank is white)
   circle_crop?: boolean;
   circle_crop_background?: string;
   dpi: number | null;

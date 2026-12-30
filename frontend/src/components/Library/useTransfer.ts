@@ -8,7 +8,7 @@ import type { TransferState } from './TransferResultDialog';
 
 /**
  * Runs one bridge call and keeps its state for `TransferResultDialog`. The native dialog opens in the shell's main
- * process; the page waits. A cancelled dialog closes without a result.
+ * process; the page waits. A canceled dialog closes without a result.
  */
 export function useTransfer() {
   const [state, setState] = useState<TransferState>({ phase: 'idle' });

@@ -76,7 +76,7 @@ async function names(query: string): Promise<string[]> {
 describe('GET /batches/ filters (A-31)', () => {
   it('searches names and descriptions, taking % and _ literally', async () => {
     await batch('Spring campaign');
-    await batch('Winter', [], { description: 'for the spring catalogue' });
+    await batch('Winter', [], { description: 'for the spring catalog' });
     await batch('100% done');
     await batch('1000 done');
     expect(await names('search=spring')).toEqual(['Spring campaign', 'Winter']);

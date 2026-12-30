@@ -373,9 +373,9 @@ describe('the task bodies in the composed app, with the real confined workers', 
   );
 });
 
-describe('a cancelled job', () => {
+describe('a canceled job', () => {
   it(
-    'stays cancelled whatever the queue does next, and keeps no output',
+    'stays canceled whatever the queue does next, and keeps no output',
     async () => {
       const created = await call('POST', '/api/v1/jobs/', {
         image_ids: [imageId],

@@ -237,8 +237,8 @@ describe('the pre-admission estimate', () => {
 
   it('rounds a big quotient once, to the nearest double with ties to even', () => {
     const two53 = 2n ** 53n;
-    expect(trueDivide(two53 + 1n, 1n)).toBe(2 ** 53); // a tie: down to the even neighbour
-    expect(trueDivide(two53 + 3n, 1n)).toBe(2 ** 53 + 4); // a tie: up to the even neighbour
+    expect(trueDivide(two53 + 1n, 1n)).toBe(2 ** 53); // a tie: down to the even neighbor
+    expect(trueDivide(two53 + 3n, 1n)).toBe(2 ** 53 + 4); // a tie: up to the even neighbor
     expect(trueDivide((two53 + 1n) * 4n + 1n, 4n)).toBe(2 ** 53 + 2); // past the tie: up
     expect(trueDivide(10n ** 400n, 3n * 10n ** 399n)).toBe(10 / 3);
     expect(trueDivide(1n, 3n)).toBe(1 / 3);

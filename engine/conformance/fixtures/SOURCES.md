@@ -11,14 +11,14 @@ JPEG quality 85 without metadata. To replace one, change its recipe and record t
 
 | File                   | Source                                                                                | Change                                                | Stands for                |
 | ---------------------- | ------------------------------------------------------------------------------------- | ----------------------------------------------------- | ------------------------- |
-| hazy_landscape.jpg     | Kodak `kodim16`                                                                       | contrast lowered towards a pale grey-blue             | a scene seen through haze |
+| hazy_landscape.jpg     | Kodak `kodim16`                                                                       | contrast lowered toward a pale gray-blue              | a scene seen through haze |
 | underexposed.jpg       | Kodak `kodim13`                                                                       | two and a half stops under                            | shadow recovery           |
 | color_cast_warm.jpg    | Kodak `kodim21`                                                                       | red up, blue down                                     | white balance             |
 | overexposed_bright.jpg | Kodak `kodim20`                                                                       | two stops over, clipped                               | highlight recovery        |
 | noisy_lowlight.jpg     | Kodak `kodim08`                                                                       | three stops under, seeded Gaussian noise of 14 levels | denoising                 |
-| faded_vintage.jpg      | Kodak `kodim03`                                                                       | saturation to 40%, blacks lifted, a yellow tint       | faded colours             |
+| faded_vintage.jpg      | Kodak `kodim03`                                                                       | saturation to 40%, blacks lifted, a yellow tint       | faded colors              |
 | moire_feathers.jpg     | Kodak `kodim23`                                                                       | two beating gratings multiplied over the feathers     | moiré removal             |
-| vignetted_lens.jpg     | Kodak `kodim07`                                                                       | corners darkened with the distance from the centre    | vignette correction       |
+| vignetted_lens.jpg     | Kodak `kodim07`                                                                       | corners darkened with the distance from the center    | vignette correction       |
 | portrait_1.jpg         | NASA jsc2003e41874, official portrait of Terrence W. Wilcutt (Robert Markowitz, 2003) | cropped square                                        | a portrait                |
 | portrait_2.jpg         | NASA jsc2010e013041, official portrait of Mike Anderson (Robert Markowitz)            | cropped square                                        | a portrait                |
 | portrait_3.jpg         | NASA S62-05540, official portrait of John H. Glenn Jr. (1962)                         | cropped square                                        | a portrait                |
@@ -30,7 +30,7 @@ JPEG quality 85 without metadata. To replace one, change its recipe and record t
   guidelines ask that they not be used to imply endorsement.
 - **Kodak:** the Kodak Lossless True Color Image Suite, from <https://r0k.us/graphics/kodak/>. That page says: "It is my
   understanding they have been released by the Eastman Kodak Company for unrestricted usage." It is the site owner's
-  statement; no licence text from Kodak was found. The maintainer accepted these pictures for this repository
+  statement; no license text from Kodak was found. The maintainer accepted these pictures for this repository
   (2026-12-27). The suite is a standard test set for image compression.
 
 ### Pictures made from them
@@ -52,7 +52,7 @@ recorded from them, and are frozen.
 
 The three-quarter face is the cut `[60:280, 440:580]` (rows, columns) of `group_scene.jpg`.
 
-`kit.json`'s `skew_angle_hazy.png` is OpenCV's median line angle on `fixtures/cv/hazy.png`, in degrees: `Canny(grey, 50,
+`kit.json`'s `skew_angle_hazy.png` is OpenCV's median line angle on `fixtures/cv/hazy.png`, in degrees: `Canny(gray, 50,
 150)`, then `HoughLinesP(edges, 1, pi / 180, 80, minLineLength=100, maxLineGap=10)`, vertical lines left out and angles
 past 45 degrees brought back by 90.
 
@@ -63,5 +63,5 @@ Fetched 2026-11-22. The download was checked against the checksum its source pub
 - **File:** face_portrait_nasa.jpg
 - **Source:** [Wikimedia Commons: Neil Armstrong pose.jpg](https://commons.wikimedia.org/wiki/File:Neil_Armstrong_pose.jpg) (NASA photo S69-31741, 1969-07-01), original SHA-1 `e75ad508ea394877b0a815109e7696db20de0d01`; resized to 410x512
 - **Author:** NASA
-- **Licence:** Public domain (a work of the US federal government; NASA's media guidelines ask that it not be used to imply endorsement)
+- **License:** Public domain (a work of the US federal government; NASA's media guidelines ask that it not be used to imply endorsement)
 - **Purpose:** One frontal face for `face_detect` (Haar cascade): one box, at (208, 100), 82x82

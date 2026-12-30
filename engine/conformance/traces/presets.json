@@ -121,7 +121,7 @@
               "quality": 90,
               "circle_crop": false,
               "max_file_bytes": null,
-              "notes": "108 dp at xxxhdpi; the centred 66 dp (264 px) is never masked",
+              "notes": "108 dp at xxxhdpi; the centered 66 dp (264 px) is never masked",
               "source": "Android adaptive icons: https://developer.android.com/develop/ui/views/launch/icon_design_adaptive"
             },
             {
@@ -226,7 +226,7 @@
               "quality": 90,
               "circle_crop": false,
               "max_file_bytes": null,
-              "notes": "288 dp at xxxhdpi, without an icon background; keep the artwork inside the centred 192 dp circle. Android asks for a vector drawable; this is the raster size",
+              "notes": "288 dp at xxxhdpi, without an icon background; keep the artwork inside the centered 192 dp circle. Android asks for a vector drawable; this is the raster size",
               "source": "Android, splash screen dimensions: https://developer.android.com/develop/ui/views/launch/splash-screen"
             },
             {
@@ -241,7 +241,7 @@
               "quality": 90,
               "circle_crop": false,
               "max_file_bytes": null,
-              "notes": "240 dp at xxxhdpi, with an icon background; keep the artwork inside the centred 160 dp circle",
+              "notes": "240 dp at xxxhdpi, with an icon background; keep the artwork inside the centered 160 dp circle",
               "source": "Android, splash screen dimensions: https://developer.android.com/develop/ui/views/launch/splash-screen"
             },
             {
@@ -901,7 +901,7 @@
               "quality": 90,
               "circle_crop": false,
               "max_file_bytes": 6291456,
-              "notes": "YouTube's minimum. Keep text and logos inside the centred 1235 x 338 safe area, all that every device shows; YouTube recommends 2560 x 1440 for TV",
+              "notes": "YouTube's minimum. Keep text and logos inside the centered 1235 x 338 safe area, all that every device shows; YouTube recommends 2560 x 1440 for TV",
               "source": "docs/reference/processing.md, Platform size presets; safe area and limit: YouTube Help, Manage your channel branding: https://support.google.com/youtube/answer/10456525 (read 2026-11-02)"
             },
             {

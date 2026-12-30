@@ -253,8 +253,9 @@ function T-proofs-publish { Node (@('e2e/proofs/tools/publish.mjs') + $Rest) }
 
 function T-spdx-check { Node @($SpdxTool, '--check') }
 function T-spdx { Node @($SpdxTool, '--write') }
+function T-spelling-check { Node @('scripts/spelling.mjs') }
 
-function T-ci { T-engine-check; T-engine-build; T-lint-frontend; T-test-frontend; T-build-frontend; T-desktop-check; T-e2e-typecheck; T-spdx-check }
+function T-ci { T-engine-check; T-engine-build; T-lint-frontend; T-test-frontend; T-build-frontend; T-desktop-check; T-e2e-typecheck; T-spdx-check; T-spelling-check }
 
 # A subset of the engine's tests, no coverage gate: imageprep.cmd engine-vitest packages/procs/test/host.test.ts -t answers
 function T-engine-vitest {

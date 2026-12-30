@@ -38,7 +38,7 @@ const EXEMPT = [
 ];
 const EXEMPT_PREFIXES = [
   'engine/conformance/', // recorded traces, goldens and vectors; the two tests inside are headed below
-  'engine/notices/', // third-party licence texts
+  'engine/notices/', // third-party license texts
   'node_modules/',
 ];
 // The same two folders of one package.

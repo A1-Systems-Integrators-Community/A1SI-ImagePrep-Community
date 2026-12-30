@@ -32,7 +32,7 @@ const WHOLE_8192 = 'Use a whole number from 1 to 8192';
 const RATIO_REQUIRED = 'Enter a ratio, e.g. 16:9';
 const RATIO_FORMAT = 'Use W:H, e.g. 16:9';
 const RATIO_POSITIVE = 'Both numbers must be at least 1';
-const RATIO_HINT = 'Largest centred crop with this ratio';
+const RATIO_HINT = 'Largest centered crop with this ratio';
 
 function startWith(options: Partial<ProcessingOptions>) {
   useProcessingStore.setState({ currentOptions: { ...defaultOptions(), ...options } });

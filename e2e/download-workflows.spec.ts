@@ -58,7 +58,7 @@ async function expectZip(dl: Saved, name: RegExp, entries: string[]): Promise<vo
 }
 
 // An output is named "<image>_<label>_<width>x<height>.<format>" (library-api download-names.ts); a job with inline
-// options is labelled "Custom (inline)" (jobs-api), and the 800x600 JPEG comes out 640x480. The
+// options is labeled "Custom (inline)" (jobs-api), and the 800x600 JPEG comes out 640x480. The
 // size tells two inline runs apart, and a second identical run would be "... (2).webp". The thumbnails are
 // not variants, so they are in no ZIP.
 const JOB_OUTPUT = 'test-photo_Custom (inline)_640x480.webp';

@@ -90,7 +90,7 @@ export interface WorkerOptions {
   fontconfigXml?: (cacheDir: string) => string;
   /**
    * A worker serves ONE request unless this is set: a second `call` is refused, so a worker that has parsed one
-   * file (or organisation's) bytes never sees another's. Only a test of the protocol itself sets it.
+   * file (or organization's) bytes never sees another's. Only a test of the protocol itself sets it.
    */
   reuse?: boolean;
   /** For tests: what ends the tree when the host kills (default `killTree`). */

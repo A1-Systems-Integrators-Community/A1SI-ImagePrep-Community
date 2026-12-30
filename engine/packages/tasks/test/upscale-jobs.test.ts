@@ -90,7 +90,7 @@ const start = async (id: string) => {
 };
 
 describe('progress of an upscaling image', () => {
-  it('only grows, names each step, and leaves the job clean afterwards', async () => {
+  it('only grows, names each step, and leaves the job clean afterward', async () => {
     await sql`CREATE TABLE plog (stage TEXT, value REAL)`.execute(w.db);
     await sql`CREATE TRIGGER plog_t AFTER UPDATE OF image_progress ON processing_processingjob
       BEGIN INSERT INTO plog VALUES (new.stage, new.image_progress); END`.execute(w.db);
@@ -149,7 +149,7 @@ describe("the upscale child's memory cap", () => {
 });
 
 describe('a cancel between the two halves', () => {
-  it('stops before the upscale, keeps nothing, and leaves one cancelled row naming the step', async () => {
+  it('stops before the upscale, keeps nothing, and leaves one canceled row naming the step', async () => {
     await w.close();
     rmSync(scratch, { recursive: true, force: true });
     let jobId = '';
@@ -158,7 +158,7 @@ describe('a cancel between the two halves', () => {
       const inner = inProcessRunIn(calls as never);
       return (async (kind: never, payload: never, limits: never) => {
         const out = await inner(kind, payload, limits);
-        // the job is cancelled while the first half's answer is on its way back
+        // the job is canceled while the first half's answer is on its way back
         if ((payload as { phase?: string }).phase === 'head') {
           await ref
             .db!.updateTable('processing_processingjob')
@@ -221,7 +221,7 @@ describe('an upscale stopped by the queue, not by a cancel', () => {
     await ran;
     await stopped;
     expect(await member()).toEqual({ status: 'queued', crashes: 0, result: null });
-    expect(await history(id)).toEqual([]); // no "Cancelled by the user."
+    expect(await history(id)).toEqual([]); // no "Canceled by the user."
     await w.jobs.runPending();
     expect((await job(id)).status).toBe('completed');
     expect((await history(id)).map((h) => h.operation)).toEqual([
@@ -246,7 +246,7 @@ describe('an upscale stopped by the queue, not by a cancel', () => {
   });
 });
 
-describe('discarding a cancelled image', () => {
+describe('discarding a canceled image', () => {
   it("does nothing for an image that does not exist or is another organization's, and leaves other jobs' images alone", async () => {
     const a = await w.addImage();
     const b = await w.addImage({ org: 2 });

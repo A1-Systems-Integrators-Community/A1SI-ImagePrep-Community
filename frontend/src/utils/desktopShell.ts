@@ -31,7 +31,7 @@ export type ShellResult =
       stopped?: 'cancelled';
     }
   | { kind: 'exported'; counts: Record<string, number>; bytes: number; missingFiles: number }
-  /** A cancelled export: no file was written. */
+  /** A canceled export: no file was written. */
   | { kind: 'export-cancelled' }
   | {
       kind: 'library-imported';
@@ -48,7 +48,7 @@ export type DownloadRequest =
   | { kind: 'image' | 'variants' | 'batch' | 'job'; id: string }
   | { kind: 'platform'; id: string; platform: string };
 
-/** The imports and exports that show how far they have got and can be cancelled; one runs at a time. */
+/** The imports and exports that show how far they have got and can be canceled; one runs at a time. */
 export type TransferOperation =
   'import-images' | 'import-folder' | 'export-library' | 'import-library';
 
@@ -96,7 +96,7 @@ export interface ImageprepShell {
   /** Opens the application menu: the menu bar goes with the title bar on Windows and Linux. */
   popupMenu?(): Promise<void>;
   /**
-   * The OS accent colour as `#rrggbb` (macOS and Windows; null elsewhere): Chromium in Electron cannot read it
+   * The OS accent color as `#rrggbb` (macOS and Windows; null elsewhere): Chromium in Electron cannot read it
    * itself. The page asks at start and when the window gets focus, since an accent change fires no event.
    */
   getAccent?(): Promise<string | null>;

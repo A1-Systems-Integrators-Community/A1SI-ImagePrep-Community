@@ -166,7 +166,7 @@ vi.mock('@/components/Processing/JobList', () => ({
         data-testid="job-complete-cancelled"
         onClick={() => onJobComplete?.('job-1', 'cancelled')}
       >
-        cancelled
+        canceled
       </button>
     </div>
   ),
@@ -529,7 +529,7 @@ describe('BatchDetail page', () => {
     expect(api.removeImagesFromBatch).toHaveBeenCalledWith('batch-1', ['img-1', 'img-2']);
   });
 
-  it('cancelling the Remove dialog does NOT call removeImagesFromBatch', async () => {
+  it('canceling the Remove dialog does NOT call removeImagesFromBatch', async () => {
     const api = await import('@/api/endpoints');
     vi.mocked(api.removeImagesFromBatch).mockClear();
     selectedIds = new Set(['img-1']);
@@ -699,7 +699,7 @@ describe('BatchDetail page', () => {
     addToast.mockClear();
     fetchBatchImages.mockClear();
     fireEvent.click(screen.getByTestId('job-complete-cancelled'));
-    // cancelled is not in the if/else if chain → no toast
+    // canceled is not in the if/else if chain → no toast
     expect(addToast).not.toHaveBeenCalled();
     // But fetchBatchImages should still be called
     expect(fetchBatchImages).toHaveBeenCalled();

@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: 2025-2026 A1 Systems Integrators LLC
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 
-// A worker entry for the queue's tests: the op in the payload picks the behaviour (hog, dies, sleeps and the like), run as a real child of the `pipeline` profile.
+// A worker entry for the queue's tests: the op in the payload picks the behavior (hog, dies, sleeps and the like), run as a real child of the `pipeline` profile.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { serveWorker } from '@imageprep/procs';
 

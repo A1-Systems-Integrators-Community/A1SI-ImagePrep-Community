@@ -20,7 +20,7 @@ export interface Rect {
 }
 
 export interface WindowState {
-  /** The window's place; absent when it is to be centred (first launch, or its screen is gone). */
+  /** The window's place; absent when it is to be centered (first launch, or its screen is gone). */
   x?: number;
   y?: number;
   width: number;

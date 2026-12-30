@@ -3,7 +3,7 @@
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 
 // The decoder and JPEG encoder the scorer uses, behind a seam. `sharpCodec` reads the stored
-// values (no orientation, no colour conversion unless the scorer asks for sRGB), which `pixels`'
+// values (no orientation, no color conversion unless the scorer asks for sRGB), which `pixels`'
 // `decode` does not offer; it takes `pixels`' guards first: `probe` (the loader allow-list of `configureSharp`, the
 // magic bytes, a polyglot refused, size and dimension limits before decoding) and `validIcc` (a profile reaches lcms
 // only when it is sound; otherwise the image counts as untagged, as `pixels` ignores it).
@@ -22,7 +22,7 @@ import { isMultiPictureJpeg } from './mpf.js';
 
 export type ImageFormat = 'jpeg' | 'mpo' | 'png' | 'webp' | 'avif' | 'tiff' | 'other';
 
-/** 8-bit interleaved pixels: grey (1 channel) or RGB (3). Alpha is dropped: no scoring test reads it. */
+/** 8-bit interleaved pixels: gray (1 channel) or RGB (3). Alpha is dropped: no scoring test reads it. */
 export interface PixelImage {
   width: number;
   height: number;
@@ -42,7 +42,7 @@ export interface DecodedImage extends PixelImage {
 }
 
 export interface Codec {
-  /** Decode with no colour conversion: the stored values. */
+  /** Decode with no color conversion: the stored values. */
   decode(bytes: Uint8Array): Promise<DecodedImage>;
   /** Encode as JPEG at `quality`, subsampled 4:2:0 or 4:4:4. */
   encodeJpeg(
@@ -90,7 +90,7 @@ export const sharpCodec: Codec = {
     const raw = async (convert: boolean): Promise<PixelImage> => {
       let image = sharp(input, { failOn: DECODE_FAIL_ON });
       if (!convert) image = image.keepIccProfile();
-      // grey stays grey; everything else is RGB without alpha (dropped, not flattened)
+      // gray stays gray; everything else is RGB without alpha (dropped, not flattened)
       const space = String(meta.space);
       const grey =
         space === 'b-w' || space === 'grey16' || meta.channels === 1 || meta.channels === 2;

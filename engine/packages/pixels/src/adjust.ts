@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: 2025-2026 A1 Systems Integrators LLC
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 
-// Exposure, tone and colour adjustments, unsharp mask and clarity.
+// Exposure, tone and color adjustments, unsharp mask and clarity.
 // Each function takes an 8-bit RGB raster (the pipeline sets an alpha channel aside first) and returns a new one.
 // The enhance factors and the autocontrast follow Pillow's `ImageEnhance` and `ImageOps.autocontrast` exactly (class X
 // where the arithmetic is integer); the LAB and HSV steps use OpenCV's conversions (lab.ts) and agree to a level or so.
@@ -316,7 +316,7 @@ export function toneCurve(r: Raster, preset: string): Raster {
   });
 }
 
-/** `vibrance`: boost less-saturated colours more (HSV, OpenCV's 8-bit hue range). */
+/** `vibrance`: boost less-saturated colors more (HSV, OpenCV's 8-bit hue range). */
 export function vibrance(r: Raster, amount: number): Raster {
   if (amount === 0) return r;
   const src = rgb(r);

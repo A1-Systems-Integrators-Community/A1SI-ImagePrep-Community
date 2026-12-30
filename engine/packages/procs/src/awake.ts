@@ -4,7 +4,7 @@
 
 /**
  * Time awake. A limit on work is a limit on running, and a computer that sleeps runs nothing: but on macOS and Windows
- * every clock and timer Node has goes on meanwhile, so an hour's sleep looked like an hour's work, and the picture in hand
+ * every clock and timer Node has goes on meanwhile, so an hour's sleep looked like an hour's work, and the current picture
  * failed as it woke. This clock is looked at every second, and a longer step counts as `MOST_MS` at most.
  */
 const TICK_MS = 1000;

@@ -6,7 +6,7 @@
  * E2E tests for the image grid's keyboard shortcuts on /images, with three images: Ctrl/Cmd+A selects all,
  * Escape clears the selection, and Delete or Backspace with a selection opens the delete confirmation, whose
  * Cancel keeps every image. With nothing selected, Delete opens nothing. Then the confirmation deletes: one image
- * ticked in the list view (Delete works while its checkbox has focus), then the two left after Ctrl/Cmd+A.
+ * checked in the list view (Delete works while its checkbox has focus), then the two left after Ctrl/Cmd+A.
  *
  * Serial: the tests share the three images, and the last two delete them. No route stubs.
  */
@@ -105,7 +105,7 @@ test.describe.serial('Keyboard shortcuts', () => {
     assertNoErrors();
   });
 
-  test('KS6: In the list view, Delete with a ticked checkbox focused deletes that image', async ({ page }) => {
+  test('KS6: In the list view, Delete with a checked checkbox focused deletes that image', async ({ page }) => {
     const assertNoErrors = trackConsoleErrors(page);
     await openWithThreeImages(page);
     await switchView(page, 'List view');

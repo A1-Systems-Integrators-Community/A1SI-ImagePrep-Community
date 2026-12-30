@@ -118,7 +118,7 @@ const STAGE_CHUNK = 1 << 20;
 /**
  * Puts the user's file in the private folder as a regular file under a fixed neutral name and returns where and how
  * big. Everything after this (the header probe, the decode) reads the STAGED copy: a swap of the original
- * between probe and decode, a link to `~/.ssh`, a file that names its neighbours, and a path with a comma or a star in it
+ * between probe and decode, a link to `~/.ssh`, a file that names its neighbors, and a path with a comma or a star in it
  * all stop mattering.
  *
  * The source is opened once (`O_NOFOLLOW | O_NONBLOCK` where the OS has them) and judged by `fstat` on that descriptor:

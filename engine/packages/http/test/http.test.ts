@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: 2025-2026 A1 Systems Integrators LLC
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 
-// The app's behaviour behind the gate: health, the error bodies, headers, JSON only, the guards and the account's
+// The app's behavior behind the gate: health, the error bodies, headers, JSON only, the guards and the account's
 // endpoints.
 import { connect } from 'node:net';
 import { describe, expect, it } from 'vitest';

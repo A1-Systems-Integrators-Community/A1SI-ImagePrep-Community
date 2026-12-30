@@ -224,7 +224,7 @@ describe("a module's steps in a job", () => {
       runIn: (sent) => {
         const inner = inProcessRunIn(sent, [sketchModule]);
         return (async (kind: never, payload: never, limits: { onProgress?(f: number): void }) => {
-          // the job is cancelled between the worker's start and its first step's report
+          // the job is canceled between the worker's start and its first step's report
           let flipped: Promise<unknown> | null = null;
           const onProgress = (fraction: number) => {
             flipped ??= ref

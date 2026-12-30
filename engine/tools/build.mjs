@@ -79,7 +79,7 @@ for (const { dir } of packages) {
   }
 }
 // The files the packages read by path (`new URL('../assets/...', import.meta.url)` points outside the bundle), kept
-// beside the bundle in `dist/assets/` with their licence texts: the YuNet model (cv), the watermark font (pixels).
+// beside the bundle in `dist/assets/` with their license texts: the YuNet model (cv), the watermark font (pixels).
 // The packaged engine reads them from here (`package-stage.mjs`).
 const ASSETS = [
   ['cv', 'face_detection_yunet_2023mar.onnx'],

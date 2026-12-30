@@ -69,7 +69,7 @@ export const BATCH_COMPLETE_TASK = {
 } as const;
 
 export const FAILURE_MESSAGES: Readonly<Record<string, string>> = {
-  cancelled: 'Cancelled.',
+  cancelled: 'Canceled.',
   error: 'Processing failed unexpectedly.',
   timeout: 'Processing took longer than its time limit.',
   memory: 'Processing needed more memory than is allowed.',
@@ -116,7 +116,7 @@ const noOutcome = (id: string, status: ImageResult['status'], error?: string): I
 const CONTROL = /[\u0000-\u001f\u007f-\u009f\u2028\u2029]/g;
 export const cleanMessage = (text: string, roots: readonly string[] = []): string => {
   let out = text;
-  // defence in depth: the app's folders (the data folder holds the user's name) never reach a stored message
+  // defense in depth: the app's folders (the data folder holds the user's name) never reach a stored message
   for (const root of roots) if (root.length > 3) out = out.split(root).join('<data>');
   return out.replace(CONTROL, ' ').trim().slice(0, 500);
 };
@@ -235,7 +235,7 @@ export function createImageRun(deps: ImageRunDeps) {
     });
   }
 
-  /** A cancelled image leaves no trace but one history row: the half-run's rows and any output are removed. */
+  /** A canceled image leaves no trace but one history row: the half-run's rows and any output are removed. */
   async function discardCancelled(jobId: string, org: number, imageId: string, stepName: string) {
     const jid = bodyUuid(jobId);
     const iid = bodyUuid(imageId);
@@ -270,7 +270,7 @@ export function createImageRun(deps: ImageRunDeps) {
           operation: 'cancelled',
           parameters: JSON.stringify(stepName ? { during: stepName } : {}),
           status: 'skipped',
-          error_message: 'Cancelled by the user.',
+          error_message: 'Canceled by the user.',
           duration_ms: null,
           created_at: toDbDate(new Date()),
           image_id: iid,
@@ -302,7 +302,7 @@ export function createImageRun(deps: ImageRunDeps) {
       ctx.log(`Job not found while processing an image`);
       return noOutcome(imageArg, 'failed', 'Job not found');
     }
-    if (job.status === 'cancelled') return noOutcome(imageArg, 'skipped', 'Job cancelled');
+    if (job.status === 'cancelled') return noOutcome(imageArg, 'skipped', 'Job canceled');
     const imageId = bodyUuid(imageArg);
     const image =
       imageId === null
@@ -389,7 +389,7 @@ export function createImageRun(deps: ImageRunDeps) {
       const beginUpTo = (k: number) => {
         chain = chain
           .then(async () => {
-            // (once cancelled no later step begins: the history says which one was running)
+            // (once canceled no later step begins: the history says which one was running)
             while (!cancelled && begun < k && begun < names.length - 1) {
               begun += 1;
               stepName = names[begun]!;
@@ -528,7 +528,7 @@ export function createImageRun(deps: ImageRunDeps) {
         void (files2 = null);
       }
       await settle();
-      await progress.checkCancelled(); // nothing is stored for a cancelled job
+      await progress.checkCancelled(); // nothing is stored for a canceled job
 
       // ---- store -------------------------------------------------------------------------------------------
       const first = head ?? answer;
@@ -646,7 +646,7 @@ export function createImageRun(deps: ImageRunDeps) {
     } catch (error) {
       if (cancelled || error instanceof TaskCancelled) {
         await discardCancelled(jobArg, org, imageArg, stepName);
-        return noOutcome(imageArg, 'skipped', 'Job cancelled');
+        return noOutcome(imageArg, 'skipped', 'Job canceled');
       }
       // a worker killed for time or memory, a crash, a cancel or a stop is the task's outcome, not an image's failure
       if (error instanceof ProcError && error.kind !== 'failed') throw error;
@@ -665,7 +665,7 @@ export function createImageRun(deps: ImageRunDeps) {
     const job = await loadJob(String(jobArg), org);
     if (reason === 'cancelled') {
       if (job) await discardCancelled(String(jobArg), org, String(imageArg), '');
-      return noOutcome(String(imageArg), 'skipped', 'Job cancelled');
+      return noOutcome(String(imageArg), 'skipped', 'Job canceled');
     }
     const message = FAILURE_MESSAGES[reason] ?? FAILURE_MESSAGES.error!;
     if (job) await recordFailure(String(jobArg), org, String(imageArg), message);
@@ -743,7 +743,7 @@ export function createImageRun(deps: ImageRunDeps) {
       await largestPixels(imageIds, org, snapshot as Options),
       upscaling ? deps.upscale.limits() : undefined,
     );
-    // The status change and the queued group are one commit: a cancel since the read stays cancelled, nothing is queued
+    // The status change and the queued group are one commit: a cancel since the read stays canceled, nothing is queued
     await tx(db, async (trx) => {
       const started = await trx
         .updateTable('processing_processingjob')
@@ -786,7 +786,7 @@ export function createImageRun(deps: ImageRunDeps) {
     return null;
   };
 
-  /** `batch_complete`: the group's callback finalises the job from the members' results. */
+  /** `batch_complete`: the group's callback finalizes the job from the members' results. */
   async function batchComplete([results]: [unknown[]], ctx: TaskContext): Promise<void> {
     const jobArg = ctx.kwargs['job_id'];
     const org = orgOf(ctx.kwargs['organization_id']);

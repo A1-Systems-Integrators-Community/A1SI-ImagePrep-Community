@@ -7,7 +7,7 @@
 import { isUnicodeDigits, trimSpace } from '@imageprep/contract';
 import { StepError } from './types.js';
 
-/** Round to an integer, halves to the even neighbour (JavaScript's `Math.round` goes up). */
+/** Round to an integer, halves to the even neighbor (JavaScript's `Math.round` goes up). */
 export function roundHalfEven(x: number): number {
   const f = Math.floor(x);
   const diff = x - f;

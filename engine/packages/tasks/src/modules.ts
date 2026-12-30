@@ -14,13 +14,13 @@ import type {
   Raster,
 } from '@imageprep/pixels';
 
-/** The colour spaces a job works in (`color_profile`). */
+/** The color spaces a job works in (`color_profile`). */
 export type WorkingSpace = 'srgb' | 'display_p3' | 'adobe_rgb';
 
 /** What the task gives a module that decodes a file. */
 export interface DecodeRun {
   options: Options;
-  /** The colour space the pixels are to be in. */
+  /** The color space the pixels are to be in. */
   space: WorkingSpace;
   /** The data folder's temp root (`workerTempRoot`): where the module's child makes its folder. */
   tempRoot: string;

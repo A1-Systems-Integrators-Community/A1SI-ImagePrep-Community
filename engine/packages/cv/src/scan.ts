@@ -2,8 +2,8 @@
 // SPDX-FileCopyrightText: 2025-2026 A1 Systems Integrators LLC
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 
-// Scanned-image fixes: despeckle, dust and scratches, moire, descreen, auto trim, binarize, colour
-// cast, faded photos, negatives and page curvature. Colour-only steps get RGB (the pipeline sets the alpha aside);
+// Scanned-image fixes: despeckle, dust and scratches, moire, descreen, auto trim, binarize, color
+// cast, faded photos, negatives and page curvature. Color-only steps get RGB (the pipeline sets the alpha aside);
 // auto trim and dewarp handle an alpha channel themselves.
 import { StepError, autoLevels, lab8ToRgb, luma, rgbToLab8, type Raster } from '@imageprep/pixels';
 import { canny, clahe, fft2Planes, gaussianKernel, separableBlur } from '@imageprep/scoring';
@@ -112,7 +112,7 @@ function roll(p: Float32Array, h: number, w: number, sy: number, sx: number): vo
 }
 
 /**
- * `moire_removal`: per channel, the centred spectrum's periodic peaks (log magnitude above a 5-sigma blur of itself by
+ * `moire_removal`: per channel, the centered spectrum's periodic peaks (log magnitude above a 5-sigma blur of itself by
  * (2 - strength/100) standard deviations, between 5% and 90% of the radius) are scaled down by up to 90%, through a
  * mask blurred with sigma 2. Float32 planes, one channel at a time.
  */
@@ -212,7 +212,7 @@ export function cropRaster(
 }
 
 /**
- * `auto_trim`: the border colour is the per-channel median of the four corners; the image is cropped to the box of
+ * `auto_trim`: the border color is the per-channel median of the four corners; the image is cropped to the box of
  * pixels farther than fuzz x 2.55 from it (float32 distances). Alpha is kept; an image that is
  * all border comes back as it was.
  */
@@ -253,7 +253,7 @@ export function autoTrim(r: Raster, fuzz = 10): Raster {
 /** The largest `binarize_block_size` the adaptive and Sauvola methods take (accepted.json A-C04). */
 export const MAX_BINARIZE_BLOCK = 999;
 
-/** `binarize`: Otsu, adaptive Gaussian (block made odd, at least 3, C 2) or Sauvola; the result is grey as RGB. */
+/** `binarize`: Otsu, adaptive Gaussian (block made odd, at least 3, C 2) or Sauvola; the result is gray as RGB. */
 export function binarize(
   r: Raster,
   method: unknown = 'otsu',
@@ -290,7 +290,7 @@ export function binarize(
   return withSamples(r, out);
 }
 
-/** `remove_color_cast`: grey world (`auto`), or fixed float32 gains for `warm` and `cool`; anything else no change. */
+/** `remove_color_cast`: gray world (`auto`), or fixed float32 gains for `warm` and `cool`; anything else no change. */
 export function removeColorCast(r: Raster, target: unknown = 'auto'): Raster {
   const src = rgbSamples(r);
   const n = r.width * r.height;
@@ -317,7 +317,7 @@ export function removeColorCast(r: Raster, target: unknown = 'auto'): Raster {
   return withSamples(r, out);
 }
 
-/** Colour boost by `factor` (Pillow's `ImageEnhance.Color`): each sample blended with the pixel's luma, in float32. */
+/** Color boost by `factor` (Pillow's `ImageEnhance.Color`): each sample blended with the pixel's luma, in float32. */
 function enhanceColor(src: Uint8Array, factor: number): Uint8Array {
   const out = new Uint8Array(src.length);
   const f = f32(factor);
@@ -336,7 +336,7 @@ function enhanceColor(src: Uint8Array, factor: number): Uint8Array {
 
 /**
  * `restore_faded`: autocontrast (as `pixels` does it; cutoff max(0.5, 0.02 x strength)), then above 20 CLAHE on LAB
- * lightness (clip 1.5 + 2 x strength/100, 8 x 8 tiles), then above 10 a colour boost of up to 1.5.
+ * lightness (clip 1.5 + 2 x strength/100, 8 x 8 tiles), then above 10 a color boost of up to 1.5.
  */
 export function restoreFaded(r: Raster, strength = 50): Raster {
   rgbSamples(r);
@@ -374,7 +374,7 @@ export function invertNegative(r: Raster): Raster {
 
 // ---- content dewarp ----------------------------------------------------------------------------------------------
 
-/** Least squares polynomial of `degree` through (xs, ys), as `np.polyfit` (on a centred, scaled x). */
+/** Least squares polynomial of `degree` through (xs, ys), as `np.polyfit` (on a centered, scaled x). */
 export function polyfit(
   xs: number[],
   ys: number[],

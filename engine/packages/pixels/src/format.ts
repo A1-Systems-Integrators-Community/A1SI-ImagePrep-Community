@@ -133,7 +133,7 @@ export function insertIccIntoJpeg(jpeg: Uint8Array, icc: Uint8Array): Uint8Array
 
 /**
  * The density, and nothing else: a JFIF density (inches) in a JPEG when a `dpi` is set, a `pHYs`
- * chunk in a PNG when a `dpi` is set and none otherwise (libvips writes its own, 1000 pixels per metre, and with a
+ * chunk in a PNG when a `dpi` is set and none otherwise (libvips writes its own, 1000 pixels per meter, and with a
  * `dpi` that would be a second one, and a reader may take the last). WebP and AVIF carry none.
  * libvips' `withMetadata({density})` was not used: it also writes an EXIF block (with ColorSpace and the pixel
  * dimensions) and an sRGB profile into every format, which no output here has.
@@ -274,7 +274,7 @@ export async function encodeToTargetSize(
   let low = minQ;
   let high = maxQ - 1;
   while (low <= high) {
-    if (options.signal?.aborted) throw new StepError('The job was cancelled.');
+    if (options.signal?.aborted) throw new StepError('The job was canceled.');
     const mid = Math.floor((low + high) / 2);
     const candidate = await at(mid);
     if (candidate.length <= options.targetBytes) {

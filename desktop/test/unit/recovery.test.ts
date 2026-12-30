@@ -106,7 +106,7 @@ describe('recover', () => {
     const first = messages.map(([message]) => message.split('\n')[0]);
     expect(first[2]).toContain('not one of this library');
     expect(first[3]).toContain('not one of this library');
-    expect(first[4]).toContain('damaged'); // the cancelled confirmation says nothing new
+    expect(first[4]).toContain('damaged'); // the canceled confirmation says nothing new
     expect(first[5]).toContain('not a sound backup');
     expect(first[6]).toContain('newer version');
     expect(first[7]).toContain('was not replaced');

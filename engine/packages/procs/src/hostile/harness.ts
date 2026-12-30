@@ -9,7 +9,7 @@
  *
  * An owner plugs in with a slot (`ImageSlot`) naming its worker entries; this file has no test runner in it. `verdict` says what an outcome should have been; a test wraps it in `expect`. Three configurations per case:
  *  - **full**: every layer on. The case must be stopped, by the layer the case names.
- *  - **no admission**: the pre-admission is off, the watchdog on. The watchdog must stop it (defence in depth).
+ *  - **no admission**: the pre-admission is off, the watchdog on. The watchdog must stop it (defense in depth).
  *  - **uncontained**: both off. The case must NOT be stopped by the layer under test (the control: the suite can fail).
  * `IMAGEPREP_HOSTILE_MUTATE=admission|watchdog|all` makes a suite run with a layer removed: it must then fail.
  */

@@ -238,7 +238,7 @@ describe('the pixel tests on small inputs', () => {
     expect(checkFrequencySpectrum(flat, 200, 200)).toBeGreaterThan(0);
   });
 
-  it('read structure: blocks, vignetting, fringing, saturation, grey images', () => {
+  it('read structure: blocks, vignetting, fringing, saturation, gray images', () => {
     // 8-pixel blocks of different brightness: boundary gradients dominate
     const blocks = grey(
       160,
@@ -300,7 +300,7 @@ describe('the double-compression test', () => {
     ).toBe(0.5);
   });
 
-  it('copes with a grey source, a size change and a lossless codec', async () => {
+  it('copes with a gray source, a size change and a lossless codec', async () => {
     const g: PixelImage = {
       width: 96,
       height: 96,

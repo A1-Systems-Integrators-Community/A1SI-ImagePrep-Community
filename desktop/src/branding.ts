@@ -29,7 +29,7 @@ export function iconFile(directory: string, size: 16 | 32 | 48 | 64 | 512): stri
 }
 
 /**
- * macOS's menu bar icon: black and see-through, for the system to colour with the bar (the `Template` in its name says
+ * macOS's menu bar icon: black and see-through, for the system to color with the bar (the `Template` in its name says
  * so, and the `@2x` file beside it is found by itself). A package has it among its other icons.
  */
 export function trayTemplateFile(packaged: boolean, resources: string, repo: string): string {
@@ -86,7 +86,7 @@ export interface MenuOptions {
 /**
  * macOS: the app menu, File, Edit, View, Window, Help (the system's own search of the menus, and nothing else yet).
  * Windows and Linux: File, Edit, View, Help. The app's own commands
- * live here; no web links of any kind, and no legal item (the licence is the installer's). Replacing or restoring the
+ * live here; no web links of any kind, and no legal item (the license is the installer's). Replacing or restoring the
  * library has no shortcut key on purpose.
  */
 export function menuTemplate({

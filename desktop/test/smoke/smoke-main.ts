@@ -201,12 +201,12 @@ async function windowChecks(): Promise<void> {
       again.x === normal.x &&
       again.y === normal.y,
   );
-  // Maximised is kept too, written as the window closes, from the size it goes back to
+  // Maximized is kept too, written as the window closes, from the size it goes back to
   second.window.maximize();
   await sleep(300);
   second.window.close();
   check(
-    'a window closed maximised is kept as maximised, with its normal size',
+    'a window closed maximized is kept as maximized, with its normal size',
     await until(() => {
       const closed = JSON.parse(readFileSync(stateFile, 'utf8')) as Record<string, unknown>;
       return closed.maximized === true && closed.width === normal.width;
@@ -214,7 +214,7 @@ async function windowChecks(): Promise<void> {
   );
   await second.stop();
   const third = start();
-  check('and opens maximised again', await until(() => third.window.isMaximized(), 5000));
+  check('and opens maximized again', await until(() => third.window.isMaximized(), 5000));
   await third.stop();
   third.window.destroy();
 }
@@ -422,7 +422,7 @@ async function trayChecks(): Promise<void> {
   await busy(false);
   check('and quits when the work ends', await until(() => quits === 2, 5000));
 
-  // Windows keeps a hidden window minimised, which must not read as come back
+  // Windows keeps a hidden window minimized, which must not read as come back
   shell.window.show();
   shell.window.minimize();
   await until(() => shell.window.isMinimized());
@@ -430,7 +430,7 @@ async function trayChecks(): Promise<void> {
   shell.window.close();
   await until(() => trays.length === 3);
   await sleep(700);
-  check('closed while minimised, it keeps its icon', trays[2]?.destroyed === false);
+  check('closed while minimized, it keeps its icon', trays[2]?.destroyed === false);
   trays[2]?.actions.open();
   check(
     'and "Open" brings it back on screen',
@@ -572,7 +572,7 @@ async function appearanceChecks(shell: Shell, mode: string): Promise<void> {
   check(`${mode}: anything but the three words is ignored`, nativeTheme.themeSource === 'dark');
   await set('system');
   check(`${mode}: and 'system' puts it back`, nativeTheme.themeSource === 'system');
-  // The OS accent: a colour as #rrggbb where the OS has one (macOS, Windows), nothing on Linux
+  // The OS accent: a color as #rrggbb where the OS has one (macOS, Windows), nothing on Linux
   const accent = await run<string | null>(shell, 'window.imageprepShell.getAccent()');
   check(
     `${mode}: getAccent answers #rrggbb or nothing`,
@@ -772,7 +772,7 @@ async function bridgeChecks(shell: Shell, mode: string): Promise<void> {
     same(stacked.third, '{"kind":"error","code":"busy"}'),
   );
   check(
-    `${mode}: a cancelled export writes nothing`,
+    `${mode}: a canceled export writes nothing`,
     stacked.cancelled === true && same(ended, '{"kind":"export-cancelled"}'),
   );
   check(

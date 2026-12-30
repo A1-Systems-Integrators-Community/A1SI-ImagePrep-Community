@@ -318,7 +318,7 @@
       }
     },
     {
-      "name": "a bad colour is refused",
+      "name": "a bad color is refused",
       "request": {
         "method": "POST",
         "path": "/api/v1/tags/",

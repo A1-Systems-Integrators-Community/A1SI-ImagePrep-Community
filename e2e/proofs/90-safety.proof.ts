@@ -5,7 +5,7 @@
 /**
  * Hostile and broken input: files that are not what they say, over the limits, with hostile names, or carrying a
  * payload, and requests that do not hold the launch token. Each must be refused or made harmless, with a fixed error,
- * and the app must be working afterwards.
+ * and the app must be working afterward.
  */
 import * as fs from 'node:fs';
 import { inspect } from './lib/inspect';
@@ -43,11 +43,11 @@ customTest('S01', 'Files that are not what they say, are damaged, or are over th
     }
   } else rec.note('the PNG named .jpg is not in the library: make proofs-library');
   const health = await api.raw('/health/');
-  rec.check('the engine is healthy afterwards', health.status === 200, `${health.status}`);
+  rec.check('the engine is healthy afterward', health.status === 200, `${health.status}`);
   const probe = kodak(lib, 1)[0];
   if (probe) {
     const after = await api.importFile(probe.file, { apart: true });
-    rec.check('a normal import still works afterwards', Boolean(after.image), after.code);
+    rec.check('a normal import still works afterward', Boolean(after.image), after.code);
     if (after.image) await api.deleteImage(after.image.id);
   }
 });
@@ -78,7 +78,7 @@ scenarioTest({
 const DISK_NAMES = ['..\\..\\windows\\system32\\evil.png', 'invoice\u202Egnp.exe.png', 'tab\tand more.png', `${'long-'.repeat(50)}.png`, 'quote"and\r\nSet-Cookie: x=1.png', 'emoji \u{1F600} r\u00E9sum\u00E9 \u65E5\u672C\u8A9E.png', 'CON.png', '.hidden.png', '   spaces   .png'];
 const TYPED_NAMES = ['../../../etc/passwd.png', '..\\..\\windows\\system32\\evil.png', 'tab\tand\u0000nul.png', `${'long-'.repeat(80)}.png`, 'quote"and\r\nSet-Cookie: x=1.png'];
 
-customTest('S04', 'Hostile file names, on the disk and typed in the app: path tricks, control and direction-override characters, very long names and header injection are neutralised in the library, in downloads and in ZIPs', 'quick', 10 * 60_000, async (rec, session) => {
+customTest('S04', 'Hostile file names, on the disk and typed in the app: path tricks, control and direction-override characters, very long names and header injection are neutralized in the library, in downloads and in ZIPs', 'quick', 10 * 60_000, async (rec, session) => {
   const { api, lib } = session;
   const item = kodak(lib, 1)[0];
   if (!item) {
@@ -229,11 +229,11 @@ customTest('S07', 'Damaged files with a valid header: the app copes (refuses the
   }
   rec.table({ title: 'Damaged files', columns: ['File', 'Import', 'After the tasks', 'Job', 'Message'], rows });
   const health = await api.raw('/health/');
-  rec.check('the engine is healthy afterwards', health.status === 200, `${health.status}`);
+  rec.check('the engine is healthy afterward', health.status === 200, `${health.status}`);
   const good = kodak(lib, 1)[0];
   if (good) {
     const probe = await session.importedImage(good);
     const j = await api.waitJob((await api.startJob({ image_ids: [probe.id], target_width: 200, output_format: 'webp', quality: 80 })).id);
-    rec.check('a normal job still works afterwards', j.status === 'completed', j.status);
+    rec.check('a normal job still works afterward', j.status === 'completed', j.status);
   }
 });

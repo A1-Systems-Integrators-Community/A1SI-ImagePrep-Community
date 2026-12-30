@@ -22,7 +22,7 @@ export function chunked<T>(items: readonly T[], size: number = SQL_CHUNK): T[][]
   return out;
 }
 
-/** Runs a select once per chunk of `items` and joins the rows (in chunk order: sort afterwards if order matters). */
+/** Runs a select once per chunk of `items` and joins the rows (in chunk order: sort afterward if order matters). */
 export async function inChunks<I, T>(
   items: readonly I[],
   run: (chunk: I[]) => Promise<T[]>,

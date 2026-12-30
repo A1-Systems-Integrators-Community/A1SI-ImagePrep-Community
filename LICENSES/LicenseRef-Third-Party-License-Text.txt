@@ -1,4 +1,4 @@
-The files marked with this identifier are the licence texts, notices and copyright files of third-party software,
+The files marked with this identifier are the license texts, notices and copyright files of third-party software,
 reproduced unmodified from their upstream packages and repositories (engine/notices/). Each one is covered by the
 terms it states itself, and it is distributed only to carry that notice. They are not licensed under the terms of this
-repository's own licence.
+repository's own license.

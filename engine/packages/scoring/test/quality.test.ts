@@ -48,7 +48,7 @@ describe('quality metrics against scikit-image', () => {
     },
   );
 
-  it('handles tiny images and grey input', () => {
+  it('handles tiny images and gray input', () => {
     const tiny: Rgb8 = { width: 3, height: 2, channels: 1, data: new Uint8Array(6).fill(9) };
     expect(computeSsim(tiny, tiny)).toBe(1);
     expect(estimateNoiseLevel(tiny)).toBe(0);

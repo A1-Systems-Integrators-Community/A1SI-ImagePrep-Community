@@ -128,7 +128,7 @@ describe('decode', () => {
     expect(sample(d.raster, 1, 1)).toEqual([200, 100, 50]);
   });
 
-  it('turns grey, grey 16-bit, grey with alpha and palette images into RGB or RGBA', async () => {
+  it('turns gray, gray 16-bit, gray with alpha and palette images into RGB or RGBA', async () => {
     expect((await decode(fixture('grey.jpg'))).change).toEqual({ from_mode: 'L', to_mode: 'RGB' });
     expect((await decode(fixture('la.png'))).raster.channels).toBe(4);
     expect((await decode(fixture('palette_trans.png'))).change).toEqual({

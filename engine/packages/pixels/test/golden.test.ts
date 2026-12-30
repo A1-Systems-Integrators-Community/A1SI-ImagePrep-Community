@@ -32,7 +32,7 @@ interface Case {
   options: Options;
   class: GoldenClass;
   encode?: boolean;
-  /** Compare the image as seen over black: the colour under a transparent pixel is undefined. */
+  /** Compare the image as seen over black: the color under a transparent pixel is undefined. */
   visible?: boolean;
   accepted?: string;
   tolerance?: GoldenSpec['tolerance'];

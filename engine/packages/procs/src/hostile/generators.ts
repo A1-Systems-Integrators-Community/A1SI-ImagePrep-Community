@@ -29,13 +29,13 @@ function chunk(type: string, data: Buffer): Buffer {
 
 const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 
-/** An 8-bit grey PNG header claiming `width` x `height`, with `idat` as the compressed data (default: none). */
+/** An 8-bit gray PNG header claiming `width` x `height`, with `idat` as the compressed data (default: none). */
 export function pngClaiming(width: number, height: number, idat: Buffer = Buffer.alloc(0)): Buffer {
   const ihdr = Buffer.alloc(13);
   ihdr.writeUInt32BE(width, 0);
   ihdr.writeUInt32BE(height, 4);
   ihdr[8] = 8; // bit depth
-  ihdr[9] = 0; // grey
+  ihdr[9] = 0; // gray
   return Buffer.concat([
     PNG_SIGNATURE,
     chunk('IHDR', ihdr),

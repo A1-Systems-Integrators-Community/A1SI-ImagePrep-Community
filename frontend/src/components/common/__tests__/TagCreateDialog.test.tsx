@@ -75,10 +75,10 @@ describe('TagCreateDialog', () => {
   });
 
   // The swatches were clickable boxes with no role or name.
-  it('names each colour swatch, marks the chosen one, and saves it', () => {
+  it('names each color swatch, marks the chosen one, and saves it', () => {
     const { props } = renderDialog();
     const swatches = within(screen.getByRole('group', { name: 'Select a color' }));
-    const grey = swatches.getByRole('button', { name: 'Grey' });
+    const grey = swatches.getByRole('button', { name: 'Gray' });
     expect(grey).toHaveAttribute('aria-pressed', 'true');
     const red = swatches.getByRole('button', { name: 'Red' });
     fireEvent.click(red);
@@ -89,7 +89,7 @@ describe('TagCreateDialog', () => {
     expect(props.onConfirm).toHaveBeenCalledWith('Urgent', '#EF4444');
   });
 
-  it('names the custom colour input', () => {
+  it('names the custom color input', () => {
     renderDialog();
     expect(screen.getByLabelText('Custom color')).toHaveAttribute('type', 'color');
   });

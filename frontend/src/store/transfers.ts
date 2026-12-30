@@ -89,7 +89,7 @@ export function transferStillRunning(): boolean {
 
 /**
  * The imports and exports of the desktop app, kept outside the pages so that one carries on, and can be seen and
- * cancelled, wherever the person goes, the lock screen included. It holds counts and, in an outcome, what the result
+ * canceled, wherever the person goes, the lock screen included. It holds counts and, in an outcome, what the result
  * dialog shows; that dialog is only drawn while the app is unlocked.
  */
 export const useTransfersStore = create<TransfersState>((set) => ({

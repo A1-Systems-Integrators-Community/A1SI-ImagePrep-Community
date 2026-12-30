@@ -11,8 +11,9 @@ What is tested, where each suite runs, the gates, and the rules for new tests.
 | Frontend (Vitest, `jsdom`; co-located `__tests__/`) | `make test-frontend`, `make lint-frontend` | `Frontend Checks` |
 | Desktop shell (Vitest, `desktop/test/unit/`) | `make desktop-check`; by hand `npm --prefix desktop run smoke` and `smoke:engine` (the real engine and UI) | `Desktop Checks` |
 | The installable packages (audit, install, start, jobs) | `make desktop-package` then `make desktop-package-check` | `CI Package` on three OSes |
-| Scripts (pytest, `scripts/tests/`): the shell scripts, the Makefile and the SPDX header codemod (`test_spdx.py`) | `make test-scripts` | `Scripts Tests` |
+| Scripts (pytest, `scripts/tests/`): the shell scripts, the Makefile, the SPDX header codemod (`test_spdx.py`) and the spelling check (`test_spelling.py`) | `make test-scripts` | `Scripts Tests` |
 | SPDX headers: every source file starts with the three SPDX lines (`scripts/lib/spdx-header.mjs`) | `make spdx-check` (`make spdx` writes them); part of `make ci` | none (local gate) |
+| U.S. English: none of the British spellings `scripts/spelling.mjs` knows in a document, a comment or a message | `make spelling-check`; part of `make ci` | `Scripts Tests` runs it on the tree |
 | API check (Playwright, `e2e/engine/*.check.ts`, no browser) against the sidecar or the stub | `make test-e2e-engine ENGINE=ts\|stub` | none |
 | Proofs (Playwright without a browser, `e2e/proofs/*.proof.ts`): public images, social-media to professional quality, in every format, through batches and jobs on the real engine, measured by tools outside the app; the report is the evidence (`e2e/proofs/README.md`) | `make proofs-library` once, then `make test-proofs PROFILE=quick\|standard\|full` | none (the library is large and not in git) |
 | E2E (Playwright, Chromium; one spec per product surface) | `make test-e2e-report` (it starts its own native stack: `e2e/stack/start.mjs`) | `E2E Typecheck` only: the suite runs on your machine |
@@ -29,7 +30,7 @@ What is tested, where each suite runs, the gates, and the rules for new tests.
 
 `engine/conformance/` holds the stored golden output: scenarios and their traces, goldens and step vectors.
 `testkit` replays them against the engine and compares goldens by tolerance class ("Conformance classes" below); a
-difference is allowed only as an `accepted.json` entry with its reason. They are the engine's behaviour contract: a change that moves one is a deliberate change to the API or the output, reviewed as such.
+difference is allowed only as an `accepted.json` entry with its reason. They are the engine's behavior contract: a change that moves one is a deliberate change to the API or the output, reviewed as such.
 
 `make engine-conformance` also accounts for every error code of the contract (a recorded trace or a named engine test,
 `engine/conformance/codes.json`) and runs the contract fuzz: seeded random requests over every operation, which may
@@ -43,7 +44,7 @@ Tolerance classes (8-bit, per channel against the stored golden output), recorde
 | Class | Rule | Used for |
 | ----- | ---- | -------- |
 | **X** exact | identical decoded samples | lossless steps, flips, rotations by 90, crops, canvas, names |
-| **P** pixel-close | mean at most 0.5, max at most 3, SSIM at least 0.999 | resize down, colour conversion, compositing, adjustments |
+| **P** pixel-close | mean at most 0.5, max at most 3, SSIM at least 0.999 | resize down, color conversion, compositing, adjustments |
 | **V** visual | SSIM at least 0.98, mean at most 2.0 | sharpen, denoise, lens, scan, enlargement, CLAHE |
 | **S** statistical | score within 0.05 and the same verdict band on at least 95% of the corpus | `scoring`, `quality` |
 | **R** random | no pixel comparison: seeded determinism within the engine, distribution and range properties, the same history rows | film grain |
@@ -145,10 +146,10 @@ image from a batch) is listed where its assertion is.
 | Import | `import` | each accepted format with the result dialog's count and the exact library count; three imports on one page; pictures the folder already holds skipped and said so; a corrupt, an empty and a `.txt` file refused, each with its reason, and a good one beside a bad one; a folder whole, with what it left out counted; files and a folder dropped on the window; a closed dialog changes nothing |
 | Image library | `image-grid-interactions` | grid/list/icon views, sorting, the icon slider, signed `?sig=` thumbnails, selection, the inspector beside the list, drag to a folder, bulk delete |
 | Recently deleted | `recently-deleted` | a deleted image is listed there and comes back |
-| Keyboard shortcuts | `keyboard-shortcuts` | Ctrl/Cmd+A, Escape, Delete/Backspace confirmation and Cancel; Delete deleting one ticked image (checkbox focused, list view) and a whole selection |
+| Keyboard shortcuts | `keyboard-shortcuts` | Ctrl/Cmd+A, Escape, Delete/Backspace confirmation and Cancel; Delete deleting one checked image (checkbox focused, list view) and a whole selection |
 | Search and filters | `filter-search` | search box and the Filters panel: content type, From/To dates, tags (one, either of two), the filters combined, the AI score range against API-computed scores, and Clear Filters, each by the exact filtered count |
 | Folders | `folder-management` | create, open (breadcrumb, empty state), rename, duplicate, delete, bulk delete |
-| Tags | `tag-management` | create (name, the named swatches, a custom colour), add existing, remove, read back after a reload |
+| Tags | `tag-management` | create (name, the named swatches, a custom color), add existing, remove, read back after a reload |
 | Image detail | `image-detail-features` | viewer, File Information values, EXIF, scoring and the per-test breakdown, Go back, no variants and a 404 variants ZIP before processing |
 | Batches | `batches` | create (and Cancel), rename, duplicate, delete, list view (a row whose name is its link), add and remove images, signed thumbnails |
 | Processing options, presets, jobs | `processing-lifecycle` | every option section and toggle, preset save/reset/load/delete, a real job to Completed, run history, its variant, cancel; the editor's schema on Crop Ratio: a valid ratio in the job's request and snapshot, run to Completed, and an invalid one's message under the field with no job posted; renaming a run from its card's menu (the field keeps the focus, exactly one PATCH with the new name, the card shows it) |
@@ -169,7 +170,7 @@ the API's own response (`fetchRoute`). Processing tests run real jobs on the wor
 
 What the tests don't cover yet: the packaged desktop app driven by its window (the shell's smoke tests drive an unpackaged one).
 
-Product behaviour the tests pin down as it is:
+Product behavior the tests pin down as it is:
 
 - **There is no WebSocket;** `realtime` RT2 asserts no job socket opens, and job state comes from polling.
 
@@ -179,7 +180,7 @@ Product behaviour the tests pin down as it is:
   `if (await x.isVisible().catch(() => false))` around the thing the test is about. `test.skip` is only for a
   documented environment condition, with the reason in its message.
 - **No assertions that always pass:** no `>= 0`, no `toBeDefined()` on an array, no `expect(true)`, no `x || true`,
-  no `toBeLessThanOrEqual(total)` after a filter. Assert the value the behaviour produces (`toHaveCount(1)`,
+  no `toBeLessThanOrEqual(total)` after a filter. Assert the value the behavior produces (`toHaveCount(1)`,
   `toHaveValue('400')`, the URL).
 - **A form gets a valid and an invalid submit.** The valid one asserts the request (`page.waitForRequest`, its body)
   and the API's answer; the invalid one asserts the field's message (`aria-invalid` and its accessible description)
@@ -195,7 +196,7 @@ Product behaviour the tests pin down as it is:
 - **A Vitest test ends after the work it started:** CI's Frontend Checks stderr has no "not wrapped in act"
   warning, so a new one is a test that ended while a fetch or a handler it started was still running, and whose
   last state was never checked. Count them per file from
-  the log (`gh run view <run id> --log` starts each line with the job, step and timestamp, and writes the colour
+  the log (`gh run view <run id> --log` starts each line with the job, step and timestamp, and writes the color
   codes as literal `^[[…m` text): `gh run view <run id> --log | awk -F'\t' '{print $3}' | sed 's/^[^ ]* //;
   s/\^\[\[[0-9;]*m//g' | awk '/^stderr \| /{f=$3} /not wrapped in act/{c[f]++} END{for (f in c) print c[f], f}'`.
   A local run's log has real escape bytes instead: `sed 's/\x1b\[[0-9;]*m//g'`.
@@ -204,7 +205,7 @@ Product behaviour the tests pin down as it is:
   broken: find the race instead of adding a retry or a longer timeout. Once the race is found, a `toPass` that
   repeats an action only to observe a state no element shows is a wait for that state, if its assertion is exact and
   its deadline short.
-- **Test behaviour, not implementation;** one reason to fail per test. Prefer roles and labels
+- **Test behavior, not implementation;** one reason to fail per test. Prefer roles and labels
   (`getByRole('button', { name: 'Icon view' })`) over MUI class names.
 - **E2E:** one spec per product surface (add to it rather than starting a second); start each spec with
   `resetUserData()`; use the helpers in `e2e/helpers/` (`trackConsoleErrors`, `waitReady`, `goToImages`,

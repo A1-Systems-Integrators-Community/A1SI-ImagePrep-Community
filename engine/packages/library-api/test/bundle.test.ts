@@ -313,7 +313,7 @@ describe('round trip', () => {
         quality: 80,
         preset_label: 'Mine',
       });
-      // the soft-deleted image never travelled
+      // the soft-deleted image never traveled
       expect(
         await fresh.deps.db.selectFrom('batches_batchimage').select('image_id').execute(),
       ).toEqual([{ image_id: ids.one }]);

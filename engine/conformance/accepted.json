@@ -1,5 +1,5 @@
 {
-  "//": "Known, decided differences between the engine and the recorded behaviour (docs/reference/testing.md, \"Conformance classes\"). Each entry names a trace step and the difference paths (prefixes of headers.*, status, body) it covers, with its reason, owner and decision. A difference not listed here fails the replay; an entry that covers nothing fails too, so delete it when the engine is fixed. engine/packages/testkit/src/store.ts checkAccepted() enforces the schema.",
+  "//": "Known, decided differences between the engine and the recorded behavior (docs/reference/testing.md, \"Conformance classes\"). Each entry names a trace step and the difference paths (prefixes of headers.*, status, body) it covers, with its reason, owner and decision. A difference not listed here fails the replay; an entry that covers nothing fails too, so delete it when the engine is fixed. engine/packages/testkit/src/store.ts checkAccepted() enforces the schema.",
   "accepted": [
     {
       "id": "A-01",
@@ -182,7 +182,7 @@
         "headers.x-frame-options",
         "body"
       ],
-      "reason": "The recorded behaviour 301-redirects any method to the trailing slash; the engine redirects GET and HEAD only and answers 404 for the rest. Accepted: no client sends a slashless POST (the frontend builds its URLs with the slash).",
+      "reason": "The recorded behavior 301-redirects any method to the trailing slash; the engine redirects GET and HEAD only and answers 404 for the rest. Accepted: no client sends a slashless POST (the frontend builds its URLs with the slash).",
       "owner": "packages/http/src/app.ts",
       "decision": "first version"
     },
@@ -328,7 +328,7 @@
     {
       "id": "A-P04",
       "golden": ["resize-alpha", "rotate-20-alpha", "sharpen-alpha"],
-      "reason": "The colour under a fully transparent pixel is undefined after resampling (premultiplied maths) and is not compared: the cases compare the image as seen over black. The alpha plane itself is compared.",
+      "reason": "The color under a fully transparent pixel is undefined after resampling (premultiplied math) and is not compared: the cases compare the image as seen over black. The alpha plane itself is compared.",
       "owner": "packages/pixels",
       "decision": "first version"
     },
@@ -342,7 +342,7 @@
     {
       "id": "A-P07",
       "test": "packages/cv/test/kit.test.ts",
-      "reason": "RGB to HSV: the engine runs OpenCV's portable integer formula. OpenCV's builds for Apple silicon use a hardware path (carotene, KleidiCV) with approximate reciprocals, where the recorded picture's saturation is one level lower for a few colours, and the same colour can give another value in a narrow image than in a wide one. Measured on all 16.7 million colours in a wide image (OpenCV 5.1.0, arm64): hue and value are equal, saturation is 1 lower for 6582 colours, with a maximum channel of 2, 4, 14, 18, 118 or 209. The test holds hue and value exact, and on the recorded picture 21 pixels, ours one level higher, all with a maximum channel of 14 or 18.",
+      "reason": "RGB to HSV: the engine runs OpenCV's portable integer formula. OpenCV's builds for Apple silicon use a hardware path (carotene, KleidiCV) with approximate reciprocals, where the recorded picture's saturation is one level lower for a few colors, and the same color can give another value in a narrow image than in a wide one. Measured on all 16.7 million colors in a wide image (OpenCV 5.1.0, arm64): hue and value are equal, saturation is 1 lower for 6582 colors, with a maximum channel of 2, 4, 14, 18, 118 or 209. The test holds hue and value exact, and on the recorded picture 21 pixels, ours one level higher, all with a maximum channel of 14 or 18.",
       "owner": "packages/pixels/src/lab.ts",
       "decision": "first version"
     },
@@ -356,7 +356,7 @@
         "frequency_spectrum": 0.5,
         "edge_consistency": 0.31
       },
-      "reason": "A 16-bit greyscale PNG is scored on its values scaled to 8 bits by libvips (the full range kept); the reference score was made from a conversion to grey that clips the 16-bit values at 255, so of a nearly white image. The composite moves by up to 0.25 on the corpus file.",
+      "reason": "A 16-bit grayscale PNG is scored on its values scaled to 8 bits by libvips (the full range kept); the reference score was made from a conversion to gray that clips the 16-bit values at 255, so of a nearly white image. The composite moves by up to 0.25 on the corpus file.",
       "owner": "packages/scoring/src/codec.ts",
       "decision": "first version"
     },
@@ -406,14 +406,14 @@
     {
       "id": "A-C02",
       "test": "packages/cv/test/faces.test.ts",
-      "reason": "Red-eye finds eyes from YuNet's eye landmarks, not the Haar eye cascade. Measured on three fixtures: on the red-pupil portrait the cascade finds one eye and YuNet both (159 pixels differ); on a crew of eight YuNet finds the eight faces OpenCV's own YuNet finds and the engine corrects all 16 painted pupils, where the cascade's eight boxes hold the centres of 6 (2996 pixels differ); on a three-quarter face the cascade finds no eye and the engine corrects both pupils (226 pixels differ); a landscape is left byte for byte. The cases hold class V. The test pins both pupils corrected on the portrait, every painted pupil (at OpenCV's YuNet landmarks, where they were painted) on the other two, the cascade's boxes, and the landscape.",
+      "reason": "Red-eye finds eyes from YuNet's eye landmarks, not the Haar eye cascade. Measured on three fixtures: on the red-pupil portrait the cascade finds one eye and YuNet both (159 pixels differ); on a crew of eight YuNet finds the eight faces OpenCV's own YuNet finds and the engine corrects all 16 painted pupils, where the cascade's eight boxes hold the centers of 6 (2996 pixels differ); on a three-quarter face the cascade finds no eye and the engine corrects both pupils (226 pixels differ); a landscape is left byte for byte. The cases hold class V. The test pins both pupils corrected on the portrait, every painted pupil (at OpenCV's YuNet landmarks, where they were painted) on the other two, the cascade's boxes, and the landscape.",
       "owner": "packages/cv/src/faces.ts",
       "decision": "first version"
     },
     {
       "id": "A-C03",
       "test": "packages/cv/test/steps.test.ts",
-      "reason": "Two measured differences, each held to a bound by its case in cases.json. (1) Dehaze: the atmospheric light is the mean colour of the brightest 0.1% of the eroded dark channel; the choice among tied values is open, and the engine takes the highest indices (largestIndices). On the present picture that is a mean under 0.0001 and at most 1 level; the cases allow mean 0.001, at most 1 level, SSIM 0.999 (another picture, with more ties, gave a mean of 0.14 and 2 levels). (2) Non-local means: the integer sums and weights are OpenCV's, the L and ab planes sample-exact (kit.test.ts); only the Lab to RGB step is the float formula where OpenCV runs an integer path, a level off on about half the samples. Measured mean 0.53, at most 1 level, SSIM 0.996; the case allows mean 0.7, at most 1 level, SSIM 0.995.",
+      "reason": "Two measured differences, each held to a bound by its case in cases.json. (1) Dehaze: the atmospheric light is the mean color of the brightest 0.1% of the eroded dark channel; the choice among tied values is open, and the engine takes the highest indices (largestIndices). On the present picture that is a mean under 0.0001 and at most 1 level; the cases allow mean 0.001, at most 1 level, SSIM 0.999 (another picture, with more ties, gave a mean of 0.14 and 2 levels). (2) Non-local means: the integer sums and weights are OpenCV's, the L and ab planes sample-exact (kit.test.ts); only the Lab to RGB step is the float formula where OpenCV runs an integer path, a level off on about half the samples. Measured mean 0.53, at most 1 level, SSIM 0.996; the case allows mean 0.7, at most 1 level, SSIM 0.995.",
       "owner": "packages/cv/src/lens.ts, nlm.ts",
       "decision": "first version",
       "cvGolden": ["denoise-nlm", "dehaze", "dehaze-strong"]
@@ -484,56 +484,56 @@
     {
       "id": "A-J10",
       "test": "packages/jobs-api/test/batches.test.ts",
-      "reason": "POST batches/{id}/duplicate/ with a body that is not an object, or a null name, is a 500 in the recorded behaviour. The engine answers 400 with field errors. The app sends an object or nothing.",
+      "reason": "POST batches/{id}/duplicate/ with a body that is not an object, or a null name, is a 500 in the recorded behavior. The engine answers 400 with field errors. The app sends an object or nothing.",
       "owner": "packages/jobs-api",
       "decision": "first version"
     },
     {
       "id": "A-J11",
       "test": "packages/jobs-api/test/jobs-routes.test.ts",
-      "reason": "GET jobs/?batch_id= with text that is not a UUID is a 500 in the recorded behaviour. The engine answers 400. The app sends a batch's id.",
+      "reason": "GET jobs/?batch_id= with text that is not a UUID is a 500 in the recorded behavior. The engine answers 400. The app sends a batch's id.",
       "owner": "packages/jobs-api",
       "decision": "first version"
     },
     {
       "id": "A-J12",
       "test": "packages/jobs-api/test/jobs-routes.test.ts",
-      "reason": "POST jobs/bulk-delete/ with a body that is not an object, or `job_ids` holding what is not a UUID, is a 500 in the recorded behaviour. The engine answers 400. The app sends a list of ids.",
+      "reason": "POST jobs/bulk-delete/ with a body that is not an object, or `job_ids` holding what is not a UUID, is a 500 in the recorded behavior. The engine answers 400. The app sends a list of ids.",
       "owner": "packages/jobs-api",
       "decision": "first version"
     },
     {
       "id": "A-26",
       "test": "packages/library-api/test/images.test.ts",
-      "reason": "GET images/?tags= with a number past SQLite's integer is a 500 in the recorded behaviour. The engine matches no tag and answers an empty page.",
+      "reason": "GET images/?tags= with a number past SQLite's integer is a 500 in the recorded behavior. The engine matches no tag and answers an empty page.",
       "owner": "packages/library-api",
       "decision": "first version"
     },
     {
       "id": "A-27",
       "test": "packages/library-api/test/images.test.ts",
-      "reason": "A list cursor whose position is not a date (a hand-made cursor) is a 500 in the recorded behaviour. The engine compares it as text and answers a page of the caller's own rows.",
+      "reason": "A list cursor whose position is not a date (a hand-made cursor) is a 500 in the recorded behavior. The engine compares it as text and answers a page of the caller's own rows.",
       "owner": "packages/library-api",
       "decision": "first version"
     },
     {
       "id": "A-28",
       "test": "packages/sidecar/test/run.test.ts",
-      "reason": "A request line past 16 KiB is Node's bare 431 before any hook (the gate included); the recorded behaviour takes 256 KiB. No request of the app comes near it.",
+      "reason": "A request line past 16 KiB is Node's bare 431 before any hook (the gate included); the recorded behavior takes 256 KiB. No request of the app comes near it.",
       "owner": "packages/sidecar",
       "decision": "first version"
     },
     {
       "id": "A-29",
       "test": "packages/library-api/test/bundle.test.ts",
-      "reason": "Exporting to a name or a folder the file system refuses (a name past its limit, a folder that cannot be written) is a 500 in the recorded behaviour. The engine answers 400 invalid_path and leaves no file.",
+      "reason": "Exporting to a name or a folder the file system refuses (a name past its limit, a folder that cannot be written) is a 500 in the recorded behavior. The engine answers 400 invalid_path and leaves no file.",
       "owner": "packages/library-api",
       "decision": "first version"
     },
     {
       "id": "A-30",
       "test": "packages/jobs-api/test/batches-filters.test.ts",
-      "reason": "A soft-deleted image is out of its batches at once: it is not listed, previewed, counted, copied into a duplicate or processed, although its membership row stays until the 30-day purge. The recorded behaviour kept it in the list and the count and recorded it as a failed image in the batch's jobs, so the Process All button named pictures that no longer exist.",
+      "reason": "A soft-deleted image is out of its batches at once: it is not listed, previewed, counted, copied into a duplicate or processed, although its membership row stays until the 30-day purge. The recorded behavior kept it in the list and the count and recorded it as a failed image in the batch's jobs, so the Process All button named pictures that no longer exist.",
       "owner": "packages/jobs-api",
       "decision": "first version"
     },

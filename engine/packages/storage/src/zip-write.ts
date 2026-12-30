@@ -44,7 +44,7 @@ export function dosTime(d: Date): { time: number; date: number } {
   };
 }
 
-/** A `Sink` over a Node writable, honouring backpressure and surfacing its errors. */
+/** A `Sink` over a Node writable, honoring backpressure and surfacing its errors. */
 export function writableSink(w: Writable): Sink {
   return (chunk) =>
     new Promise<void>((resolve, reject) => {

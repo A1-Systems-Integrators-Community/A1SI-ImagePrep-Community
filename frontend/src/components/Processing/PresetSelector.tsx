@@ -22,7 +22,7 @@ import { formatTargetSize } from './optionLabels';
 const LOSSY_FORMATS: readonly string[] = ['jpeg', 'webp', 'avif'];
 
 /**
- * A catalogue entry's own values, as the seed makes its preset (`presetFields` in
+ * A catalog entry's own values, as the seed makes its preset (`presetFields` in
  * `engine/packages/jobs-api/src/platform-presets.ts`: a lossy format meets the upload limit with the size target),
  * for an entry with no `preset_id` yet.
  */

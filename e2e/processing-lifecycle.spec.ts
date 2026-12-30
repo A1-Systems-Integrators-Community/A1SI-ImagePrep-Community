@@ -8,7 +8,7 @@
  * - presets: save the current options, Reset, load the preset back, delete it;
  * - a real job on the worker: Process All runs to Completed, the run history shows the options it ran with, and the
  *   image gains a variant;
- * - cancelling a job, against stubbed job routes (a real job finishes before a click could cancel it; the real
+ * - canceling a job, against stubbed job routes (a real job finishes before a click could cancel it; the real
  *   upscale cancel is upscale.spec.ts), with its confirmation and the stage and ETA the card shows;
  * - the editor's Zod schema, on the Crop Ratio field: a valid ratio goes out with Process All and the job runs it to
  *   Completed; an invalid one shows the schema's message under the field and Process All posts nothing;
@@ -63,7 +63,7 @@ const JOBS = /\/api\/v1\/jobs\/$/;
 /** One job's URL, which a rename PATCHes. */
 const JOB = /\/api\/v1\/jobs\/[0-9a-f-]{36}\/$/;
 /** The Crop Ratio field's hint while its value is valid, and the editor schema's message when it isn't. */
-const CROP_RATIO_HINT = 'Largest centred crop with this ratio';
+const CROP_RATIO_HINT = 'Largest centered crop with this ratio';
 const CROP_RATIO_ERROR = 'Use W:H, e.g. 16:9';
 
 /** Choose the Aspect Ratio crop and type `ratio` into Crop Ratio, which appears with it; returns that field. */
@@ -217,7 +217,7 @@ test.describe.serial('Processing lifecycle', () => {
     assertNoErrors();
   });
 
-  test('PL8: Cancelling a running job (stubbed job routes) shows Cancelled', async ({ page }) => {
+  test('PL8: Canceling a running job (stubbed job routes) shows Canceled', async ({ page }) => {
     test.setTimeout(60_000);
     const assertNoErrors = trackConsoleErrors(page);
     const fakeJobId = '00000000-0000-4000-8000-000000000001';
@@ -291,7 +291,7 @@ test.describe.serial('Processing lifecycle', () => {
     await cancel.click();
     await page.getByRole('dialog').getByRole('button', { name: 'Cancel job' }).click();
     await expect.poll(() => cancelCalled).toBe(true);
-    await expect(page.locator('.MuiChip-root').filter({ hasText: /^Cancelled$/ })).toBeVisible({ timeout: 15_000 });
+    await expect(page.locator('.MuiChip-root').filter({ hasText: /^Canceled$/ })).toBeVisible({ timeout: 15_000 });
     assertNoErrors();
   });
 

@@ -165,14 +165,14 @@ function guardSession(origin: string, requests: RequestRules): void {
   ses.setDevicePermissionHandler(() => false);
 }
 
-/** Keeps the window's size, place and maximised state in `file` as it changes, and once more as it closes. */
+/** Keeps the window's size, place and maximized state in `file` as it changes, and once more as it closes. */
 function rememberWindow(window: BrowserWindow, file: string): void {
   let timer: ReturnType<typeof setTimeout> | null = null;
   const write = () => {
     timer = null;
-    // Fullscreen is the screen, not the window's own size; a minimised window still has its normal bounds
+    // Fullscreen is the screen, not the window's own size; a minimized window still has its normal bounds
     if (window.isDestroyed() || window.isFullScreen()) return;
-    // The normal bounds: where the window goes back to from maximised, not the screen-sized ones.
+    // The normal bounds: where the window goes back to from maximized, not the screen-sized ones.
     save(file, { ...window.getNormalBounds(), maximized: window.isMaximized() });
   };
   const later = () => {
@@ -221,7 +221,7 @@ function createWindow(
     width: placed.width,
     height: placed.height,
     ...(placed.x !== undefined && placed.y !== undefined ? { x: placed.x, y: placed.y } : {}),
-    // A maximised window is maximised before it is shown, so it never paints at the other size first
+    // A maximized window is maximized before it is shown, so it never paints at the other size first
     show: !placed.maximized,
     title: 'A1SI ImagePrep',
     // No system title bar: the page's top row is it (`frame.ts`).
@@ -377,7 +377,7 @@ export function startShell(config: ShellConfig, options: ShellOptions): Shell {
       working,
       queued: () => (supervisor.replacing ? Promise.resolve(null) : engineBusy(supervisor.session)),
       ready: () => supervisor.session !== null || supervisor.replacing,
-      // Not `isMinimized`: a window hidden while minimised still says so on Windows
+      // Not `isMinimized`: a window hidden while minimized still says so on Windows
       shown: () => !window.isDestroyed() && window.isVisible(),
       hide: () => hide(window, () => wait.waiting()),
       open: () => raise(window),

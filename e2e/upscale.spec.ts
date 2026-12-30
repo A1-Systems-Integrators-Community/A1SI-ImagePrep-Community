@@ -4,9 +4,9 @@
 
 /**
  * E2E tests for the upscale, on the real sidecar and its Real-ESRGAN model (`make setup` fetches it):
- * - US2: choosing an upscale shows the time estimate, labelled as one, before anything starts;
- * - US3: a real upscale job shows its stage, and Cancel (with its confirmation) stops it: the card says Cancelled and
- *   the API holds the job cancelled;
+ * - US2: choosing an upscale shows the time estimate, labeled as one, before anything starts;
+ * - US3: a real upscale job shows its stage, and Cancel (with its confirmation) stops it: the card says Canceled and
+ *   the API holds the job canceled;
  * - US4: a small upscale runs to Completed on the model, and the image's history has no Lanczos fallback note.
  *
  * Serial: US3 leaves the worker busy for a moment. The shell's own bridge (native dialogs) is the desktop smoke test.
@@ -94,7 +94,7 @@ test.describe.serial('Upscale', () => {
       await expect(page.getByText(/^Upscaling/)).toBeVisible({ timeout: 120_000 });
       await page.getByRole('button', { name: 'Cancel', exact: true }).click();
       await page.getByRole('dialog').getByRole('button', { name: 'Cancel job' }).click();
-      await expect(page.locator('.MuiChip-root').filter({ hasText: /^Cancelled$/ })).toBeVisible({
+      await expect(page.locator('.MuiChip-root').filter({ hasText: /^Canceled$/ })).toBeVisible({
         timeout: 30_000,
       });
       const job = await apiGet(`/api/v1/jobs/${jobId}/`);

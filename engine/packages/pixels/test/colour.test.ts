@@ -62,7 +62,7 @@ describe('the working space', () => {
     expect(alreadyIn('srgb', new Uint8Array(4), 'sRGB IEC61966-2.1')).toBe(true);
   });
 
-  it('converts the colours users give (sRGB) into it', () => {
+  it('converts the colors users give (sRGB) into it', () => {
     expect(fromSrgb(null, 'display_p3')).toBeNull();
     expect(fromSrgb([10, 20, 30, 128], 'srgb')).toEqual([10, 20, 30, 128]);
     // white and black stay; a saturated sRGB red is less saturated in P3
@@ -79,7 +79,7 @@ describe('the working space', () => {
     const p3 = await srgbToSpace(r, 'display_p3');
     expect(p3.colourSpace).toBe('display-p3');
     const d = p3.data as Uint8Array;
-    // the sRGB red is inside P3; the two values agree with the colour helper within one level
+    // the sRGB red is inside P3; the two values agree with the color helper within one level
     const expected = fromSrgb([255, 0, 0], 'display_p3')!;
     for (let k = 0; k < 3; k++) expect(Math.abs(d[k]! - expected[k]!)).toBeLessThanOrEqual(2);
     expect(await srgbToSpace(r, 'srgb')).toBe(r);

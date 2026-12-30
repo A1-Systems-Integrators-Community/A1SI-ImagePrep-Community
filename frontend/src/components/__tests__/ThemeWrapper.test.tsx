@@ -83,7 +83,7 @@ describe('ThemeWrapper', () => {
     expect(screen.getByTestId('probe')).toHaveTextContent('light #8E44AD');
   });
 
-  it('reads the accent again when the OS colour scheme changes', () => {
+  it('reads the accent again when the OS color scheme changes', () => {
     mockColorScheme = 'system';
     mockAccent = '#A550A7';
     const ui = (

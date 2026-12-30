@@ -171,7 +171,7 @@ describe('download', () => {
     expect(await download(event, image)).toEqual({ kind: 'saved', bytes: body.length * 2 });
   });
 
-  it('writes nothing for a cancelled dialog', async () => {
+  it('writes nothing for a canceled dialog', async () => {
     const { download } = await bridge(whole, null);
     expect(await download(event, image)).toEqual({ kind: 'cancelled' });
   });

@@ -3,7 +3,7 @@
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 
 // Lens corrections: dehaze (dark channel prior), lateral chromatic aberration, vignetting, barrel
-// and pincushion distortion, purple fringing. All but distortion are colour-only (RGB in, the pipeline keeps any alpha
+// and pincushion distortion, purple fringing. All but distortion are color-only (RGB in, the pipeline keeps any alpha
 // aside); distortion moves every channel, alpha included.
 import { hsv8ToRgb, rgbToHsv8, type Raster } from '@imageprep/pixels';
 import { canny } from '@imageprep/scoring';
@@ -52,7 +52,7 @@ export function dehaze(r: Raster, strength = 50, signal?: AbortSignal): Raster {
   for (let i = 0, p = 0; i < n; i++, p += 3) dark[i] = Math.min(src[p]!, src[p + 1]!, src[p + 2]!);
   const darkEroded = rectFilter(dark, w, h, patch, patch, false);
   checkSignal(signal);
-  // atmospheric light: the mean colour of the brightest 0.1% of the dark channel, clipped to [0.1, 1]
+  // atmospheric light: the mean color of the brightest 0.1% of the dark channel, clipped to [0.1, 1]
   const bright = largestIndices(darkEroded, Math.max(1, Math.floor(n / 1000)));
   const atm = [0, 0, 0];
   for (const i of bright) for (let c = 0; c < 3; c++) atm[c]! += src[i * 3 + c]! / 255;
@@ -145,7 +145,7 @@ function linspace(n: number): Float64Array {
   return out;
 }
 
-/** `correct_vignette`: multiply by 1 + 0.3 x strength / 100 x R^2 (R the normalised radius). */
+/** `correct_vignette`: multiply by 1 + 0.3 x strength / 100 x R^2 (R the normalized radius). */
 export function correctVignette(r: Raster, strength = 50): Raster {
   const src = rgbSamples(r);
   const w = r.width;
@@ -167,7 +167,7 @@ export function correctVignette(r: Raster, strength = 50): Raster {
 }
 
 /**
- * `correct_distortion`: OpenCV's `undistort` with focal length max(w, h), the centre at (w/2, h/2) and k1, k2; black
+ * `correct_distortion`: OpenCV's `undistort` with focal length max(w, h), the center at (w/2, h/2) and k1, k2; black
  * where the source runs out. Both zero returns the image itself. An alpha channel is remapped with the pixels.
  */
 export function correctDistortion(r: Raster, k1 = 0, k2 = 0): Raster {

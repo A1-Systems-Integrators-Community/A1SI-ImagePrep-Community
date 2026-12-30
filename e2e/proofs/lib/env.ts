@@ -7,7 +7,7 @@
  *
  *  - PROOF_LIBRARY_DIR  the library (default e2e/proofs/library, not in git)
  *  - PROOF_RUNS_DIR     where each run's report and outputs go (default e2e/proofs/runs, not in git)
- *  - PROOF_PROFILE      quick | standard | full: how much of the catalogue runs
+ *  - PROOF_PROFILE      quick | standard | full: how much of the catalog runs
  *  - PROOF_ONLY         a regular expression: only scenarios whose id or title match
  *  - PROOF_ENGINE_PORT  the engine's port (default 8014: the E2E suite's 8013 stays free, but see the note below)
  *  - PROOF_KEEP_OUTPUTS 0 to not write the processed files (reports and contact sheets stay)

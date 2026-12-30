@@ -4,7 +4,7 @@
 
 /**
  * Writes manifest/seeds.json: the proof library's sources that are not on Wikimedia Commons, each with the URL it
- * comes from and its licence. `library.mjs fetch` downloads what is missing and pins the SHA-256 of each file in
+ * comes from and its license. `library.mjs fetch` downloads what is missing and pins the SHA-256 of each file in
  * manifest/sources.json, the same as for a Commons image.
  *
  *   node e2e/proofs/tools/seed-direct.mjs

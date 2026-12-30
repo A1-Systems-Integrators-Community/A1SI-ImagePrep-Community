@@ -16,7 +16,7 @@ export { ShellDownloadError };
 
 /**
  * Saves a download: the shell's main process streams it to the file the person chooses, so nothing is held in memory. A
- * cancelled save dialog is not an error.
+ * canceled save dialog is not an error.
  */
 export async function saveDownload(request: DownloadRequest | null): Promise<void> {
   const shell = getShell();

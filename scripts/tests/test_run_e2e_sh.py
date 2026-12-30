@@ -136,7 +136,7 @@ class TestPortableExpansionBehavior:
 
 
 # ---------------------------------------------------------------------------
-# Behaviour: the runner against stubbed tools
+# Behavior: the runner against stubbed tools
 # ---------------------------------------------------------------------------
 
 _STUB_OK = "#!/bin/sh\nexit 0\n"
@@ -231,7 +231,7 @@ def _run_stubbed(
 
 
 class TestRunnerBehaviour:
-    """Follow this run's live.log, never print `undefined`, summarise failed runs too."""
+    """Follow this run's live.log, never print `undefined`, summarize failed runs too."""
 
     def test_failed_run_follows_new_log_and_prints_its_summary(self, tmp_path: Path) -> None:
         result = _run_stubbed(tmp_path, status="failed", failed=1, pending=2, exit_code=1)

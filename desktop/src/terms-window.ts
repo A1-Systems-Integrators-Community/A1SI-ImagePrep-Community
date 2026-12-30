@@ -3,8 +3,8 @@
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 
 /**
- * Shows the licence text in a small window and resolves with the person's answer. Electron glue. Why a window and not a
- * native message box: GTK's message dialog grows to fit its text and does not scroll, and a licence does not fit a laptop
+ * Shows the license text in a small window and resolves with the person's answer. Electron glue. Why a window and not a
+ * native message box: GTK's message dialog grows to fit its text and does not scroll, and a license does not fit a laptop
  * screen. Closing it quits.
  */
 import { showStatic } from './static-window';

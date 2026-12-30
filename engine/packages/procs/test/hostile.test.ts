@@ -49,7 +49,7 @@ describe('hostile images: stopped by the layer each needs', () => {
   });
 });
 
-describe('defence in depth: with the admission off the watchdog still stops them', () => {
+describe('defense in depth: with the admission off the watchdog still stops them', () => {
   const noAdmission = { ...hostile.NO_ADMISSION, watchdog: env.watchdog };
   it.each(hostile.IMAGE_CASES.filter((c) => c.noAdmission).map((c) => [c.id, c] as const))(
     '%s',

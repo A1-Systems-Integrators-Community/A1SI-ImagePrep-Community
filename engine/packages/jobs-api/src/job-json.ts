@@ -51,7 +51,7 @@ export async function queueProgress(db: Db): Promise<number | null> {
     all += await pictures(db, job);
     done += job.completed_images + job.failed_images + job.image_progress;
   }
-  // From the last to end backwards: each that ended while one of these was already asked for is of the same run
+  // From the last to end backward: each that ended while one of these was already asked for is of the same run
   let since = open.map((job) => job.created_at).reduce((a, b) => (a < b ? a : b));
   const ended = await db
     .selectFrom('processing_processingjob')

@@ -66,7 +66,7 @@ function sub(img: Image8, width: number, height: number): Image8 {
 // `deconv_rl_s4_tiled` (30 iterations through the FFT on 12 tiles a channel) took 23 s under coverage on CI. A tile
 // reads nothing past its margin (twice the PSF length), so the top two tiles plus that margin give the same bytes as
 // the full image there: one seam, and a tile with margins on both sides, against the same stored golden. The crop
-// still runs six blocks (the margin makes partial neighbours) through 30 FFT iterations: about 5 s under coverage on a
+// still runs six blocks (the margin makes partial neighbors) through 30 FFT iterations: about 5 s under coverage on a
 // laptop, so it keeps an explicit 60 s timeout for the slower runners.
 const CROPPED: Record<string, { cols: number; rows: number }> = {
   deconv_rl_s4_tiled: { cols: 2, rows: 1 },

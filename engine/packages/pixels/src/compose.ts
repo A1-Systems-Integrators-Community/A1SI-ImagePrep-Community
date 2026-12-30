@@ -4,7 +4,7 @@
 
 // `compose_pipeline`: the ordered list of steps an options snapshot asks for. The order is fixed
 // here and options only switch steps on or off: orientation, aspect-ratio crop, resize, upscale, canvas, tone,
-// colour, noise and sharpening, lens, scan fixes, watermark, effects, the modules' steps, DPI and quality
+// color, noise and sharpening, lens, scan fixes, watermark, effects, the modules' steps, DPI and quality
 // validation, and format conversion LAST. The steps other packages own (denoise, lens, scan, deskew, dehaze, quality
 // validation) are named here and
 // run through `registerStep` (registry.ts); a step nobody registered fails the image with a clear message (`upscale`
@@ -124,7 +124,7 @@ export const HANDLES_ALPHA: ReadonlySet<string> = new Set([
   'format_conversion',
 ]);
 
-/** Wrap a colour-only step so an RGBA image keeps its alpha: run it on RGB, then put the alpha back. */
+/** Wrap a color-only step so an RGBA image keeps its alpha: run it on RGB, then put the alpha back. */
 export function withAlphaSetAside(step: PipelineStep): PipelineStep {
   return {
     name: step.name,
@@ -280,7 +280,7 @@ export function composePipeline(
   const curve = config['tone_curve_preset'];
   if (curve) steps.push(own('tone_curve', 'adjustments', (r) => toneCurve(r, String(curve))));
 
-  // 6. Colour
+  // 6. Color
   const temp = num(config, 'color_temperature');
   if (temp) steps.push(own('color_temperature', 'color', (r) => colorTemperature(r, temp)));
   const tintAmount = num(config, 'tint_adjust');
@@ -543,7 +543,7 @@ export async function runPipeline(
   let encoded: Encoded | null = null;
   const history: HistoryEntry[] = [];
   for (const step of steps) {
-    if (ctx.signal.aborted) throw new StepError('The job was cancelled.');
+    if (ctx.signal.aborted) throw new StepError('The job was canceled.');
     const started = performance.now();
     ctx.stepParams = undefined;
     const result = await step.run(current, ctx);

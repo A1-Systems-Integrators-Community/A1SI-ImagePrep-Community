@@ -4,7 +4,7 @@
 
 /**
  * The app driven by its screens with real files: import, batches, options, processing and downloads
- * (zz-pages.ui.ts looks at the pages afterwards). Every step saves a screenshot to
+ * (zz-pages.ui.ts looks at the pages afterward). Every step saves a screenshot to
  * <run>/screens/. Layout problems (content past the window, pictures that do not load) are soft failures, so a flow goes
  * on and reports them all. Nothing is deleted here: the library stays for `make proofs-browse`. The flows share one
  * account and library; each uses files of its own.

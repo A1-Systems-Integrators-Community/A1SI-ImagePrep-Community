@@ -21,7 +21,7 @@ export const STATUSBAR_HEIGHT = 28;
 export const clearOfWindowButtons = (spare: number): string =>
   `calc(100vw - env(titlebar-area-x, 0px) - env(titlebar-area-width, 100vw) + ${spare}px)`;
 
-/** The macOS app draws its close, minimise and zoom buttons over the sidebar's top left corner. */
+/** The macOS app draws its close, minimize and zoom buttons over the sidebar's top left corner. */
 export const hasTrafficLights = (): boolean => getShell() !== null && detectPlatform() === 'macos';
 
 /**

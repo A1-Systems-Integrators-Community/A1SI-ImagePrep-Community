@@ -9,7 +9,7 @@ import path from 'node:path';
 
 /**
  * The fontconfig configuration the text is rendered under: no font folders (only the font handed over by path is
- * known), a private cache folder, and fixed rendering (grey anti-aliasing, no hinting, no sub-pixel order), so the
+ * known), a private cache folder, and fixed rendering (gray anti-aliasing, no hinting, no sub-pixel order), so the
  * machine's `/etc/fonts`, its installed fonts and its cache cannot change a pixel.
  */
 export function fontconfigXml(cacheDir: string): string {
@@ -55,7 +55,7 @@ const readText: Read = (file) => readFileSync(file, 'utf8');
 /**
  * True when the process was started with the engine's configuration: `FONTCONFIG_FILE` names a file whose text is
  * exactly `fontconfigXml(<its own folder>)`, and neither `FONTCONFIG_PATH` nor `FONTCONFIG_SYSROOT` is set. That is
- * what the procs spawner writes for a `pipeline` worker (`fontconfigXml` option): "the one path" is recognised by what
+ * what the procs spawner writes for a `pipeline` worker (`fontconfigXml` option): "the one path" is recognized by what
  * it says, so a configuration of any other content (system font folders, hinting, sub-pixel order) never passes.
  */
 export function hasEngineFontconfig(env: Env, read: Read = readText): boolean {

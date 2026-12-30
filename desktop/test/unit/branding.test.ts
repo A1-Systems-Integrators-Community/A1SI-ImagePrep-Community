@@ -244,7 +244,7 @@ describe('the tray', () => {
     expect(actions.quit).toHaveBeenCalledTimes(1);
   });
 
-  it('has macOS’s own icon at both sizes, named so that the system colours it, and packed for macOS', () => {
+  it('has macOS’s own icon at both sizes, named so that the system colors it, and packed for macOS', () => {
     const file = trayTemplateFile(false, '', path.resolve(desktop, '..'));
     expect(path.basename(file)).toBe('trayTemplate.png');
     for (const [name, size] of [
@@ -272,7 +272,7 @@ describe('the tray', () => {
 });
 
 describe('the installers', () => {
-  it('show the licence text the Linux first launch does', () => {
+  it('show the license text the Linux first launch does', () => {
     expect(builder.dmg.license).toBe('build.generated/terms.txt');
     expect(builder.nsis.license).toBe('build.generated/terms.txt');
     expect(builder.nsis.oneClick).toBe(false);

@@ -6,7 +6,7 @@
 The proof suite's manifests (e2e/proofs/manifest; e2e/proofs/README.md).
 
 The library is not in git, so these files are what makes it reproducible and citable: every public source is pinned by
-SHA-256 with its origin, author and a free licence, and derived files have unique ids. This checks the manifests are whole
+SHA-256 with its origin, author and a free license, and derived files have unique ids. This checks the manifests are whole
 and consistent, and that the generated page is the one they produce. No network.
 
 Run with: `python -m pytest scripts/tests/test_proofs_manifest.py -v`.
@@ -43,10 +43,10 @@ def check_sources(sources: list[dict]) -> None:
         assert re.fullmatch(r"[0-9a-f]{64}", s["sha256"]), f"{where}: no SHA-256 pin"
         assert s["bytes"] > 0, where
         assert s["origin"]["url"].startswith("https://"), f"{where}: origin is not https"
-        assert s["licence"].get("name"), f"{where}: no licence"
+        assert s["licence"].get("name"), f"{where}: no license"
         assert s["licence"].get("author"), f"{where}: no author"
-        assert FREE.search(s["licence"]["name"]), f"{where}: licence {s['licence']['name']!r} is not one the library allows"
-        assert not NOT_FREE.search(s["licence"]["name"].replace("SA", "")), f"{where}: its licence forbids a use or a change"
+        assert FREE.search(s["licence"]["name"]), f"{where}: license {s['licence']['name']!r} is not one the library allows"
+        assert not NOT_FREE.search(s["licence"]["name"].replace("SA", "")), f"{where}: its license forbids a use or a change"
         assert s["tier"] in TIERS, where
         assert s["file"].startswith("sources/"), where
 

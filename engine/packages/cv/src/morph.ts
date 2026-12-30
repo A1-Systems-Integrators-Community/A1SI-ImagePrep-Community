@@ -10,7 +10,7 @@
 
 export type MorphPlane = Uint8Array | Float32Array;
 
-/** Running min (or max) of `line[0..n)` over a centred window of `k` samples into `out`; outside samples are ignored. */
+/** Running min (or max) of `line[0..n)` over a centered window of `k` samples into `out`; outside samples are ignored. */
 function runningExtreme(
   line: Float32Array,
   n: number,

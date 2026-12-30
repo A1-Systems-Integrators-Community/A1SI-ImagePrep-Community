@@ -54,7 +54,7 @@ test.describe.serial('Folder management', () => {
     await goToImages(page);
 
     await folderCard(page, FOLDER).dblclick();
-    // FolderBreadcrumbs: an unlabelled MUI Breadcrumbs nav, "Images" then the folder
+    // FolderBreadcrumbs: an unlabeled MUI Breadcrumbs nav, "Images" then the folder
     const crumbs = page.locator('nav.MuiBreadcrumbs-root');
     await expect(crumbs.getByRole('listitem')).toHaveText(['Images', FOLDER], { timeout: 10_000 });
     await expect(page.getByText('This folder is empty')).toBeVisible();

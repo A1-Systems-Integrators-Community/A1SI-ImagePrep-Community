@@ -6,7 +6,7 @@
 // routes the shell's main process calls (recorded, for `/__calls`).
 //
 // It reads one JSON line from stdin, listens on a socket of its own (a pipe on Windows), prints `READY {"socket": ...}` and
-// exits when stdin ends. `/` says whether the launch token arrived. The first argument picks a misbehaviour, and
+// exits when stdin ends. `/` says whether the launch token arrived. The first argument picks a misbehavior, and
 // `/api/__crash` and `/api/__freeze` cause one. Node built-ins only.
 import { randomBytes } from 'node:crypto';
 import { mkdtempSync, rmSync } from 'node:fs';

@@ -9,7 +9,7 @@ const REASONS: Record<string, string> = {
   model_failed: 'the model failed on this image',
 };
 
-/** The text as one sentence: no trailing space or stop of its own, then exactly one full stop. */
+/** The text as one sentence: no trailing space or period of its own, then exactly one period. */
 export function endSentence(text: string): string {
   return `${text.trim().replace(/[.!?:;,\s]+$/, '')}.`;
 }

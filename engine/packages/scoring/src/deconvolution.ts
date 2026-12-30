@@ -3,7 +3,7 @@
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 
 // Deconvolution sharpening: a Gaussian PSF removed by Wiener
-// deconvolution (scikit-image `restoration.wiener`, balance 0.1, the Laplacian as regulariser) or by Richardson-Lucy
+// deconvolution (scikit-image `restoration.wiener`, balance 0.1, the Laplacian as regularizer) or by Richardson-Lucy
 // (`restoration.richardson_lucy`, at most 30 iterations), tile by tile. Each 512 px tile is deconvolved with a margin of
 // twice the PSF size around it and only its own pixels are kept, so the FFT's wrap-around falls in the discarded margin
 // and nothing but a tile's float32 planes (a few MB) is ever in the frequency domain, at any image size. The alpha
@@ -28,7 +28,7 @@ export interface DeconvolutionOptions {
   tile?: number;
 }
 
-/** The 1-D Gaussian of the 2-D PSF (`int(sigma * 6) | 1`, at least 3, normalised so the 2-D sum is 1). */
+/** The 1-D Gaussian of the 2-D PSF (`int(sigma * 6) | 1`, at least 3, normalized so the 2-D sum is 1). */
 export function gaussianPsf1d(sigma: number): Float64Array {
   const size = Math.max(3, Math.trunc(sigma * 6) | 1);
   const half = Math.floor(size / 2);
@@ -63,7 +63,7 @@ function psfSpectrum(
   return { re, im };
 }
 
-/** The spectrum of the Laplacian regulariser [[0, -1, 0], [-1, 4, -1], [0, -1, 0]] at the origin. */
+/** The spectrum of the Laplacian regularizer [[0, -1, 0], [-1, 4, -1], [0, -1, 0]] at the origin. */
 function laplacianSpectrum(h: number, w: number): { re: Float64Array; im: Float64Array } {
   const re = new Float64Array(h * w);
   const im = new Float64Array(h * w);
@@ -271,7 +271,7 @@ function richardsonLucy(
   return estimate;
 }
 
-/** `deconvolution_sharpen(img, sigma, iterations, method)`; the colour channels are replaced, the alpha is kept. */
+/** `deconvolution_sharpen(img, sigma, iterations, method)`; the color channels are replaced, the alpha is kept. */
 export function deconvolutionSharpen(
   img: Image8,
   options: DeconvolutionOptions = {},

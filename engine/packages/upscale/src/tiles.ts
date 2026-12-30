@@ -3,7 +3,7 @@
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 
 // The model's tiling: 128 px tiles in rows, each read with 10 px of
-// its neighbours, run through the x4 network, and only its own part kept, so memory is one tile's tensors plus the
+// its neighbors, run through the x4 network, and only its own part kept, so memory is one tile's tensors plus the
 // 8-bit output canvas. The arithmetic: the input is `float32(value) / 255`, the output
 // `round_half_even(float32(clamp(y, 0, 1)) * 255)`, so a value equal to the reference network's gives the same byte.
 
@@ -33,7 +33,7 @@ export function tileCount(width: number, height: number): number {
 }
 
 /** What the network sees of one side for the tile's part [from, to). `oneSize`: a window of one size for every tile, moved
- *  inwards at the picture's edges, where the reference shows a smaller one. */
+ *  inward at the picture's edges, where the reference shows a smaller one. */
 function seen(from: number, to: number, side: number, oneSize: boolean): [number, number] {
   if (!oneSize) return [Math.max(from - TILE_PAD, 0), Math.min(to + TILE_PAD, side)];
   const size = Math.min(WINDOW, side);

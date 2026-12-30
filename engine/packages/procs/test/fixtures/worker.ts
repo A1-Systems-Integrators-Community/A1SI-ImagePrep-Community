@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: 2025-2026 A1 Systems Integrators LLC
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 
-// A worker entry for the tests: the op in the payload picks the behaviour.
+// A worker entry for the tests: the op in the payload picks the behavior.
 import {
   chmodSync,
   linkSync,

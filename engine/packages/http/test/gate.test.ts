@@ -245,7 +245,7 @@ describe('the preflight', () => {
     );
   });
 
-  it('is recognised by isPreflight', () => {
+  it('is recognized by isPreflight', () => {
     expect(
       isPreflight({
         method: 'OPTIONS',

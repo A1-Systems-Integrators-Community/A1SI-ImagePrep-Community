@@ -217,7 +217,7 @@ describe('importImages', () => {
     expect(call).not.toHaveBeenCalled();
   });
 
-  it('is cancelled by an empty choice', async () => {
+  it('is canceled by an empty choice', async () => {
     const { bridge, dialogs, call } = setup();
     dialogs.pickImages.mockResolvedValue(null);
     expect(await bridge.importImages(event(), context)).toEqual({ kind: 'cancelled' });
@@ -278,7 +278,7 @@ describe('importImages', () => {
     });
   });
 
-  it('stays busy until the engine has answered a cancelled import', async () => {
+  it('stays busy until the engine has answered a canceled import', async () => {
     const { bridge, call } = setup();
     let answered: (value: { status: number; body: unknown }) => void = () => {};
     call.mockReturnValueOnce(new Promise((resolve) => (answered = resolve)));
@@ -356,7 +356,7 @@ describe('the library', () => {
     expect(call.mock.calls[0]?.[4]).toEqual({ timeoutMs: null });
   });
 
-  it('refuses extra keys, is cancelled, and returns an error code', async () => {
+  it('refuses extra keys, is canceled, and returns an error code', async () => {
     const { bridge, call, dialogs } = setup();
     expect(await bridge.exportLibrary(event(), { ...context, path: '/x' })).toEqual({
       kind: 'error',
@@ -558,7 +558,7 @@ describe('importFolder', () => {
     expect(call).not.toHaveBeenCalled();
   });
 
-  it('does nothing when the dialog is cancelled, and refuses a relative folder', async () => {
+  it('does nothing when the dialog is canceled, and refuses a relative folder', async () => {
     const { bridge, dialogs, call } = setup();
     dialogs.pickFolder.mockResolvedValueOnce(null);
     expect(await bridge.importFolder(event(), context)).toEqual({ kind: 'cancelled' });
@@ -596,7 +596,7 @@ describe('importFolder', () => {
   });
 });
 
-describe('a cancelled call', () => {
+describe('a canceled call', () => {
   it('a folder import says so, and is not an error', async () => {
     const { bridge, call } = setup();
     call.mockResolvedValue({

@@ -57,7 +57,7 @@ describe('threaded non-local means', () => {
     expect(liveNlmThreads()).toBe(0);
   });
 
-  it('colour: the threaded pass equals the one-thread pass (a real fixture, 320 x 213)', async () => {
+  it('color: the threaded pass equals the one-thread pass (a real fixture, 320 x 213)', async () => {
     const { decode } = await import('@imageprep/pixels');
     const { raster } = await decode(fixtureBytes('cv/noisy.png'), 'srgb');
     const data = raster.data as Uint8Array;
@@ -159,18 +159,18 @@ describe('cancellation', () => {
     c.abort();
     await expect(
       fastNlMeansThreaded(plane(64, 64, 1), 64, 64, 1, 10, { threads: 2, signal: c.signal }),
-    ).rejects.toThrow(/cancelled/);
+    ).rejects.toThrow(/canceled/);
     expect(liveNlmThreads()).toBe(0);
   });
 
   it('A-C05: a cancel while the threads run ends them at once, with none left', async () => {
     const c = new AbortController();
     // Two threads are threads enough to cancel (four beside Vitest's two workers oversubscribe a small runner). That the
-    // run ends "at once" is what the rejection says: a pass over 400 x 300 colour takes seconds, the abort comes at 30 ms,
+    // run ends "at once" is what the rejection says: a pass over 400 x 300 color takes seconds, the abort comes at 30 ms,
     // and a run that finished would have resolved. No wall-clock bound: it flaked with the runner's speed.
     const run = nlmDenoise(img(), 50, { threads: 2, signal: c.signal });
     setTimeout(() => c.abort(), 30);
-    await expect(run).rejects.toThrow(/cancelled/);
+    await expect(run).rejects.toThrow(/canceled/);
     expect(liveNlmThreads()).toBe(0);
   });
 
@@ -181,7 +181,7 @@ describe('cancellation', () => {
       signal: c.signal,
     });
     setTimeout(() => c.abort(), 20);
-    await expect(run).rejects.toThrow(/cancelled/);
+    await expect(run).rejects.toThrow(/canceled/);
     expect(liveNlmThreads()).toBe(0);
     // under 64 rows and one thread: the thread's start costs little and the bytes are the same
     const src = plane(50, 40, 2);
@@ -224,6 +224,6 @@ describe('cancellation', () => {
     c.abort();
     await expect(
       body(makeRaster(60, 70, 3, 'srgb', plane(60, 70, 3)), ctx, { method: 'nlm', strength: 40 }),
-    ).rejects.toThrow(/cancelled/);
+    ).rejects.toThrow(/canceled/);
   });
 });

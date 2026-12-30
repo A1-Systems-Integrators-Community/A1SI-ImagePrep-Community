@@ -1,4 +1,4 @@
-# Code owners: what the build trusts, and what the repository says about its own licence. A change to any of them needs the
+# Code owners: what the build trusts, and what the repository says about its own license. A change to any of them needs the
 # owner's review.
 #
 # The owner handle is added when the repository is on GitHub: append `@<owner>` to each pattern below, then turn on
@@ -16,7 +16,7 @@
 /.gitleaksignore
 /.github/
 
-# The licence, the notices and the name
+# The license, the notices and the name
 /LICENSE
 /NOTICE
 /TRADEMARK.md

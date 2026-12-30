@@ -61,7 +61,7 @@ describe('resize', () => {
     ).toBe(142);
   });
 
-  it('fill covers the box and crops the centre', async () => {
+  it('fill covers the box and crops the center', async () => {
     const out = await resize(solid(1000, 500, [1, 2, 3]), {
       width: 300,
       height: 300,
@@ -82,7 +82,7 @@ describe('resize', () => {
     );
   });
 
-  it('keeps colour and alpha when it resamples, with every kernel', async () => {
+  it('keeps color and alpha when it resamples, with every kernel', async () => {
     const r = solid(40, 40, [200, 100, 50], 128);
     for (const resampling of ['lanczos', 'bicubic', 'bilinear', 'nearest']) {
       const out = (await resize(r, { width: 17, resampling })).raster;
@@ -108,7 +108,7 @@ describe('resize', () => {
 });
 
 describe('crop to an aspect ratio', () => {
-  it('keeps the largest centred region', () => {
+  it('keeps the largest centered region', () => {
     expect(cropToAspectRatio(pattern(400, 2000), '16:9')).toMatchObject({
       width: 400,
       height: 225,
@@ -231,7 +231,7 @@ describe('rotation, flips and EXIF orientation (exact)', () => {
 });
 
 describe('canvas', () => {
-  it('adds a border of the given colour, alpha 255 for RGBA', () => {
+  it('adds a border of the given color, alpha 255 for RGBA', () => {
     const out = addBorder(solid(10, 6, [1, 2, 3]), 4, [9, 8, 7]);
     expect([out.width, out.height]).toEqual([18, 14]);
     expect(sample(out, 0, 0)).toEqual([9, 8, 7]);
@@ -264,7 +264,7 @@ describe('canvas', () => {
     expect(() => aspectRatioPad(solid(10, 10000, [0, 0, 0]), '100:1')).toThrow(/is refused/);
   });
 
-  it('crops to a circle: transparent outside with an anti-aliased edge, the cut-away colour cleared', () => {
+  it('crops to a circle: transparent outside with an anti-aliased edge, the cut-away color cleared', () => {
     const out = circleCrop(solid(40, 30, [200, 100, 50]));
     expect([out.width, out.height, out.channels]).toEqual([30, 30, 4]);
     expect(sample(out, 15, 15)).toEqual([200, 100, 50, 255]);

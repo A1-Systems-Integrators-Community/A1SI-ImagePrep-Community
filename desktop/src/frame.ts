@@ -4,7 +4,7 @@
 
 /**
  * The window's frame: no system title bar (the page's top row is the title bar), the Windows and
- * Linux window buttons drawn over it in the page's colours, and the three calls the page needs for
+ * Linux window buttons drawn over it in the page's colors, and the three calls the page needs for
  * that (`setTheme`, `accent`, `popupMenu`). Pure: `shell.ts` hands in Electron.
  */
 import type { BrowserWindowConstructorOptions, TitleBarOverlayOptions } from 'electron';
@@ -21,7 +21,7 @@ const APPEARANCES: readonly unknown[] = ['light', 'dark', 'system'];
 export const isAppearance = (value: unknown): value is Appearance => APPEARANCES.includes(value);
 
 /**
- * The window buttons' colours, the page's own window and text colours (`theme/palettes.ts`). Both are
+ * The window buttons' colors, the page's own window and text colors (`theme/palettes.ts`). Both are
  * opaque: a see-through one would let page paint hide the close button.
  */
 export const OVERLAY_COLORS = {
@@ -35,14 +35,14 @@ export const OVERLAY_COLORS = {
   },
 } as const;
 
-/** The page's own window colour, behind it until it has drawn: without one a window opens white, in dark mode too. */
+/** The page's own window color, behind it until it has drawn: without one a window opens white, in dark mode too. */
 export const WINDOW_COLORS = {
   darwin: { light: '#F5F5F7', dark: '#1E1E20' },
   win32: { light: OVERLAY_COLORS.win32.light.color, dark: OVERLAY_COLORS.win32.dark.color },
   linux: { light: OVERLAY_COLORS.linux.light.color, dark: OVERLAY_COLORS.linux.dark.color },
 } as const;
 
-/** The two colours of a Windows contrast theme, which the page takes over ours (`frontend/src/theme/systemColors.ts`). */
+/** The two colors of a Windows contrast theme, which the page takes over ours (`frontend/src/theme/systemColors.ts`). */
 export interface Contrast {
   color: string;
   symbolColor: string;

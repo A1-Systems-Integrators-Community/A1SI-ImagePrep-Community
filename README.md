@@ -11,7 +11,7 @@ Sign-in is local to your profile; there is no account to create and no cloud ser
 
 | Area       | What you get                                                                                                           |
 | ---------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Processing | resize, resample, format conversion, crop, platform presets, colour profiles, watermark, deskew, thumbnails            |
+| Processing | resize, resample, format conversion, crop, platform presets, color profiles, watermark, deskew, thumbnails             |
 | Upscaling  | Real-ESRGAN x4, run locally                                                                                            |
 | Library    | images, folders, tags, processing history, batches, local sign-in, backups, library export and import                  |
 | Quality    | an AI-detection score for each image, with the tests it is made of                                                     |
@@ -24,7 +24,7 @@ You need Node 22 or 24 and `make`. On Windows, build in WSL and test on a mirror
 ```bash
 make setup         # packages, the pinned Node, the upscaling model
 make desktop-dev   # the desktop application, with hot reload for the interface
-make ci            # every check: engine, frontend, scripts, SPDX headers
+make ci            # every check: engine, frontend, scripts, SPDX headers, spelling
 ```
 
 `make help` lists the other targets (`make desktop-package` builds an unsigned installer for your OS).

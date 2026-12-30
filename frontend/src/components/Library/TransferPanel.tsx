@@ -17,7 +17,7 @@ const HEADINGS: Record<TransferOperation, string> = {
 
 /** How far it has got, in words. */
 function detail({ operation, done, total }: TransferProgress, cancelling: boolean): string {
-  if (cancelling) return 'Cancelling. Finishing the file in hand…';
+  if (cancelling) return 'Canceling. Finishing the current file…';
   if (total === null) {
     if (operation !== 'import-folder') return 'Getting ready…';
     if (done === 0) return 'Looking through the folder…';
@@ -81,7 +81,7 @@ export default function TransferPanel() {
       />
       <Box sx={{ display: 'flex', justifyContent: 'flex-end' }}>
         <Button size="small" variant="outlined" onClick={cancel} disabled={cancelling}>
-          {cancelling ? 'Cancelling…' : 'Cancel'}
+          {cancelling ? 'Canceling…' : 'Cancel'}
         </Button>
       </Box>
     </Paper>

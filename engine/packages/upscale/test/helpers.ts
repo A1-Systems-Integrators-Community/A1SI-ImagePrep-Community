@@ -106,7 +106,7 @@ export function realModelFile(): string {
   return file;
 }
 
-/** A stand-in network: nearest-neighbour x4 (`NearestX4`), so stitched tiles can be checked exactly. */
+/** A stand-in network: nearest-neighbor x4 (`NearestX4`), so stitched tiles can be checked exactly. */
 export const nearestX4: TileRunner = async (data, h, w) => {
   const out = new Float32Array(3 * h * 4 * w * 4);
   const ow = w * 4;

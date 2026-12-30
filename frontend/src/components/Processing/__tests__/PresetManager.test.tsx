@@ -238,7 +238,7 @@ describe('PresetManager', () => {
     expect(props.onClose).not.toHaveBeenCalled();
   });
 
-  it('cancelling the Delete confirmation dialog leaves preset intact', () => {
+  it('canceling the Delete confirmation dialog leaves preset intact', () => {
     renderManager();
     fireEvent.click(screen.getByRole('button', { name: 'Delete preset My Avatar Preset' }));
     // Click the Cancel button in the confirmation dialog

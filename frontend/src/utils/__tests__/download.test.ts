@@ -53,7 +53,7 @@ describe('saveDownload', () => {
     expect(download).toHaveBeenCalledWith({ ...context, ...request });
   });
 
-  it('treats a cancelled dialog as done', async () => {
+  it('treats a canceled dialog as done', async () => {
     answers({ kind: 'cancelled' });
     await expect(saveDownload(request)).resolves.toBeUndefined();
   });

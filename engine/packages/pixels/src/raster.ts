@@ -65,7 +65,7 @@ export function withData(
   return { ...r, width, height, channels, depth: 8, data };
 }
 
-/** The colour channels and the alpha plane (null for RGB). */
+/** The color channels and the alpha plane (null for RGB). */
 export function splitAlpha(r: Raster): { rgb: Raster; alpha: Uint8Array | null } {
   if (r.channels !== 4) return { rgb: r, alpha: null };
   const src = bytes(r);
@@ -108,7 +108,7 @@ export function sharpOf(r: Raster): Sharp {
   });
 }
 
-/** Run a sharp pipeline to an 8-bit raster with `channels` channels, in `like`'s colour space (no ICC). */
+/** Run a sharp pipeline to an 8-bit raster with `channels` channels, in `like`'s color space (no ICC). */
 export async function rasterOf(
   pipeline: Sharp,
   channels: 3 | 4,

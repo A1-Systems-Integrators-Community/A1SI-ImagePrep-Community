@@ -57,7 +57,7 @@ export function derivedPlan(sources) {
     }
   }
 
-  // 3. The formats and colour modes the app reads (and the ones it refuses), from three photographs.
+  // 3. The formats and color modes the app reads (and the ones it refuses), from three photographs.
   const formatBases = [bases[0], bases[2], bases[4]].filter(Boolean);
   const variants = [
     ['png-rgb', 'png', 'png'], ['png-rgba', 'png', 'png'], ['png-gray', 'png', 'png'], ['png-gray16', 'png', 'png'], ['png-rgb16', 'png', 'png'],

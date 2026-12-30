@@ -256,7 +256,7 @@ describe('the progress and cancel routes', () => {
 });
 
 describe('importing by path', () => {
-  it('tells how far it has got and keeps what it had when cancelled', async () => {
+  it('tells how far it has got and keeps what it had when canceled', async () => {
     const paths = await pictures(5);
     const seen = cancelAtRead(3);
     const answer = await post<{ results: { status: string }[]; stopped: string }>(PATHS, {
@@ -267,7 +267,7 @@ describe('importing by path', () => {
       { done: 2, total: 5, cancelling: false },
       { done: 2, total: 5, cancelling: true },
     ]);
-    // the file in hand is finished; the two after it are not touched, and are not refusals
+    // the current file is finished; the two after it are not touched, and are not refusals
     expect(answer.body.stopped).toBe('cancelled');
     expect(answer.body.results.map((r) => r.status)).toEqual(['ok', 'ok', 'ok']);
     expect(await count(api, 'images_image')).toBe(3);
@@ -342,7 +342,7 @@ describe('importing by path', () => {
     call.on('error', () => {});
     call.end(payload);
     await second;
-    // the file in hand is finished, and no third one is read
+    // the current file is finished, and no third one is read
     await vi.waitFor(async () => expect(await count(api, 'images_image')).toBe(2));
     await transfers.stop();
     expect(read).toBe(2);
@@ -696,7 +696,7 @@ describe('importing a folder', () => {
     await consistent(api);
   });
 
-  it('imports nothing when cancelled while it is still looking through the folder', async () => {
+  it('imports nothing when canceled while it is still looking through the folder', async () => {
     const folder = path.join(out, 'pick');
     await pictures(2, folder);
     await pictures(2, path.join(folder, 'sub'));
@@ -873,7 +873,7 @@ async function contents(a: TestApi) {
 describe('exporting the library', () => {
   const target = () => path.join(out, 'again.imageprep');
 
-  /** The export answers that it was cancelled, the folder holds what it held, and the same export then works. */
+  /** The export answers that it was canceled, the folder holds what it held, and the same export then works. */
   async function leftNothing(before: string[]): Promise<void> {
     expect((await readdir(out)).sort()).toEqual(before);
     vi.restoreAllMocks();
@@ -882,7 +882,7 @@ describe('exporting the library', () => {
 
   const exportCancelled = () => post(EXPORT, { path: target(), ...named });
 
-  it('counts every file, and stops before the next one: a 409 cancelled', async () => {
+  it('counts every file, and stops before the next one: a 409 `cancelled`', async () => {
     await exportedLibrary(3);
     const before = (await readdir(out)).sort();
     const open = api.lib.openSized.bind(api.lib);

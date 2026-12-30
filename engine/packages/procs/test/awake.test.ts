@@ -25,7 +25,7 @@ describe('the clock of time awake', () => {
     expect(now()).toBe(900 + 6000);
     at += 5000; // a machine under load is no sleeper
     expect(now()).toBe(11_900);
-    at -= 50; // never backwards
+    at -= 50; // never backward
     expect(now()).toBe(11_900);
   });
 

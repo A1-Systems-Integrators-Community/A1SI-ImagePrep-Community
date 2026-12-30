@@ -9,7 +9,7 @@ export const PLATFORMS: readonly Platform[] = ['macos', 'windows', 'linux'];
 
 /** Development only: `localStorage` key that forces a platform (for screenshots). Absent from production builds. */
 export const DEV_PLATFORM_KEY = 'imageprep_dev_platform';
-/** Development only: `localStorage` key that forces the accent colour, a hex value. */
+/** Development only: `localStorage` key that forces the accent color, a hex value. */
 export const DEV_ACCENT_KEY = 'imageprep_dev_accent';
 
 interface NavigatorLike {

@@ -34,7 +34,7 @@ test.describe.serial('Image detail features', () => {
 
     await expect(page).toHaveURL(/\/images\/[0-9a-f-]{36}$/);
     await expect(page.getByRole('tab', { name: 'Original' })).toHaveAttribute('aria-selected', 'true');
-    // ImageViewer draws on a canvas labelled with the file name
+    // ImageViewer draws on a canvas labeled with the file name
     await expect(page.locator('canvas[aria-label="test-photo.jpg"]')).toBeVisible({ timeout: 10_000 });
     assertNoErrors();
   });

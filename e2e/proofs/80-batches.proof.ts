@@ -4,7 +4,7 @@
 
 /**
  * Batches the way people use them: a handful of files with simple options, a handful with every common option at once,
- * thirty, a hundred and fifty, a batch with files that cannot be processed, a job cancelled
+ * thirty, a hundred and fifty, a batch with files that cannot be processed, a job canceled
  * part way, duplicates, folders and tags. Throughput and the order of the processing steps are recorded as evidence.
  */
 import { createHash } from 'node:crypto';
@@ -71,7 +71,7 @@ const scenarios: JobScenario[] = [
   {
     id: 'B02',
     group: 'batches',
-    title: 'Small batch, complex options: crop to 4:5, tone, colour, denoise, sharpen, watermark, border, DPI and a 450 KB size target, together',
+    title: 'Small batch, complex options: crop to 4:5, tone, color, denoise, sharpen, watermark, border, DPI and a 450 KB size target, together',
     needs: 'quick',
     items: (lib) => mixed(lib, 10),
     options: COMPLEX,
@@ -116,7 +116,7 @@ const scenarios: JobScenario[] = [
   {
     id: 'B10',
     group: 'batches',
-    title: 'Every format in one batch: JPEG (baseline, progressive, CMYK, grey, Display P3), PNG (RGB, alpha, 16-bit, palette), WebP, AVIF and TIFF, all to JPEG',
+    title: 'Every format in one batch: JPEG (baseline, progressive, CMYK, gray, Display P3), PNG (RGB, alpha, 16-bit, palette), WebP, AVIF and TIFF, all to JPEG',
     needs: 'quick',
     items: (lib) => [
       ...['jpeg-progressive', 'jpeg-444-q98', 'jpeg-gray', 'jpeg-cmyk', 'jpeg-p3', 'png-rgb', 'png-rgba', 'png-gray16', 'png-rgb16', 'png-palette', 'png-interlaced', 'webp-q50', 'webp-lossless', 'webp-alpha', 'avif-q50', 'avif-lossless', 'avif-alpha', 'tiff-lzw', 'tiff-deflate', 'tiff-none-16bit', 'tiff-cmyk', 'tiff-gray'].flatMap((v) => lib.select({ idPrefix: `fmt-${v}-`, limit: 1 })),
@@ -161,7 +161,7 @@ const scenarios: JobScenario[] = [
 
 for (const s of scenarios) scenarioTest(s);
 
-customTest('B07', 'Cancelling a running job: it stops, the finished outputs stay, a second cancel is refused, and the job can then be deleted', undefined, 15 * 60_000, async (rec, session) => {
+customTest('B07', 'Canceling a running job: it stops, the finished outputs stay, a second cancel is refused, and the job can then be deleted', undefined, 15 * 60_000, async (rec, session) => {
   const { api, lib } = session;
   // Three thumbnails that finish in seconds, then Kodak images that take minutes each on a CPU: the cancel lands mid-job.
   const items = [...lib.select({ idPrefix: 'social-thumb-', limit: 3 }), ...kodak(lib, 8)];
@@ -186,7 +186,7 @@ customTest('B07', 'Cancelling a running job: it stops, the finished outputs stay
   const cancel = await api.cancelJob(jobId);
   rec.check('the cancel was accepted (200)', cancel.status === 200, `${cancel.status} ${JSON.stringify(cancel.body).slice(0, 120)}`);
   const final = await api.waitJob(jobId, { timeoutMs: 120_000 });
-  rec.check('the job ends cancelled (or had already completed)', final.status === 'cancelled' || final.status === 'completed', final.status);
+  rec.check('the job ends canceled (or had already completed)', final.status === 'cancelled' || final.status === 'completed', final.status);
   rec.metric('images done before the cancel', seen);
   rec.metric('images done at the end', final.completed_images);
   let outputs = 0;
@@ -223,7 +223,7 @@ customTest('B08', 'A file imported again into another folder is kept as a separa
   rec.check('the deleted duplicate is gone from the library (404)', gone.status === 404, `${gone.status}`);
 });
 
-customTest('B09', 'Organising: folders, tags, filters, bulk tag and move, batch duplicate, removing images from a batch, and the batch\'s run history', undefined, 10 * 60_000, async (rec, session) => {
+customTest('B09', 'Organizing: folders, tags, filters, bulk tag and move, batch duplicate, removing images from a batch, and the batch\'s run history', undefined, 10 * 60_000, async (rec, session) => {
   const { api, lib } = session;
   const items = [...kodak(lib, 4), ...social(lib, 2)];
   if (items.length < 5) {

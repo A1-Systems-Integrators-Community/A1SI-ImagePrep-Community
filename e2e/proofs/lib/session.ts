@@ -60,7 +60,7 @@ export class Session {
    */
   async ensureImported(items: LibItem[], { concurrency = 4, force = false }: { concurrency?: number; force?: boolean } = {}): Promise<Map<string, Imported>> {
     // A forced import (the duplicate proofs) is kept apart under its own key: the file's normal entry must still name the
-    // image the other scenarios use, which a proof may well delete afterwards.
+    // image the other scenarios use, which a proof may well delete afterward.
     const slots = items
       .filter((i) => force || !this.state.images[i.id])
       .map((item) => ({ item, key: force ? `${item.id}#copy${(this.copies += 1)}` : item.id }));

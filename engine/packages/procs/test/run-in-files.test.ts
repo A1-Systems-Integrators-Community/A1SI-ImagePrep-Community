@@ -56,7 +56,7 @@ describe('createRunIn inputs and collect', () => {
       );
     }
     expect(answers).toEqual(['allowed', 'allowed']);
-    // the worker writes beside its input; collect sees it, and the folder is gone afterwards
+    // the worker writes beside its input; collect sees it, and the folder is gone afterward
     expect(
       await runIn()<unknown, string>(
         'pipeline',

@@ -18,7 +18,7 @@ const alphaOf = (r: Raster) => {
 };
 
 describe('circle crop', () => {
-  it('keeps the centred square with a transparent outside', () => {
+  it('keeps the centered square with a transparent outside', () => {
     const source = noise(300, 200);
     const out = circleCrop(source);
     expect([out.width, out.height, out.channels]).toEqual([200, 200, 4]);
@@ -34,7 +34,7 @@ describe('circle crop', () => {
       for (let x = 0; x < 200; x++) {
         const a = alpha(x, y);
         if (a !== alpha(y, x) || a !== alpha(199 - x, 199 - y)) wrong++;
-        // inside the circle the colours are the centred square's
+        // inside the circle the colors are the centered square's
         if (a > 0) {
           const [r, g, b] = sample(out, x, y);
           const [sr, sg, sb] = sample(source, x + 50, y);
@@ -45,7 +45,7 @@ describe('circle crop', () => {
     expect(wrong).toBe(0);
   });
 
-  it('clears the cut-away colour (a PNG keeps none of the pixels outside the circle)', async () => {
+  it('clears the cut-away color (a PNG keeps none of the pixels outside the circle)', async () => {
     const png = await encodePng(circleCrop(noise(120, 90)));
     const { data } = await sharp(Buffer.from(png)).raw().toBuffer({ resolveWithObject: true });
     let outside = 0;

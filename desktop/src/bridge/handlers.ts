@@ -172,7 +172,7 @@ export type BridgeResult =
       stopped?: 'cancelled';
     }
   | { kind: 'exported'; counts: Record<string, number>; bytes: number; missingFiles: number }
-  /** A cancelled export: no file was written. */
+  /** A canceled export: no file was written. */
   | { kind: 'export-cancelled' }
   | {
       kind: 'library-imported';
@@ -189,8 +189,8 @@ export function restoreWarning(name: string): string {
   return [
     name,
     'Your library’s records go back to that time: images added since are no longer listed.',
-    'So do your password and recovery code: the ones you had then are the ones that work afterwards (none, if you had not set a password yet).',
-    'The current database is kept in the backups folder. ImagePrep restarts afterwards.',
+    'So do your password and recovery code: the ones you had then are the ones that work afterward (none, if you had not set a password yet).',
+    'The current database is kept in the backups folder. ImagePrep restarts afterward.',
   ].join('\n\n');
 }
 

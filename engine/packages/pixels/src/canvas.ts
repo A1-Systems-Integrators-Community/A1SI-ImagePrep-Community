@@ -73,7 +73,7 @@ export function aspectRatioPad(r: Raster, targetRatio: string, fill: Colour = [0
   return expand(r, left, 0, newW - r.width - left, 0, fill);
 }
 
-/** The circle inscribed in a `side` square: each pixel's coverage from its centre's distance (float32 arithmetic). */
+/** The circle inscribed in a `side` square: each pixel's coverage from its center's distance (float32 arithmetic). */
 export function circleMask(side: number): Uint8Array {
   const f = Math.fround;
   const radius = side / 2;
@@ -96,9 +96,9 @@ export function circleMask(side: number): Uint8Array {
 }
 
 /**
- * `circle_crop`: the centred square of side min(w, h), transparent outside its inscribed circle with a one-pixel
+ * `circle_crop`: the centered square of side min(w, h), transparent outside its inscribed circle with a one-pixel
  * anti-aliased edge; an alpha the image has is kept inside. With `background` (JPEG output) the outside is that
- * colour and the result RGB. The colour under full transparency is cleared.
+ * color and the result RGB. The color under full transparency is cleared.
  */
 export function circleCrop(r: Raster, background: Colour | null = null): Raster {
   const side = Math.min(r.width, r.height);

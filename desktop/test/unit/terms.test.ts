@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: 2025-2026 A1 Systems Integrators LLC
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 
-/** The licence at Linux' first launch: what is remembered of it, its refusals, and the dialog's page. */
+/** The license at Linux' first launch: what is remembered of it, its refusals, and the dialog's page. */
 import {
   existsSync,
   mkdtempSync,
@@ -35,7 +35,7 @@ beforeEach(() => {
 });
 afterEach(() => rmSync(dir, { recursive: true, force: true }));
 
-const TEXT = 'LICENCE v1\nCopy it.\n';
+const TEXT = 'LICENSE v1\nCopy it.\n';
 const WORDS = { title: 'A <title>', lead: 'Read & go on.', continue: 'Go on', quit: 'Leave' };
 const BUILD = path.resolve(__dirname, '../../build');
 
@@ -113,14 +113,14 @@ describe('the text', () => {
     expect(() => readTerms(path.join(dir, 'link.txt'))).toThrow();
   });
 
-  it('is the committed licence text, which the page carries whole', () => {
+  it('is the committed license text, which the page carries whole', () => {
     const real = readTerms(path.join(BUILD, 'terms.txt'));
     expect(real.length).toBeGreaterThan(1000);
     expect(termsHash(real)).toMatch(/^[0-9a-f]{64}$/);
     const page = termsPage(real, readWords(path.join(BUILD, 'terms.json')));
     expect(page).toContain('Apache License');
     expect(page).toContain('END OF TERMS AND CONDITIONS');
-    expect(page).toContain('ImagePrep is free software under this licence.');
+    expect(page).toContain('ImagePrep is free software under this license.');
     expect(page).toContain('>Continue</a>');
     expect(page).toContain('>Quit</a>');
   });
@@ -148,7 +148,7 @@ describe('the dialog page', () => {
     expect(page).toContain('href="imageprep-terms:quit">Leave</a>');
   });
 
-  it('uses the brand colours', () => {
+  it('uses the brand colors', () => {
     const page = termsPage(TEXT, WORDS);
     expect(page).toContain('#1c3856');
     expect(page).toContain('#056da8');

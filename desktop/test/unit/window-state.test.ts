@@ -34,7 +34,7 @@ describe('restore', () => {
     });
   });
 
-  it('remembers the second screen, and maximised', () => {
+  it('remembers the second screen, and maximized', () => {
     const state = restore({ x: 2000, y: 50, width: 1000, height: 650, maximized: true }, [
       screen1,
       screen2,
@@ -42,14 +42,14 @@ describe('restore', () => {
     expect(state).toMatchObject({ x: 2000, y: 50, maximized: true });
   });
 
-  it('centres it, keeping its size, when its screen is gone', () => {
+  it('centers it, keeping its size, when its screen is gone', () => {
     const state = restore({ x: 2000, y: 50, width: 1000, height: 650, maximized: false }, [
       screen1,
     ]);
     expect(state).toEqual({ width: 1000, height: 650, maximized: false });
   });
 
-  it('centres a window whose title bar is off the screen, however far down it was dragged', () => {
+  it('centers a window whose title bar is off the screen, however far down it was dragged', () => {
     for (const [x, y] of [
       [100, 5000],
       [100, -300],
@@ -120,7 +120,7 @@ describe('restore', () => {
     ).toBe(-2);
   });
 
-  it('takes maximised only when it is exactly true, and a place only when both are numbers', () => {
+  it('takes maximized only when it is exactly true, and a place only when both are numbers', () => {
     expect(restore({ width: 1000, height: 700, maximized: 'yes' }, [screen1]).maximized).toBe(
       false,
     );

@@ -309,7 +309,7 @@ describe('an embedded ICC profile', () => {
 });
 
 describe('the watermark', () => {
-  it('blends at the textbook "over": white at opacity 0.5 on grey 100 is 177, never brighter', async () => {
+  it('blends at the textbook "over": white at opacity 0.5 on gray 100 is 177, never brighter', async () => {
     const out = await textWatermark(solid(240, 80, [100, 100, 100]), {
       text: 'MMMM',
       position: 'center',
@@ -369,7 +369,7 @@ describe('the watermark', () => {
   });
 });
 
-describe('a cancelled job', () => {
+describe('a canceled job', () => {
   it('stops a size search between encodes and a rotation between rows', async () => {
     const stop = new AbortController();
     stop.abort();
@@ -379,9 +379,7 @@ describe('a cancelled job', () => {
         targetBytes: 10,
         signal: stop.signal,
       }),
-    ).rejects.toThrow('cancelled');
-    expect(() => rotateArbitrary(pattern(40, 40), 30, true, null, stop.signal)).toThrow(
-      'cancelled',
-    );
+    ).rejects.toThrow('canceled');
+    expect(() => rotateArbitrary(pattern(40, 40), 30, true, null, stop.signal)).toThrow('canceled');
   });
 });

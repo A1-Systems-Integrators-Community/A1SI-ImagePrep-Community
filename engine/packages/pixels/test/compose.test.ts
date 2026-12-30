@@ -161,7 +161,7 @@ describe('the order', () => {
 });
 
 describe('running it', () => {
-  it('keeps the alpha through a colour-only step and records one history row per step', async () => {
+  it('keeps the alpha through a color-only step and records one history row per step', async () => {
     const steps = composePipeline({ brightness: 40, border_width: 2, output_format: 'png' });
     const r = pattern(20, 10, 4);
     const out = await runPipeline(r, steps, context());
@@ -213,12 +213,12 @@ describe('running it', () => {
     ).toBe(4);
   });
 
-  it('stops at a cancelled signal', async () => {
+  it('stops at a canceled signal', async () => {
     const ac = new AbortController();
     ac.abort();
     await expect(
       runPipeline(pattern(4, 4), composePipeline({}), context({ signal: ac.signal })),
-    ).rejects.toThrow('The job was cancelled.');
+    ).rejects.toThrow('The job was canceled.');
   });
 
   it('leaves a source it was told is upright, and turns one on its own by the orientation it is given', async () => {
@@ -325,8 +325,8 @@ describe('running it', () => {
   });
 });
 
-describe('colour in the working space', () => {
-  it('converts the colours users give (border, pad, watermark, circle background) into it', async () => {
+describe('color in the working space', () => {
+  it('converts the colors users give (border, pad, watermark, circle background) into it', async () => {
     const out = await runPipeline(
       solid(8, 8, [10, 10, 10]),
       composePipeline({
@@ -359,7 +359,7 @@ describe('colour in the working space', () => {
 });
 
 describe('quality validation and the watermark options', () => {
-  it('hands the quality step its thresholds and runs the watermark with the option colour', async () => {
+  it('hands the quality step its thresholds and runs the watermark with the option color', async () => {
     registerStep('quality_validation', async (r, _c, p) => {
       expect(p).toEqual({ minSsim: 0.7, minPsnr: 25 });
       return r;

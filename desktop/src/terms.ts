@@ -3,7 +3,7 @@
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 
 /**
- * The licence text on a platform whose installer has no screen for it (the Linux .deb): shown once at first launch, and
+ * The license text on a platform whose installer has no screen for it (the Linux .deb): shown once at first launch, and
  * again only when the text changes. What is kept is `<userData>/terms-accepted.json`: `{sha256, acceptedAt}`. Pure and
  * unit tested; `terms-window.ts` shows the text. The text's content is never logged, only its hash.
  */
@@ -47,7 +47,7 @@ export function termsHash(text: string): string {
   return createHash('sha256').update(text, 'utf8').digest('hex');
 }
 
-/** A text file a package carries (`<resources>/terms.txt`, the licence). Refuses a link, a non-file or an oversized file. */
+/** A text file a package carries (`<resources>/terms.txt`, the license). Refuses a link, a non-file or an oversized file. */
 export function readTerms(file: string): string {
   const info = fs.lstatSync(file);
   if (!info.isFile() || info.size === 0 || info.size > MAX_TEXT) {
@@ -120,7 +120,7 @@ function escapeHtml(text: string): string {
 
 /**
  * A static page with no script: the text in a scrolling box and two links styled as buttons. The CSP allows only inline
- * style, so nothing can load or run. The colours are the brand navy and blue.
+ * style, so nothing can load or run. The colors are the brand navy and blue.
  */
 export function termsPage(text: string, words: TermsWords): string {
   return `<!doctype html>

@@ -573,7 +573,7 @@ describe('AttributePanel', () => {
     expect(api.createTag).toHaveBeenCalledWith({ name: 'NewTag', color: '#123456' });
   });
 
-  it('cancelling the TagCreateDialog does not call createTag', async () => {
+  it('canceling the TagCreateDialog does not call createTag', async () => {
     vi.mocked(api.createTag).mockClear();
     await renderPanel();
     fireEvent.click(screen.getByRole('button', { name: 'Add tag' }));

@@ -3,7 +3,7 @@
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 
 // @imageprep/pixels: the package's only public surface. 8-bit RGB or RGBA rasters in the job's working
-// colour space; every step returns a new raster.
+// color space; every step returns a new raster.
 export * from './types.js';
 export { configureSharp, makeRaster, sharpOf, splitAlpha, joinAlpha } from './raster.js';
 export * from './limits.js';

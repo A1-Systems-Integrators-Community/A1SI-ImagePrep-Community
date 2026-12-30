@@ -3,7 +3,7 @@
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 
 // Makes the test photographs of `engine/conformance/fixtures/`: `node engine/tools/test-photos.mjs --out <dir>`.
-// Every picture is made here from a source whose licence allows it, fetched from its own site and checked against a
+// Every picture is made here from a source whose license allows it, fetched from its own site and checked against a
 // SHA-256 pinned below:
 //   - the Kodak Lossless True Color Image Suite (https://r0k.us/graphics/kodak/, whose owner understands that Kodak
 //     released it for unrestricted usage: SOURCES.md), and
@@ -135,7 +135,7 @@ const gain = (img, g) =>
 
 export const RECIPES = {
   // Every trait photograph is scaled once to the size of the photograph it replaced (800 px wide), and then degraded
-  // A scene seen through haze: the contrast is lowered towards a pale grey-blue, more towards the top of the frame
+  // A scene seen through haze: the contrast is lowered toward a pale gray-blue, more toward the top of the frame
   'hazy_landscape.jpg': async () =>
     map(
       await load('kodim16', {
@@ -180,7 +180,7 @@ export const RECIPES = {
       b + 14 * gauss(),
     ]);
   },
-  // Faded colour: saturation to 40%, blacks lifted, a yellow tint
+  // Faded color: saturation to 40%, blacks lifted, a yellow tint
   'faded_vintage.jpg': async () =>
     map(await load('kodim03', { width: 800, height: 533 }), (r, g, b) => {
       const l = 0.299 * r + 0.587 * g + 0.114 * b;
@@ -197,7 +197,7 @@ export const RECIPES = {
           Math.cos(2 * Math.PI * (0.4 * x + 0.17 * y));
       return [r * m, g * m, b * m];
     }),
-  // Darkened corners, as a wide lens gives: the light falls off with the distance from the centre
+  // Darkened corners, as a wide lens gives: the light falls off with the distance from the center
   'vignetted_lens.jpg': async () =>
     map(await load('kodim07', { width: 800, height: 533 }), (r, g, b, x, y, w, h) => {
       const d = Math.hypot((x - w / 2) / (w / 2), (y - h / 2) / (h / 2)) / Math.SQRT2;

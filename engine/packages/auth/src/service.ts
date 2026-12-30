@@ -178,7 +178,7 @@ export function createAuth({ db, hasher, clock = systemClock, secretsInFile = fa
 
   /**
    * Gives back an attempt the hasher never judged: a 503 from its queue, a timeout, a worker that died or was closed.
-   * No answer about the secret came back, so nothing was learnt and nothing is counted. One failure is
+   * No answer about the secret came back, so nothing was learned and nothing is counted. One failure is
    * taken off (never below zero); the wait goes back to what it was only if nothing has moved it since, so a
    * concurrent attempt's own wait stands. If this write fails, the attempt stays counted: the safe side.
    */
@@ -595,7 +595,7 @@ export function createAuth({ db, hasher, clock = systemClock, secretsInFile = fa
 
     /**
      * Development only (the caller refuses anything else): resets the local account. The account and its
-     * sessions are deleted and its user is deactivated; the organisation and the library rows stay, out of reach.
+     * sessions are deleted and its user is deactivated; the organization and the library rows stay, out of reach.
      * False when there was no account.
      */
     async resetLocalAccount(): Promise<boolean> {

@@ -12,12 +12,12 @@ import { createPlatformTheme, detectPlatform, readSystemAccent, type Platform } 
 const SHELL_ACCENT = /^#[0-9a-f]{6}$/i;
 
 /**
- * The OS accent colour, or null for the platform's default. Chromium reads it from the OS where it can (a browser);
+ * The OS accent color, or null for the platform's default. Chromium reads it from the OS where it can (a browser);
  * in the desktop app it can't, so the shell reads it and the page asks. An accent change in the OS fires no event, so
- * it is read again when the window gets focus and when the OS colour scheme changes.
+ * it is read again when the window gets focus and when the OS color scheme changes.
  */
 function useSystemAccent(platform: Platform, prefersDark: boolean): string | null | undefined {
-  // `undefined`: the shell has not answered yet, so the first colour is not guessed (it would show, then change)
+  // `undefined`: the shell has not answered yet, so the first color is not guessed (it would show, then change)
   const [accent, setAccent] = useState<string | null | undefined>(() => {
     const own = readSystemAccent(platform);
     return own === null && getShell()?.getAccent ? undefined : own;

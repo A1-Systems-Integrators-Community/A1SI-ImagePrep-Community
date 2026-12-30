@@ -62,7 +62,7 @@ describe('the frame', () => {
     }
   });
 
-  it('matches the page: its top row’s height and its window colours', () => {
+  it('matches the page: its top row’s height and its window colors', () => {
     const repo = path.resolve(__dirname, '../../..');
     const page = readFileSync(path.join(repo, 'frontend/src/utils/windowFrame.ts'), 'utf8');
     expect(page).toContain(`TITLEBAR_HEIGHT = ${TITLEBAR_HEIGHT};`);
@@ -139,7 +139,7 @@ describe('the frame’s calls', () => {
     for (const stranger of strangers) expect(frame.accent(stranger)).toBeNull();
   });
 
-  it('give no accent where the OS has none, or says something that is not a colour, or throws', () => {
+  it('give no accent where the OS has none, or says something that is not a color, or throws', () => {
     expect(make({ readAccent: () => '' }).frame.accent(event)).toBeNull();
     expect(make({ readAccent: () => 'rebeccapurple' }).frame.accent(event)).toBeNull();
     expect(

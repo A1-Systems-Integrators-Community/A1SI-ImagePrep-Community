@@ -4,14 +4,14 @@
 
 /**
  * Picks the proof library's Wikimedia Commons images from manifest/buckets.json and pins them in
- * manifest/sources.json (URL, licence, author, SHA-1 from Commons, SHA-256 of the bytes downloaded, size).
+ * manifest/sources.json (URL, license, author, SHA-1 from Commons, SHA-256 of the bytes downloaded, size).
  *
  *   node e2e/proofs/tools/curate.mjs [--bucket <id>] [--dry-run]
  *
  * It only ever adds: an entry already in sources.json is kept as it is, so the library stays what was pinned and a
  * change on Commons cannot change it. A bucket with fewer entries than its `count` is filled up. Selection is
  * deterministic for a given state of Commons: candidates are ordered by their SHA-1, one per author, and must pass the
- * bucket's filters and a free licence. Nothing is picked that is not free to copy for testing (see commons.mjs).
+ * bucket's filters and a free license. Nothing is picked that is not free to copy for testing (see commons.mjs).
  */
 import fs from 'node:fs';
 import path from 'node:path';

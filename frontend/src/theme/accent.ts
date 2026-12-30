@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: 2025-2026 A1 Systems Integrators LLC
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 //
-// The accent colour: the OS's where Chromium can read it, else the platform's standard default.
+// The accent color: the OS's where Chromium can read it, else the platform's standard default.
 import { BLACK, WHITE, contrast, mix, parseColor, toHex } from './color';
 import { DEV_ACCENT_KEY, type Mode, type Platform } from './platform';
 
@@ -15,13 +15,13 @@ export const DEFAULT_ACCENT: Record<Platform, Record<Mode, string>> = {
 
 /**
  * What Chromium answers for `AccentColor` when it does not expose the OS accent, which outside an installed web app is
- * always: Electron 45 returns it whatever macOS's accent is set to (measured 2026-12-16). It is not the user's colour.
+ * always: Electron 45 returns it whatever macOS's accent is set to (measured 2026-12-16). It is not the user's color.
  */
 export const CHROMIUM_FIXED_ACCENT = '#0075FF';
 
 /**
- * The OS accent through the CSS system colour `AccentColor`, as hex; null when the engine does not know the keyword,
- * answers something that is not an opaque colour or is Chromium's fixed one, or the platform has no accent to read. An accent change fires no event: callers read again on focus.
+ * The OS accent through the CSS system color `AccentColor`, as hex; null when the engine does not know the keyword,
+ * answers something that is not an opaque color or is Chromium's fixed one, or the platform has no accent to read. An accent change fires no event: callers read again on focus.
  */
 export function readSystemAccent(platform: Platform, doc: Document = document): string | null {
   if (platform === 'linux') return null;
@@ -41,7 +41,7 @@ export function readSystemAccent(platform: Platform, doc: Document = document): 
   probe.style.display = 'none';
   doc.body.appendChild(probe);
   try {
-    // A `display: none` element still resolves system colours.
+    // A `display: none` element still resolves system colors.
     const parsed = parseColor(doc.defaultView?.getComputedStyle(probe).backgroundColor ?? '');
     if (!parsed || parsed.a !== 1) return null;
     const hex = toHex(parsed);
@@ -58,27 +58,27 @@ export interface AccentTones {
   pressed: string;
   /** Readable text and icons on `main`, at least 4.5:1. */
   contrastText: string;
-  /** Where the colour came from. */
+  /** Where the color came from. */
   source: 'system' | 'default';
 }
 
 /** Text on a fill is white when 4.5:1 can be had by darkening the fill by at most this much, else black. */
 const MAX_DARKEN = 0.15;
 
-/** The fill, and the text colour that reads on it (WCAG 4.5:1), for an accent. */
+/** The fill, and the text color that reads on it (WCAG 4.5:1), for an accent. */
 export function accentFill(accent: string): { fill: string; text: string } {
   if (contrast(accent, WHITE) >= 4.5) return { fill: accent, text: WHITE };
   for (let amount = 0.01; amount <= MAX_DARKEN; amount += 0.01) {
     const darker = mix(accent, BLACK, amount);
     if (contrast(darker, WHITE) >= 4.5) return { fill: darker, text: WHITE };
   }
-  // Black reads on every colour white cannot reach by darkening a little: contrast with black is at least 4.58 there.
+  // Black reads on every color white cannot reach by darkening a little: contrast with black is at least 4.58 there.
   return { fill: accent, text: BLACK };
 }
 
 /**
- * The accent as a fill on `surface`: `system` (hex) or the platform default, with its text colour and hover and
- * pressed tones. The fill keeps the user's colour (a yellow accent stays yellow, with black text); only one that
+ * The accent as a fill on `surface`: `system` (hex) or the platform default, with its text color and hover and
+ * pressed tones. The fill keeps the user's color (a yellow accent stays yellow, with black text); only one that
  * would vanish into the surface is moved. Lines, rings and accent text go through `accentOnSurface`.
  */
 export function resolveAccent(

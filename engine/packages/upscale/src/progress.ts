@@ -8,7 +8,7 @@
 // for each model tile, which checks for a cancel every time and writes the job at most once a second. `value` is the
 // share of the image done, steps weighted by their time (the upscale is 90% of a pipeline that has one), so it only
 // grows within an image. The database is behind two ports the task fills: a write that finds the
-// database busy returns false and is skipped (the next one catches up), a busy cancel check answers "not cancelled".
+// database busy returns false and is skipped (the next one catches up), a busy cancel check answers "not canceled".
 
 import { awake } from '@imageprep/procs';
 
@@ -20,10 +20,10 @@ export const LABELS: Readonly<Record<string, string>> = {
   format: 'Encoding',
 };
 
-/** The job was cancelled: the image stops and keeps nothing (`TaskCancelled`). */
+/** The job was canceled: the image stops and keeps nothing (`TaskCancelled`). */
 export class TaskCancelled extends Error {
   constructor() {
-    super('Cancelled by the user.');
+    super('Canceled by the user.');
     this.name = 'TaskCancelled';
   }
 }
@@ -33,7 +33,7 @@ export function label(stepName: string): string {
   const known = LABELS[stepName];
   if (known) return known;
   const text = stepName.replaceAll('_', ' ');
-  // capitalised: the first character upper, the rest lower
+  // capitalized: the first character upper, the rest lower
   return text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
 }
 
@@ -47,11 +47,11 @@ export function weights(names: readonly string[]): number[] {
 
 export interface ProgressPorts {
   /**
-   * `UPDATE` the job's `stage`, `image_progress` and `image_eta_seconds` unless it is cancelled, within its
+   * `UPDATE` the job's `stage`, `image_progress` and `image_eta_seconds` unless it is canceled, within its
    * organization. False when the database was busy (the write is skipped).
    */
   write(stage: string, value: number, etaSeconds: number | null): Promise<boolean>;
-  /** Whether the job (within its organization) is cancelled; a busy database answers false. */
+  /** Whether the job (within its organization) is canceled; a busy database answers false. */
   isCancelled(): Promise<boolean>;
   /** Monotonic milliseconds. */
   now?: () => number;

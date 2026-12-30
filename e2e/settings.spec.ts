@@ -4,7 +4,7 @@
 
 /**
  * E2E tests for the Settings dialog (the sidebar's Settings button): the account's name, the security section of an
- * account without a password, and the Light, Dark and System colour schemes (the page background follows each, and
+ * account without a password, and the Light, Dark and System color schemes (the page background follows each, and
  * the choice survives a reload).
  *
  * The password flows are auth.spec.ts, which owns the account while it runs. No route stubs.
@@ -18,7 +18,7 @@ test.beforeAll(async () => {
   await resetUserData();
 });
 
-// The macOS theme's window colours (frontend/src/theme/palettes.ts). The theme follows the platform, so the suite
+// The macOS theme's window colors (frontend/src/theme/palettes.ts). The theme follows the platform, so the suite
 // pins it with the development-only override, whatever machine or user agent it runs with.
 const LIGHT_BG = 'rgb(245, 245, 247)';
 const DARK_BG = 'rgb(30, 30, 32)';

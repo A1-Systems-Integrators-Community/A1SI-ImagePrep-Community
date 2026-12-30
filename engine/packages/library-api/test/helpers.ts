@@ -147,7 +147,7 @@ export async function makeLibraryApp(
   };
 }
 
-/** A valid PNG of the given size (one colour). */
+/** A valid PNG of the given size (one color). */
 export function png(
   color: [number, number, number] = [255, 0, 0],
   width = 40,

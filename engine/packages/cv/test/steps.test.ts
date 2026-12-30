@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: 2025-2026 A1 Systems Integrators LLC
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 
-// The steps' edges: what they refuse, what they leave alone, what a cancelled job stops, and the differences from
+// The steps' edges: what they refuse, what they leave alone, what a canceled job stops, and the differences from
 // the reference output that accepted.json lists (A-C03). The pixels themselves are the goldens' and the kit's.
 import { describe, expect, it } from 'vitest';
 import {
@@ -128,7 +128,7 @@ describe('registration', () => {
   });
 });
 
-describe('colour-only steps take RGB', () => {
+describe('color-only steps take RGB', () => {
   it('refuse an alpha channel (the pipeline sets it aside) and a raster that is not 8-bit', () => {
     const rgba = solid(8, 8, 100, 4);
     for (const fn of [
@@ -137,7 +137,7 @@ describe('colour-only steps take RGB', () => {
       () => invertNegative(rgba),
       () => binarize(rgba),
     ])
-      expect(fn).toThrow(/colour-only/);
+      expect(fn).toThrow(/color-only/);
     const wide: Raster = { ...solid(4, 4, 0), depth: 16, data: new Uint16Array(48) };
     expect(() => despeckle(wide)).toThrow(/8-bit/);
   });
@@ -173,18 +173,18 @@ describe('denoise', () => {
     expect(Array.from(denoiseTvPlane(plane, 5, 10, 0.1))).toEqual(Array.from(plane));
   });
 
-  it('stops for a cancelled job', async () => {
+  it('stops for a canceled job', async () => {
     const img = makeRaster(64, 64, 3, 'srgb', (pattern(64, 64).data as Uint8Array).slice());
     const signal = aborted();
-    await expect(nlmDenoise(img, 50, { signal })).rejects.toThrow(/cancelled/);
-    expect(() => tvDenoise(img, 50, signal)).toThrow(/cancelled/);
-    expect(() => waveletDenoise(img, 50, signal)).toThrow(/cancelled/);
-    expect(() => bilateralDenoise(img, 50, signal)).toThrow(/cancelled/);
-    expect(() => moireRemoval(img, 50, signal)).toThrow(/cancelled/);
-    expect(() => dehaze(img, 50, signal)).toThrow(/cancelled/);
+    await expect(nlmDenoise(img, 50, { signal })).rejects.toThrow(/canceled/);
+    expect(() => tvDenoise(img, 50, signal)).toThrow(/canceled/);
+    expect(() => waveletDenoise(img, 50, signal)).toThrow(/canceled/);
+    expect(() => bilateralDenoise(img, 50, signal)).toThrow(/canceled/);
+    expect(() => moireRemoval(img, 50, signal)).toThrow(/canceled/);
+    expect(() => dehaze(img, 50, signal)).toThrow(/canceled/);
     expect(() => contentDewarp(img, 50, signal)).not.toThrow(); // under 100 px: nothing to do
     const doc = await load('cv/doc_skewed.png');
-    expect(() => deskew(doc, signal)).toThrow(/cancelled/);
+    expect(() => deskew(doc, signal)).toThrow(/canceled/);
     expect(() => contentDewarp(solid(200, 200, 255), 50, signal)).not.toThrow();
   });
 });
@@ -223,9 +223,9 @@ describe('scan steps', () => {
     expect(() => binarize(img, 'otsu', 100000)).not.toThrow();
     expect(() => binarize(img, 'adaptive', 999)).not.toThrow();
     expect(MAX_BINARIZE_BLOCK).toBe(999);
-    // and a cancelled job stops inside them
-    expect(() => binarize(solid(64, 64, 9), 'adaptive', 99, aborted())).toThrow(/cancelled/);
-    expect(() => binarize(solid(64, 64, 9), 'sauvola', 99, aborted())).toThrow(/cancelled/);
+    // and a canceled job stops inside them
+    expect(() => binarize(solid(64, 64, 9), 'adaptive', 99, aborted())).toThrow(/canceled/);
+    expect(() => binarize(solid(64, 64, 9), 'sauvola', 99, aborted())).toThrow(/canceled/);
   });
 
   it('binarize refuses a fractional block size for adaptive and Sauvola', () => {
@@ -269,7 +269,7 @@ describe('scan steps', () => {
     expect(sauvola(new Uint8Array([7]), 1, 1, 3)).toEqual(new Uint8Array([255])); // 7 > 7 x (1 - 0.2)
   });
 
-  it('the colour cast leaves an unknown target and a black image as they were, and warm and cool are fixed gains', () => {
+  it('the color cast leaves an unknown target and a black image as they were, and warm and cool are fixed gains', () => {
     const img = pattern(16, 16);
     expect(removeColorCast(img, 'sepia').data).toEqual(img.data);
     const black = solid(4, 4, 0);
@@ -281,7 +281,7 @@ describe('scan steps', () => {
   it('restore_faded does only what its strength asks', () => {
     const img = pattern(40, 40);
     const low = restoreFaded(img, 5).data as Uint8Array; // autocontrast only
-    const mid = restoreFaded(img, 15).data as Uint8Array; // + colour
+    const mid = restoreFaded(img, 15).data as Uint8Array; // + color
     const high = restoreFaded(img, 60).data as Uint8Array; // + CLAHE
     expect(mid).not.toEqual(low);
     expect(high).not.toEqual(mid);

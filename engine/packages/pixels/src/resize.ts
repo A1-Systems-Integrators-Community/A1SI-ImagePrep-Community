@@ -63,7 +63,7 @@ export interface ResizePlan {
   width: number;
   height: number;
   kernel: Kernel;
-  /** For `fill`: the centred crop of the scaled image. */
+  /** For `fill`: the centered crop of the scaled image. */
   crop: { left: number; top: number; width: number; height: number } | null;
 }
 
@@ -156,7 +156,7 @@ export async function resize(r: Raster, options: ResizeOptions): Promise<ResizeR
   return { raster: await rasterOf(applyResize(sharpOf(r), plan), chans(r), r), kept: null };
 }
 
-/** The largest centred crop with the given ratio (`crop_mode` "aspect_ratio"); the input when it already fits. */
+/** The largest centered crop with the given ratio (`crop_mode` "aspect_ratio"); the input when it already fits. */
 export function cropToAspectRatio(r: Raster, aspectRatio: string): Raster {
   const [rw, rh] = parseAspectRatio(aspectRatio);
   const target = rw / rh;

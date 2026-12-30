@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: 2025-2026 A1 Systems Integrators LLC
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 
-// decodeResized: decode and resize in one libvips pass (the memory path of the 48 MP job). Same size and colour as
+// decodeResized: decode and resize in one libvips pass (the memory path of the 48 MP job). Same size and color as
 // decode then resize; the pixels agree within the resize goldens' class.
 import { describe, expect, it } from 'vitest';
 import {
@@ -112,7 +112,7 @@ describe('decodeResized', () => {
   it('falls back only for a profile it could not apply while converting; a limit or a corrupt file is final', async () => {
     const profile = new Error('vips_icc_transform: unable to load or parse profile');
     expect(fusedFallbackAllowed(profile, true)).toBe(true);
-    expect(fusedFallbackAllowed(new Error('lcms: wrong input colour space'), true)).toBe(true);
+    expect(fusedFallbackAllowed(new Error('lcms: wrong input color space'), true)).toBe(true);
     // not converting: nothing for the two-step path to ignore
     expect(fusedFallbackAllowed(profile, false)).toBe(false);
     for (const final of [
@@ -120,7 +120,7 @@ describe('decodeResized', () => {
       new StepError('expected 3 channels, got 1'),
       new Error('Input image exceeds pixel limit'),
       new Error('VipsJpeg: Premature end of input file'),
-      Object.assign(new Error('the job was cancelled (profile step)'), { name: 'AbortError' }),
+      Object.assign(new Error('the job was canceled (profile step)'), { name: 'AbortError' }),
       'a string',
     ]) {
       expect(fusedFallbackAllowed(final, true)).toBe(false);

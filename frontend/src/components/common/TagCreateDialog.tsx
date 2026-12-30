@@ -14,7 +14,7 @@ import {
   Typography,
 } from '@mui/material';
 
-// Tag colours are data (the colour a tag is saved with), not styling; each has a name for its swatch.
+// Tag colors are data (the color a tag is saved with), not styling; each has a name for its swatch.
 const PRESET_COLORS = [
   { value: '#EF4444', name: 'Red' },
   { value: '#F97316', name: 'Orange' },
@@ -25,11 +25,11 @@ const PRESET_COLORS = [
   { value: '#6366F1', name: 'Indigo' },
   { value: '#A855F7', name: 'Purple' },
   { value: '#EC4899', name: 'Pink' },
-  { value: '#6B7280', name: 'Grey' },
+  { value: '#6B7280', name: 'Gray' },
   { value: '#1C3856', name: 'Navy' },
   { value: '#067ABF', name: 'Ocean' },
 ];
-const DEFAULT_COLOR = PRESET_COLORS[9].value; // grey
+const DEFAULT_COLOR = PRESET_COLORS[9].value; // gray
 
 interface TagCreateDialogProps {
   open: boolean;
@@ -99,7 +99,7 @@ export default function TagCreateDialog({
                 border: 'none',
                 borderRadius: '50%',
                 bgcolor: c.value,
-                // The colour is what it is for, in a contrast theme too
+                // The color is what it is for, in a contrast theme too
                 forcedColorAdjust: 'none',
                 cursor: 'pointer',
                 outline: color === c.value ? '2px solid' : 'none',

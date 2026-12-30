@@ -179,7 +179,7 @@ test.describe('Sidebar navigation', () => {
         .getByRole('button', { name, exact: true })
         .first()
         .evaluate((row, wanted) => getComputedStyle(row).getPropertyValue(wanted), property);
-    // Windows replaces every background, so the open page's row has the system's own colour for what is selected
+    // Windows replaces every background, so the open page's row has the system's own color for what is selected
     const highlight = await page.evaluate(() => {
       const probe = document.body.appendChild(document.createElement('div'));
       probe.style.cssText = 'forced-color-adjust: none; background-color: Highlight';

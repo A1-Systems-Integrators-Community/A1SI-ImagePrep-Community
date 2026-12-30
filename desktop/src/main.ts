@@ -122,7 +122,7 @@ function menu(running: () => Shell | null, onSwitchProfile: () => void, profile?
 }
 
 /**
- * The Linux .deb has no installer screen, so a packaged Linux app shows the licence once, before the sidecar starts or the
+ * The Linux .deb has no installer screen, so a packaged Linux app shows the license once, before the sidecar starts or the
  * UI loads (macOS and Windows installers show it). Returns what to close once the window is up, or null to quit.
  */
 async function termsGate(): Promise<{ close(): void } | null | 'accepted'> {
@@ -136,7 +136,7 @@ async function termsGate(): Promise<{ close(): void } | null | 'accepted'> {
     console.error(`[shell] ${(error as Error).message}`);
     dialog.showErrorBox(
       `${APP_NAME} cannot start`,
-      'Its licence text is missing from this installation.',
+      'Its license text is missing from this installation.',
     );
     return null;
   }

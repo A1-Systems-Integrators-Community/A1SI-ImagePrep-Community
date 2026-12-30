@@ -10,7 +10,7 @@
 //            -> Lanczos down to x2 or x3 -> the alpha channel resampled and put back -> output raster file.
 //            Lanczos instead of the model only with a reason (`model_missing`, `input_too_large` decided by the host,
 //            `model_failed`), never after a cancel.
-//   calibrate: one warm-up tile, then `EXPERIMENT_TILES` timed interior tiles (148 px, padded) of mid grey.
+//   calibrate: one warm-up tile, then `EXPERIMENT_TILES` timed interior tiles (148 px, padded) of mid gray.
 import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import {

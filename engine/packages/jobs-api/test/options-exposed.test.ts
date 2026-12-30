@@ -93,7 +93,7 @@ describe('inline job options', () => {
     expect(snapshot!.aspect_ratio_pad_color).toBe('#ff0000');
   });
 
-  it.each([[[]], [[10, 20, 30]], [[10, 20, 30, 0]]])('valid colours accepted %j', async (fill) => {
+  it.each([[[]], [[10, 20, 30]], [[10, 20, 30, 0]]])('valid colors accepted %j', async (fill) => {
     const colours = {
       rotation_fill_color: fill,
       aspect_ratio_pad_color: '#A0b1C2',
@@ -186,14 +186,14 @@ describe('inline job options', () => {
       ],
     });
     expect(await message({ border_color: '#12345' })).toEqual({
-      border_color: ['Use a hex colour like #ff8800.'],
+      border_color: ['Use a hex color like #ff8800.'],
     });
     expect(await message({ color_profile: 'rec2020' })).toEqual({
       color_profile: ['color_profile must be blank or one of srgb, display_p3, adobe_rgb.'],
     });
   });
 
-  it('a field validator does not change the value: a blank colour list is stored as sent (what validators return is ignored)', async () => {
+  it('a field validator does not change the value: a blank color list is stored as sent (what validators return is ignored)', async () => {
     const { status, snapshot } = await postJob({
       rotation_fill_color: '',
       watermark_color: ' #FFFFFF ',

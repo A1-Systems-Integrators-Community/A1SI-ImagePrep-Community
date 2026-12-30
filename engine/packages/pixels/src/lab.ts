@@ -2,10 +2,10 @@
 // SPDX-FileCopyrightText: 2025-2026 A1 Systems Integrators LLC
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 
-// OpenCV's 8-bit colour conversions (RGB to LAB, RGB to HSV) and its Gaussian blur, written for typed arrays. The
+// OpenCV's 8-bit color conversions (RGB to LAB, RGB to HSV) and its Gaussian blur, written for typed arrays. The
 // float formulas are OpenCV's (D65, sRGB primaries, a and b offset by 128, L scaled to 0..255). `cv` uses
 // them too: this is the one copy. Against OpenCV 5.1 over all 2^24 inputs, RGB
-// to LAB differs on 1,135 colours and LAB to RGB on 0.3% of channel values, by at most 3 levels (class P/V).
+// to LAB differs on 1,135 colors and LAB to RGB on 0.3% of channel values, by at most 3 levels (class P/V).
 import { clamp8 } from './raster.js';
 import { roundHalfEven } from './util.js';
 
@@ -181,7 +181,7 @@ export function hsv8ToRgb(h8: number, s8: number, v8: number, out: Uint8Array, a
 
 // ---- Gaussian blur (OpenCV's GaussianBlur, ksize (0, 0), float32, BORDER_REFLECT_101) ------------------------------
 
-/** The kernel OpenCV builds for a float image: size `round(sigma * 8 + 1) | 1`, normalised, float32. */
+/** The kernel OpenCV builds for a float image: size `round(sigma * 8 + 1) | 1`, normalized, float32. */
 export function gaussianKernel(sigma: number): Float32Array {
   const size = Math.round(sigma * 4 * 2 + 1) | 1;
   const k = new Float64Array(size);

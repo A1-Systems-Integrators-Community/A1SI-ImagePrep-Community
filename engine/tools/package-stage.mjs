@@ -7,9 +7,9 @@
 //
 //   node tools/package-stage.mjs [--out <dir>] [--os darwin|linux|win32] [--cpu x64|arm64]
 //
-//   <out>/node/node[.exe]        the pinned Node (`make engine-node`), with its licence
+//   <out>/node/node[.exe]        the pinned Node (`make engine-node`), with its license
 //   <out>/dist/                  the esbuild bundle (`make engine-build`): sidecar.mjs, workers/,
-//                                assets/ (YuNet model, DejaVu font, their licences), models/ (the upscale model), and
+//                                assets/ (YuNet model, DejaVu font, their licenses), models/ (the upscale model), and
 //                                what a module adds (module-hooks.mjs)
 //   <out>/node_modules/          sharp (libvips) and onnxruntime-node for the target only, as real files, installed at
 //                                the versions of engine/package-lock.json and checked against its integrity values
@@ -56,7 +56,7 @@ export function nativeVersions(engineLock) {
 
 /**
  * What the stage's own install resolved must be what the engine's lock holds: the same version and the same
- * `integrity` for every package it installed **and ships** (`only`: the runtime closure; what is pruned afterwards, such as
+ * `integrity` for every package it installed **and ships** (`only`: the runtime closure; what is pruned afterward, such as
  * onnxruntime-node's install-time dependencies, floats to newer versions and never reaches the package). Returns the
  * problems (empty when it is the same files).
  */

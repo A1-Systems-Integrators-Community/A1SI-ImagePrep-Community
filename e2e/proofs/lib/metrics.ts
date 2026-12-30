@@ -4,7 +4,7 @@
 
 /**
  * Image measurements the proofs use as evidence: a similarity to a reference (PSNR, SSIM, a perceptual hash), tone and
- * colour statistics, sharpness, noise, and the skew of a page of text. They are computed from decoded pixels on a
+ * color statistics, sharpness, noise, and the skew of a page of text. They are computed from decoded pixels on a
  * common grid and written to be deterministic. They are evidence, not the app's own numbers: the app's quality
  * validation is checked against them, not the other way round.
  */
@@ -23,7 +23,7 @@ export interface Rgb {
 
 const OPEN = { failOn: 'none' as const, limitInputPixels: false };
 
-/** sRGB pixels, alpha flattened on mid grey, at most `edge` px on the long side (aspect kept). */
+/** sRGB pixels, alpha flattened on mid gray, at most `edge` px on the long side (aspect kept). */
 export async function loadRgb(input: Buffer, edge?: number, background = '#808080'): Promise<Rgb> {
   let pipeline = sharp(input, OPEN).rotate().toColourspace('srgb');
   if (edge) pipeline = pipeline.resize({ width: edge, height: edge, fit: 'inside', withoutEnlargement: true, kernel: 'lanczos3' });
@@ -149,7 +149,7 @@ export interface ToneStats {
   /** Share of pixels at 0-2 and at 253-255. */
   clippedLow: number;
   clippedHigh: number;
-  /** Largest gap between the channel means: a colour cast shows here. */
+  /** Largest gap between the channel means: a color cast shows here. */
   castSpread: number;
 }
 

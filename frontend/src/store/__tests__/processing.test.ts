@@ -637,7 +637,7 @@ describe('useProcessingStore', () => {
   });
 
   describe('cancelJob', () => {
-    it('flips the job status to cancelled', async () => {
+    it('flips the job status to canceled', async () => {
       const job = makeJob('j-7', 'running');
       useProcessingStore.setState({ activeJobs: new Map([[job.id, job]]) });
       vi.mocked(api.cancelJob).mockResolvedValueOnce({ data: {} } as never);

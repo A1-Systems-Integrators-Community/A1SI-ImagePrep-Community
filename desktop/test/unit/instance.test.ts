@@ -44,7 +44,7 @@ describe('raise', () => {
     expect(calls).toEqual(['show', 'focus']);
   });
 
-  it('restores a minimised one first', () => {
+  it('restores a minimized one first', () => {
     const { window, calls } = fakeWindow({ minimized: true });
     raise(window);
     expect(calls).toEqual(['restore', 'show', 'focus']);

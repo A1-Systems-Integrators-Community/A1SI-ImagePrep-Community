@@ -94,15 +94,15 @@ async function profileChecks(): Promise<void> {
   check('closing it chooses none', (await third.picker.answer) === null);
 }
 
-/** The licence window is the same kind of page (Linux shows it at the first launch). */
-const WORDS = { title: 'Licence', lead: 'Read it.', continue: 'Go on', quit: 'Leave' };
+/** The terms window is the same kind of page (Linux shows it at the first launch). */
+const WORDS = { title: 'License', lead: 'Read it.', continue: 'Go on', quit: 'Leave' };
 async function termsChecks(): Promise<void> {
   for (const [link, answer] of [
     ['continue', 'continue'],
     ['quit', 'quit'],
   ] as const) {
     const before = new Set(BrowserWindow.getAllWindows());
-    const terms = showTerms('The <b>licence</b>', WORDS);
+    const terms = showTerms('The <b>license</b>', WORDS);
     const window = BrowserWindow.getAllWindows().find((each) => !before.has(each))!;
     const click = `document.getElementById('${link}')?.click(); document.body?.innerText ?? ''`;
     let text = '';
@@ -111,7 +111,7 @@ async function termsChecks(): Promise<void> {
       await sleep(50);
     }
     const given = await Promise.race([terms.answer, sleep(3000)]);
-    check(`the licence window answers "${answer}"`, given === answer);
+    check(`the terms window answers "${answer}"`, given === answer);
     terms.close();
   }
 }

@@ -4,7 +4,7 @@
 
 /**
  * E2E tests for tags on an image (the AttributePanel on ImageView), with one image: create a new tag through
- * "+ Create" and the Create Tag dialog (name and colour), add an existing tag from the autocomplete, remove a
+ * "+ Create" and the Create Tag dialog (name and color), add an existing tag from the autocomplete, remove a
  * tag, and read the result back after a reload. The file information and EXIF panels are in
  * image-detail-features.spec.ts.
  *
@@ -23,7 +23,7 @@ test.describe.serial('Tag management on images', () => {
   const ts = Date.now();
   const TAG_NAME = `e2e-tag-${ts}`;
   const EXISTING_TAG = `e2e-existing-${ts}`;
-  // Brand secondary; the chip shows the tag's own colour
+  // Brand secondary; the chip shows the tag's own color
   const TAG_COLOR = '#056da8';
 
   test('TM1: A new image has no tags', async ({ page }) => {
@@ -48,7 +48,7 @@ test.describe.serial('Tag management on images', () => {
     assertNoErrors();
   });
 
-  test('TM3: Create opens the Create Tag dialog; the new tag lands on the image in its colour', async ({ page }) => {
+  test('TM3: Create opens the Create Tag dialog; the new tag lands on the image in its color', async ({ page }) => {
     const assertNoErrors = trackConsoleErrors(page);
     await goToImages(page);
     await openFirstImage(page);
@@ -60,14 +60,14 @@ test.describe.serial('Tag management on images', () => {
     const dialog = page.getByRole('dialog');
     await expect(dialog.getByRole('heading', { name: 'Create Tag' })).toBeVisible();
     await expect(dialog.getByLabel('Tag Name')).toHaveValue(TAG_NAME);
-    // Twelve named swatches, Grey chosen by default; choosing another moves the pressed state
+    // Twelve named swatches, Gray chosen by default; choosing another moves the pressed state
     const swatches = dialog.getByRole('group', { name: 'Select a color' });
     await expect(swatches.getByRole('button')).toHaveCount(12);
-    await expect(swatches.getByRole('button', { name: 'Grey' })).toHaveAttribute('aria-pressed', 'true');
+    await expect(swatches.getByRole('button', { name: 'Gray' })).toHaveAttribute('aria-pressed', 'true');
     await swatches.getByRole('button', { name: 'Teal' }).click();
     await expect(swatches.getByRole('button', { name: 'Teal' })).toHaveAttribute('aria-pressed', 'true');
-    await expect(swatches.getByRole('button', { name: 'Grey' })).toHaveAttribute('aria-pressed', 'false');
-    // A custom colour replaces the swatch, and the tag keeps it
+    await expect(swatches.getByRole('button', { name: 'Gray' })).toHaveAttribute('aria-pressed', 'false');
+    // A custom color replaces the swatch, and the tag keeps it
     await dialog.getByLabel('Custom color').fill(TAG_COLOR);
     await expect(swatches.getByRole('button', { pressed: true })).toHaveCount(0);
     await dialog.getByRole('button', { name: 'Create' }).click();

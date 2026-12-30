@@ -222,7 +222,7 @@ describe('transactions and constraints', () => {
       }),
     ).rejects.toThrow('inside tx()');
     await expect(tx(db, async () => tx(db, async () => 1))).rejects.toThrow('inside tx()');
-    // and the connection is free again afterwards
+    // and the connection is free again afterward
     expect(await db.selectFrom('accounts_organization').selectAll().execute()).toEqual([]);
   });
 

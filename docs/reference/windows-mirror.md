@@ -44,7 +44,7 @@ install, Rust or Python on the Windows side.
 2. **WSL**: `scripts/sync-to-windows.sh`.
 3. **Windows, once**: `C:\Dev\A1SI-IMAGEPREP\scripts\windows\install-windows-prereqs.cmd` (accept the UAC prompts;
    `-CheckOnly` reports) installs Git, Node.js 24 and uv with winget (Node 22 or 24 only: from Node 25 the engine's worker processes crash
-   under the permission model, so `winget`'s "LTS" package, which is newer, is wrong). Open a new terminal afterwards.
+   under the permission model, so `winget`'s "LTS" package, which is newer, is wrong). Open a new terminal afterward.
    *By hand:* Git <https://git-scm.com>, Node.js 24 (or 22) <https://nodejs.org>, `tar.exe` (in Windows 10+), uv
    <https://docs.astral.sh/uv/> (optional).
 4. **Windows**: `scripts\windows\imageprep.cmd setup` (npm packages, the pinned Node into `.dev\node`, the upscale

@@ -691,7 +691,7 @@ describe('cancel', () => {
     expect(await result(id)).toBe(8);
   });
 
-  it('A-J05: a cancel aborts the signal with TaskCancelled, and a body that stops on it is recorded as cancelled', async () => {
+  it('A-J05: a cancel aborts the signal with TaskCancelled, and a body that stops on it is recorded as canceled', async () => {
     const j = make();
     j.defineTask(
       { name: 'sample.stops', queue: 'quick', ...hook },
@@ -751,7 +751,7 @@ describe('cancel', () => {
   /** The worker is at work: an abort before that starts none, and there is nothing to kill. */
   const working = () => until(() => up);
 
-  it('a worker killed because its task was cancelled is recorded as cancelled, not as a timeout', async () => {
+  it('a worker killed because its task was canceled is recorded as canceled, not as a timeout', async () => {
     const j = make();
     deaf(j);
     const id = await j.enqueue('sample.deaf_worker', []);

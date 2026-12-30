@@ -89,7 +89,7 @@ export async function waitFor<T>(what: string, fn: () => Promise<T | null | unde
   }
 }
 
-/** Runs `use` on a file of exactly this name, in a folder of its own that is removed afterwards. */
+/** Runs `use` on a file of exactly this name, in a folder of its own that is removed afterward. */
 export async function withFile<T>(bytes: Buffer, filename: string, use: (file: string) => Promise<T>): Promise<T> {
   // A name that is a path here (a backslash on Windows) would be written somewhere else.
   if (path.basename(filename) !== filename) throw Object.assign(new Error('not a file name on this system'), { code: 'EINVAL' });

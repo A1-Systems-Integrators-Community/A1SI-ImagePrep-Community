@@ -271,7 +271,7 @@ export default function ImagePickerDialog({
             );
           })}
 
-          {/* Already-in-batch images shown greyed */}
+          {/* Already-in-batch images shown grayed */}
           {excludedImages.map((image) => (
             <Card
               key={image.id}

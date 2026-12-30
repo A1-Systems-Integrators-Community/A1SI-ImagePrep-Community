@@ -943,11 +943,11 @@
             "type": "number"
           },
           "circle_crop": {
-            "description": "Crop to the centred circle, transparent outside (JPEG: filled with circle_crop_background)",
+            "description": "Crop to the centered circle, transparent outside (JPEG: filled with circle_crop_background)",
             "type": "boolean"
           },
           "circle_crop_background": {
-            "description": "Hex colour outside the circle for formats without transparency (JPEG); blank is white",
+            "description": "Hex color outside the circle for formats without transparency (JPEG); blank is white",
             "maxLength": 7,
             "type": "string"
           },
@@ -992,7 +992,7 @@
             "type": "number"
           },
           "crop_aspect_ratio": {
-            "description": "Ratio for crop_mode 'aspect_ratio', e.g. '16:9': the largest centred crop with that ratio",
+            "description": "Ratio for crop_mode 'aspect_ratio', e.g. '16:9': the largest centered crop with that ratio",
             "maxLength": 9,
             "type": "string"
           },
@@ -2500,7 +2500,7 @@
         "type": "object"
       },
       "ProcessingJobStatusEnum": {
-        "description": "* `pending` - Pending\n* `running` - Running\n* `completed` - Completed\n* `failed` - Failed\n* `cancelled` - Cancelled\n* `partial` - Partial",
+        "description": "* `pending` - Pending\n* `running` - Running\n* `completed` - Completed\n* `failed` - Failed\n* `cancelled` - Canceled\n* `partial` - Partial",
         "enum": [
           "pending",
           "running",
@@ -2592,11 +2592,11 @@
             "type": "string"
           },
           "circle_crop": {
-            "description": "Crop to the centred circle, transparent outside (JPEG: filled with circle_crop_background)",
+            "description": "Crop to the centered circle, transparent outside (JPEG: filled with circle_crop_background)",
             "type": "boolean"
           },
           "circle_crop_background": {
-            "description": "Hex colour outside the circle for formats without transparency (JPEG); blank is white",
+            "description": "Hex color outside the circle for formats without transparency (JPEG); blank is white",
             "maxLength": 7,
             "type": "string"
           },
@@ -2646,7 +2646,7 @@
             "type": "string"
           },
           "crop_aspect_ratio": {
-            "description": "Ratio for crop_mode 'aspect_ratio', e.g. '16:9': the largest centred crop with that ratio",
+            "description": "Ratio for crop_mode 'aspect_ratio', e.g. '16:9': the largest centered crop with that ratio",
             "maxLength": 9,
             "type": "string"
           },
@@ -3069,7 +3069,7 @@
             "type": "string"
           },
           "circle_crop": {
-            "description": "Crop to the centred circle, transparent outside (JPEG: filled with circle_crop_background)",
+            "description": "Crop to the centered circle, transparent outside (JPEG: filled with circle_crop_background)",
             "readOnly": true,
             "type": "boolean"
           },
@@ -3217,11 +3217,11 @@
             "type": "number"
           },
           "circle_crop": {
-            "description": "Crop to the centred circle, transparent outside (JPEG: filled with circle_crop_background)",
+            "description": "Crop to the centered circle, transparent outside (JPEG: filled with circle_crop_background)",
             "type": "boolean"
           },
           "circle_crop_background": {
-            "description": "Hex colour outside the circle for formats without transparency (JPEG); blank is white",
+            "description": "Hex color outside the circle for formats without transparency (JPEG); blank is white",
             "maxLength": 7,
             "type": "string"
           },
@@ -3266,7 +3266,7 @@
             "type": "number"
           },
           "crop_aspect_ratio": {
-            "description": "Ratio for crop_mode 'aspect_ratio', e.g. '16:9': the largest centred crop with that ratio",
+            "description": "Ratio for crop_mode 'aspect_ratio', e.g. '16:9': the largest centered crop with that ratio",
             "maxLength": 9,
             "type": "string"
           },

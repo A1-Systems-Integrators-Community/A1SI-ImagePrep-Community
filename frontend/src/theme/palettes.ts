@@ -3,8 +3,8 @@
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 //
 // The system palettes the three platforms publish, light and dark. The only hex values in the app live here and in
-// accent.ts: macOS (NSColor window, control, label and separator colours), Windows 11 (Fluent layer, card and
-// stroke tokens) and GNOME (libadwaita window, view, headerbar and card colours). The OS accent is not here: see
+// accent.ts: macOS (NSColor window, control, label and separator colors), Windows 11 (Fluent layer, card and
+// stroke tokens) and GNOME (libadwaita window, view, headerbar and card colors). The OS accent is not here: see
 // accent.ts.
 import type { Mode, Platform } from './platform';
 
@@ -17,7 +17,7 @@ export interface Palette {
   /** The top bar; macOS lays it translucent over the content. */
   bar: string;
   text: string;
-  /** Secondary text; 4.5:1 on every surface above, stronger than the OS's own 50% grey. */
+  /** Secondary text; 4.5:1 on every surface above, stronger than the OS's own 50% gray. */
   textSecondary: string;
   textDisabled: string;
   /** Hairlines between regions: decorative, so not held to 3:1. */
@@ -30,12 +30,12 @@ export interface Palette {
   /** Hover and selected rows (translucent over any surface). */
   hover: string;
   selected: string;
-  /** Status colours that read as text on `raised` (4.5:1). */
+  /** Status colors that read as text on `raised` (4.5:1). */
   error: string;
   warning: string;
   success: string;
   info: string;
-  /** Shadow colour, as `r, g, b`. */
+  /** Shadow color, as `r, g, b`. */
   shadow: string;
 }
 

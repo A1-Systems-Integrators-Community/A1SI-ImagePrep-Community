@@ -67,7 +67,7 @@ const CROP_RATIO_FORMAT = 'Use W:H, e.g. 16:9';
 const CROP_RATIO_POSITIVE = 'Both numbers must be at least 1';
 const TARGET_SIZE_REQUIRED = 'Enter a target size';
 const TARGET_SIZE_RANGE = 'Use 1 to 48,828 KB';
-const CROP_RATIO_HINT = 'Largest centred crop with this ratio';
+const CROP_RATIO_HINT = 'Largest centered crop with this ratio';
 
 /** A whole number from min to max, or empty. `multipleOf`, not `int`: Zod stops at a failed `int`. */
 const wholeNumber = (min: number, max: number, message: string) =>
@@ -613,7 +613,7 @@ export default function OptionSetEditor({ onOptionsChange, ref }: OptionSetEdito
           {/* A preset's circle crop has no control, so say it is on and what drops it */}
           {watch('circle_crop') && (
             <Typography variant="caption" sx={{ color: 'text.secondary' }}>
-              Circle crop (from the preset): the output is the centred circle. Reset or another
+              Circle crop (from the preset): the output is the centered circle. Reset or another
               preset drops it.
             </Typography>
           )}

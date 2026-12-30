@@ -208,7 +208,7 @@ describe('a worker child', () => {
     });
   });
 
-  it('gets out when a worker locked a folder it made (chmod 000) and removes it afterwards', async () => {
+  it('gets out when a worker locked a folder it made (chmod 000) and removes it afterward', async () => {
     const worker = spawnWorker(options());
     expect(await worker.call({ op: 'locked' })).toBe('locked');
     const exit = await worker.close();

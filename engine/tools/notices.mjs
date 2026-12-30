@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: 2025-2026 A1 Systems Integrators LLC
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 
-// The third-party notices a package carries: every bundled library with its licence text, in
+// The third-party notices a package carries: every bundled library with its license text, in
 // `notices/THIRD-PARTY-NOTICES.txt`, and Electron's and Chromium's own files beside it in `notices/electron/`.
 // package-stage.mjs calls `writeNotices`; `node tools/notices.mjs --update` fetches the texts of the components that
 // ship none of their own (engine/notices/components.json) into engine/notices/texts/.
@@ -68,7 +68,7 @@ export function textsOf(key, version, dirs = [NOTICES]) {
   const { texts, known } = holderOf(key, dirs);
   if (!known || known.version !== version)
     throw new Error(
-      `no licence text for ${key} ${version} (${known ? `the texts are of ${known.version}` : 'none'}): ` +
+      `no license text for ${key} ${version} (${known ? `the texts are of ${known.version}` : 'none'}): ` +
         'run `node tools/notices.mjs --update`',
     );
   return known.files.map((file) => fs.readFileSync(path.join(texts, file), 'utf8'));
@@ -87,7 +87,7 @@ export function npmPackage(dir, override = path.join(TEXTS, 'npm')) {
   if (!texts.length) {
     const file = path.join(override, `${name.replace('/', '__')}.txt`);
     if (!fs.existsSync(file))
-      throw new Error(`${name}@${version} ships no licence file: add ${file}`);
+      throw new Error(`${name}@${version} ships no license file: add ${file}`);
     texts = [fs.readFileSync(file, 'utf8')];
   }
   return { name, version, licence: license ?? 'see the text', texts };
@@ -145,7 +145,7 @@ export async function bundledPackages() {
   return [...folders];
 }
 
-/** The text: a contents list, then each component's licence texts. */
+/** The text: a contents list, then each component's license texts. */
 export function render(sections, preamble) {
   const rule = '='.repeat(100);
   const title = (s) => `${s.name}${s.version ? ` ${s.version}` : ''} - ${s.licence}`;
@@ -167,7 +167,7 @@ export function render(sections, preamble) {
 
 const preambleOf = (modules) => `A1SI ImagePrep: third-party software
 
-This application includes the software listed below, each under its own licence.
+This application includes the software listed below, each under its own license.
 This software is based in part on the work of the Independent JPEG Group.
 
 sharp's libvips and the libraries inside it (node_modules/@img) are shared libraries, unmodified. Their source code is at
@@ -229,7 +229,7 @@ export async function writeNotices({ out, os, context = {}, log = console.log })
   sections.push(extra('onnxruntime'));
   for (const [name, version] of [...vips].sort()) {
     const entry = components.libvips[name];
-    if (!entry) throw new Error(`components.json names no licence for libvips' ${name}`);
+    if (!entry) throw new Error(`components.json names no license for libvips' ${name}`);
     sections.push({
       name: `${entry.title} (in libvips)`,
       version,
@@ -309,7 +309,7 @@ async function updateFolder(folder, hooks, log) {
     ...(components.libvips && folder === NOTICES ? Object.entries(versions) : []).map(
       ([key, version]) => {
         const entry = components.libvips[key];
-        if (!entry) throw new Error(`components.json names no licence for libvips' ${key}`);
+        if (!entry) throw new Error(`components.json names no license for libvips' ${key}`);
         return [key, entry, version];
       },
     ),

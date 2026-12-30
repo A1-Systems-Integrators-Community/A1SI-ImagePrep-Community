@@ -3,9 +3,9 @@
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 
 // The text watermark: text laid over the image at one of seven positions, with opacity and a
-// rotation about the image's centre. The text is rendered by libvips (Pango); the glyph shapes and the anti-aliasing
+// rotation about the image's center. The text is rendered by libvips (Pango); the glyph shapes and the anti-aliasing
 // differ from FreeType's, which the reference output used (class V, accepted.json). The font is the bundled DejaVu Sans
-// 2.37 (`assets/DejaVuSans.ttf`, SHA-256 pinned below, licence beside it), loaded by path and checked before use, so
+// 2.37 (`assets/DejaVuSans.ttf`, SHA-256 pinned below, license beside it), loaded by path and checked before use, so
 // the result does not depend on the fonts a machine has installed.
 import { createHash } from 'node:crypto';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -20,7 +20,7 @@ import { getLimits } from './limits.js';
 import { stripControls } from './util.js';
 import { fontconfigRefusal, fontconfigXml, hasEngineFontconfig } from './fontconfig.js';
 
-/** DejaVu Sans 2.37 (dejavu-fonts-ttf 2.37.3). The licence text is `assets/DejaVuSans-LICENSE.txt`. */
+/** DejaVu Sans 2.37 (dejavu-fonts-ttf 2.37.3). The license text is `assets/DejaVuSans-LICENSE.txt`. */
 export const FONT_SHA256 = '7da195a74c55bef988d0d48f9508bd5d849425c1770dba5d7bfc6ce9ed848954';
 
 let fontFile = fileURLToPath(new URL('../assets/DejaVuSans.ttf', import.meta.url));
@@ -96,7 +96,7 @@ export interface WatermarkOptions {
   /** Pixels; null is 3% of the shortest side (at least 12). */
   fontSize?: number | null;
   colour?: readonly number[];
-  /** Degrees, counter-clockwise, about the image's centre. */
+  /** Degrees, counter-clockwise, about the image's center. */
   rotation?: number;
 }
 
@@ -300,7 +300,7 @@ export async function textWatermark(r: Raster, options: WatermarkOptions): Promi
   if (rotation === 0) {
     overInto(base, w, h, overlay, left, top);
   } else {
-    // The whole layer turns about the image's centre (a bicubic rotation, no expand)
+    // The whole layer turns about the image's center (a bicubic rotation, no expand)
     const layer = new Uint8Array(w * h * 4);
     overInto(layer, w, h, overlay, left, top);
     const turned = await sharp(Buffer.from(layer.buffer), {
