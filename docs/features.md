@@ -189,8 +189,8 @@ The app follows your system's light or dark setting and its accent color. You ca
 
 ## The AI-detection score
 
-Every image and every output gets a score from 0% (few signs) to 100% (many signs) that it was generated. It is a
-weighted average of ten tests, and the app shows each one with its result and weight: metadata, frequency spectrum,
+Every image and every output gets a score from 0% (typical of a photograph) to 100% (typical of a generated image). It is
+a weighted average of ten tests, and the app shows each one with its result and weight: metadata, frequency spectrum,
 noise, color channel correlation, edge sharpness, JPEG artifacts, double compression, chromatic aberration, saturation
 and vignetting.
 
@@ -198,12 +198,12 @@ It is a heuristic, and it can be wrong in both directions. A JPEG whose metadata
 metadata test, whoever made it. Editing, resizing and recompressing move the score too.
 
 We scored 14 public pictures, most of them photographs and NASA images, and none of them AI-generated. As downloaded they
-came out between 37% and 57%, which the app calls "some signs of AI". The same pictures, made smaller and without their
-metadata, came out between 49% and 68%, and some were labeled "many signs of AI". So a middling or even a high score is
-normal for a real photograph. The score is most useful for comparing versions of one picture.
+came out between 37% and 57%, which the app calls a mid-range score. The same pictures, made smaller and without their
+metadata, came out between 49% and 68%, and some counted as a high score. So a middling or even a high score is normal
+for a real photograph, and the app says so beside it. The score is most useful for comparing versions of one picture.
 
-Use it to decide which pictures
-to look at more closely. Don't use it to accuse anyone, and don't treat a low score as a guarantee.
+Use it to decide which pictures to look at more closely. Don't use it to accuse anyone, and don't treat a low score as
+a guarantee.
 
 ## Formats and limits
 

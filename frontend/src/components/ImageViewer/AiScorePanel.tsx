@@ -31,9 +31,16 @@ const LEVEL_COLOR = { few: 'success', some: 'warning', many: 'error' } as const;
 const getScoreColor = (score: number) => `${LEVEL_COLOR[scoreLevel(score)]}.main` as const;
 
 const LEVEL_LABEL: Record<ScoreLevel, string> = {
-  few: 'Few signs of AI',
-  some: 'Some signs of AI',
-  many: 'Many signs of AI',
+  few: 'Low score',
+  some: 'Mid-range score',
+  many: 'High score',
+};
+
+/** What a score is worth. It is a heuristic, so no level says that an image is, or isn't, generated. */
+const LEVEL_MEANING: Record<ScoreLevel, string> = {
+  few: 'The tests found little that is typical of generated images. A generated image can score low too.',
+  some: 'Real photographs often score here. The score is a hint and can’t tell you how the image was made.',
+  many: 'The tests found patterns that are common in generated images. Resizing and missing metadata raise the score too, so this is a hint, not proof.',
 };
 
 const LEVEL_ICON = {
@@ -69,7 +76,7 @@ function TestBreakdown({ tests }: { tests: AiTestResult[] }) {
   return (
     <Box sx={{ mt: 1.5 }}>
       <Typography variant="caption" sx={{ color: 'text.secondary', mb: 1, display: 'block' }}>
-        Per-test breakdown (0% = no sign of AI, 100% = a clear one):
+        Per-test breakdown (0% = typical of a photograph, 100% = typical of a generated image):
       </Typography>
       {tests.map((test) => (
         <Box key={test.key} sx={{ mb: 1.25 }}>
@@ -227,7 +234,7 @@ export default function AiScorePanel({
 
       {/* Description */}
       <Typography variant="body2" sx={{ color: 'text.secondary', mb: 1.5 }}>
-        {`This image shows ${level} signs of AI generation.`}
+        {LEVEL_MEANING[level]}
         {ScoreNote && (
           <>
             {' '}

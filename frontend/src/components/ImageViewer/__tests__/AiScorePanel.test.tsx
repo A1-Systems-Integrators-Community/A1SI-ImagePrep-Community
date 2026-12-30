@@ -126,7 +126,7 @@ describe('AiScorePanel', () => {
       expect(meter).toHaveAttribute('aria-valuemax', '1');
     });
 
-    it('says that a low score shows few signs', () => {
+    it('says that a low score does not rule a generated picture out', () => {
       render(
         <AiScorePanel
           score={0.15}
@@ -136,11 +136,11 @@ describe('AiScorePanel', () => {
           onRescore={vi.fn()}
         />,
       );
-      expect(screen.getByText('Few signs of AI')).toBeInTheDocument();
-      expect(screen.getByText('This image shows few signs of AI generation.')).toBeInTheDocument();
+      expect(screen.getByText('Low score')).toBeInTheDocument();
+      expect(screen.getByText(/A generated image can score low too/)).toBeInTheDocument();
     });
 
-    it('says that a mid-range score shows some signs', () => {
+    it('says that real photographs often score in the middle', () => {
       render(
         <AiScorePanel
           score={0.5}
@@ -150,10 +150,11 @@ describe('AiScorePanel', () => {
           onRescore={vi.fn()}
         />,
       );
-      expect(screen.getByText('Some signs of AI')).toBeInTheDocument();
+      expect(screen.getByText('Mid-range score')).toBeInTheDocument();
+      expect(screen.getByText(/Real photographs often score here/)).toBeInTheDocument();
     });
 
-    it('says that a high score shows many signs', () => {
+    it('says that a high score is no proof, and what else raises it', () => {
       render(
         <AiScorePanel
           score={0.85}
@@ -163,8 +164,10 @@ describe('AiScorePanel', () => {
           onRescore={vi.fn()}
         />,
       );
-      expect(screen.getByText('Many signs of AI')).toBeInTheDocument();
-      expect(screen.getByText('This image shows many signs of AI generation.')).toBeInTheDocument();
+      expect(screen.getByText('High score')).toBeInTheDocument();
+      expect(
+        screen.getByText(/Resizing and missing metadata raise the score too/),
+      ).toBeInTheDocument();
     });
 
     it('puts a module’s note after its own words', () => {
@@ -179,7 +182,7 @@ describe('AiScorePanel', () => {
         />,
       );
       expect(
-        screen.getByText('This image shows some signs of AI generation. Drawn at 0.5.'),
+        screen.getByText(/^Real photographs often score here.* Drawn at 0\.5\.$/),
       ).toBeInTheDocument();
       setPageModule({});
     });
