@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2025-2026 A1 Systems Integrators LLC
+# SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
+
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security problem (private)
+    url: https://github.com/A1-Systems-Integrators-Community/A1SI-IMAGEPREP/security/advisories/new
+    about: Only the maintainers see it. Please never open an issue for a vulnerability.
+  - name: Ask a question or talk over an idea
+    url: https://github.com/A1-Systems-Integrators-Community/A1SI-IMAGEPREP/discussions
+    about: Help with using or building the app, and ideas that are not a request yet.

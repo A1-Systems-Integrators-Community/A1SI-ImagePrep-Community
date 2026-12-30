@@ -15,6 +15,7 @@
           { "context": "E2E Typecheck", "integration_id": 15368 },
           { "context": "Sign-off", "integration_id": 15368 },
           { "context": "Secret Detection", "integration_id": 15368 },
+          { "context": "Dependency Review", "integration_id": 15368 },
           { "context": "Backend Tests", "integration_id": 15368 },
           { "context": "Frontend Checks", "integration_id": 15368 },
           { "context": "Desktop Checks", "integration_id": 15368 },

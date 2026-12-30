@@ -1,0 +1,40 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2025-2026 A1 Systems Integrators LLC
+# SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
+
+name: Feature request
+description: Something the app should do, or do better
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Look at the [roadmap](https://github.com/A1-Systems-Integrators-Community/A1SI-IMAGEPREP/blob/main/ROADMAP.md) and the open issues first. An idea you
+        would rather talk over fits in [Discussions](https://github.com/A1-Systems-Integrators-Community/A1SI-IMAGEPREP/discussions).
+
+        The app works on your computer alone: no account, no cloud service, no telemetry. A request that needs one of them won't fit.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: The task, and what stands in the way today. Please don't attach private photos; issues are public.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What should the app do?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What do you use now, or what else did you consider?
+  - type: dropdown
+    id: help
+    attributes:
+      label: Would you like to work on it?
+      options:
+        - "No"
+        - "Yes"
+        - "Yes, with some help"

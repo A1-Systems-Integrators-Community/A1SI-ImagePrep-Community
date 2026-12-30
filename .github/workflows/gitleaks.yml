@@ -7,7 +7,7 @@
 #   pull_request   the PR's own commits, origin/<base>..<PR head>: exactly what the PR would add to the base branch
 #   push to main   main's whole history (HEAD after the merge)
 #
-# Every branch, unmerged ones included, is scanned by secret-scan-nightly.yml, which files an issue and blocks nothing.
+# Every branch, unmerged ones included, is scanned by secret-scan.yml, which files an issue and blocks nothing.
 #
 # Merge commits are read with --remerge-diff: without it git log shows them no diff, so a secret added while resolving
 # a conflict, or a file added in the merge itself, would pass. A PR may not add gitleaks'
@@ -25,6 +25,11 @@ on:
   pull_request:
     branches: [main]
 
+# A new push to a pull request cancels the run before it; every push to main keeps its own run.
+concurrency:
+  group: gitleaks-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
@@ -40,7 +45,7 @@ jobs:
     steps:
       # The PR's head commit itself, not GitHub's merge commit, with full history so origin/<base> and the whole range
       # are local. The scan only reads, so no token stays in .git/config.
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 0

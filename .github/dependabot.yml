@@ -3,7 +3,8 @@
 # SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 #
 # Dependabot version updates: a weekly PR per ecosystem into main, minor and patch bumps grouped, and every major on
-# its own PR (no group takes majors). dependency-audit.yml (npm audit) runs weekly.
+# its own PR (no group takes majors). A version is a week old before it is offered (security updates don't wait), and a
+# commit's prefix is its area, as in CONTRIBUTING.md. dependency-audit.yml (npm audit) runs weekly.
 version: 2
 
 updates:
@@ -13,18 +14,20 @@ updates:
     schedule:
       interval: weekly
       day: monday
+    cooldown:
+      default-days: 7
     commit-message:
-      prefix: chore
-      include: scope
+      prefix: scripts
 
   - package-ecosystem: npm
     directory: /frontend
     schedule:
       interval: weekly
       day: monday
+    cooldown:
+      default-days: 7
     commit-message:
-      prefix: chore
-      include: scope
+      prefix: frontend
     groups:
       frontend-minor-and-patch:
         update-types: [minor, patch]
@@ -42,9 +45,10 @@ updates:
     schedule:
       interval: weekly
       day: monday
+    cooldown:
+      default-days: 7
     commit-message:
-      prefix: chore
-      include: scope
+      prefix: e2e
     groups:
       e2e-minor-and-patch:
         update-types: [minor, patch]
@@ -57,9 +61,10 @@ updates:
     schedule:
       interval: weekly
       day: monday
+    cooldown:
+      default-days: 7
     commit-message:
-      prefix: chore
-      include: scope
+      prefix: desktop
     groups:
       desktop-minor-and-patch:
         update-types: [minor, patch]
@@ -77,9 +82,10 @@ updates:
     schedule:
       interval: weekly
       day: monday
+    cooldown:
+      default-days: 7
     commit-message:
-      prefix: chore
-      include: scope
+      prefix: engine
     groups:
       engine-minor-and-patch:
         update-types: [minor, patch]
@@ -94,9 +100,10 @@ updates:
     schedule:
       interval: weekly
       day: monday
+    cooldown:
+      default-days: 7
     commit-message:
-      prefix: chore
-      include: scope
+      prefix: ci
     groups:
       github-actions:
         patterns: ["*"]

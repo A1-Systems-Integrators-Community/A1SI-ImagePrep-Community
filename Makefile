@@ -65,7 +65,7 @@ e2e-typecheck: ## Type-check the Playwright suite (e2e/)
 
 # Tests for scripts/ and this Makefile, in their own throwaway venv.
 SCRIPT_TESTS := scripts/tests/
-SCRIPT_TESTS_VENV := /tmp/imageprep-script-tests-venv
+SCRIPT_TESTS_VENV := $(CURDIR)/.dev/script-tests-venv
 
 test-scripts: ## pytest over the scripts' tests
 	@[ -x "$(SCRIPT_TESTS_VENV)/bin/python" ] || uv venv --quiet --python $(PYTHON_VERSION) "$(SCRIPT_TESTS_VENV)"
@@ -159,9 +159,11 @@ ENGINE_NPM := npm --prefix engine
 ON_PINNED_NODE := $(if $(wildcard $(PINNED_NODE)),env PATH="$(CURDIR)/.dev/node/bin:$$PATH" )
 ENGINE_GATE_NPM := $(ON_PINNED_NODE)$(ENGINE_NPM)
 
+# No package's install script runs: onnxruntime-node's would download GPU libraries, with no checksum, that the engine
+# never loads. The engine's own `prepare` is the one that is needed, so it is run by name.
 engine-install: ## Install the engine workspace's packages (from its lockfile)
 	@if ! cmp -s engine/package-lock.json engine/node_modules/.imageprep-lock; then \
-		$(ENGINE_NPM) ci --no-audit --no-fund && cp engine/package-lock.json engine/node_modules/.imageprep-lock; \
+		$(ENGINE_NPM) ci --ignore-scripts --no-audit --no-fund && node engine/tools/modules.mjs && cp engine/package-lock.json engine/node_modules/.imageprep-lock; \
 	fi
 
 # The upscale model: realesrgan-x4plus.onnx in models/ (gitignored), built in TypeScript from the pinned

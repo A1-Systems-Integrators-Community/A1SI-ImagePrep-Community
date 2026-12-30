@@ -2,7 +2,8 @@
 # SPDX-FileCopyrightText: 2025-2026 A1 Systems Integrators LLC
 # SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 #
-# Lint, typecheck and the sign-off of every commit, on each pull request into main. No secrets.
+# Lint and typecheck, on each pull request into main and on main itself (two pull requests that pass apart can fail
+# together); and the sign-off of every commit of a pull request. No secrets.
 #
 # `Backend Lint` is the engine: dependency graph, ESLint, Prettier and tsc.
 # `E2E Typecheck` is tsc over e2e/ and a listing of every spec. All are required, so this keeps no paths filter.
@@ -11,9 +12,13 @@ name: CI Lint
 on:
   pull_request:
     branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
 
+# A new push to a pull request cancels the run before it; every push to main keeps its own run.
 concurrency:
-  group: ci-lint-${{ github.ref }}
+  group: ci-lint-${{ github.event.pull_request.number || github.run_id }}
   cancel-in-progress: true
 
 permissions:
@@ -28,15 +33,17 @@ jobs:
       run:
         working-directory: engine
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: engine/.node-version
           cache: npm
           cache-dependency-path: engine/package-lock.json
-      - run: npm ci --no-audit --no-fund
+      # No install script runs in the engine's tree: onnxruntime-node's would download GPU libraries, unchecked, that the
+      # engine never loads.
+      - run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Dependency graph, lint, format and typecheck
         run: |
           npm run graph
@@ -52,10 +59,10 @@ jobs:
       run:
         working-directory: e2e
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "22"
           cache: npm
@@ -82,11 +89,11 @@ jobs:
   sign-off:
     name: Sign-off
     # Dependabot signs off with another address than it commits with; a skipped job counts as passed
-    if: github.event.pull_request.user.login != 'dependabot[bot]'
+    if: github.event_name == 'pull_request' && github.event.pull_request.user.login != 'dependabot[bot]'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0

@@ -1,23 +1,32 @@
-# Code owners: what the build trusts, and what the repository says about its own license. A change to any of them needs the
-# owner's review.
+# Code owners: who GitHub asks for a review of a pull request. The last pattern that matches a file wins.
 #
-# The owner handle is added when the repository is on GitHub: append `@<owner>` to each pattern below, then turn on
-# "Require review from Code Owners" in the branch ruleset. Until then these lines name the paths and own nothing.
+# GitHub asks; it does not insist. "Require review from Code Owners" stays off in .github/rulesets/main-branch.json while
+# there is one maintainer, because nobody can approve their own pull request.
+
+*                               @rredmer
 
 # What the build installs and runs
-/engine/package.json
-/engine/package-lock.json
-/engine/node.lock.json
-/engine/.node-version
-/scripts/fetch-node.mjs
+/engine/package.json            @rredmer
+/engine/package-lock.json       @rredmer
+/engine/node.lock.json          @rredmer
+/engine/.node-version           @rredmer
+/desktop/package.json           @rredmer
+/desktop/package-lock.json      @rredmer
+/frontend/package.json          @rredmer
+/frontend/package-lock.json     @rredmer
+/e2e/package.json               @rredmer
+/e2e/package-lock.json          @rredmer
+/scripts/                       @rredmer
+/Makefile                       @rredmer
 
 # Secret scanning and the repository's own settings
-/.gitleaks.toml
-/.gitleaksignore
-/.github/
+/.gitleaks.toml                 @rredmer
+/.gitleaksignore                @rredmer
+/.github/                       @rredmer
 
 # The license, the notices and the name
-/LICENSE
-/NOTICE
-/TRADEMARK.md
-/REUSE.toml
+/LICENSE                        @rredmer
+/NOTICE                         @rredmer
+/TRADEMARK.md                   @rredmer
+/REUSE.toml                     @rredmer
+/GOVERNANCE.md                  @rredmer

@@ -23,6 +23,10 @@ concurrency:
 permissions:
   contents: read
 
+# ONNX Runtime reports its use to its maker unless told not to.
+env:
+  ORT_DISABLE_TELEMETRY: "1"
+
 jobs:
   package:
     name: Package (${{ matrix.os }})
@@ -36,10 +40,10 @@ jobs:
       run:
         shell: bash
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: engine/.node-version
           cache: npm
@@ -56,7 +60,7 @@ jobs:
       # The inputs, each pinned: the Node (SHA-256 from engine/node.lock.json), the upscale model (built from the pinned
       # checkpoint, SHA-256 checked), the bundle, the UI.
       - run: node scripts/fetch-node.mjs
-      - uses: actions/cache@v4
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: models
           key: upscale-model-${{ hashFiles('engine/packages/upscale/src/model.ts', 'engine/packages/upscale/src/onnx.ts', 'engine/packages/upscale/src/pth.ts') }}
@@ -73,7 +77,7 @@ jobs:
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: "false"
       - name: Artifact sizes
-        run: ls -l desktop/release | tee -a "$GITHUB_STEP_SUMMARY"
+        run: du -h desktop/release/* | tee -a "$GITHUB_STEP_SUMMARY"
 
       # The audit (no Python, no source map, no secret or forbidden string, no link out, no forbidden entitlement, the
       # engine's files all there, paths fit, the libraries a minimal system has) and the smoke test, on each installable
@@ -108,7 +112,7 @@ jobs:
           SCRIPT
           xvfb-run -a dbus-run-session -- bash "$RUNNER_TEMP/launch.sh" "/opt/A1SI ImagePrep/$exe"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: imageprep-${{ runner.os }}-unsigned
           path: |

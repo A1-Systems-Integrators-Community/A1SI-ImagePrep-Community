@@ -15,12 +15,17 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# A new push to a pull request cancels the run before it; every push to main keeps its own run.
 concurrency:
-  group: ci-backend-${{ github.ref }}
+  group: ci-backend-${{ github.event.pull_request.number || github.run_id }}
   cancel-in-progress: true
 
 permissions:
   contents: read
+
+# ONNX Runtime reports its use to its maker unless told not to.
+env:
+  ORT_DISABLE_TELEMETRY: "1"
 
 jobs:
   test:
@@ -31,18 +36,20 @@ jobs:
       run:
         working-directory: engine
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: engine/.node-version
           cache: npm
           cache-dependency-path: engine/package-lock.json
-      - run: npm ci --no-audit --no-fund
+      # No install script runs in the engine's tree: onnxruntime-node's would download GPU libraries, unchecked, that the
+      # engine never loads.
+      - run: npm ci --ignore-scripts --no-audit --no-fund
       # The upscale model: built from the pinned checkpoint (67 MB, SHA-256 checked) and cached by the source that
       # pins it.
-      - uses: actions/cache@v4
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: models
           key: upscale-model-${{ hashFiles('engine/packages/upscale/src/model.ts', 'engine/packages/upscale/src/onnx.ts', 'engine/packages/upscale/src/pth.ts') }}

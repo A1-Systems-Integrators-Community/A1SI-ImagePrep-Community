@@ -19,18 +19,54 @@ to install and no container. Windows is tested on a mirror of a WSL checkout, no
 Tests run on your machine: `make ci`, and `make test-e2e-report` for a change to sign-in, import or processing.
 [`testing.md`](testing.md) has every suite.
 
+On every pull request into `main`; each check is required to merge:
+
 | Workflow | Checks | What it proves |
 | -------- | ------ | -------------- |
-| `ci-lint` | `Backend Lint`, `E2E Typecheck` | the engine's dependency graph, ESLint, Prettier and `tsc`; `tsc` over `e2e/`, every spec loads, a URL off this machine is refused |
+| `ci-lint` | `Backend Lint`, `E2E Typecheck`, `Sign-off` | the engine's dependency graph, ESLint, Prettier and `tsc`; `tsc` over `e2e/`, every spec loads, a URL off this machine is refused; every commit is signed off by its author (Dependabot's pull requests skip that one, which counts as passed) |
 | `ci-backend` | `Backend Tests` | the engine's tests on Linux with the per-package coverage gate (95%) |
 | `ci-frontend` | `Frontend Checks` | ESLint, Prettier, `tsc`, Vitest with coverage, the dev server transforms the app |
+| `ci-desktop` | `Desktop Checks` | the shell on Linux: ESLint, Prettier, `tsc`, Vitest with coverage, the main-process build |
 | `ci-build` | `Engine Build`, `Frontend Build` | the bundled engine starts on a fresh data folder and refuses to start without a handshake and to serve without the launch token, the right Host and Origin; the frontend bundle is whole, has no inline script or launch-token string and renders in headless Chrome |
+| `ci-scripts` | `Scripts Tests` | `scripts/tests/` and the SPDX headers |
 | `gitleaks` | `Secret Detection` | the commits a change brings hold no secret |
-| `ci-scripts` | `Scripts Tests` | `scripts/tests/` |
+| `dependency-review` | `Dependency Review` | the change adds no package version with a known vulnerability of high or critical severity |
 
-Also: `secret-scan-nightly` (every branch at once), `dependency-audit` (`npm audit --audit-level=high`), `ci-desktop` (the shell, on
-Linux), `ci-engine` (the engine on macOS and Windows) and `ci-package` (the installers, below). No workflow needs a secret, and nothing
-deploys. Dependabot watches the npm packages and the workflows' actions (`.github/dependabot.yml`).
+All but `dependency-review` also run on every push to `main`, each push to its end. Merging does not need a branch that is up to date, so
+that run is what finds two pull requests that pass apart and fail together.
+
+On a schedule or by hand:
+
+| Workflow | When | What it does |
+| -------- | ---- | ------------ |
+| `dependency-audit` | weekly | `npm audit --audit-level=high` on the four npm trees |
+| `secret-scan` | weekly | every branch at once; findings open an issue that gives their number, never their place |
+| `ci-engine` | by hand | the engine's gate on macOS and Windows, the conformance report, the `node:sqlite` gate: before a release, and for a change to processes, files or paths |
+| `ci-package` | by hand | the installers, below |
+
+- **No workflow needs a secret**, and nothing deploys. The token can only read, but for the one job that files the secret scan's issue.
+- **Every action is pinned to a commit**, with its version in a comment. Dependabot (`.github/dependabot.yml`) updates the pins and the
+  npm packages weekly, once a version is a week old; security updates don't wait.
+- **No install script runs in the engine's tree** (`npm ci --ignore-scripts`, in the Makefile too): onnxruntime-node's downloads GPU libraries
+  on Linux x64, with no checksum, that the engine never loads. `ORT_DISABLE_TELEMETRY` is set wherever ONNX Runtime can start.
+- `scripts/tests/test_ci_checks.py` holds all of this: a new check on pull requests has to be in the ruleset, and the other way round.
+
+## The rules on GitHub
+
+`.github/rulesets/` holds the repository's rulesets as GitHub imports them (Settings, Rules, Rulesets, Import a ruleset). A change to a
+file does nothing until somebody imports it.
+
+| File | What it holds |
+| ---- | ------------- |
+| `main-branch.json` | a change to `main` comes through a pull request with its conversations resolved and is merged with a merge commit; no force push, no deletion |
+| `required-checks.json` | the checks of the first table |
+| `release-tags.json` | a `v*` tag can't be moved or deleted |
+
+- **Merge commits only:** a contributor's commits arrive as they were written, with the author's sign-off and signature. A squash or a rebase
+  on GitHub writes new ones.
+- **Signed commits are not required.** The rule would apply to every commit of a pull request, and most contributors don't sign theirs. The
+  sign-off is what the project needs, and `Sign-off` checks it.
+- **No approval is required** while there is one maintainer: nobody can approve their own pull request.
 
 ## Packages
 

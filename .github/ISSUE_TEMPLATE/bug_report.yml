@@ -1,0 +1,78 @@
+# SPDX-License-Identifier: Apache-2.0
+# SPDX-FileCopyrightText: 2025-2026 A1 Systems Integrators LLC
+# SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
+
+name: Bug report
+description: Something in the app does not work as it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for taking the time. **Issues are public, and so is every picture you attach.** Please don't attach a private
+        photo, or one that shows somebody who has not agreed to it: say its format and size instead, or make the problem
+        happen with a picture anyone may see.
+
+        A security problem goes to a [private report](https://github.com/A1-Systems-Integrators-Community/A1SI-IMAGEPREP/security/advisories/new), never here.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce it
+      description: From opening the app to the problem, with the processing options you chose.
+      placeholder: |
+        1. Import a picture
+        2. Choose Resize, 1200 px wide, and WebP
+        3. Start the job
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      description: The app's About window has the version. From source, give the output of `git rev-parse --short HEAD`.
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: How do you run it?
+      options:
+        - From source (make desktop-dev)
+        - A package I built (make desktop-package)
+        - A build from somewhere else
+    validations:
+      required: true
+  - type: dropdown
+    id: system
+    attributes:
+      label: Operating system
+      options:
+        - Windows 11 (x64)
+        - macOS (Apple silicon)
+        - Linux (x64)
+        - Another one
+    validations:
+      required: true
+  - type: input
+    id: system-version
+    attributes:
+      label: Its version, and on Linux the distribution and desktop
+      placeholder: Ubuntu 26.04, GNOME
+  - type: input
+    id: picture
+    attributes:
+      label: The picture's format, size in pixels and file size
+      description: If it happens with some pictures only, say which.
+      placeholder: JPEG, 6048 x 4024, 12 MB
+  - type: textarea
+    id: error
+    attributes:
+      label: The error
+      description: What the job or the picture's history says, or the message on the screen. Take out names and folders you don't want to share.
+      render: text

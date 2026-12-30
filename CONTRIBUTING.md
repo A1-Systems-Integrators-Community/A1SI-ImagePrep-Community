@@ -4,7 +4,62 @@ Thank you for helping. A1SI ImagePrep is open source under the Apache License 2.
 
 All of it is open to contributions: the processing engine, the library, the interface, the desktop shell, packaging, tests
 and documentation. For anything larger than a fix, open an issue first and say what you have in mind, so that nobody works
-on something that does not fit.
+on something that does not fit. [`GOVERNANCE.md`](GOVERNANCE.md) says who decides.
+
+## Your first change
+
+1. **Pick something.** A bug you ran into is the best start. Otherwise look for issues labeled
+   [`good first issue`](https://github.com/A1-Systems-Integrators-Community/A1SI-IMAGEPREP/labels/good%20first%20issue), or ask in
+   [Discussions](https://github.com/A1-Systems-Integrators-Community/A1SI-IMAGEPREP/discussions).
+2. **Fork the repository**, clone your fork and make a branch.
+3. **Build and run the app** ([below](#build-and-run-it)).
+4. **Make the change, with a test.** Run the narrow target for what you touched while you work.
+5. **Run `make ci`**, commit with `git commit -s`, push to your fork and open a pull request.
+
+## Build and run it
+
+You need macOS (arm64) or Linux (x64) with:
+
+- Git, `make`, `openssl` and `curl`
+- Node 22 (22.14 or later) or 24
+- [`uv`](https://docs.astral.sh/uv/), which runs the scripts tests: `make ci` needs it, the app does not
+
+On Windows 11, keep the checkout in WSL and run the app from a copy on the Windows side:
+[`docs/reference/windows-mirror.md`](docs/reference/windows-mirror.md).
+
+```bash
+make setup         # first time, and after a pull that changes a lockfile
+make desktop-dev   # run the desktop application with hot reload
+```
+
+`make setup` downloads the packages, a pinned Node and the upscaling model into the checkout, about 1.7 GB on disk. It
+installs nothing on your system. `make desktop-dev` keeps its library in `.dev/`, away from any other copy of the app.
+
+## Find your way around
+
+| To change | Look in |
+| --------- | ------- |
+| what happens to an image | `engine/packages/pixels`, `cv`, `upscale`, `scoring`; the jobs that run them are in `jobs` and `tasks` |
+| the library, folders, tags, backups | `engine/packages/library-api`, `db`, `storage` |
+| a screen | `frontend/src/pages` and `frontend/src/components` |
+| windows, menus, packaging | `desktop/src`, `desktop/build` |
+| a workflow or a script | `.github/workflows`, `scripts` |
+
+[`docs/how-it-works.md`](docs/how-it-works.md) is the short tour and
+[`docs/reference/architecture.md`](docs/reference/architecture.md) the full one. The reference documents in
+[`docs/`](docs/README.md) describe each part.
+
+## Test it
+
+```bash
+make ci            # engine (graph, lint, format, typecheck, tests), frontend, shell, scripts tests, SPDX headers, spelling
+```
+
+It takes about 5 minutes on a 12-core Apple silicon Mac. Narrower targets: `make test` (the engine's tests, with a 95%
+line-coverage floor per package), `make test-frontend`, `make lint-frontend`, `make desktop-check`, `make test-scripts`,
+`make test-e2e-report` (the Playwright suite on a native stack it starts itself). Run `make help` for the list. Run
+`make ci` before you push, and the end-to-end suite when you change sign-in, import or processing.
+[`docs/reference/testing.md`](docs/reference/testing.md) explains each suite and the rules for new tests.
 
 ## Sign your work: the Developer Certificate of Origin
 
@@ -37,32 +92,19 @@ the Developer Certificate of Origin 1.1:
 > redistributed consistent with this project or the open source license(s) involved.
 
 A pull request whose commits are not all signed off cannot be merged. Forgot one? `git commit --amend -s`, or
-`git rebase --signoff main` for several, then force-push your branch. Submit only what you have the right to submit, whoever or whatever
-wrote it.
-
-## Build and test
-
-You need Node 22 or 24 and `make`; for the scripts tests also [`uv`](https://docs.astral.sh/uv/). Then:
-
-```bash
-make setup         # first time, and after a pull that changes a lockfile
-make desktop-dev   # run the desktop application with hot reload
-make ci            # engine (graph, lint, format, typecheck, tests), frontend, scripts tests, SPDX headers, spelling
-```
-
-Narrower targets: `make test` (the engine's tests, with a 95% line-coverage floor per package), `make test-frontend`,
-`make lint-frontend`, `make test-scripts`, `make test-e2e-report` (the Playwright suite on a native stack it starts
-itself), `make desktop-check`. Run `make help` for the list. Run `make ci` before you push, and the end-to-end
-suite when you change sign-in, import or processing.
+`git rebase --signoff main` for several, then force-push your branch. The address in the sign-off is the one the commit
+is made with. Submit only what you have the right to submit, whoever or whatever wrote it.
 
 ## Style and rules
 
 - **TypeScript everywhere in the application.** No Python in anything the application ships or runs (build and test
   tooling may use it). Prettier and ESLint are enforced (`make format`).
 - **Tests come with the change**, and coverage stays above the floor. A bug fix starts with a test that fails.
-- **Keep the boundary.** In the app the engine has no network port (a private socket; only the development launcher listens, on `127.0.0.1`), every request carries the launch token, and files from
-  the internet are hostile: do not weaken `engine/packages/library-api/src/safety.ts`, the resource limits or the
-  contained worker processes. The interface has no Node access.
+- **Keep the boundary.** In the app the engine has no network port (a private socket; only the development launcher
+  listens, on `127.0.0.1`), every request carries the launch token, and files from the internet are hostile: do not
+  weaken `engine/packages/library-api/src/safety.ts`, the resource limits or the separate worker processes. The
+  operating system does not confine those: an exploit in a native image decoder runs with the user's access
+  ([`SECURITY.md`](SECURITY.md)), so every check before a decode counts. The interface has no Node access.
 - **No network calls**, and no analytics or telemetry. User content never leaves the machine.
 - **No secrets** in files, logs, tests or commit messages.
 - **The theme is the platform's own.** Colors live in `frontend/src/theme/`, never as a hex literal in a component.
@@ -71,14 +113,30 @@ suite when you change sign-in, import or processing.
   spelling: list it in `scripts/spelling.mjs`.
 - **SPDX headers.** Every source file starts with the three-line SPDX header; `make spdx` adds it to a new file and
   `make spdx-check` (part of `make ci`) fails without it. Do not add a copyright line of your own: your copyright stays
-  yours under the DCO and the license, and the contributor line records authorship in git.
-- **Documentation describes the current state:** change the matching reference document in the same pull request.
-- Small, focused pull requests with a clear description; one logical change per commit. Commit subject: the area, a
+  yours under the DCO and the license, and the contributor line records authorship in git. A picture, font or other file
+  from somewhere else needs its source and license in `REUSE.toml`.
+- **Documentation describes the current state:** change the matching reference document in the same pull request,
+  and add a line to [`CHANGELOG.md`](CHANGELOG.md) when people who use the app will notice.
+- **Small, focused pull requests** with a clear description; one logical change per commit. Commit subject: the area, a
   colon, what changed (`engine: refuse a zero-width crop`).
+
+## How a pull request is reviewed
+
+- **The checks run on GitHub.** They are most of `make ci`, on Linux, plus the sign-off, a scan for secrets and a look for
+  vulnerable packages. If you are new here, they start once a maintainer has looked at the change. All of them have to pass.
+- **A maintainer reads it.** Expect questions and requests for changes. Push new commits while the review is going on, so
+  it is easy to see what changed; an open conversation has to be resolved before the merge.
+- **It is merged with a merge commit.** Your commits land on `main` as you wrote them, with your name and your sign-off, so
+  tidy them up at the end (`git rebase -i`, then force-push your branch).
+
+Maintainers do this beside other work, so an answer can take a while. A pull request that is small and tested gets one
+soonest.
 
 ## Reporting problems
 
-- A bug or a feature idea: open an issue with the version, your operating system and steps to reproduce.
+- A bug or a feature idea: [open an issue](https://github.com/A1-Systems-Integrators-Community/A1SI-IMAGEPREP/issues/new/choose). The
+  form asks for the version, your operating system and the steps. Issues are public: don't attach private photos.
+- A question: [`SUPPORT.md`](SUPPORT.md).
 - **A security problem: do not open an issue**; follow [`SECURITY.md`](SECURITY.md).
 - Conduct: see [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).
 

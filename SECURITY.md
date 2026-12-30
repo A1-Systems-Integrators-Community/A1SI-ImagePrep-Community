@@ -4,9 +4,9 @@
 
 Please report a vulnerability **privately**, not in a public issue, discussion or pull request.
 
-- Email **support@a1si.com** with "Security" in the subject, or
-- open a private report through this repository's "Report a vulnerability" button (GitHub private vulnerability
-  reporting), once the repository offers it.
+- [Open a private report](https://github.com/A1-Systems-Integrators-Community/A1SI-IMAGEPREP/security/advisories/new) (the "Report a
+  vulnerability" button on this repository's Security tab), or
+- email **support@a1si.com** with "Security" in the subject.
 
 Include what you found, the version or commit, the operating system, and the steps to reproduce it; a proof of concept
 helps. Please do not attach a real person's images or personal data.
@@ -33,6 +33,12 @@ protection against someone, or a program, with access to the same user's files (
 and the application says so); denial of service by an image the user chose to open that is merely very large; and
 reports from automated scanners without a demonstrated impact.
 
+## What the app does not protect you from
+
+The image decoders are native code. They run in worker processes of their own, with limits on time, memory and what
+Node lets them do, but **the operating system does not confine them**: an exploit in a decoder runs with your user
+account's access to files and to the network. Such a flaw is in scope, and we want to hear about it.
+
 ## Supported versions
 
-Only the latest release receives security fixes.
+Only the latest release receives security fixes. Until the first release that is the `main` branch.
