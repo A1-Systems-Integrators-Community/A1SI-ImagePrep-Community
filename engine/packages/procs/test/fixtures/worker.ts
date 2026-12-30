@@ -143,6 +143,7 @@ serveWorker(async (raw, ctx) => {
         cwd: process.cwd(),
         env: Object.keys(process.env).sort(),
         vips: process.env.VIPS_BLOCK_UNTRUSTED,
+        ortTelemetryOff: process.env.ORT_DISABLE_TELEMETRY,
         fontconfig: process.env.FONTCONFIG_FILE,
         pango: process.env.PANGOCAIRO_BACKEND,
         fontconfigText: process.env.FONTCONFIG_FILE

@@ -17,6 +17,8 @@ export default function setup(): () => void {
   writeFileSync(file, fontconfigXml(dir), { flag: 'wx', mode: 0o600 });
   process.env['FONTCONFIG_FILE'] = file;
   process.env['PANGOCAIRO_BACKEND'] = 'fc';
+  // As in a worker (`procs/src/host.ts`): some tests load ONNX Runtime in their own process.
+  process.env['ORT_DISABLE_TELEMETRY'] = '1';
   delete process.env['FONTCONFIG_PATH'];
   delete process.env['FONTCONFIG_SYSROOT'];
   return () => rmSync(dir, { recursive: true, force: true });

@@ -233,6 +233,9 @@ export class WorkerProcess {
         // libvips refuses its loaders that are not safe for untrusted input (sharp loads libvips in pipeline and parse
         // workers). Set for every worker: it costs a kind that never loads libvips nothing.
         VIPS_BLOCK_UNTRUSTED: '1',
+        // ONNX Runtime's builds send usage data to their maker unless this says no, and the app makes no network calls.
+        // Set for every worker, for the same reason.
+        ORT_DISABLE_TELEMETRY: '1',
       };
       // Winsock and Node's own start-up need it on Windows; nothing else of the user's environment is passed.
       if (process.platform === 'win32' && process.env.SYSTEMROOT)

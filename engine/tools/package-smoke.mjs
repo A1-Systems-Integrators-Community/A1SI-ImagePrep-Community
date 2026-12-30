@@ -359,8 +359,8 @@ async function jobs(engine, work, fixtures, id, entry) {
   fs.copyFileSync(path.join(bundleDir, name), jobsFile);
   try {
     const node = path.join(engine, 'node', process.platform === 'win32' ? 'node.exe' : 'node');
-    const env =
-      process.platform === 'win32' ? { SystemRoot: process.env.SystemRoot ?? 'C:\\Windows' } : {};
+    const env = { ORT_DISABLE_TELEMETRY: '1' }; // the jobs load ONNX Runtime themselves too
+    if (process.platform === 'win32') env.SystemRoot = process.env.SystemRoot ?? 'C:\\Windows';
     const run = spawnSync(
       node,
       [

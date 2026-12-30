@@ -58,15 +58,27 @@ describe('a worker child', () => {
     process.env.IMAGEPREP_CANARY = 'canary-value';
     const worker = spawnWorker(options());
     delete process.env.IMAGEPREP_CANARY;
-    const info = await worker.call<{ cwd: string; env: string[]; ppid: number; vips?: string }>({
-      op: 'info',
-    });
+    const info = await worker.call<{
+      cwd: string;
+      env: string[];
+      ppid: number;
+      vips?: string;
+      ortTelemetryOff?: string;
+    }>({ op: 'info' });
     expect(info.env.map((name) => name.toUpperCase())).not.toContain('IMAGEPREP_CANARY');
     expect(info.env).toContain('VIPS_BLOCK_UNTRUSTED');
     expect(info.vips).toBe('1');
+    expect(info.ortTelemetryOff).toBe('1');
     // What the host passes, plus what the OS adds to any child: macOS one variable; on Windows libuv adds the
     // user-profile set (the CI log: HOMEDRIVE, HOMEPATH and six more) whatever the environment says.
-    const passed = ['TMPDIR', 'TEMP', 'TMP', 'SYSTEMROOT', 'VIPS_BLOCK_UNTRUSTED'];
+    const passed = [
+      'TMPDIR',
+      'TEMP',
+      'TMP',
+      'SYSTEMROOT',
+      'VIPS_BLOCK_UNTRUSTED',
+      'ORT_DISABLE_TELEMETRY',
+    ];
     const added =
       process.platform === 'win32'
         ? [
