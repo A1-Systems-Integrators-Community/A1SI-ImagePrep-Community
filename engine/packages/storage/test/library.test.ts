@@ -81,7 +81,7 @@ describe('keys', () => {
 
   it('keeps an ordinary key inside', () => {
     const resolved = lib.path('1/abc/photo.jpg');
-    expect(path.relative(realpathSync(root), resolved)).toBe(path.join('1', 'abc', 'photo.jpg'));
+    expect(path.relative(realpathSync.native(root), resolved)).toBe(path.join('1', 'abc', 'photo.jpg'));
     expect(path.isAbsolute(resolved)).toBe(true);
   });
 
