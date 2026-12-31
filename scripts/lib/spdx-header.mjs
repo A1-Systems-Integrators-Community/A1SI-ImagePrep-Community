@@ -33,7 +33,7 @@ const tagsOf = (license, others, contributors) => [
 ];
 
 const SLASH = new Set(['.ts', '.tsx', '.mts', '.cts', '.js', '.mjs', '.cjs', '.jsx']);
-const HASH = new Set(['.sh', '.py', '.yml', '.yaml', '.ps1', '.mk']);
+const HASH = new Set(['.sh', '.py', '.yml', '.yaml', '.ps1', '.mk', '.nsh']);
 const REM = new Set(['.cmd', '.bat']);
 const HTML = new Set(['.html', '.htm']);
 
