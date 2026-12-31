@@ -536,7 +536,7 @@ describe('ImageView page', () => {
     await waitFor(() => screen.getByText('photo.jpg'));
     fireEvent.click(screen.getByRole('tab', { name: 'Compare' }));
     await screen.findByTestId('differences-panel');
-    expect(getJobMock).toHaveBeenCalledExactlyOnceWith('job-1');
+    await waitFor(() => expect(getJobMock).toHaveBeenCalledExactlyOnceWith('job-1'));
     setPageModule({});
   });
 
