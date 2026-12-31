@@ -72,13 +72,16 @@ const isNotFound = (e: unknown) => {
   return code === 'ENOENT' || code === 'ENOTDIR';
 };
 
-/** realpath of the deepest ancestor that exists, with the missing rest appended. */
+/**
+ * realpath of the deepest ancestor that exists, with the missing rest appended. The system's own (`native`): on Windows
+ * the other one leaves a short name (`RUNNER~1`) as it is, and one folder would then have two paths.
+ */
 export function realpathDeepest(p: string): string {
   let current = p;
   const tail: string[] = [];
   for (;;) {
     try {
-      return path.join(realpathSync(current), ...tail.reverse());
+      return path.join(realpathSync.native(current), ...tail.reverse());
     } catch (e) {
       const code = (e as NodeJS.ErrnoException).code;
       const parent = path.dirname(current);

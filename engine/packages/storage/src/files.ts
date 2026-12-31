@@ -30,7 +30,7 @@ export function insideDataDir(target: string, dirs: readonly string[]): boolean 
   try {
     const real = realpathDeepest(path.resolve(target));
     return dirs.some((dir) => {
-      const base = realpathSync(dir);
+      const base = realpathSync.native(dir);
       const rel = path.relative(base, real);
       return rel === '' || (!rel.startsWith('..') && !path.isAbsolute(rel));
     });

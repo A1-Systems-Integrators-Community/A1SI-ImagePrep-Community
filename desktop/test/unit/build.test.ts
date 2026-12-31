@@ -85,6 +85,12 @@ describe('packaged builds', () => {
       expect(text).not.toContain(never);
   });
 
+  it('open a library on Windows with the program’s path in quotes: it has spaces', () => {
+    const script = readFileSync(path.resolve(__dirname, '../../build/installer.nsh'), 'utf8');
+    expect(script).toContain('!macro customInstall');
+    expect(script).toContain(String.raw`\shell\open\command" "" '"$appExe" "%1"'`);
+  });
+
   it('start with one instance, the refused switches and the network lockdown, all before ready', () => {
     // main.ts needs a running Electron, so no test runs it: the smoke tests call the same functions, and this holds
     // the calls in place.
