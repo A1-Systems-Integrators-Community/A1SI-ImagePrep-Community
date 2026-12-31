@@ -16,7 +16,7 @@ import { batchOf, choose, expectAllOnScroll, files, goToBatchFromList, importFil
 
 test('U1 every common format imports and shows', async ({ page }) => {
   const set = files(
-    'kodak-01.png',
+    'lossless-federal-01.png',
     'phone-iphone-01.jpg',
     'fmt-avif-q80-flora-01.avif',
     'fmt-tiff-deflate-landscape-01.tif',
@@ -53,7 +53,7 @@ test('U2 small batch, simple options, download', async ({ page }) => {
 });
 
 test('U3 large batch of 60', async ({ page }) => {
-  const set = files(...series('kodak', 2, 24, 'png'), ...series('phone-iphone', 2, 4, 'jpg'), ...series('phone-pixel', 1, 3, 'jpg'),
+  const set = files(...series('lossless-federal', 2, 24, 'png'), ...series('phone-iphone', 2, 4, 'jpg'), ...series('phone-pixel', 1, 3, 'jpg'),
     ...series('phone-samsung', 1, 3, 'jpg'), ...series('nasa', 1, 2, 'jpg'),
     ...series('portrait', 1, 5, 'jpg'), ...series('landscape', 1, 8, 'jpg'), ...series('flora', 1, 4, 'jpg'),
     ...series('sky', 1, 3, 'jpg'), ...series('transport', 1, 4, 'jpg'), ...series('astro', 1, 2, 'jpg'));

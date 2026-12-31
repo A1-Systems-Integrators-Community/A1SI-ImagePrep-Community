@@ -9,7 +9,8 @@ const API = 'https://commons.wikimedia.org/w/api.php';
 
 const query = (params) => getJson(`${API}?${new URLSearchParams({ format: 'json', formatversion: '2', ...params })}`);
 
-const strip = (html) =>
+/** The text of a piece of HTML, on one line. */
+export const strip = (html) =>
   String(html ?? '')
     .replace(/<[^>]*>/g, ' ')
     .replace(/&nbsp;/g, ' ')

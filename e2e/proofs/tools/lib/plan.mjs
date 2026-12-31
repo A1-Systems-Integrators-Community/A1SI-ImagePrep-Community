@@ -30,6 +30,15 @@ export function derivedPlan(sources) {
   const bases = photoBases(sources, 14);
   const named = (base, prefix) => `${prefix}-${base.id}`;
 
+  // 0. Small lossless pictures (768x512 or 512x768, 8-bit RGB, no profile) from the federal photographs: stored without
+  // loss and quick to process.
+  sources
+    .filter((s) => s.bucket === 'federal' && s.sha256)
+    .sort((a, b) => a.id.localeCompare(b.id))
+    .forEach((base) => {
+      add({ id: named(base, 'lossless'), from: base.id, op: 'lossless', params: {}, tier: 'prosumer', format: 'png', ext: 'png', tags: ['photo', 'lossless', 'png'] });
+    });
+
   // 1. Social media quality: what a photo looks like after a platform has had it.
   bases.slice(0, 12).forEach((base) => {
     for (const style of ['ig', 'wa', 'gen3']) {

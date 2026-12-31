@@ -30,9 +30,11 @@ customTest('Q01', 'The same job on social, consumer, prosumer and professional f
   const sheet: { label: string; before: Buffer; after: Buffer }[] = [];
   let total = 0;
   for (const tier of TIERS) {
+    // The lossless photographs first in their tier (the other PNGs there are scans and drawings), and not their originals ("base")
     const items = lib
       .select({ tier })
-      .filter((i: LibItem) => !i.expect?.refused && !i.expect?.damaged && !i.expect?.observe && (i.width ?? 0) * (i.height ?? 0) < 60e6 && !i.tags.includes('limit') && !i.tags.includes('edge'))
+      .filter((i: LibItem) => !i.expect?.refused && !i.expect?.damaged && !i.expect?.observe && (i.width ?? 0) * (i.height ?? 0) < 60e6 && !i.tags.includes('limit') && !i.tags.includes('edge') && !i.tags.includes('base'))
+      .sort((a, b) => Number(b.id.startsWith('lossless-')) - Number(a.id.startsWith('lossless-')))
       .slice(0, 8);
     if (items.length < 2) {
       rec.note(`${tier}: only ${items.length} file(s) in the library, skipped`);

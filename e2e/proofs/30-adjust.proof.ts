@@ -13,7 +13,7 @@ import { test } from '@playwright/test';
 import sharp from 'sharp';
 import type { Json } from './lib/api';
 import { loadRgb, loadRgbAt, noiseSigma, psnr, sharpness, skewDegrees, ssim, toGray, toneStats, type Rgb, type ToneStats } from './lib/metrics';
-import { defects, kodak, photos } from './lib/pick';
+import { defects, lossless, photos } from './lib/pick';
 import { fmt as f2, type Recorder } from './lib/recorder';
 import { scenarioTest, type ItemResult, type JobScenario, type Run, type Variant } from './lib/scenario';
 
@@ -60,7 +60,7 @@ function directional(id: string, title: string, needs: JobScenario['needs'], lis
     group: 'adjustments',
     title,
     needs,
-    items: (lib) => [...kodak(lib, 4), ...photos(lib, 2, { maxMP: 12 })],
+    items: (lib) => [...lossless(lib, 4), ...photos(lib, 2, { maxMP: 12 })],
     variants: list.map((d): Variant => ({
       label: d.label,
       options: { ...d.options, target_width: 1000, target_height: 1000, resize_mode: 'fit_down', ...PNG },
@@ -406,7 +406,7 @@ const effects: JobScenario[] = [
     group: 'effects',
     title: 'Text watermark: appears in the chosen corner at the chosen opacity and leaves the rest of the picture alone',
     needs: 'quick',
-    items: (lib) => [...kodak(lib, 3), ...photos(lib, 2, { maxMP: 10 })],
+    items: (lib) => [...lossless(lib, 3), ...photos(lib, 2, { maxMP: 10 })],
     variants: [
       { label: 'bottom right', options: { watermark_text: 'A1SI PROOF', watermark_position: 'bottom_right', watermark_opacity: 0.7, watermark_color: '#ffffff' } },
       { label: 'top left, black', options: { watermark_text: 'A1SI PROOF', watermark_position: 'top_left', watermark_opacity: 0.7, watermark_color: '#000000' } },
@@ -448,7 +448,7 @@ const effects: JobScenario[] = [
     id: 'E02',
     group: 'effects',
     title: 'Film grain adds noise in proportion to its intensity; red-eye and content dewarp complete cleanly',
-    items: (lib) => [...kodak(lib, 3), ...photos(lib, 2, { maxMP: 10 })],
+    items: (lib) => [...lossless(lib, 3), ...photos(lib, 2, { maxMP: 10 })],
     variants: [
       { label: 'grain 20', options: { film_grain: true, film_grain_intensity: 20, film_grain_size: 1.5 } },
       { label: 'grain 60', options: { film_grain: true, film_grain_intensity: 60, film_grain_size: 1.5 } },

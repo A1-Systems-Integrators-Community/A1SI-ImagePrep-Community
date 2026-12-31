@@ -1,554 +1,578 @@
 [
   {
-    "id": "kodak-01",
-    "bucket": "kodak",
+    "id": "federal-01",
+    "bucket": "federal",
     "tier": "prosumer",
-    "format": "png",
-    "ext": "png",
+    "format": "jpeg",
+    "ext": "jpg",
     "tags": [
-      "test-suite",
-      "lossless",
-      "png",
-      "standard-image"
+      "photo",
+      "wildlife",
+      "public-domain",
+      "base"
     ],
     "origin": {
-      "type": "direct",
-      "url": "https://r0k.us/graphics/kodak/kodak/kodim01.png",
-      "page": "https://r0k.us/graphics/kodak/"
+      "type": "usfws",
+      "url": "https://www.fws.gov/sites/default/files/images/2026-03/dsc02875.JPG",
+      "page": "https://www.fws.gov/media/green-iguana-profile",
+      "title": "Green Iguana Profile"
     },
     "license": {
-      "name": "Released by Kodak for unrestricted usage",
-      "url": "https://r0k.us/graphics/kodak/",
-      "author": "Eastman Kodak Company"
+      "name": "Public domain (work of the U.S. federal government)",
+      "url": "https://www.fws.gov/media/green-iguana-profile",
+      "author": "Lydia Hansen/USFWS"
     }
   },
   {
-    "id": "kodak-02",
-    "bucket": "kodak",
+    "id": "federal-02",
+    "bucket": "federal",
     "tier": "prosumer",
-    "format": "png",
-    "ext": "png",
+    "format": "jpeg",
+    "ext": "jpg",
     "tags": [
-      "test-suite",
-      "lossless",
-      "png",
-      "standard-image"
+      "photo",
+      "architecture",
+      "public-domain",
+      "base"
     ],
     "origin": {
-      "type": "direct",
-      "url": "https://r0k.us/graphics/kodak/kodak/kodim02.png",
-      "page": "https://r0k.us/graphics/kodak/"
+      "type": "usfws",
+      "url": "https://www.fws.gov/sites/default/files/banner_images/2024-04/grr-by-jerry-weigel.jpg",
+      "page": "https://www.fws.gov/media/great-river-road-interpretive-center",
+      "title": "Great River Road Interpretive Center"
     },
     "license": {
-      "name": "Released by Kodak for unrestricted usage",
-      "url": "https://r0k.us/graphics/kodak/",
-      "author": "Eastman Kodak Company"
+      "name": "Public domain (work of the U.S. federal government)",
+      "url": "https://www.fws.gov/media/great-river-road-interpretive-center",
+      "author": "Jerry Weigel/USFWS"
     }
   },
   {
-    "id": "kodak-03",
-    "bucket": "kodak",
+    "id": "federal-03",
+    "bucket": "federal",
     "tier": "prosumer",
-    "format": "png",
-    "ext": "png",
+    "format": "jpeg",
+    "ext": "jpg",
     "tags": [
-      "test-suite",
-      "lossless",
-      "png",
-      "standard-image"
+      "photo",
+      "underwater",
+      "public-domain",
+      "base"
     ],
     "origin": {
-      "type": "direct",
-      "url": "https://r0k.us/graphics/kodak/kodak/kodim03.png",
-      "page": "https://r0k.us/graphics/kodak/"
+      "type": "usfws",
+      "url": "https://www.fws.gov/sites/default/files/banner_images/2021-07/natdiglib_32715_full.jpg",
+      "page": "https://www.fws.gov/media/brook-trout-seneca-creek-wv-0",
+      "title": "Brook trout in Seneca Creek, WV."
     },
     "license": {
-      "name": "Released by Kodak for unrestricted usage",
-      "url": "https://r0k.us/graphics/kodak/",
-      "author": "Eastman Kodak Company"
+      "name": "Public domain (work of the U.S. federal government)",
+      "url": "https://www.fws.gov/media/brook-trout-seneca-creek-wv-0",
+      "author": "Ryan Hagerty/USFWS"
     }
   },
   {
-    "id": "kodak-04",
-    "bucket": "kodak",
+    "id": "federal-04",
+    "bucket": "federal",
     "tier": "prosumer",
-    "format": "png",
-    "ext": "png",
+    "format": "jpeg",
+    "ext": "jpg",
     "tags": [
-      "test-suite",
-      "lossless",
-      "png",
-      "standard-image"
+      "photo",
+      "landscape",
+      "public-domain",
+      "base"
     ],
     "origin": {
-      "type": "direct",
-      "url": "https://r0k.us/graphics/kodak/kodak/kodim04.png",
-      "page": "https://r0k.us/graphics/kodak/"
+      "type": "usfws",
+      "url": "https://www.fws.gov/sites/default/files/2021-11/rock-creek-road-2-leading-to-chattahoochee-forest-nfh-photographer-kelly-taylor-usfws.jpg",
+      "page": "https://www.fws.gov/media/beautiful-fall-scenery-rock-creek-road-leading-chattahoochee-forest-national-fish-hatchery",
+      "title": "Beautiful fall scenery on Rock Creek Road leading to Chattahoochee Forest National Fish Hatchery"
     },
     "license": {
-      "name": "Released by Kodak for unrestricted usage",
-      "url": "https://r0k.us/graphics/kodak/",
-      "author": "Eastman Kodak Company"
+      "name": "Public domain (work of the U.S. federal government)",
+      "url": "https://www.fws.gov/media/beautiful-fall-scenery-rock-creek-road-leading-chattahoochee-forest-national-fish-hatchery",
+      "author": "Kelly Taylor/USFWS"
     }
   },
   {
-    "id": "kodak-05",
-    "bucket": "kodak",
+    "id": "federal-05",
+    "bucket": "federal",
     "tier": "prosumer",
-    "format": "png",
-    "ext": "png",
+    "format": "jpeg",
+    "ext": "jpg",
     "tags": [
-      "test-suite",
-      "lossless",
-      "png",
-      "standard-image"
+      "photo",
+      "landscape",
+      "public-domain",
+      "base"
     ],
     "origin": {
-      "type": "direct",
-      "url": "https://r0k.us/graphics/kodak/kodak/kodim05.png",
-      "page": "https://r0k.us/graphics/kodak/"
+      "type": "usfws",
+      "url": "https://www.fws.gov/sites/default/files/2022-04/7E7602CB-F43F-4277-A7CE-7414E35EEDFA.JPG",
+      "page": "https://www.fws.gov/media/river-and-bluffs-driftless-area-wisconsin",
+      "title": "River and bluffs in the Driftless Area of Wisconsin."
     },
     "license": {
-      "name": "Released by Kodak for unrestricted usage",
-      "url": "https://r0k.us/graphics/kodak/",
-      "author": "Eastman Kodak Company"
+      "name": "Public domain (work of the U.S. federal government)",
+      "url": "https://www.fws.gov/media/river-and-bluffs-driftless-area-wisconsin",
+      "author": "USFWS"
     }
   },
   {
-    "id": "kodak-06",
-    "bucket": "kodak",
+    "id": "federal-06",
+    "bucket": "federal",
     "tier": "prosumer",
-    "format": "png",
-    "ext": "png",
+    "format": "jpeg",
+    "ext": "jpg",
     "tags": [
-      "test-suite",
-      "lossless",
-      "png",
-      "standard-image"
+      "photo",
+      "landscape",
+      "public-domain",
+      "base"
     ],
     "origin": {
-      "type": "direct",
-      "url": "https://r0k.us/graphics/kodak/kodak/kodim06.png",
-      "page": "https://r0k.us/graphics/kodak/"
+      "type": "usgs",
+      "url": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/thumbnails/image/Colorado%20River%20in%20Marble%20Canyon%20at%20Nankoweap%20%28near%20River%20Mile%2051.5%29.JPG",
+      "page": "https://www.usgs.gov/media/images/colorado-river-marble-canyon-arizona",
+      "title": "Colorado River, Marble Canyon, Arizona"
     },
     "license": {
-      "name": "Released by Kodak for unrestricted usage",
-      "url": "https://r0k.us/graphics/kodak/",
-      "author": "Eastman Kodak Company"
+      "name": "Public domain (work of the U.S. federal government)",
+      "url": "https://www.usgs.gov/media/images/colorado-river-marble-canyon-arizona",
+      "author": "Scott VanderKooi"
     }
   },
   {
-    "id": "kodak-07",
-    "bucket": "kodak",
+    "id": "federal-07",
+    "bucket": "federal",
     "tier": "prosumer",
-    "format": "png",
-    "ext": "png",
+    "format": "jpeg",
+    "ext": "jpg",
     "tags": [
-      "test-suite",
-      "lossless",
-      "png",
-      "standard-image"
+      "photo",
+      "macro",
+      "public-domain",
+      "base"
     ],
     "origin": {
-      "type": "direct",
-      "url": "https://r0k.us/graphics/kodak/kodak/kodim07.png",
-      "page": "https://r0k.us/graphics/kodak/"
+      "type": "usfws",
+      "url": "https://www.fws.gov/sites/default/files/2021-08/8.jpg",
+      "page": "https://www.fws.gov/media/pixie-cups-lichen",
+      "title": "Pixie cups lichen"
     },
     "license": {
-      "name": "Released by Kodak for unrestricted usage",
-      "url": "https://r0k.us/graphics/kodak/",
-      "author": "Eastman Kodak Company"
+      "name": "Public domain (work of the U.S. federal government)",
+      "url": "https://www.fws.gov/media/pixie-cups-lichen",
+      "author": "Andrea Pickart/USFWS"
     }
   },
   {
-    "id": "kodak-08",
-    "bucket": "kodak",
+    "id": "federal-08",
+    "bucket": "federal",
     "tier": "prosumer",
-    "format": "png",
-    "ext": "png",
+    "format": "jpeg",
+    "ext": "jpg",
     "tags": [
-      "test-suite",
-      "lossless",
-      "png",
-      "standard-image"
+      "photo",
+      "macro",
+      "public-domain",
+      "base"
     ],
     "origin": {
-      "type": "direct",
-      "url": "https://r0k.us/graphics/kodak/kodak/kodim08.png",
-      "page": "https://r0k.us/graphics/kodak/"
+      "type": "usfws",
+      "url": "https://www.fws.gov/sites/default/files/2021-08/1-OSB-ChristineDamiani1240px.jpg",
+      "page": "https://www.fws.gov/media/oregon-silverspot-butterfly-1",
+      "title": "Oregon silverspot butterfly"
     },
     "license": {
-      "name": "Released by Kodak for unrestricted usage",
-      "url": "https://r0k.us/graphics/kodak/",
-      "author": "Eastman Kodak Company"
+      "name": "Public domain (work of the U.S. federal government)",
+      "url": "https://www.fws.gov/media/oregon-silverspot-butterfly-1",
+      "author": "Christine Damiani/USFWS"
     }
   },
   {
-    "id": "kodak-09",
-    "bucket": "kodak",
+    "id": "federal-09",
+    "bucket": "federal",
     "tier": "prosumer",
-    "format": "png",
-    "ext": "png",
+    "format": "jpeg",
+    "ext": "jpg",
     "tags": [
-      "test-suite",
-      "lossless",
-      "png",
-      "standard-image"
+      "photo",
+      "wildlife",
+      "public-domain",
+      "base"
     ],
     "origin": {
-      "type": "direct",
-      "url": "https://r0k.us/graphics/kodak/kodak/kodim09.png",
-      "page": "https://r0k.us/graphics/kodak/"
+      "type": "usfws",
+      "url": "https://www.fws.gov/sites/default/files/images/2024-03-1/897.jpg",
+      "page": "https://www.fws.gov/media/sitka-black-tailed-deer-fireweed",
+      "title": "Sitka Black-tailed Deer with Fireweed"
     },
     "license": {
-      "name": "Released by Kodak for unrestricted usage",
-      "url": "https://r0k.us/graphics/kodak/",
-      "author": "Eastman Kodak Company"
+      "name": "Public domain (work of the U.S. federal government)",
+      "url": "https://www.fws.gov/media/sitka-black-tailed-deer-fireweed",
+      "author": "Hillebrand, Steve/USFWS"
     }
   },
   {
-    "id": "kodak-10",
-    "bucket": "kodak",
+    "id": "federal-10",
+    "bucket": "federal",
     "tier": "prosumer",
-    "format": "png",
-    "ext": "png",
+    "format": "jpeg",
+    "ext": "jpg",
     "tags": [
-      "test-suite",
-      "lossless",
-      "png",
-      "standard-image"
+      "photo",
+      "wildlife",
+      "public-domain",
+      "base"
     ],
     "origin": {
-      "type": "direct",
-      "url": "https://r0k.us/graphics/kodak/kodak/kodim10.png",
-      "page": "https://r0k.us/graphics/kodak/"
+      "type": "usfws",
+      "url": "https://www.fws.gov/sites/default/files/2023-06/44343411814_d0f4fb675b_o.jpg",
+      "page": "https://www.fws.gov/media/bristle-thighed-curlew",
+      "title": "Bristle-Thighed Curlew"
     },
     "license": {
-      "name": "Released by Kodak for unrestricted usage",
-      "url": "https://r0k.us/graphics/kodak/",
-      "author": "Eastman Kodak Company"
+      "name": "Public domain (work of the U.S. federal government)",
+      "url": "https://www.fws.gov/media/bristle-thighed-curlew",
+      "author": "Peter Xiong/USFWS"
     }
   },
   {
-    "id": "kodak-11",
-    "bucket": "kodak",
+    "id": "federal-11",
+    "bucket": "federal",
     "tier": "prosumer",
-    "format": "png",
-    "ext": "png",
+    "format": "jpeg",
+    "ext": "jpg",
     "tags": [
-      "test-suite",
-      "lossless",
-      "png",
-      "standard-image"
+      "photo",
+      "underwater",
+      "public-domain",
+      "base"
     ],
     "origin": {
-      "type": "direct",
-      "url": "https://r0k.us/graphics/kodak/kodak/kodim11.png",
-      "page": "https://r0k.us/graphics/kodak/"
+      "type": "usgs",
+      "url": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/thumbnails/image/Tumon_Guam.jpg",
+      "page": "https://www.usgs.gov/media/images/healthy-coral-reef-tumon-bay-marine-preserve",
+      "title": "Healthy coral reef in the Tumon Bay Marine Preserve"
     },
     "license": {
-      "name": "Released by Kodak for unrestricted usage",
-      "url": "https://r0k.us/graphics/kodak/",
-      "author": "Eastman Kodak Company"
+      "name": "Public domain (work of the U.S. federal government)",
+      "url": "https://www.usgs.gov/media/images/healthy-coral-reef-tumon-bay-marine-preserve",
+      "author": "Curt Storlazzi"
     }
   },
   {
-    "id": "kodak-12",
-    "bucket": "kodak",
+    "id": "federal-12",
+    "bucket": "federal",
     "tier": "prosumer",
-    "format": "png",
-    "ext": "png",
+    "format": "jpeg",
+    "ext": "jpeg",
     "tags": [
-      "test-suite",
-      "lossless",
-      "png",
-      "standard-image"
+      "photo",
+      "landscape",
+      "public-domain",
+      "base"
     ],
     "origin": {
-      "type": "direct",
-      "url": "https://r0k.us/graphics/kodak/kodak/kodim12.png",
-      "page": "https://r0k.us/graphics/kodak/"
+      "type": "usfws",
+      "url": "https://www.fws.gov/sites/default/files/banner_images/2022-09/Lost-Kame-Marsh-Hackmatack-National-Wildlife-Refuge-USFWS-Tina-Shaw.jpeg",
+      "page": "https://www.fws.gov/media/lost-kame-marsh-hackmatack-national-wildlife-refuge-illinois",
+      "title": "Lost Kame Marsh at Hackmatack National Wildlife Refuge in Illinois"
     },
     "license": {
-      "name": "Released by Kodak for unrestricted usage",
-      "url": "https://r0k.us/graphics/kodak/",
-      "author": "Eastman Kodak Company"
+      "name": "Public domain (work of the U.S. federal government)",
+      "url": "https://www.fws.gov/media/lost-kame-marsh-hackmatack-national-wildlife-refuge-illinois",
+      "author": "Tina Shaw/USFWS"
     }
   },
   {
-    "id": "kodak-13",
-    "bucket": "kodak",
+    "id": "federal-13",
+    "bucket": "federal",
     "tier": "prosumer",
-    "format": "png",
-    "ext": "png",
+    "format": "jpeg",
+    "ext": "jpg",
     "tags": [
-      "test-suite",
-      "lossless",
-      "png",
-      "standard-image"
+      "photo",
+      "wildlife",
+      "public-domain",
+      "base"
     ],
     "origin": {
-      "type": "direct",
-      "url": "https://r0k.us/graphics/kodak/kodak/kodim13.png",
-      "page": "https://r0k.us/graphics/kodak/"
+      "type": "usfws",
+      "url": "https://www.fws.gov/sites/default/files/2022-02/Wood%20duck%20Hen%20Tom%20Koerner%20USFWS.jpg",
+      "page": "https://www.fws.gov/media/wood-duck-hen-and-family",
+      "title": "Wood duck hen and family"
     },
     "license": {
-      "name": "Released by Kodak for unrestricted usage",
-      "url": "https://r0k.us/graphics/kodak/",
-      "author": "Eastman Kodak Company"
+      "name": "Public domain (work of the U.S. federal government)",
+      "url": "https://www.fws.gov/media/wood-duck-hen-and-family",
+      "author": "Tom Koerner/USFWS"
     }
   },
   {
-    "id": "kodak-14",
-    "bucket": "kodak",
+    "id": "federal-14",
+    "bucket": "federal",
     "tier": "prosumer",
-    "format": "png",
-    "ext": "png",
+    "format": "jpeg",
+    "ext": "jpg",
     "tags": [
-      "test-suite",
-      "lossless",
-      "png",
-      "standard-image"
+      "photo",
+      "flora",
+      "public-domain",
+      "base"
     ],
     "origin": {
-      "type": "direct",
-      "url": "https://r0k.us/graphics/kodak/kodak/kodim14.png",
-      "page": "https://r0k.us/graphics/kodak/"
+      "type": "usfws",
+      "url": "https://www.fws.gov/sites/default/files/images/2024-11/new-england-aster.jpg",
+      "page": "https://www.fws.gov/media/new-england-aster-bloom",
+      "title": "New England aster in bloom"
     },
     "license": {
-      "name": "Released by Kodak for unrestricted usage",
-      "url": "https://r0k.us/graphics/kodak/",
-      "author": "Eastman Kodak Company"
+      "name": "Public domain (work of the U.S. federal government)",
+      "url": "https://www.fws.gov/media/new-england-aster-bloom",
+      "author": "Ryan Hagerty/USFWS"
     }
   },
   {
-    "id": "kodak-15",
-    "bucket": "kodak",
+    "id": "federal-15",
+    "bucket": "federal",
     "tier": "prosumer",
-    "format": "png",
-    "ext": "png",
+    "format": "jpeg",
+    "ext": "jpg",
     "tags": [
-      "test-suite",
-      "lossless",
-      "png",
-      "standard-image"
+      "photo",
+      "low-light",
+      "public-domain",
+      "base"
     ],
     "origin": {
-      "type": "direct",
-      "url": "https://r0k.us/graphics/kodak/kodak/kodim15.png",
-      "page": "https://r0k.us/graphics/kodak/"
+      "type": "usgs",
+      "url": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/images/IMG_9555.JPG",
+      "page": "https://www.usgs.gov/media/images/may-6-2025-north-vent-lava-fountaining-kilauea-volcano",
+      "title": "May 6, 2025 — North vent lava fountaining at Kīlauea volcano"
     },
     "license": {
-      "name": "Released by Kodak for unrestricted usage",
-      "url": "https://r0k.us/graphics/kodak/",
-      "author": "Eastman Kodak Company"
+      "name": "Public domain (work of the U.S. federal government)",
+      "url": "https://www.usgs.gov/media/images/may-6-2025-north-vent-lava-fountaining-kilauea-volcano",
+      "author": "K. Mulliken"
     }
   },
   {
-    "id": "kodak-16",
-    "bucket": "kodak",
+    "id": "federal-16",
+    "bucket": "federal",
     "tier": "prosumer",
-    "format": "png",
-    "ext": "png",
+    "format": "jpeg",
+    "ext": "jpg",
     "tags": [
-      "test-suite",
-      "lossless",
-      "png",
-      "standard-image"
+      "photo",
+      "wildlife",
+      "public-domain",
+      "base"
     ],
     "origin": {
-      "type": "direct",
-      "url": "https://r0k.us/graphics/kodak/kodak/kodim16.png",
-      "page": "https://r0k.us/graphics/kodak/"
+      "type": "usfws",
+      "url": "https://www.fws.gov/sites/default/files/banner_images/2022-01/Moody%20NWR_Steve%20Hillebrand%2C%20USFWS.jpg",
+      "page": "https://www.fws.gov/media/common-moorhen-and-blue-winged-teal-pair",
+      "title": "Common moorhen and blue-winged teal pair"
     },
     "license": {
-      "name": "Released by Kodak for unrestricted usage",
-      "url": "https://r0k.us/graphics/kodak/",
-      "author": "Eastman Kodak Company"
+      "name": "Public domain (work of the U.S. federal government)",
+      "url": "https://www.fws.gov/media/common-moorhen-and-blue-winged-teal-pair",
+      "author": "Steve Hillebrand/USFWS"
     }
   },
   {
-    "id": "kodak-17",
-    "bucket": "kodak",
+    "id": "federal-17",
+    "bucket": "federal",
     "tier": "prosumer",
-    "format": "png",
-    "ext": "png",
+    "format": "jpeg",
+    "ext": "jpg",
     "tags": [
-      "test-suite",
-      "lossless",
-      "png",
-      "standard-image"
+      "photo",
+      "wildlife",
+      "public-domain",
+      "base"
     ],
     "origin": {
-      "type": "direct",
-      "url": "https://r0k.us/graphics/kodak/kodak/kodim17.png",
-      "page": "https://r0k.us/graphics/kodak/"
+      "type": "usfws",
+      "url": "https://www.fws.gov/sites/default/files/banner_images/2023-12/gray-wolf-gary-kramer-usfws.jpg",
+      "page": "https://www.fws.gov/media/gray-wolf-12",
+      "title": "Gray Wolf"
     },
     "license": {
-      "name": "Released by Kodak for unrestricted usage",
-      "url": "https://r0k.us/graphics/kodak/",
-      "author": "Eastman Kodak Company"
+      "name": "Public domain (work of the U.S. federal government)",
+      "url": "https://www.fws.gov/media/gray-wolf-12",
+      "author": "Gary Kramer/USFWS"
     }
   },
   {
-    "id": "kodak-18",
-    "bucket": "kodak",
+    "id": "federal-18",
+    "bucket": "federal",
     "tier": "prosumer",
-    "format": "png",
-    "ext": "png",
+    "format": "jpeg",
+    "ext": "jpg",
     "tags": [
-      "test-suite",
-      "lossless",
-      "png",
-      "standard-image"
+      "photo",
+      "macro",
+      "public-domain",
+      "base"
     ],
     "origin": {
-      "type": "direct",
-      "url": "https://r0k.us/graphics/kodak/kodak/kodim18.png",
-      "page": "https://r0k.us/graphics/kodak/"
+      "type": "usfws",
+      "url": "https://www.fws.gov/sites/default/files/2021-04/Hummingbird-clearwing-moth-wild-bergamot.jpg",
+      "page": "https://www.fws.gov/media/hummingbird-clearwing-moth-wild-bergamot",
+      "title": "Hummingbird clearwing moth on wild bergamot"
     },
     "license": {
-      "name": "Released by Kodak for unrestricted usage",
-      "url": "https://r0k.us/graphics/kodak/",
-      "author": "Eastman Kodak Company"
+      "name": "Public domain (work of the U.S. federal government)",
+      "url": "https://www.fws.gov/media/hummingbird-clearwing-moth-wild-bergamot",
+      "author": "Rick Hansen/USFWS"
     }
   },
   {
-    "id": "kodak-19",
-    "bucket": "kodak",
+    "id": "federal-19",
+    "bucket": "federal",
     "tier": "prosumer",
-    "format": "png",
-    "ext": "png",
+    "format": "jpeg",
+    "ext": "jpg",
     "tags": [
-      "test-suite",
-      "lossless",
-      "png",
-      "standard-image"
+      "photo",
+      "low-light",
+      "public-domain",
+      "base"
     ],
     "origin": {
-      "type": "direct",
-      "url": "https://r0k.us/graphics/kodak/kodak/kodim19.png",
-      "page": "https://r0k.us/graphics/kodak/"
+      "type": "usfws",
+      "url": "https://www.fws.gov/sites/default/files/2021-12/Pond%20at%20Jackson%20NFH-Wy-by%20Liz%20Sunshine.jpg",
+      "page": "https://www.fws.gov/media/sunrise-jackson-national-fish-hatchery",
+      "title": "Sunrise at Jackson National Fish Hatchery"
     },
     "license": {
-      "name": "Released by Kodak for unrestricted usage",
-      "url": "https://r0k.us/graphics/kodak/",
-      "author": "Eastman Kodak Company"
+      "name": "Public domain (work of the U.S. federal government)",
+      "url": "https://www.fws.gov/media/sunrise-jackson-national-fish-hatchery",
+      "author": "Elizabeth Sunshine/USFWS"
     }
   },
   {
-    "id": "kodak-20",
-    "bucket": "kodak",
+    "id": "federal-20",
+    "bucket": "federal",
     "tier": "prosumer",
-    "format": "png",
-    "ext": "png",
+    "format": "jpeg",
+    "ext": "jpg",
     "tags": [
-      "test-suite",
-      "lossless",
-      "png",
-      "standard-image"
+      "photo",
+      "wildlife",
+      "public-domain",
+      "base"
     ],
     "origin": {
-      "type": "direct",
-      "url": "https://r0k.us/graphics/kodak/kodak/kodim20.png",
-      "page": "https://r0k.us/graphics/kodak/"
+      "type": "usgs",
+      "url": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/thumbnails/image/Aleutian_Terns_Prince_William_Sound_7-6-2016_Sarah_Schoen_0.jpg",
+      "page": "https://www.usgs.gov/media/images/three-arctic-terns-sitting-a-log-prince-william-sound",
+      "title": "Three Arctic Terns sitting on a log in Prince William Sound"
     },
     "license": {
-      "name": "Released by Kodak for unrestricted usage",
-      "url": "https://r0k.us/graphics/kodak/",
-      "author": "Eastman Kodak Company"
+      "name": "Public domain (work of the U.S. federal government)",
+      "url": "https://www.usgs.gov/media/images/three-arctic-terns-sitting-a-log-prince-william-sound",
+      "author": "Sarah K Schoen"
     }
   },
   {
-    "id": "kodak-21",
-    "bucket": "kodak",
+    "id": "federal-21",
+    "bucket": "federal",
     "tier": "prosumer",
-    "format": "png",
-    "ext": "png",
+    "format": "jpeg",
+    "ext": "jpg",
     "tags": [
-      "test-suite",
-      "lossless",
-      "png",
-      "standard-image"
+      "photo",
+      "architecture",
+      "public-domain",
+      "base"
     ],
     "origin": {
-      "type": "direct",
-      "url": "https://r0k.us/graphics/kodak/kodak/kodim21.png",
-      "page": "https://r0k.us/graphics/kodak/"
+      "type": "usfws",
+      "url": "https://www.fws.gov/sites/default/files/2021-12/ennis%20vc.jpg",
+      "page": "https://www.fws.gov/media/ennis-visitor-centerjpg",
+      "title": "ennis visitor center.jpg"
     },
     "license": {
-      "name": "Released by Kodak for unrestricted usage",
-      "url": "https://r0k.us/graphics/kodak/",
-      "author": "Eastman Kodak Company"
+      "name": "Public domain (work of the U.S. federal government)",
+      "url": "https://www.fws.gov/media/ennis-visitor-centerjpg",
+      "author": "USFWS"
     }
   },
   {
-    "id": "kodak-22",
-    "bucket": "kodak",
+    "id": "federal-22",
+    "bucket": "federal",
     "tier": "prosumer",
     "format": "png",
     "ext": "png",
     "tags": [
-      "test-suite",
-      "lossless",
-      "png",
-      "standard-image"
+      "photo",
+      "architecture",
+      "public-domain",
+      "base"
     ],
     "origin": {
-      "type": "direct",
-      "url": "https://r0k.us/graphics/kodak/kodak/kodim22.png",
-      "page": "https://r0k.us/graphics/kodak/"
+      "type": "usfws",
+      "url": "https://www.fws.gov/sites/default/files/2021-02/Hatchery%20building.png",
+      "page": "https://www.fws.gov/media/glnfh-hatchery-buildingpng",
+      "title": "GLNFH Hatchery building.png"
     },
     "license": {
-      "name": "Released by Kodak for unrestricted usage",
-      "url": "https://r0k.us/graphics/kodak/",
-      "author": "Eastman Kodak Company"
+      "name": "Public domain (work of the U.S. federal government)",
+      "url": "https://www.fws.gov/media/glnfh-hatchery-buildingpng",
+      "author": "Peg Callihan/USFWS"
     }
   },
   {
-    "id": "kodak-23",
-    "bucket": "kodak",
+    "id": "federal-23",
+    "bucket": "federal",
     "tier": "prosumer",
-    "format": "png",
-    "ext": "png",
+    "format": "jpeg",
+    "ext": "jpg",
     "tags": [
-      "test-suite",
-      "lossless",
-      "png",
-      "standard-image"
+      "photo",
+      "flora",
+      "public-domain",
+      "base"
     ],
     "origin": {
-      "type": "direct",
-      "url": "https://r0k.us/graphics/kodak/kodak/kodim23.png",
-      "page": "https://r0k.us/graphics/kodak/"
+      "type": "usfws",
+      "url": "https://www.fws.gov/sites/default/files/images/2025-06/53828370204_83dae3dd11_o.jpg",
+      "page": "https://www.fws.gov/media/narrow-leaved-coneflower-0",
+      "title": "Narrow-leaved coneflower"
     },
     "license": {
-      "name": "Released by Kodak for unrestricted usage",
-      "url": "https://r0k.us/graphics/kodak/",
-      "author": "Eastman Kodak Company"
+      "name": "Public domain (work of the U.S. federal government)",
+      "url": "https://www.fws.gov/media/narrow-leaved-coneflower-0",
+      "author": "Mike Budd/USFWS"
     }
   },
   {
-    "id": "kodak-24",
-    "bucket": "kodak",
+    "id": "federal-24",
+    "bucket": "federal",
     "tier": "prosumer",
-    "format": "png",
-    "ext": "png",
+    "format": "jpeg",
+    "ext": "jpg",
     "tags": [
-      "test-suite",
-      "lossless",
-      "png",
-      "standard-image"
+      "photo",
+      "wildlife",
+      "public-domain",
+      "base"
     ],
     "origin": {
-      "type": "direct",
-      "url": "https://r0k.us/graphics/kodak/kodak/kodim24.png",
-      "page": "https://r0k.us/graphics/kodak/"
+      "type": "usgs",
+      "url": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/thumbnails/image/DSC_0161_LKW_rotated.jpg",
+      "page": "https://www.usgs.gov/media/images/hawaii-amakihi-chlorodrepanis-virens",
+      "title": "Hawai'i 'Amakihi (Chlorodrepanis virens)."
     },
     "license": {
-      "name": "Released by Kodak for unrestricted usage",
-      "url": "https://r0k.us/graphics/kodak/",
-      "author": "Eastman Kodak Company"
+      "name": "Public domain (work of the U.S. federal government)",
+      "url": "https://www.usgs.gov/media/images/hawaii-amakihi-chlorodrepanis-virens",
+      "author": "U.S. Geological Survey"
     }
   },
   {

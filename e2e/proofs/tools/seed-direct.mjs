@@ -9,11 +9,13 @@
  *
  *   node e2e/proofs/tools/seed-direct.mjs
  *
- *  - Kodak Lossless True Color Image Suite (24 PNGs; released by Kodak for unrestricted use).
+ *  - Photographs by the U.S. Fish and Wildlife Service and the U.S. Geological Survey (public domain). The title, the credit, the
+ *    terms and the address of the original are read from the agency's own page; a page that does not say "Public Domain" stops the tool.
  *  - NASA images (public domain, NASA media usage guidelines), found through NASA's own image API.
  */
 import path from 'node:path';
-import { getJson, head } from './lib/http.mjs';
+import { strip } from './lib/commons.mjs';
+import { getJson, getText, head } from './lib/http.mjs';
 import { MANIFESTS, writeJson } from './lib/manifest.mjs';
 import { contrib } from './lib/module.mjs';
 
@@ -23,18 +25,76 @@ const add = (entry) => {
   seeds.push(entry);
 };
 
-// -- Kodak ------------------------------------------------------------------------------------------------------
-for (let n = 1; n <= 24; n++) {
-  const nn = String(n).padStart(2, '0');
+// -- Federal agencies ---------------------------------------------------------------------------------------------
+// The originals of the small lossless pictures (plan.mjs, "lossless"). Chosen by eye: varied in subject, light, color and
+// texture, with nobody recognizable in them. The order counts: a scenario that takes the first n gets different kinds of
+// picture, and the first three have detail across the middle that a small copy can still hold (not foliage), where the upscale proof
+// cuts its piece. The number in an id is the place here: after a change of the order, remove the entries that moved from
+// sources.json and fetch them again (scripts/tests/test_proofs_manifest.py compares the two).
+const FEDERAL = [
+  ['usfws', 'green-iguana-profile', 'wildlife'],
+  ['usfws', 'great-river-road-interpretive-center', 'architecture'],
+  ['usfws', 'brook-trout-seneca-creek-wv-0', 'underwater'],
+  ['usfws', 'beautiful-fall-scenery-rock-creek-road-leading-chattahoochee-forest-national-fish-hatchery', 'landscape'],
+  ['usfws', 'river-and-bluffs-driftless-area-wisconsin', 'landscape'],
+  ['usgs', 'colorado-river-marble-canyon-arizona', 'landscape'],
+  ['usfws', 'pixie-cups-lichen', 'macro'],
+  ['usfws', 'oregon-silverspot-butterfly-1', 'macro'],
+  ['usfws', 'sitka-black-tailed-deer-fireweed', 'wildlife'],
+  ['usfws', 'bristle-thighed-curlew', 'wildlife'],
+  ['usgs', 'healthy-coral-reef-tumon-bay-marine-preserve', 'underwater'],
+  ['usfws', 'lost-kame-marsh-hackmatack-national-wildlife-refuge-illinois', 'landscape'],
+  ['usfws', 'wood-duck-hen-and-family', 'wildlife'],
+  ['usfws', 'new-england-aster-bloom', 'flora'],
+  ['usgs', 'may-6-2025-north-vent-lava-fountaining-kilauea-volcano', 'low-light'],
+  ['usfws', 'common-moorhen-and-blue-winged-teal-pair', 'wildlife'],
+  ['usfws', 'gray-wolf-12', 'wildlife'],
+  ['usfws', 'hummingbird-clearwing-moth-wild-bergamot', 'macro'],
+  ['usfws', 'sunrise-jackson-national-fish-hatchery', 'low-light'],
+  ['usgs', 'three-arctic-terns-sitting-a-log-prince-william-sound', 'wildlife'],
+  ['usfws', 'ennis-visitor-centerjpg', 'architecture'],
+  ['usfws', 'glnfh-hatchery-buildingpng', 'architecture'],
+  ['usfws', 'narrow-leaved-coneflower-0', 'flora'],
+  ['usgs', 'hawaii-amakihi-chlorodrepanis-virens', 'wildlife'],
+];
+const AGENCIES = {
+  usfws: {
+    page: 'https://www.fws.gov/media/',
+    author: 'U.S. Fish and Wildlife Service',
+    terms: /Usage Rights\/License<\/div>\s*<div[^>]*>([^<]*)</,
+    credit: /Photo By\/Credit<\/div>([\s\S]*?)<\/div>/,
+    original: /<a href="([^"]+)"[^>]*>Original \(/,
+  },
+  usgs: {
+    page: 'https://www.usgs.gov/media/images/',
+    author: 'U.S. Geological Survey',
+    terms: /<h3>Sources\/Usage<\/h3>[\s\S]*?<p>([^<]*)</,
+    // The photographer's field, or the end of the caption where there is none
+    credit: /field-contacts-title">Photographer<[\s\S]*?<h4>([\s\S]*?)<\/h4>|USGS photo by ([^<"&]+?)\.?\s*(?:&nbsp;|[<"])/,
+    original: /<a [^>]*href='([^']+)'>Original</,
+  },
+};
+for (const [i, [name, slug, subject]] of FEDERAL.entries()) {
+  const agency = AGENCIES[name];
+  const page = `${agency.page}${slug}`;
+  const html = await getText(page);
+  const terms = strip(agency.terms.exec(html)?.[1] ?? '');
+  if (!/^public domain\.?$/i.test(terms)) throw new Error(`${page} does not say it is in the public domain (it says "${terms}")`);
+  const credit = agency.credit.exec(html);
+  const author = strip(credit?.[1] ?? credit?.[2] ?? '');
+  const url = agency.original.exec(html)?.[1];
+  if (!url) throw new Error(`${page}: no address of the original`);
+  const ext = path.extname(new URL(url).pathname).slice(1).toLowerCase();
   add({
-    id: `kodak-${nn}`,
-    bucket: 'kodak',
+    id: `federal-${String(i + 1).padStart(2, '0')}`,
+    bucket: 'federal',
     tier: 'prosumer',
-    format: 'png',
-    ext: 'png',
-    tags: ['test-suite', 'lossless', 'png', 'standard-image'],
-    origin: { type: 'direct', url: `https://r0k.us/graphics/kodak/kodak/kodim${nn}.png`, page: 'https://r0k.us/graphics/kodak/' },
-    license: { name: 'Released by Kodak for unrestricted usage', url: 'https://r0k.us/graphics/kodak/', author: 'Eastman Kodak Company' },
+    format: ext === 'jpg' ? 'jpeg' : ext,
+    ext,
+    // "base": the lossless copies are made from it; a scenario uses the copy.
+    tags: ['photo', subject, 'public-domain', 'base'],
+    origin: { type: name, url, page, title: strip(/<h1[^>]*>([\s\S]*?)<\/h1>/.exec(html)?.[1] ?? slug) },
+    license: { name: 'Public domain (work of the U.S. federal government)', url: page, author: author && author !== 'USGS' ? author : agency.author },
   });
 }
 

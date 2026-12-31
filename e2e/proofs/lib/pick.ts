@@ -17,8 +17,8 @@ const PHOTO_BUCKETS = ['landscape', 'urban', 'portrait', 'wildlife', 'flora', 's
 /** The same list without a library item twice (one import per item: a repeat would count as a duplicate image). */
 export const unique = (items: LibItem[]): LibItem[] => items.filter((item, index) => items.findIndex((x) => x.id === item.id) === index);
 
-/** The lossless Kodak suite (768x512 PNGs): exact, small, untagged sRGB: the reference for pixel-exact proofs. */
-export const kodak = (lib: Library, n: number): LibItem[] => usable(lib, { bucket: 'kodak', limit: n });
+/** The small lossless pictures (PNG, 768x512 or 512x768, untagged sRGB, made from federal photographs): the reference for pixel-exact proofs. */
+export const lossless = (lib: Library, n: number): LibItem[] => usable(lib, { idPrefix: 'lossless-', limit: n });
 
 /** Photographs from the featured-picture buckets, one bucket after another (so n files cover n subjects). */
 export function photos(lib: Library, n: number, { maxMP }: { maxMP?: number } = {}): LibItem[] {
@@ -45,7 +45,7 @@ export const fmt = (lib: Library, variant: string): LibItem[] => usable(lib, { i
 /** A batch like a real one: lossless, camera, phone, social, other formats; each kind in turn up to n files. */
 export function mixed(lib: Library, n: number): LibItem[] {
   const groups: LibItem[][] = [
-    kodak(lib, 40),
+    lossless(lib, 40),
     photos(lib, 40),
     social(lib, 40),
     phone(lib, 20),

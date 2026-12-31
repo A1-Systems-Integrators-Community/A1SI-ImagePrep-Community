@@ -10,7 +10,7 @@ import { test } from '@playwright/test';
 import { createHash } from 'node:crypto';
 import type { Json } from './lib/api';
 import { inspect } from './lib/inspect';
-import { kodak, photos, social } from './lib/pick';
+import { lossless, photos, social } from './lib/pick';
 import { closeTo } from './lib/pixels';
 import { fmt as f2 } from './lib/recorder';
 import { customTest, scenarioTest, uprightSize, type ItemResult, type JobScenario, type Variant } from './lib/scenario';
@@ -23,7 +23,7 @@ const scenarios: JobScenario[] = [
     group: 'presets',
     title: 'The system presets (web JPEG and WebP, lossless PNG) on small photographs',
     needs: 'quick',
-    items: (lib) => [...photos(lib, 2, { maxMP: 4 }), ...kodak(lib, 2), ...social(lib, 2, 'ig')],
+    items: (lib) => [...photos(lib, 2, { maxMP: 4 }), ...lossless(lib, 2), ...social(lib, 2, 'ig')],
     timeoutMs: 20 * 60_000,
     similar: 18,
     variants: [
@@ -77,7 +77,7 @@ for (const s of scenarios) scenarioTest(s);
 
 customTest('P03', 'A preset a person makes gives the same pixels as the same options sent with the job', undefined, 10 * 60_000, async (rec, session) => {
   const { api, lib } = session;
-  const items = [...kodak(lib, 2), ...photos(lib, 2, { maxMP: 8 })];
+  const items = [...lossless(lib, 2), ...photos(lib, 2, { maxMP: 8 })];
   if (items.length < 2) {
     rec.skip('too few library items');
     return;
@@ -120,7 +120,7 @@ customTest('P03', 'A preset a person makes gives the same pixels as the same opt
 
 customTest('P04', 'Downloads: a batch or job ZIP is well formed, names are unique, and every file in it is a real image', 'quick', 10 * 60_000, async (rec, session) => {
   const { api, lib } = session;
-  const items = [...kodak(lib, 3), ...photos(lib, 3, { maxMP: 25 })];
+  const items = [...lossless(lib, 3), ...photos(lib, 3, { maxMP: 25 })];
   if (items.length < 3) {
     rec.skip('too few library items');
     return;

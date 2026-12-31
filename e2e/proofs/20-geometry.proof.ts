@@ -14,7 +14,7 @@ import sharp, { type Sharp } from 'sharp';
 import type { Json } from './lib/api';
 import { loadRgb, psnr, ssim, toneStats, type Rgb } from './lib/metrics';
 import { closeTo, near, oracleRgb, pixelAt, ssimCentered } from './lib/pixels';
-import { fmt, kodak, mixed, orientations, photos, social } from './lib/pick';
+import { fmt, lossless, mixed, orientations, photos, social } from './lib/pick';
 import { fmt as f2, type Recorder } from './lib/recorder';
 import { scenarioTest, type ItemResult, type JobScenario, type Run, type Variant } from './lib/scenario';
 
@@ -46,7 +46,7 @@ const scenarios: JobScenario[] = [
     group: 'geometry',
     title: 'Fit-down to 1280 never enlarges: small files keep their size, large ones shrink',
     needs: 'quick',
-    items: (lib) => [...social(lib, 3, 'thumb'), ...photos(lib, 3), ...kodak(lib, 2)],
+    items: (lib) => [...social(lib, 3, 'thumb'), ...photos(lib, 3), ...lossless(lib, 2)],
     options: { target_width: 1280, target_height: 1280, resize_mode: 'fit_down', output_format: 'jpeg', quality: 85 },
     verify: async (r, rec) => {
       const src = await r.src();
@@ -97,8 +97,8 @@ const scenarios: JobScenario[] = [
   {
     id: 'G07',
     group: 'geometry',
-    title: 'Resampling: each of the four methods matches its own kernel and not the others (Kodak at 40%)',
-    items: (lib) => kodak(lib, 4),
+    title: 'Resampling: each of the four methods matches its own kernel and not the others (lossless pictures at 40%)',
+    items: (lib) => lossless(lib, 4),
     variants: (['lanczos', 'bicubic', 'bilinear', 'nearest'] as const).map((method) => ({
       label: method,
       options: { target_width: 40, resize_mode: 'percent', resampling: method, ...PNG },
@@ -124,7 +124,7 @@ const scenarios: JobScenario[] = [
     id: 'G08',
     group: 'geometry',
     title: 'Crop to 1:1, 4:5, 16:9, 9:16 and 3:2: the largest centered crop, pixel for pixel',
-    items: (lib) => kodak(lib, 4),
+    items: (lib) => lossless(lib, 4),
     variants: ['1:1', '4:5', '16:9', '9:16', '3:2'].map((ratio) => ({
       label: ratio,
       options: { crop_mode: 'aspect_ratio', crop_aspect_ratio: ratio, ...PNG },
@@ -144,7 +144,7 @@ const scenarios: JobScenario[] = [
     group: 'geometry',
     title: 'Fixed rotation and flips: each is the exact transform of the source (rotation counts counter-clockwise)',
     needs: 'quick',
-    items: (lib) => kodak(lib, 4),
+    items: (lib) => lossless(lib, 4),
     variants: [
       ['rotate 90', { rotation_fixed: '90' }, [(p: Sharp) => p.rotate(270)]],
       ['rotate 180', { rotation_fixed: '180' }, [(p: Sharp) => p.rotate(180)]],
@@ -158,7 +158,7 @@ const scenarios: JobScenario[] = [
     id: 'G10',
     group: 'geometry',
     title: 'Arbitrary rotation: expanded canvas with a fill color, and in place; the picture matches a rotation made with sharp',
-    items: (lib) => [...kodak(lib, 3), ...photos(lib, 2, { maxMP: 6 })],
+    items: (lib) => [...lossless(lib, 3), ...photos(lib, 2, { maxMP: 6 })],
     variants: [
       { label: '+15 expand, red fill', options: { rotation_angle: 15, rotation_expand: true, rotation_fill_color: [255, 0, 0], ...PNG } },
       { label: '-30 expand, blue fill', options: { rotation_angle: -30, rotation_expand: true, rotation_fill_color: [0, 0, 255], ...PNG } },
@@ -199,7 +199,7 @@ const scenarios: JobScenario[] = [
     id: 'G11',
     group: 'geometry',
     title: 'Canvas: circle crop (PNG and JPEG), border, and padding to a ratio',
-    items: (lib) => kodak(lib, 4),
+    items: (lib) => lossless(lib, 4),
     variants: [
       {
         label: 'circle crop, PNG',
@@ -346,7 +346,7 @@ const scenarios: JobScenario[] = [
     id: 'G15',
     group: 'formats',
     title: 'DPI: 72, 150, 300 and 600 are written into PNG and JPEG without resampling',
-    items: (lib) => [...kodak(lib, 2), ...photos(lib, 2, { maxMP: 8 })],
+    items: (lib) => [...lossless(lib, 2), ...photos(lib, 2, { maxMP: 8 })],
     variants: (['png', 'jpeg'] as const).flatMap((format) =>
       [72, 150, 300, 600].map((dpi) => ({
         label: `${format} ${dpi} dpi`,
@@ -361,7 +361,7 @@ const scenarios: JobScenario[] = [
     id: 'G16',
     group: 'color',
     title: 'Color profiles: sRGB writes none; Display P3 and Adobe RGB write theirs; colors stay right',
-    items: (lib) => [...lib.select({ idPrefix: 'phone-iphone-p3-', limit: 2 }), ...fmt(lib, 'jpeg-p3').slice(0, 1), ...fmt(lib, 'jpeg-cmyk').slice(0, 1), ...fmt(lib, 'tiff-cmyk').slice(0, 1), ...kodak(lib, 2)],
+    items: (lib) => [...lib.select({ idPrefix: 'phone-iphone-p3-', limit: 2 }), ...fmt(lib, 'jpeg-p3').slice(0, 1), ...fmt(lib, 'jpeg-cmyk').slice(0, 1), ...fmt(lib, 'tiff-cmyk').slice(0, 1), ...lossless(lib, 2)],
     variants: [
       { label: 'srgb', options: { color_profile: 'srgb', target_width: 1200, target_height: 1200, resize_mode: 'fit_down', output_format: 'png' } },
       { label: 'display_p3', options: { color_profile: 'display_p3', target_width: 1200, target_height: 1200, resize_mode: 'fit_down', output_format: 'png' } },

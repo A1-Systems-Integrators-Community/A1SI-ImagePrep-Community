@@ -54,6 +54,17 @@ async function centerCrop(buffer, ratio) {
   return sharp(buffer).extract({ left: Math.floor((width - w) / 2), top: Math.floor((height - h) / 2), width: w, height: h }).toBuffer();
 }
 
+// -- small lossless pictures --------------------------------------------------------------------------------------
+
+/** The middle of the source in 3:2 or 2:3, at 768x512 or 512x768: 8-bit RGB without a profile, stored as PNG. */
+async function lossless({ source, out }) {
+  const base = await upright(source);
+  const { width, height } = await sharp(base).metadata();
+  const [w, h] = width >= height ? [768, 512] : [512, 768];
+  if (width < w || height < h) throw new Error(`${width}x${height} is smaller than ${w}x${h}: it would be enlarged`);
+  await sharp(base).resize(w, h, { fit: 'cover', kernel: 'lanczos3' }).png({ compressionLevel: 9 }).toFile(out);
+}
+
 // -- social media -----------------------------------------------------------------------------------------------
 
 async function social({ source, out, params }) {
@@ -408,6 +419,7 @@ async function negative({ source, out, params, id }) {
 }
 
 export const IMAGE_RECIPES = {
+  lossless,
   social,
   phone,
   format,

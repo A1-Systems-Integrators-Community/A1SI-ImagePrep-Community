@@ -256,7 +256,7 @@ function attributionPage(sources, title, manifest, page) {
     if (!groups.has(key)) groups.set(key, []);
     groups.get(key).push(s);
   }
-  const titles = { 'wikimedia-commons': 'Wikimedia Commons', nasa: 'NASA', direct: 'Direct downloads (Kodak)', ...contrib.originTitles };
+  const titles = { 'wikimedia-commons': 'Wikimedia Commons', nasa: 'NASA', usfws: 'U.S. Fish and Wildlife Service', usgs: 'U.S. Geological Survey', ...contrib.originTitles };
   const esc = (t) => String(t ?? '').replace(/\|/g, '\\|').replace(/\n/g, ' ');
   for (const [type, list] of [...groups].sort()) {
     lines.push(`## ${titles[type] ?? type}`, '', `${list.length} files.`, '', '| Id | What | Author | License | SHA-256 | Size |', '| -- | ---- | ------ | ------- | ------- | ---- |');

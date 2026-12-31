@@ -10,7 +10,7 @@
 import * as fs from 'node:fs';
 import { inspect } from './lib/inspect';
 import { addedTo } from './lib/module';
-import { kodak } from './lib/pick';
+import { lossless } from './lib/pick';
 import { fmt as f2 } from './lib/recorder';
 import { BASE, type ApiImage, type Json } from './lib/api';
 import { customTest, scenarioTest } from './lib/scenario';
@@ -44,7 +44,7 @@ customTest('S01', 'Files that are not what they say, are damaged, or are over th
   } else rec.note('the PNG named .jpg is not in the library: make proofs-library');
   const health = await api.raw('/health/');
   rec.check('the engine is healthy afterward', health.status === 200, `${health.status}`);
-  const probe = kodak(lib, 1)[0];
+  const probe = lossless(lib, 1)[0];
   if (probe) {
     const after = await api.importFile(probe.file, { apart: true });
     rec.check('a normal import still works afterward', Boolean(after.image), after.code);
@@ -80,9 +80,9 @@ const TYPED_NAMES = ['../../../etc/passwd.png', '..\\..\\windows\\system32\\evil
 
 customTest('S04', 'Hostile file names, on the disk and typed in the app: path tricks, control and direction-override characters, very long names and header injection are neutralized in the library, in downloads and in ZIPs', 'quick', 10 * 60_000, async (rec, session) => {
   const { api, lib } = session;
-  const item = kodak(lib, 1)[0];
+  const item = lossless(lib, 1)[0];
   if (!item) {
-    rec.skip('no Kodak image');
+    rec.skip('no lossless picture');
     return;
   }
   const bytes = fs.readFileSync(item.file);
@@ -230,7 +230,7 @@ customTest('S07', 'Damaged files with a valid header: the app copes (refuses the
   rec.table({ title: 'Damaged files', columns: ['File', 'Import', 'After the tasks', 'Job', 'Message'], rows });
   const health = await api.raw('/health/');
   rec.check('the engine is healthy afterward', health.status === 200, `${health.status}`);
-  const good = kodak(lib, 1)[0];
+  const good = lossless(lib, 1)[0];
   if (good) {
     const probe = await session.importedImage(good);
     const j = await api.waitJob((await api.startJob({ image_ids: [probe.id], target_width: 200, output_format: 'webp', quality: 80 })).id);

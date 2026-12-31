@@ -26,7 +26,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 MANIFEST = REPO_ROOT / "e2e" / "proofs" / "manifest"
 TIERS = {"social", "consumer", "prosumer", "professional"}
 
-FREE = re.compile(r"^(public domain|pd[- ]|cc0|cc[- ]by(?!-nc)|cc[- ]by-sa|attribution|gfdl|no restrictions|released by kodak|nasa media)", re.I)
+FREE = re.compile(r"^(public domain|pd[- ]|cc0|cc[- ]by(?!-nc)|cc[- ]by-sa|attribution|gfdl|no restrictions|nasa media)", re.I)
 NOT_FREE = re.compile(r"\b(nc|nd)\b|all rights reserved|non-?free", re.I)
 
 
@@ -70,6 +70,29 @@ def test_sources_are_pinned_and_free() -> None:
 
 def test_derived_ids_are_unique_and_based_on_known_files() -> None:
     check_derived(load("derived.json"), load("sources.json"))
+
+
+def test_the_lossless_pictures_are_made_from_public_domain_federal_photographs() -> None:
+    federal = [s for s in load("sources.json") if s["bucket"] == "federal"]
+    assert federal, "no federal photograph is pinned"
+    for s in federal:
+        assert re.match(r"https://www\.(fws|usgs)\.gov/", s["origin"]["page"]), f"{s['id']}: its page is not the agency's"
+        assert s["license"]["name"].lower().startswith("public domain"), f"{s['id']}: {s['license']['name']!r}"
+        assert "base" in s["tags"], f"{s['id']}: without the tag a scenario takes the original for one of its pictures"
+    made = [d for d in load("derived.json") if d["op"] == "lossless"]
+    assert sorted(d["from"] for d in made) == sorted(s["id"] for s in federal), "one lossless picture for each photograph"
+    assert len(made) == 24, "flows.ui.ts and the README count on 24"
+    assert all(d["format"] == "png" for d in made)
+
+
+def test_a_pinned_source_is_what_its_seed_says() -> None:
+    sources = {s["id"]: s for s in load("sources.json")}
+    for seed in load("seeds.json"):
+        pinned, again = sources[seed["id"]], "changed in seeds.json; remove its entry from sources.json and fetch it again"
+        for key in ("origin", "license"):
+            assert pinned[key] == seed[key], f"{seed['id']}: its {key} {again}"
+        # The fetch adds a tag of its own ("over-limit")
+        assert set(seed["tags"]) <= set(pinned["tags"]), f"{seed['id']}: its tags {again}"
 
 
 def test_the_manifests_are_filled_and_the_index_names_the_groups_of_scenarios() -> None:

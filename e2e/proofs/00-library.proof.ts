@@ -101,6 +101,10 @@ customTest('L03', 'Every derived file is what its recipe promised', 'quick', 20 
       asserted.add('icc');
       rec.check('carries an ICC profile', info.hasIcc, info.iccDescription, item.id);
     }
+    if (item.id.startsWith('lossless-')) {
+      asserted.add('plain RGB');
+      rec.check('is an 8-bit RGB PNG of 768x512 or 512x768 with no profile and no alpha', info.format === 'png' && info.space === 'srgb' && info.depth === 'uchar' && info.channels === 3 && !info.hasIcc && ['768x512', '512x768'].includes(`${info.width}x${info.height}`), `${info.format} ${info.width}x${info.height} ${info.space} ${info.depth}, ${info.channels} channels, ICC ${info.hasIcc}`, item.id);
+    }
     if (item.tags.includes('alpha')) {
       asserted.add('alpha');
       rec.check('has an alpha channel', info.hasAlpha, undefined, item.id);
@@ -137,9 +141,10 @@ customTest('L04', 'The library covers the formats, quality tiers and sources the
   ];
   const added = (proofModule.coverage?.needs ?? []).map(({ what, min, pred }): Need => [what, min, pred]);
   const rows: (string | number)[][] = [];
+  // The originals of the lossless pictures ("base") don't count: no scenario processes them
   const count = (from: LibItem[], needs: Need[]): void => {
     for (const [what, min, pred] of needs) {
-      const n = from.filter((i) => i.present && pred(i)).length;
+      const n = from.filter((i) => i.present && !i.tags.includes('base') && pred(i)).length;
       rows.push([what, n, min, n >= min ? 'yes' : 'NO']);
       rec.check(`the library has at least ${min} ${what}`, n >= min, `${n}`);
     }

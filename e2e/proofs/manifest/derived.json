@@ -1,5 +1,341 @@
 [
   {
+    "id": "lossless-federal-01",
+    "from": "federal-01",
+    "op": "lossless",
+    "params": {},
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "photo",
+      "lossless",
+      "png"
+    ]
+  },
+  {
+    "id": "lossless-federal-02",
+    "from": "federal-02",
+    "op": "lossless",
+    "params": {},
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "photo",
+      "lossless",
+      "png"
+    ]
+  },
+  {
+    "id": "lossless-federal-03",
+    "from": "federal-03",
+    "op": "lossless",
+    "params": {},
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "photo",
+      "lossless",
+      "png"
+    ]
+  },
+  {
+    "id": "lossless-federal-04",
+    "from": "federal-04",
+    "op": "lossless",
+    "params": {},
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "photo",
+      "lossless",
+      "png"
+    ]
+  },
+  {
+    "id": "lossless-federal-05",
+    "from": "federal-05",
+    "op": "lossless",
+    "params": {},
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "photo",
+      "lossless",
+      "png"
+    ]
+  },
+  {
+    "id": "lossless-federal-06",
+    "from": "federal-06",
+    "op": "lossless",
+    "params": {},
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "photo",
+      "lossless",
+      "png"
+    ]
+  },
+  {
+    "id": "lossless-federal-07",
+    "from": "federal-07",
+    "op": "lossless",
+    "params": {},
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "photo",
+      "lossless",
+      "png"
+    ]
+  },
+  {
+    "id": "lossless-federal-08",
+    "from": "federal-08",
+    "op": "lossless",
+    "params": {},
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "photo",
+      "lossless",
+      "png"
+    ]
+  },
+  {
+    "id": "lossless-federal-09",
+    "from": "federal-09",
+    "op": "lossless",
+    "params": {},
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "photo",
+      "lossless",
+      "png"
+    ]
+  },
+  {
+    "id": "lossless-federal-10",
+    "from": "federal-10",
+    "op": "lossless",
+    "params": {},
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "photo",
+      "lossless",
+      "png"
+    ]
+  },
+  {
+    "id": "lossless-federal-11",
+    "from": "federal-11",
+    "op": "lossless",
+    "params": {},
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "photo",
+      "lossless",
+      "png"
+    ]
+  },
+  {
+    "id": "lossless-federal-12",
+    "from": "federal-12",
+    "op": "lossless",
+    "params": {},
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "photo",
+      "lossless",
+      "png"
+    ]
+  },
+  {
+    "id": "lossless-federal-13",
+    "from": "federal-13",
+    "op": "lossless",
+    "params": {},
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "photo",
+      "lossless",
+      "png"
+    ]
+  },
+  {
+    "id": "lossless-federal-14",
+    "from": "federal-14",
+    "op": "lossless",
+    "params": {},
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "photo",
+      "lossless",
+      "png"
+    ]
+  },
+  {
+    "id": "lossless-federal-15",
+    "from": "federal-15",
+    "op": "lossless",
+    "params": {},
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "photo",
+      "lossless",
+      "png"
+    ]
+  },
+  {
+    "id": "lossless-federal-16",
+    "from": "federal-16",
+    "op": "lossless",
+    "params": {},
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "photo",
+      "lossless",
+      "png"
+    ]
+  },
+  {
+    "id": "lossless-federal-17",
+    "from": "federal-17",
+    "op": "lossless",
+    "params": {},
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "photo",
+      "lossless",
+      "png"
+    ]
+  },
+  {
+    "id": "lossless-federal-18",
+    "from": "federal-18",
+    "op": "lossless",
+    "params": {},
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "photo",
+      "lossless",
+      "png"
+    ]
+  },
+  {
+    "id": "lossless-federal-19",
+    "from": "federal-19",
+    "op": "lossless",
+    "params": {},
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "photo",
+      "lossless",
+      "png"
+    ]
+  },
+  {
+    "id": "lossless-federal-20",
+    "from": "federal-20",
+    "op": "lossless",
+    "params": {},
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "photo",
+      "lossless",
+      "png"
+    ]
+  },
+  {
+    "id": "lossless-federal-21",
+    "from": "federal-21",
+    "op": "lossless",
+    "params": {},
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "photo",
+      "lossless",
+      "png"
+    ]
+  },
+  {
+    "id": "lossless-federal-22",
+    "from": "federal-22",
+    "op": "lossless",
+    "params": {},
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "photo",
+      "lossless",
+      "png"
+    ]
+  },
+  {
+    "id": "lossless-federal-23",
+    "from": "federal-23",
+    "op": "lossless",
+    "params": {},
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "photo",
+      "lossless",
+      "png"
+    ]
+  },
+  {
+    "id": "lossless-federal-24",
+    "from": "federal-24",
+    "op": "lossless",
+    "params": {},
+    "tier": "prosumer",
+    "format": "png",
+    "ext": "png",
+    "tags": [
+      "photo",
+      "lossless",
+      "png"
+    ]
+  },
+  {
     "id": "social-ig-landscape-01",
     "from": "landscape-01",
     "op": "social",

@@ -9,7 +9,7 @@
  */
 import { createHash } from 'node:crypto';
 import type { Json } from './lib/api';
-import { kodak, mixed, phone, social } from './lib/pick';
+import { lossless, mixed, phone, social } from './lib/pick';
 import { fmt as f2 } from './lib/recorder';
 import { customTest, scenarioTest, type JobScenario } from './lib/scenario';
 
@@ -163,10 +163,10 @@ for (const s of scenarios) scenarioTest(s);
 
 customTest('B07', 'Canceling a running job: it stops, the finished outputs stay, a second cancel is refused, and the job can then be deleted', undefined, 15 * 60_000, async (rec, session) => {
   const { api, lib } = session;
-  // Three thumbnails that finish in seconds, then Kodak images that take minutes each on a CPU: the cancel lands mid-job.
-  const items = [...lib.select({ idPrefix: 'social-thumb-', limit: 3 }), ...kodak(lib, 8)];
+  // Three thumbnails that finish in seconds, then lossless pictures that take minutes each on a CPU: the cancel lands mid-job.
+  const items = [...lib.select({ idPrefix: 'social-thumb-', limit: 3 }), ...lossless(lib, 8)];
   if (items.length < 6) {
-    rec.skip('too few Kodak images');
+    rec.skip('too few lossless pictures');
     return;
   }
   const imports = await session.ensureImported(items);
@@ -201,9 +201,9 @@ customTest('B07', 'Canceling a running job: it stops, the finished outputs stay,
 
 customTest('B08', 'A file imported again into another folder is kept as a separate image named as a duplicate; both process to the same pixels; deleting one leaves the other', undefined, 10 * 60_000, async (rec, session) => {
   const { api, lib } = session;
-  const item = kodak(lib, 1)[0];
+  const item = lossless(lib, 1)[0];
   if (!item) {
-    rec.skip('no Kodak image');
+    rec.skip('no lossless picture');
     return;
   }
   const first = await session.importedImage(item);
@@ -225,7 +225,7 @@ customTest('B08', 'A file imported again into another folder is kept as a separa
 
 customTest('B09', 'Organizing: folders, tags, filters, bulk tag and move, batch duplicate, removing images from a batch, and the batch\'s run history', undefined, 10 * 60_000, async (rec, session) => {
   const { api, lib } = session;
-  const items = [...kodak(lib, 4), ...social(lib, 2)];
+  const items = [...lossless(lib, 4), ...social(lib, 2)];
   if (items.length < 5) {
     rec.skip('too few images');
     return;

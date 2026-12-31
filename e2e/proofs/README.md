@@ -27,8 +27,12 @@ Every file has a tier, so a result can be read as "this holds for social-media f
 | ---- | ------------------ | -------------- |
 | social | What a platform leaves of a photo: 320 to 1600 px, JPEG 50 to 70 or WebP 55, re-shared several times | `social-*` |
 | consumer | A phone or compact: 8 to 16 MP JPEG with EXIF, GPS, Display P3 or orientation tags | `phone-*`, `orient-*` |
-| prosumer | An enthusiast's camera: 16 to 30 MP, 4:4:4 or lossless, 16-bit and CMYK files | `kodak-*`, `fmt-*`, `defect-*` |
+| prosumer | An enthusiast's camera: 16 to 30 MP, 4:4:4 or lossless, 16-bit and CMYK files | `federal-*`, `lossless-*`, `fmt-*`, `defect-*` |
 | professional | Studio and expedition work: featured pictures to 45 MP, NASA | `landscape-*`, `urban-*`, `nasa-*` |
+
+The `lossless-*` files are what the pixel-exact proofs use: 24 PNGs of 768x512 or 512x768, 8-bit RGB with no profile. Each is made from
+a `federal-*` original, a photograph by the U.S. Fish and Wildlife Service or the U.S. Geological Survey whose own page says it is in the public
+domain. What counts is that the file itself is stored without loss: the pixels the app reads are the pixels the oracle reads.
 
 ## Baseline checks
 

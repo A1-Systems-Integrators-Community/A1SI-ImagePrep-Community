@@ -8,7 +8,7 @@
  */
 import sharp from 'sharp';
 import { loadRgb, loadRgbAt, psnr, sharpness, ssim, toGray } from './lib/metrics';
-import { kodak, fmt } from './lib/pick';
+import { lossless, fmt } from './lib/pick';
 import { pixelAt } from './lib/pixels';
 import { fmt as f2 } from './lib/recorder';
 import { customTest, scenarioTest } from './lib/scenario';
@@ -23,9 +23,9 @@ const mean = (v: number[]): number => {
 
 customTest('U01', 'Upscaling 2x, 3x and 4x by the app (Real-ESRGAN) against the original the small copy came from', undefined, 30 * 60_000, async (rec, session) => {
   const { api, lib } = session;
-  const originals = kodak(lib, 3);
+  const originals = lossless(lib, 3);
   if (originals.length < 2) {
-    rec.skip('too few Kodak images');
+    rec.skip('too few lossless pictures');
     return;
   }
   const rows: (string | number)[][] = [];
@@ -68,7 +68,7 @@ customTest('U01', 'Upscaling 2x, 3x and 4x by the app (Real-ESRGAN) against the 
     rec.check(`x${scale}: the app's enlargement has more detail than a plain Lanczos one (sharpness)`, mean(stats.sharpApp) > mean(stats.sharpBase), `${f2(mean(stats.sharpApp), 0)} vs ${f2(mean(stats.sharpBase), 0)}`);
   }
   rec.table({
-    title: 'Upscaling against ground truth (mean of three 384x256 pieces of Kodak images)',
+    title: 'Upscaling against ground truth (mean of three 384x256 pieces of lossless pictures)',
     columns: ['Scale', 'PSNR app (dB)', 'PSNR Lanczos (dB)', 'SSIM app', 'SSIM Lanczos', 'Sharpness app', 'Sharpness Lanczos', 'Sharpness original', 'Seconds per image'],
     rows,
     note: 'A neural enlargement scores lower on PSNR than an interpolation and higher on sharpness: it invents plausible detail; PSNR rewards the average. Both are shown.',
