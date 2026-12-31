@@ -207,6 +207,9 @@ Product behavior the tests pin down as it is:
   broken: find the race instead of adding a retry or a longer timeout. Once the race is found, a `toPass` that
   repeats an action only to observe a state no element shows is a wait for that state, if its assertion is exact and
   its deadline short.
+- **After a dialog closes, wait with `dialogClosed()`** (`frontend/src/__tests__/dialogClosed.ts`) before looking for a
+  control of the page. A dialog that is removed while it is still open (`{x && <Dialog open>}`) leaves the page
+  `aria-hidden` for a moment, and no role query finds anything in it.
 - **Test behavior, not implementation;** one reason to fail per test. Prefer roles and labels
   (`getByRole('button', { name: 'Icon view' })`) over MUI class names.
 - **E2E:** one spec per product surface (add to it rather than starting a second); start each spec with

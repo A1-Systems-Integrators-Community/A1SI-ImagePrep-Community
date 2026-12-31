@@ -3,8 +3,9 @@
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { configure, render, screen, fireEvent, waitFor, within } from '@testing-library/react';
+import { configure, render, screen, fireEvent, within } from '@testing-library/react';
 import * as local from '@/api/local';
+import { dialogClosed } from '@/__tests__/dialogClosed';
 import { answer, refusal, resetSession } from '@/__tests__/localApi';
 import { settle } from '@/__tests__/settle';
 import { useImagesStore } from '@/store/images';
@@ -47,14 +48,13 @@ function inDialog() {
     press: (name: string) => fireEvent.click(dialog.getByRole('button', { name })),
   };
 }
-const closed = () => waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
 const toasts = () => useNotificationsStore.getState().toasts.map((t) => t.message);
 
 async function saveCode() {
   expect(await screen.findByRole('status', { name: 'Recovery code' })).toHaveTextContent(CODE);
   fireEvent.click(screen.getByRole('checkbox', { name: 'I have saved my recovery code' }));
   press('Continue');
-  await closed();
+  await dialogClosed();
 }
 
 beforeEach(() => {
@@ -113,7 +113,7 @@ describe('with a password', () => {
 
     inDialog().type('Current password', OLD);
     inDialog().press('Change password');
-    await closed();
+    await dialogClosed();
     expect(local.changePassword).toHaveBeenLastCalledWith({
       current_password: OLD,
       new_password: NEXT,
@@ -129,7 +129,7 @@ describe('with a password', () => {
     press('Remove password');
     inDialog().type('Current password', OLD);
     inDialog().press('Remove password');
-    await closed();
+    await dialogClosed();
     expect(local.changePassword).toHaveBeenCalledWith({
       current_password: OLD,
       new_password: null,
@@ -166,7 +166,7 @@ describe('with a password', () => {
 
     inDialog().type('Minutes without input', '45');
     inDialog().press('Save');
-    await closed();
+    await dialogClosed();
     expect(local.saveLocalSettings).toHaveBeenCalledWith({
       current_password: OLD,
       idle_minutes: 45,
@@ -185,7 +185,7 @@ describe('with a password', () => {
     inDialog().press('Make a new code');
     expect(await screen.findByText(/Try again in 20 seconds/)).toBeInTheDocument();
     inDialog().press('Cancel');
-    await closed();
+    await dialogClosed();
   });
 
   it('shows the default minutes when the settings can’t be read, and the key-file notice', async () => {
