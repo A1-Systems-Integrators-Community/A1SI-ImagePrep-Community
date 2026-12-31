@@ -75,7 +75,7 @@ function digitValue(ch: string): number {
 /**
  * `text` in base 10 as an exact integer, or null where it is not one. Accepted: surrounding whitespace, a
  * sign, any Unicode decimal digits, single underscores between digits, at most 4300 digits. "Decimal digit" is
- * `\p{Nd}` of the Node that runs (the pinned Node 24.24.0 reports Unicode 17.0 in `process.versions.unicode`), newer
+ * `\p{Nd}` of the Node that runs (the project's Node reports Unicode 17.0 in `process.versions.unicode`), newer
  * than the Unicode 15.1 of the contract's digit list: a digit of a script added since is taken here. A caller that must
  * hold to that list on every code point checks `isUnicodeDigits` first, as `parseAspectRatio` does.
  */

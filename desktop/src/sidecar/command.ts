@@ -12,7 +12,7 @@ export interface SidecarCommand {
 
 /**
  * The engine's sidecar: the pinned Node on the bundled entry. No `NODE_*` variable passes (`sidecarEnv`), and
- * `--disable-sigusr1` (Node 22.14 and later) turns off the signal that starts the inspector: another process of this user
+ * `--disable-sigusr1` turns off the signal that starts the inspector: another process of this user
  * cannot open a debugger on the sidecar, which holds the launch token and the profile's secrets.
  */
 export function nodeSidecar(

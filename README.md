@@ -83,14 +83,14 @@ app.
 
 ## Build and run it
 
-You need Git, `make`, `openssl`, `curl` and Node 22 (22.14 or later) or 24, on macOS (arm64) or Linux (x64). On
+You need Git, `make`, `openssl`, `curl` and Node 24.24.0, on macOS (arm64) or Linux (x64). On
 Windows 11 the checkout lives in WSL and the app runs from a copy on the Windows side: follow [the Windows
 guide](docs/reference/windows-mirror.md).
 
 ```bash
 git clone https://github.com/A1-Systems-Integrators-Community/A1SI-ImagePrep-Community.git
 cd A1SI-ImagePrep-Community
-make setup         # packages, a pinned Node and the upscaling model (downloads)
+make setup         # packages, the project's own Node and the upscaling model (downloads)
 make desktop-dev   # start the app
 ```
 

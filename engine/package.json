@@ -4,8 +4,12 @@
   "version": "0.0.0",
   "description": "The engine: the TypeScript backend (npm workspace)",
   "type": "module",
-  "engines": {
-    "node": ">=22.13.0"
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "24.24.0",
+      "onFail": "error"
+    }
   },
   "workspaces": [
     "*/*"

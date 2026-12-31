@@ -15,22 +15,34 @@ import {
   parseShasums,
   platformKey,
   verifyFile,
+  withNodeVersion,
   // @ts-expect-error plain JavaScript tooling, no declarations
 } from '../../scripts/fetch-node.mjs';
 
 const engine = path.resolve(import.meta.dirname, '..');
+const repo = path.resolve(engine, '..');
 
 describe('scripts/fetch-node.mjs', () => {
   const lock = JSON.parse(fs.readFileSync(path.join(engine, 'node.lock.json'), 'utf8'));
 
   it('pins one Node 24 version, in step with .node-version, with a SHA-256 for every platform', () => {
     expect(lock.version).toMatch(/^24\.\d+\.\d+$/);
-    expect(fs.readFileSync(path.join(engine, '.node-version'), 'utf8').trim()).toBe(lock.version);
+    expect(fs.readFileSync(path.join(repo, '.node-version'), 'utf8').trim()).toBe(lock.version);
     expect(Object.keys(lock.files).sort()).toEqual([...PLATFORMS].sort());
     for (const key of PLATFORMS) {
       expect(lock.files[key].file).toBe(archiveName(lock.version, key));
       expect(lock.files[key].sha256).toMatch(/^[0-9a-f]{64}$/);
     }
+  });
+
+  it('re-pins what a package.json accepts, and touches nothing else in it', () => {
+    for (const dir of ['desktop', 'e2e', 'engine', 'frontend']) {
+      const text = fs.readFileSync(path.join(repo, dir, 'package.json'), 'utf8');
+      const next = withNodeVersion(text, '24.99.1');
+      expect(JSON.parse(next).devEngines.runtime.version).toBe('24.99.1');
+      expect(withNodeVersion(next, lock.version)).toBe(text);
+    }
+    expect(() => withNodeVersion('{"name": "x"}', '24.99.1')).toThrow(/names no Node/);
   });
 
   it('maps this OS and arch, and refuses others', () => {

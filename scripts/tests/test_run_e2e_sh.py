@@ -84,9 +84,9 @@ class TestPortableShellSemantics:
         assert mode & stat.S_IXUSR, "scripts/run-e2e.sh missing user-exec bit"
 
     def test_script_validates_prereqs_before_invoking_playwright(self) -> None:
-        """The script must check for node before running tests, and needs no Docker."""
+        """The script must check for the project's Node before running tests, and needs no Docker."""
         content = RUN_E2E_SH.read_text()
-        assert "need node" in content
+        assert content.index(".dev/node/bin/node") < content.index("make -s test-e2e")
         assert "docker" not in content.lower()
 
     def test_script_archival_lives_in_reporter_not_script(self) -> None:
@@ -146,6 +146,8 @@ _STUB_CURL = '#!/bin/sh\necho "curl $*" >> "$TOOL_CALLS"\nexit "${CURL_EXIT:-1}"
 # Editors on PATH: the runner must never open one.
 _STUB_EDITOR = '#!/bin/sh\necho "$0 $*" >> "$EDITOR_CALLS"\nexit 0\n'
 
+_STUB_OTHER_NODE = '#!/bin/sh\necho "other node $*" >> "$TOOL_CALLS"\nexit 1\n'
+
 # Plays the reporter: archives the previous run (as archivePriorRunIfAny does), then
 # writes this run's live.log and results.json, then exits like Playwright.
 _STUB_MAKE = """#!/bin/bash
@@ -187,8 +189,13 @@ def _run_stubbed(
     script = repo / "scripts" / "run-e2e.sh"
     shutil.copy2(RUN_E2E_SH, script)
     (repo / "e2e" / "node_modules").mkdir(parents=True)
+    node = shutil.which("node")
+    if node is None:
+        pytest.fail("node is required to run scripts/run-e2e.sh")
     if setup:
         (repo / "engine" / "node_modules").mkdir(parents=True)
+        (repo / ".dev" / "node" / "bin").mkdir(parents=True)
+        (repo / ".dev" / "node" / "bin" / "node").symlink_to(node)
     reports = repo / "e2e" / "test-reports"
     reports.mkdir()
     (reports / "live.log").write_text("# OLD RUN\nFinished OLD RUN\n")
@@ -207,10 +214,9 @@ def _run_stubbed(
     }.items():
         (stubs / name).write_text(body)
         (stubs / name).chmod(0o755)
-    node = shutil.which("node")
-    if node is None:
-        pytest.fail("node is required on the host to run scripts/run-e2e.sh")
-    (stubs / "node").symlink_to(node)
+    # Another Node on the PATH: the runner must not take it
+    (stubs / "node").write_text(_STUB_OTHER_NODE)
+    (stubs / "node").chmod(0o755)
 
     env = {
         "PATH": f"{stubs}:/usr/bin:/bin",
@@ -280,6 +286,7 @@ class TestRunnerStack:
         for port in ("3004", "8013"):
             assert f"http://127.0.0.1:{port}/" in calls, calls
         assert "make -s test-e2e SPEC=" in calls, calls
+        assert "other node" not in calls, calls
 
     def test_stops_before_setup(self, tmp_path: Path) -> None:
         result = _run_stubbed(tmp_path, status="passed", failed=0, pending=0, exit_code=0, setup=False)

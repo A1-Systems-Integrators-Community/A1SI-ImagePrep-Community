@@ -2,15 +2,22 @@
 
 ## A new workstation
 
-macOS or Linux with `git`, `make`, `openssl`, Node 22 or 24 and `uv` (for the scripts tests); then `make setup`. There is no service
-to install and no container. Windows is tested on a mirror of a WSL checkout, not developed on:
+macOS or Linux with `git`, `make`, `openssl`, `curl`, Node 24.24.0 and `uv` (for the scripts tests); then `make setup`. There is no
+service to install and no container. Windows is tested on a mirror of a WSL checkout, not developed on:
 [`windows-mirror.md`](windows-mirror.md).
 
 - `make setup` is safe to repeat; run it after a pull that changes a lockfile or the pinned Node.
 - `.dev/` (launch token, pinned Node, database, library) is per checkout and ignored by git. The app's own data there is
   `a1si-imageprep-community-data`: deleting it starts an empty library and a new account.
-- **The engine runs on the pinned Node** (`engine/.node-version`, fetched to `.dev/node/` and checked against
-  `engine/node.lock.json`); on another one its confined workers refuse to start.
+- **One Node for everything: the exact version in `.node-version`.** `make node`, which every target that needs it runs first, puts it in
+  `.dev/node/` and checks it against `engine/node.lock.json` and nodejs.org's own list. Development, the tests, every workflow and the
+  packages use that version. Your own Node only runs the script that fetches it.
+  Each `package.json` refuses another version (`devEngines`): `npm` stops with `EBADDEVENGINES`. The engine's confined workers don't
+  start on another one either.
+- **To move to a new Node 24 release:** `node scripts/fetch-node.mjs --update <version>` rewrites `.node-version`, the lock and the four
+  `package.json` files. Change the version in `README.md`, `CONTRIBUTING.md`, `docs/how-it-works.md` and this page by hand, review the
+  diff and run `make ci`: `scripts/tests/test_node_version.py` fails when a workflow, a package, a bundle, a script or a document
+  names another version. Electron brings a Node of its own for the shell; 45.8.2 has the same 24.24.0.
 - On Linux, if Electron stops with "The SUID sandbox helper binary was found, but is not configured correctly", give
   `desktop/node_modules/electron/dist/chrome-sandbox` to root with mode 4755 (again after each reinstall). Never `--no-sandbox`.
 

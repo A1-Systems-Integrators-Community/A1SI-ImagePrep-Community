@@ -40,7 +40,7 @@ await hasher.close();
       bundle: true,
       platform: 'node',
       format: 'esm',
-      target: 'node22',
+      target: 'node24',
       logLevel: 'error',
       outExtension: { '.js': '.mjs' },
     } as const;

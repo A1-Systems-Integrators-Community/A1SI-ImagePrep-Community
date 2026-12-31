@@ -33,7 +33,7 @@ export interface DevPaths {
 export const ENGINE_SCRIPT = path.join('engine', 'dist', 'sidecar.mjs');
 
 /**
- * The checkout's pinned Node (`make engine-node`) on the built bundle, its data under `.dev/`, in a folder of the app's name.
+ * The checkout's pinned Node (`make node`) on the built bundle, its data under `.dev/`, in a folder of the app's name.
  */
 export function devPaths(
   repo: string,

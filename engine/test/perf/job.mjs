@@ -5,7 +5,7 @@
 // The 50 MP whole-job gate: real jobs through the built sidecar, its queue, its time
 // limits and its `pipeline` worker. macOS only (memory is read with `ps` and `footprint`).
 //
-//   make engine-node engine-build
+//   make engine-build
 //   .dev/node/bin/node engine/test/perf/job.mjs [--cases a,b] [--mp 50] [--json out.json] [--rss-limit-mib 2560]
 //
 // Each case starts a sidecar of its own (the development launcher, a throwaway data folder and token),

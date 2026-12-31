@@ -29,7 +29,7 @@ runs the two models, send usage data to Microsoft unless they are told not to. T
 worker it starts, and a test fails if an update of the library drops that switch.
 
 Building from source is different: `make setup` downloads the
-npm packages, a pinned version of Node and the upscaling model, and checks Node and the model against fixed hashes.
+npm packages, Node 24.24.0 and the upscaling model, and checks Node and the model against fixed hashes.
 
 ## A picture is untrusted input
 

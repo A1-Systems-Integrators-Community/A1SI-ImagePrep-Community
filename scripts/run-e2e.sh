@@ -6,7 +6,7 @@
 # Single-script E2E runner for A1SI-ImagePrep-Community.
 #
 # Responsibilities:
-#   1. Validate prerequisites (node, `make setup`, free ports, node_modules) —
+#   1. Validate prerequisites (`make setup` and its Node, free ports, node_modules) —
 #      emits clear remediation hints if missing.
 #   2. Launch Playwright via the Makefile target and follow THIS run's
 #      live.log. The reporter archives the previous run into
@@ -47,16 +47,9 @@ cyan "▶ A1SI-ImagePrep-Community E2E"
 hr
 
 # ── 1. Prerequisite checks ────────────────────────────────────────────────
-need() {
-  local cmd="$1"; local hint="$2"
-  if ! command -v "$cmd" >/dev/null 2>&1; then
-    red "✗ Required command not found: $cmd"
-    echo "  $hint"
-    exit 1
-  fi
-}
-
-need node    "Install Node 22+ (https://nodejs.org/)"
+# The project's own Node (.node-version, `make node`), whatever other one this PATH has
+[ -x "${ROOT}/.dev/node/bin/node" ] || { red "✗ The project's Node is not there. Run: make setup"; exit 1; }
+export PATH="${ROOT}/.dev/node/bin:${PATH}"
 
 # Reachability sanity (so we fail fast with a clear message)
 for port in 3004 8013; do
@@ -70,7 +63,7 @@ done
 # e2e node_modules, and Playwright's Chromium (a no-op once installed)
 if [ ! -d e2e/node_modules ]; then
   yellow "• Installing e2e dependencies (one-time)..."
-  (cd e2e && npm install --silent)
+  make -s e2e-install
 fi
 (cd e2e && npx --no-install playwright install chromium >/dev/null)
 
