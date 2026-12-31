@@ -8,6 +8,7 @@ import ImportImagesButton from '../ImportImagesButton';
 import LibraryCommands from '../LibraryCommands';
 import BackupsNote from '../BackupsNote';
 import TransferResultDialog from '../TransferResultDialog';
+import { dialogClosed } from '@/__tests__/dialogClosed';
 import { useAuthStore } from '@/store/auth';
 import { useImagesStore } from '@/store/images';
 import { useBatchesStore } from '@/store/batches';
@@ -208,7 +209,7 @@ describe('ImportImagesButton', () => {
     await work.finish(imported());
     expect(await screen.findByText('No images were imported.')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Close' }));
-    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    await dialogClosed();
 
     shell.importImages.mockRejectedValueOnce(new Error('ipc'));
     fireEvent.click(screen.getByRole('button', { name: 'Import images…' }));
@@ -216,7 +217,7 @@ describe('ImportImagesButton', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Close' }));
 
     clearSessionToken();
-    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    await dialogClosed();
     fireEvent.click(screen.getByRole('button', { name: 'Import images…' }));
     expect(await screen.findByText('The app refused this request.')).toBeInTheDocument();
   });
@@ -319,7 +320,7 @@ describe('refused names', () => {
     const name = await screen.findByText('evil.txt');
     expect(getComputedStyle(name).unicodeBidi).toBe('isolate');
     fireEvent.click(screen.getByRole('button', { name: 'Close' }));
-    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    await dialogClosed();
 
     shell.importImages.mockReturnValueOnce(answer({ kind: 'error', code: 'busy' }));
     fireEvent.click(screen.getByRole('button', { name: 'Import images…' }));
