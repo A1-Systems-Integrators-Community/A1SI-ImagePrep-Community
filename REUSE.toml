@@ -93,7 +93,7 @@ SPDX-License-Identifier = "Apache-2.0"
 # Fixtures only; none ships in the application. The scoring corpus holds the same images with a `real_` prefix.
 
 # Pictures made from those photographs (small copies, crops, painted pupils) and the outputs recorded from them. The
-# folders also hold pictures we drew ourselves; the three sources are named for all of them rather than file by file.
+# folders also hold pictures we drew ourselves; both sources are named for all of them rather than file by file.
 [[annotations]]
 path = [
   "engine/conformance/cv/**/*.png",
@@ -107,10 +107,10 @@ path = [
 ]
 SPDX-FileCopyrightText = [
   "2025-2026 A1 Systems Integrators LLC",
-  "Eastman Kodak Company (source photographs)",
+  "National Park Service (source photographs)",
   "NASA (source photographs)",
 ]
-SPDX-License-Identifier = "Apache-2.0 AND LicenseRef-Kodak-Image-Suite AND LicenseRef-US-Government-Public-Domain"
+SPDX-License-Identifier = "Apache-2.0 AND LicenseRef-US-Government-Public-Domain"
 
 # The photographs themselves
 [[annotations]]
@@ -132,8 +132,8 @@ path = [
   "**/vignetted_lens.jpg",
   "**/real_vignetted_lens.jpg",
 ]
-SPDX-FileCopyrightText = "Eastman Kodak Company; 2025-2026 A1 Systems Integrators LLC"
-SPDX-License-Identifier = "LicenseRef-Kodak-Image-Suite"
+SPDX-FileCopyrightText = "National Park Service"
+SPDX-License-Identifier = "LicenseRef-US-Government-Public-Domain"
 
 [[annotations]]
 path = [

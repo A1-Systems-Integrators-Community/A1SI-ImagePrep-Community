@@ -312,9 +312,9 @@ describe('dewarp and deskew leave an image alone when there is nothing to do', (
   });
 
   it('deskew: a photo with no line, the tilt OpenCV finds in one, a tilt over the limit', async () => {
-    const photo = await load('cv/faded.png');
-    expect(deskew(photo)).toBe(photo);
+    const photo = await load('cv/redeye_threequarter.png');
     expect(skewAngle(photo)).toBeNull();
+    expect(deskew(photo)).toBe(photo);
     // the median OpenCV's Canny and HoughLinesP give on the same picture
     expect(skewAngle(await load('cv/hazy.png'))).toBeCloseTo(
       kit['skew_angle_hazy.png'] as number,

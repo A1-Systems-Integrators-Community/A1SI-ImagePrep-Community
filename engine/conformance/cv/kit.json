@@ -276,10 +276,10 @@
   "nlm_gray_h12": "nlm_gray_h12.png",
   "open_ellipse3": "open_ellipse3.png",
   "otsu": "otsu.png",
-  "otsu_threshold": 104.0,
+  "otsu_threshold": 105.0,
   "remap_lanczos4": "remap_lanczos4.png",
   "remap_linear_replicate": "remap_linear_replicate.png",
   "sauvola_15": "sauvola_15.png",
-  "skew_angle_hazy.png": 0.8261523388,
+  "skew_angle_hazy.png": 3.84603009,
   "undistort": "undistort.png"
 }

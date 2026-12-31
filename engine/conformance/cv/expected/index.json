@@ -111,7 +111,7 @@
   },
   "deskew-photo": {
     "mode": "RGB",
-    "size": [324, 186],
+    "size": [332, 202],
     "sourceMode": "RGB"
   },
   "deskew-rgba": {

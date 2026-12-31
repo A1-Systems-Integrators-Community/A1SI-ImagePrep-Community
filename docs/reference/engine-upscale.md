@@ -2,7 +2,7 @@
 
 Real-ESRGAN x4plus on ONNX Runtime, with the tiling, the progress and cancel, the estimate and the task limits. Its
 output is checked against stored PyTorch output,
-frozen in `engine/packages/upscale/test/fixtures/`; "the recording" below means that.
+kept in `engine/packages/upscale/test/fixtures/` and made by `engine/tools/record-references.py`; "the recording" below means that.
 
 ## What it does
 
@@ -44,10 +44,10 @@ Numbers from `reference.test.ts`, macOS arm64:
 
 | Case (132 x 130 input, four tiles, two of them 4 and 2 px wide) | Peak difference | Mean   |
 | --------------------------------------------------------------- | --------------- | ------ |
-| Real-ESRGAN x4plus, CPU                                         | 1 level (69 of 823,680 values) | 0.0001 |
-| Real-ESRGAN x4plus, CoreML                                      | 3 levels        | 0.082  |
-| Small seeded network, x4, CPU                                   | 1 level         | 0.00003 |
-| Small seeded network, x3 (Lanczos down), CPU                    | 2 levels        | 0.017  |
+| Real-ESRGAN x4plus, CPU                                         | 1 level (84 of 823,680 values) | 0.0001 |
+| Real-ESRGAN x4plus, CoreML                                      | 4 levels        | 0.133  |
+| Small seeded network, x4, CPU                                   | 1 level         | 0.00002 |
+| Small seeded network, x3 (Lanczos down), CPU                    | 2 levels        | 0.031  |
 
 CPU is the first "done when". CoreML computes in float16 (measured above; accepted.json U-01).
 
@@ -66,9 +66,9 @@ window of an edge tile is moved inside the picture (accepted.json U-05), and a p
 
 | Compared | Peak difference | Mean |
 | --- | --- | --- |
-| DirectML and the CPU, both with tiles of one size | 1 level | 0.0001 |
-| Tiles of one size and the picture in one piece (CPU) | 1 level | 0.0000 |
-| The reference's tiles and the picture in one piece (CPU) | 48 levels, all in the last 14 px | 0.0825 |
+| DirectML and the CPU, both with tiles of one size (2026-12-29, another picture of that size) | 1 level | 0.0001 |
+| Tiles of one size and the picture in one piece (CPU) | none | 0 |
+| The reference's tiles and the picture in one piece (CPU) | 42 levels, those over 8 all in the last 14 px | 0.1690 |
 
 The seam is the reference's: its last tile sees 14 px of the picture. CoreML and the CPU keep it, to stay the recorded output. A machine without a Direct3D 12 device
 opens no session: the CPU runs and the history gives the reason (`provider_fallback`). **ONNX

@@ -645,18 +645,18 @@
     }
   },
   "real_color_cast_warm.jpg": {
-    "score": 0.5021,
+    "score": 0.4864,
     "tests": {
-      "chromatic_aberration": 0.8146,
-      "color_correlation": 0.8176,
-      "edge_consistency": 0.1019,
+      "chromatic_aberration": 0.1354,
+      "color_correlation": 0.8162,
+      "edge_consistency": 0.1004,
       "exif_presence": 0.9,
-      "frequency_spectrum": 0.6876,
-      "jpeg_artifacts": 0.2149,
+      "frequency_spectrum": 0.7794,
+      "jpeg_artifacts": 0.431,
       "jpeg_double_compression": 0.1,
-      "noise_uniformity": 0.1313,
-      "saturation_distribution": 0.7205,
-      "vignetting": 0.1001
+      "noise_uniformity": 0.128,
+      "saturation_distribution": 0.852,
+      "vignetting": 0.1
     }
   },
   "real_face_portrait_nasa.jpg": {
@@ -675,18 +675,18 @@
     }
   },
   "real_faded_vintage.jpg": {
-    "score": 0.5514,
+    "score": 0.6108,
     "tests": {
-      "chromatic_aberration": 0.8229,
-      "color_correlation": 0.8339,
-      "edge_consistency": 0.1045,
+      "chromatic_aberration": 0.8085,
+      "color_correlation": 0.8357,
+      "edge_consistency": 0.4226,
       "exif_presence": 0.9,
-      "frequency_spectrum": 0.7387,
-      "jpeg_artifacts": 0.1074,
+      "frequency_spectrum": 0.6818,
+      "jpeg_artifacts": 0.4606,
       "jpeg_double_compression": 0.1,
-      "noise_uniformity": 0.2288,
-      "saturation_distribution": 0.5939,
-      "vignetting": 0.8499
+      "noise_uniformity": 0.5906,
+      "saturation_distribution": 0.3648,
+      "vignetting": 0.5308
     }
   },
   "real_group_scene.jpg": {
@@ -705,63 +705,63 @@
     }
   },
   "real_hazy_landscape.jpg": {
-    "score": 0.4705,
+    "score": 0.4567,
     "tests": {
-      "chromatic_aberration": 0.2126,
-      "color_correlation": 0.8344,
-      "edge_consistency": 0.1178,
+      "chromatic_aberration": 0.4001,
+      "color_correlation": 0.8174,
+      "edge_consistency": 0.1006,
       "exif_presence": 0.9,
-      "frequency_spectrum": 0.7913,
-      "jpeg_artifacts": 0.1001,
+      "frequency_spectrum": 0.7597,
+      "jpeg_artifacts": 0.1033,
       "jpeg_double_compression": 0.1,
-      "noise_uniformity": 0.2961,
-      "saturation_distribution": 0.414,
-      "vignetting": 0.255
+      "noise_uniformity": 0.1174,
+      "saturation_distribution": 0.1638,
+      "vignetting": 0.5556
     }
   },
   "real_moire_feathers.jpg": {
-    "score": 0.5623,
+    "score": 0.5156,
     "tests": {
-      "chromatic_aberration": 0.6809,
-      "color_correlation": 0.8269,
-      "edge_consistency": 0.4401,
+      "chromatic_aberration": 0.7049,
+      "color_correlation": 0.8377,
+      "edge_consistency": 0.4296,
       "exif_presence": 0.9,
-      "frequency_spectrum": 0.7952,
-      "jpeg_artifacts": 0.1639,
+      "frequency_spectrum": 0.6644,
+      "jpeg_artifacts": 0.2676,
       "jpeg_double_compression": 0.1,
-      "noise_uniformity": 0.3045,
-      "saturation_distribution": 0.7804,
+      "noise_uniformity": 0.3301,
+      "saturation_distribution": 0.1818,
       "vignetting": 0.1
     }
   },
   "real_noisy_lowlight.jpg": {
-    "score": 0.6574,
+    "score": 0.6583,
     "tests": {
-      "chromatic_aberration": 0.5456,
-      "color_correlation": 0.8339,
-      "edge_consistency": 0.7791,
+      "chromatic_aberration": 0.1448,
+      "color_correlation": 0.8282,
+      "edge_consistency": 0.7436,
       "exif_presence": 0.9,
-      "frequency_spectrum": 0.7364,
-      "jpeg_artifacts": 0.5699,
+      "frequency_spectrum": 0.743,
+      "jpeg_artifacts": 0.6083,
       "jpeg_double_compression": 0.1,
-      "noise_uniformity": 0.6812,
-      "saturation_distribution": 0.211,
-      "vignetting": 0.7936
+      "noise_uniformity": 0.6653,
+      "saturation_distribution": 0.7051,
+      "vignetting": 0.801
     }
   },
   "real_overexposed_bright.jpg": {
-    "score": 0.5175,
+    "score": 0.5366,
     "tests": {
-      "chromatic_aberration": 0.8006,
-      "color_correlation": 0.829,
-      "edge_consistency": 0.1001,
+      "chromatic_aberration": 0.8039,
+      "color_correlation": 0.8241,
+      "edge_consistency": 0.1,
       "exif_presence": 0.9,
-      "frequency_spectrum": 0.7316,
-      "jpeg_artifacts": 0.392,
-      "jpeg_double_compression": 0.1001,
-      "noise_uniformity": 0.1406,
-      "saturation_distribution": 0.227,
-      "vignetting": 0.5742
+      "frequency_spectrum": 0.6881,
+      "jpeg_artifacts": 0.4347,
+      "jpeg_double_compression": 0.1002,
+      "noise_uniformity": 0.1027,
+      "saturation_distribution": 0.6208,
+      "vignetting": 0.5583
     }
   },
   "real_portrait_1.jpg": {
@@ -840,32 +840,32 @@
     }
   },
   "real_underexposed.jpg": {
-    "score": 0.524,
+    "score": 0.5437,
     "tests": {
-      "chromatic_aberration": 0.2665,
-      "color_correlation": 0.8358,
-      "edge_consistency": 0.2015,
+      "chromatic_aberration": 0.8028,
+      "color_correlation": 0.8265,
+      "edge_consistency": 0.2258,
       "exif_presence": 0.9,
-      "frequency_spectrum": 0.8176,
-      "jpeg_artifacts": 0.1428,
+      "frequency_spectrum": 0.8096,
+      "jpeg_artifacts": 0.1257,
       "jpeg_double_compression": 0.1,
-      "noise_uniformity": 0.3248,
-      "saturation_distribution": 0.4853,
-      "vignetting": 0.6729
+      "noise_uniformity": 0.3408,
+      "saturation_distribution": 0.634,
+      "vignetting": 0.1
     }
   },
   "real_vignetted_lens.jpg": {
-    "score": 0.4866,
+    "score": 0.4664,
     "tests": {
-      "chromatic_aberration": 0.8338,
-      "color_correlation": 0.824,
-      "edge_consistency": 0.1011,
+      "chromatic_aberration": 0.8355,
+      "color_correlation": 0.836,
+      "edge_consistency": 0.1006,
       "exif_presence": 0.9,
-      "frequency_spectrum": 0.7887,
-      "jpeg_artifacts": 0.1286,
+      "frequency_spectrum": 0.6762,
+      "jpeg_artifacts": 0.2209,
       "jpeg_double_compression": 0.1,
-      "noise_uniformity": 0.1432,
-      "saturation_distribution": 0.343,
+      "noise_uniformity": 0.1399,
+      "saturation_distribution": 0.1582,
       "vignetting": 0.1
     }
   },

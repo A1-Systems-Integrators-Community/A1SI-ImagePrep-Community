@@ -307,7 +307,7 @@
         "resize-tall",
         "p3-photo-pipeline"
       ],
-      "reason": "libvips's resampling kernels and fixed-point rounding differ from the reference output's by one or two levels on textured areas (mean 0.1 to 0.2, peak 2): the SSIM floor is 0.998, not class P's 0.999.",
+      "reason": "libvips's resampling kernels and fixed-point rounding differ from the reference output's by one to three levels on textured areas (mean 0.1 to 0.2, peak 3): the SSIM floor is 0.998, not class P's 0.999.",
       "owner": "packages/pixels",
       "decision": "first version"
     },
@@ -342,7 +342,7 @@
     {
       "id": "A-P07",
       "test": "packages/cv/test/kit.test.ts",
-      "reason": "RGB to HSV: the engine runs OpenCV's portable integer formula. OpenCV's builds for Apple silicon use a hardware path (carotene, KleidiCV) with approximate reciprocals, where the recorded picture's saturation is one level lower for a few colors, and the same color can give another value in a narrow image than in a wide one. Measured on all 16.7 million colors in a wide image (OpenCV 5.1.0, arm64): hue and value are equal, saturation is 1 lower for 6582 colors, with a maximum channel of 2, 4, 14, 18, 118 or 209. The test holds hue and value exact, and on the recorded picture 21 pixels, ours one level higher, all with a maximum channel of 14 or 18.",
+      "reason": "RGB to HSV: the engine runs OpenCV's portable integer formula. OpenCV's builds for Apple silicon use a hardware path (carotene, KleidiCV) with approximate reciprocals, where the recorded picture's saturation is one level lower for a few colors, and the same color can give another value in a narrow image than in a wide one. Measured on all 16.7 million colors in a wide image (OpenCV 5.1.0, arm64): hue and value are equal, saturation is 1 lower for 6582 colors, with a maximum channel of 2, 4, 14, 18, 118 or 209. The test holds hue and value exact, and on the recorded picture 9 pixels, ours one level higher, all with a maximum channel of 14 or 18.",
       "owner": "packages/pixels/src/lab.ts",
       "decision": "first version"
     },
@@ -363,7 +363,7 @@
     {
       "id": "U-01",
       "test": "packages/upscale/test/reference.test.ts",
-      "reason": "On macOS the model runs on CoreML and on Windows on DirectML when the machine has them, and CoreML computes in float16 on its GPU or Neural Engine, so its output differs from the reference (PyTorch CPU) output: at most 3 levels (mean 0.08) on the 4-tile Real-ESRGAN case with CoreML. DirectML (an Intel UHD 620, 2026-12-29) is within 1 level (mean 0.0001) of the CPU on the same tiles, which are its own (U-05). Bounded in the test at 8 levels and a mean of 0.5 for either accelerator. The CPU provider, and the fallback when an accelerator cannot take the model or fails on a tile, are within 1 level of it.",
+      "reason": "On macOS the model runs on CoreML and on Windows on DirectML when the machine has them, and CoreML computes in float16 on its GPU or Neural Engine, so its output differs from the reference (PyTorch CPU) output: at most 4 levels (mean 0.13) on the 4-tile Real-ESRGAN case with CoreML. DirectML (an Intel UHD 620, 2026-12-29) is within 1 level (mean 0.0001) of the CPU on the same tiles, which are its own (U-05). Bounded in the test at 8 levels and a mean of 0.5 for either accelerator. The CPU provider, and the fallback when an accelerator cannot take the model or fails on a tile, are within 1 level of it.",
       "owner": "packages/upscale/src/session.ts",
       "decision": "first version"
     },
@@ -377,7 +377,7 @@
     {
       "id": "U-03",
       "test": "packages/upscale/test/reference.test.ts",
-      "reason": "The alpha channel of an upscaled RGBA image is enlarged by libvips, whose enlargement is not Lanczos (the pixels package's upscaleResample), where the reference output is a Lanczos resize: class V on the reference case (mean 0.46, peak 2).",
+      "reason": "The alpha channel of an upscaled RGBA image is enlarged by libvips, whose enlargement is not Lanczos (the pixels package's upscaleResample), where the reference output is a Lanczos resize: class V on the reference case (mean 0.49, peak 2).",
       "owner": "packages/upscale/src/handler.ts",
       "decision": "first version"
     },
@@ -391,7 +391,7 @@
     {
       "id": "U-05",
       "test": "packages/upscale/test/reference.test.ts",
-      "reason": "On DirectML every tile is shown to the network at one size: the 148 px window of an edge tile is moved inside the picture, where the reference shows a smaller one. DirectML compiles the network for each tile size (4 to 17 s each on an Intel UHD 620) and never came back from a tile of 32 px or less on a side, which about one picture in three has. The output differs from the reference in the strip its last, narrow tiles cover (at most 48 levels, mean 0.08 on the 4-tile case, none over 8 levels elsewhere), where the reference has a seam: the picture made of tiles of one size is within 1 level of the one the network makes in one piece. CoreML and the CPU keep the reference's tiles.",
+      "reason": "On DirectML every tile is shown to the network at one size: the 148 px window of an edge tile is moved inside the picture, where the reference shows a smaller one. DirectML compiles the network for each tile size (4 to 17 s each on an Intel UHD 620) and never came back from a tile of 32 px or less on a side, which about one picture in three has. The output differs from the reference in the strip its last, narrow tiles cover (at most 42 levels, mean 0.17 on the 4-tile case, none over 8 levels elsewhere), where the reference has a seam: the picture made of tiles of one size is within 1 level of the one the network makes in one piece. CoreML and the CPU keep the reference's tiles.",
       "owner": "packages/upscale/src/tiles.ts, session.ts",
       "decision": "first version"
     },
@@ -413,7 +413,7 @@
     {
       "id": "A-C03",
       "test": "packages/cv/test/steps.test.ts",
-      "reason": "Two measured differences, each held to a bound by its case in cases.json. (1) Dehaze: the atmospheric light is the mean color of the brightest 0.1% of the eroded dark channel; the choice among tied values is open, and the engine takes the highest indices (largestIndices). On the present picture that is a mean under 0.0001 and at most 1 level; the cases allow mean 0.001, at most 1 level, SSIM 0.999 (another picture, with more ties, gave a mean of 0.14 and 2 levels). (2) Non-local means: the integer sums and weights are OpenCV's, the L and ab planes sample-exact (kit.test.ts); only the Lab to RGB step is the float formula where OpenCV runs an integer path, a level off on about half the samples. Measured mean 0.53, at most 1 level, SSIM 0.996; the case allows mean 0.7, at most 1 level, SSIM 0.995.",
+      "reason": "Two measured differences, each held to a bound by its case in cases.json. (1) Dehaze: the atmospheric light is the mean color of the brightest 0.1% of the eroded dark channel; the method names no rule for tied values. The engine takes the highest indices (largestIndices), and the recorder follows that rule with a stable sort (tools/record-references.py). It matters: 107 pixels of the picture tie for 57 places, and NumPy's default sort picks others, a mean of 0.35 and at most 2 levels away at strength 50, 1.24 and 7 at 95. With the same rule on both sides the difference is a mean under 0.0001 and at most 1 level; the cases allow mean 0.001, at most 1 level, SSIM 0.999. (2) Non-local means: the integer sums and weights are OpenCV's, the L and ab planes sample-exact (kit.test.ts); only the Lab to RGB step is the float formula where OpenCV runs an integer path, a level off on about half the samples. Measured mean 0.52, at most 1 level, SSIM 0.997; the case allows mean 0.7, at most 1 level, SSIM 0.995.",
       "owner": "packages/cv/src/lens.ts, nlm.ts",
       "decision": "first version",
       "cvGolden": ["denoise-nlm", "dehaze", "dehaze-strong"]

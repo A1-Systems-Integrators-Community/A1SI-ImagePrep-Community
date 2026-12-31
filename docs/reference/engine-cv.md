@@ -1,7 +1,7 @@
 # The cv package (`engine/packages/cv`)
 
 The OpenCV-derived steps (denoise, lens corrections, scan clean-up, deskew) and face detection, with their ports of the
-OpenCV and scikit-image calls they make. Its numbers are checked against the stored golden output, frozen in `engine/conformance/`; "the recording"
+OpenCV and scikit-image calls they make. Its numbers are checked against the stored golden output in `engine/conformance/`; "the recording"
 below means that output.
 
 ## What is in it
@@ -118,5 +118,7 @@ fails with "The face detection model is missing from this installation." or "doe
 
 ## The recorded data
 
-Frozen: `conformance/cv/` and `conformance/fixtures/cv/`. The fixtures that come from real photos are small copies of
+`conformance/cv/` and `conformance/fixtures/cv/`. The fixtures that come from real photos are small copies of
 the photos in `engine/conformance/fixtures/SOURCES.md`; the documents, the fringes and the red pupils are generated.
+`engine/tools/record-references.py` makes those copies and records what OpenCV 5.1, scikit-image 0.26 and Pillow 13 give on
+them; no engine code takes part. The outputs of the other fixtures (documents, faces) are frozen.

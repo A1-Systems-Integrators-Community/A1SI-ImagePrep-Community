@@ -3,16 +3,17 @@
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 
 // Makes the test photographs of `engine/conformance/fixtures/`: `node engine/tools/test-photos.mjs --out <dir>`.
-// Every picture is made here from a source whose license allows it, fetched from its own site and checked against a
-// SHA-256 pinned below:
-//   - the Kodak Lossless True Color Image Suite (https://r0k.us/graphics/kodak/, whose owner understands that Kodak
-//     released it for unrestricted usage: SOURCES.md), and
-//   - NASA photographs (a work of the US federal government: public domain; https://images.nasa.gov).
+// Every picture is made here from a work of the US federal government, in the public domain, fetched from the agency's own
+// site and checked against a SHA-256 pinned below:
+//   - photographs by the National Park Service (https://npgallery.nps.gov: each one's page credits its photographer and says
+//     "Public domain: Full Granting Rights"), and
+//   - NASA photographs (https://images.nasa.gov).
 // A "trait" photograph (hazy, underexposed, ...) is a source with one documented degradation applied by the recipes below,
-// so the trait is known; the result keeps its source's terms. Portraits are NASA's official astronaut portraits, cropped square.
-// The output is JPEG quality 85 without metadata, like the files it replaces. Sources are cached in `.cache/test-photos/`
-// (gitignored). The recorded data that depends on these files (`conformance/pixels`, `cv`, the scoring corpus, the upscale
-// references) is recorded from them; see engine/conformance/fixtures/SOURCES.md.
+// so the trait is known. Portraits are NASA's official astronaut portraits, cropped square.
+// The output is JPEG quality 85 without metadata. Sources are cached in `.cache/test-photos/`
+// (gitignored). `engine/tools/record-references.py` makes the pictures and the recorded data that depend on these files
+// (`conformance/pixels`, `cv`, `grain`, the scoring corpus, the upscale references); see
+// engine/conformance/fixtures/SOURCES.md.
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -22,9 +23,10 @@ import sharp from 'sharp';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const cache = path.join(root, '.cache', 'test-photos');
 
-const kodak = (n, sha256) => ({
-  url: `https://r0k.us/graphics/kodak/kodak/kodim${n}.png`,
-  file: `kodim${n}.png`,
+/** NPGallery's original file; the photograph's page is https://npgallery.nps.gov/AssetDetail/<id>. */
+const nps = (name, id, sha256) => ({
+  url: `https://npgallery.nps.gov/GetAsset/${id}/original.jpg`,
+  file: `nps-${name}.jpg`,
   sha256,
 });
 const nasa = (id, sha256) => ({
@@ -34,14 +36,54 @@ const nasa = (id, sha256) => ({
 });
 
 export const SOURCES = {
-  kodim03: kodak('03', 'e25ca1ff2f0c0cb5fdfd5f9b0a0bb21ac4c3de3c84a67f35b09a85d3306249db'),
-  kodim07: kodak('07', 'b77d3f006f42414bb242222e0482e750c0fb9e5ee8d4bed2f6f11c5605fe54a4'),
-  kodim08: kodak('08', 'ba23983c76b4832ee0e8af0592664756841a16779acd69f792e268fb6d13d6e7'),
-  kodim13: kodak('13', 'bc34a3ce58dea09dce1704c997171602de90cb34d0c8503a988b77f473d39b08'),
-  kodim16: kodak('16', 'a89c7268ccd4718ba424a99fc4643c572cf692ca6eae887185ceb4e9f11d2e54'),
-  kodim20: kodak('20', '3b46c71e3b92a563820ba32936be8330c586c41f938efd94be938386aae4328a'),
-  kodim21: kodak('21', 'ac958597c82073f6bb65129c68f72b651db5b9efd82e11547d07350214bc268b'),
-  kodim23: kodak('23', 'e3111a2fd4da24af15d6459ef9eacfe54106b38e27b4a21821b75c3f5d2d5baf'),
+  // Lamar River Valley (Neal Herbert), 14462x5314
+  lamarRiver: nps(
+    'lamar-river',
+    'f0fdb9e6-b98e-4a8e-a816-36ceed9e4e38',
+    '037d4d8e23340d76668930645fb7541a6f8ccaaec100f74595c38c1abeb48efd',
+  ),
+  // Gardner River (Neal Herbert), 5760x3840
+  gardnerRiver: nps(
+    'gardner-river',
+    '022f80e3-1dd8-b71b-0be3-efc882ae0366',
+    '500d98f8ed040b143c3190f6418d5cc83d5f2b1d6f2d31d93a5630272f420471',
+  ),
+  // Sleeping Bear Dunes National Seashore, a white lighthouse (Victoria Stauffenberg), 4032x3024
+  lighthouse: nps(
+    'lighthouse',
+    '9bc28b6c-9b8f-4b2d-894f-6b593f7a22b4',
+    '0c3fa799e925ed75c3a76b5829a6aaa7a8450bb10445996a399c592a546a1549',
+  ),
+  // White Sands, View from the Platform (Dana Robbins), 4000x3000
+  whiteSands: nps(
+    'white-sands',
+    'ae38bafa-2cb9-49ac-86fc-c172b07a6b5d',
+    'f92dfbcc5cf981d97135432b500aea8251a546fcc649199584080204c1357c4a',
+  ),
+  // Fort Yellowstone, Field Officer's Quarters (Neal Herbert), 5155x3437
+  officersQuarters: nps(
+    'officers-quarters',
+    '9689e488-6774-46f7-b86f-3cc8e956f88d',
+    '827948130a8c04cc34f4dd9d2d6fe6dcc9e260b61d290f6269f733cff53b6eb8',
+  ),
+  // Wildflowers at Crater Lake (National Park Service), 3648x2736
+  craterLake: nps(
+    'crater-lake',
+    '9ec591e9-1dd8-b71b-0b6e-3366774e060f',
+    '26fe8f5401dc363f09671c4f739cbca786795f933139f811771fef1d830b69a4',
+  ),
+  // Close up of captive great horned owl (Jim Peaco), 1784x1226
+  hornedOwl: nps(
+    'horned-owl',
+    '0d0b662c-b268-435a-b339-7719978b5fc5',
+    '4d6b5d5c9317e1e04c36b894b90d44cde464b804d30b60540038b4c74e4515d7',
+  ),
+  // Bison at Fort Yellowstone (Neal Herbert), 3264x2257
+  fortYellowstone: nps(
+    'fort-yellowstone',
+    '3b2685f9-1495-4be3-87d4-081999934ede',
+    '557d626f6ec4bacef88884a276344590d08ac4afc26ab60168cfdc969084f2d5',
+  ),
   wilcutt: nasa(
     'jsc2003e41874',
     '5346e6113cca7264f4b627e0d196b121b5bf7eb683d7b7e860b8e3103ee44dec',
@@ -134,12 +176,12 @@ const gain = (img, g) =>
   ]);
 
 export const RECIPES = {
-  // Every trait photograph is scaled once to the size of the photograph it replaced (800 px wide), and then degraded
+  // Every trait photograph is cut to its shape, scaled down once to 800 px wide, and then degraded
   // A scene seen through haze: the contrast is lowered toward a pale gray-blue, more toward the top of the frame
   'hazy_landscape.jpg': async () =>
     map(
-      await load('kodim16', {
-        crop: { left: 0, top: 40, width: 768, height: 432 },
+      await load('lamarRiver', {
+        crop: { left: 3600, top: 0, width: 9447, height: 5314 },
         width: 800,
         height: 450,
       }),
@@ -151,8 +193,8 @@ export const RECIPES = {
   // Two and a half stops under
   'underexposed.jpg': async () =>
     gain(
-      await load('kodim13', {
-        crop: { left: 43, top: 0, width: 683, height: 512 },
+      await load('gardnerRiver', {
+        crop: { left: 320, top: 0, width: 5120, height: 3840 },
         width: 800,
         height: 600,
       }),
@@ -161,49 +203,77 @@ export const RECIPES = {
   // A strong warm cast: red up, blue down
   'color_cast_warm.jpg': async () =>
     map(
-      await load('kodim21', {
-        crop: { left: 0, top: 3, width: 768, height: 505 },
+      await load('lighthouse', {
+        crop: { left: 0, top: 200, width: 4032, height: 2651 },
         width: 800,
         height: 526,
       }),
       (r, g, b) => [r * 1.3 + 8, g * 0.98, b * 0.62],
     ),
   // Two stops over: the bright parts are clipped
-  'overexposed_bright.jpg': async () => gain(await load('kodim20', { width: 800, height: 533 }), 4),
+  'overexposed_bright.jpg': async () =>
+    gain(
+      await load('whiteSands', {
+        crop: { left: 0, top: 335, width: 4000, height: 2665 },
+        width: 800,
+        height: 533,
+      }),
+      4,
+    ),
   // A dark scene with sensor noise: three stops under, then Gaussian noise of 14 levels (seeded)
   'noisy_lowlight.jpg': async () => {
     const rand = rng(20261223);
     const gauss = () => Math.sqrt(-2 * Math.log(1 - rand())) * Math.cos(2 * Math.PI * rand());
-    return map(gain(await load('kodim08', { width: 800, height: 533 }), 0.12), (r, g, b) => [
-      r + 14 * gauss(),
-      g + 14 * gauss(),
-      b + 14 * gauss(),
-    ]);
+    return map(
+      gain(await load('officersQuarters', { width: 800, height: 533 }), 0.12),
+      (r, g, b) => [r + 14 * gauss(), g + 14 * gauss(), b + 14 * gauss()],
+    );
   },
   // Faded color: saturation to 40%, blacks lifted, a yellow tint
   'faded_vintage.jpg': async () =>
-    map(await load('kodim03', { width: 800, height: 533 }), (r, g, b) => {
-      const l = 0.299 * r + 0.587 * g + 0.114 * b;
-      const f = (v) => 38 + (l + (v - l) * 0.4) * 0.72;
-      return [f(r) + 8, f(g) + 4, f(b) - 6];
-    }),
+    map(
+      await load('craterLake', {
+        crop: { left: 0, top: 306, width: 3648, height: 2430 },
+        width: 800,
+        height: 533,
+      }),
+      (r, g, b) => {
+        const l = 0.299 * r + 0.587 * g + 0.114 * b;
+        const f = (v) => 38 + (l + (v - l) * 0.4) * 0.72;
+        return [f(r) + 8, f(g) + 4, f(b) - 6];
+      },
+    ),
   // Fine feather detail with an interference pattern: two gratings that beat (a moire) multiplied over it
   'moire_feathers.jpg': async () =>
-    map(await load('kodim23', { width: 800, height: 533 }), (r, g, b, x, y) => {
-      const m =
-        0.8 +
-        0.2 *
-          Math.cos(2 * Math.PI * (0.43 * x + 0.12 * y)) *
-          Math.cos(2 * Math.PI * (0.4 * x + 0.17 * y));
-      return [r * m, g * m, b * m];
-    }),
+    map(
+      await load('hornedOwl', {
+        crop: { left: 0, top: 20, width: 1784, height: 1189 },
+        width: 800,
+        height: 533,
+      }),
+      (r, g, b, x, y) => {
+        const m =
+          0.8 +
+          0.2 *
+            Math.cos(2 * Math.PI * (0.43 * x + 0.12 * y)) *
+            Math.cos(2 * Math.PI * (0.4 * x + 0.17 * y));
+        return [r * m, g * m, b * m];
+      },
+    ),
   // Darkened corners, as a wide lens gives: the light falls off with the distance from the center
   'vignetted_lens.jpg': async () =>
-    map(await load('kodim07', { width: 800, height: 533 }), (r, g, b, x, y, w, h) => {
-      const d = Math.hypot((x - w / 2) / (w / 2), (y - h / 2) / (h / 2)) / Math.SQRT2;
-      const k = Math.max(0.02, 1 - d ** 1.8);
-      return [r * k, g * k, b * k];
-    }),
+    map(
+      await load('fortYellowstone', {
+        crop: { left: 0, top: 82, width: 3264, height: 2175 },
+        width: 800,
+        height: 533,
+      }),
+      (r, g, b, x, y, w, h) => {
+        const d = Math.hypot((x - w / 2) / (w / 2), (y - h / 2) / (h / 2)) / Math.SQRT2;
+        const k = Math.max(0.02, 1 - d ** 1.8);
+        return [r * k, g * k, b * k];
+      },
+    ),
   // NASA's official portraits of astronauts, cut square above the waist, 800 px
   'portrait_1.jpg': () =>
     load('wilcutt', { crop: { left: 0, top: 0, width: 1536, height: 1536 }, width: 800 }),

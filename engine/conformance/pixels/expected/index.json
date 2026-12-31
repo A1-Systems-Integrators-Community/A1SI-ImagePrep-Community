@@ -460,7 +460,7 @@
   "encode-jpeg-dpi": {
     "change": null,
     "encoded": {
-      "bytes": 53241
+      "bytes": 53297
     },
     "mode": "RGB",
     "orientation": 1,
@@ -476,7 +476,7 @@
   "encode-jpeg-p3": {
     "change": null,
     "encoded": {
-      "bytes": 7758
+      "bytes": 7863
     },
     "mode": "RGB",
     "orientation": 1,
@@ -493,7 +493,7 @@
   "encode-jpeg-q85": {
     "change": null,
     "encoded": {
-      "bytes": 45981
+      "bytes": 46389
     },
     "mode": "RGB",
     "orientation": 1,
@@ -509,7 +509,7 @@
   "encode-jpeg-q97": {
     "change": null,
     "encoded": {
-      "bytes": 82054
+      "bytes": 89339
     },
     "mode": "RGB",
     "orientation": 1,
@@ -525,7 +525,7 @@
   "encode-jpeg-target-size": {
     "change": null,
     "encoded": {
-      "bytes": 28321
+      "bytes": 29548
     },
     "mode": "RGB",
     "orientation": 1,
@@ -533,7 +533,7 @@
       "format_conversion": {
         "format": "jpeg",
         "met_target": true,
-        "quality": 68,
+        "quality": 69,
         "target_bytes": 30000
       }
     },
@@ -613,7 +613,7 @@
   "encode-webp-q80": {
     "change": null,
     "encoded": {
-      "bytes": 23022
+      "bytes": 25264
     },
     "mode": "RGB",
     "orientation": 1,
@@ -629,7 +629,7 @@
   "encode-webp-target-size": {
     "change": null,
     "encoded": {
-      "bytes": 19028
+      "bytes": 19526
     },
     "mode": "RGB",
     "orientation": 1,
@@ -637,7 +637,7 @@
       "format_conversion": {
         "format": "webp",
         "met_target": true,
-        "quality": 76,
+        "quality": 75,
         "target_bytes": 20000
       }
     },

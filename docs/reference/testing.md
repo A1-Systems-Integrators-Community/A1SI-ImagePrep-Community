@@ -55,7 +55,9 @@ loosened any other way (`checkData` fails it).
 ## Fixtures
 
 **Engine:** `engine/conformance/fixtures/` (committed, small) and each package's `test/fixtures/`. A test whose fixture
-is missing fails; none skips. The gate runs them under v8 coverage, about ten times
+is missing fails; none skips. The photographs are public domain (`engine/conformance/fixtures/SOURCES.md`):
+`engine/tools/test-photos.mjs` makes them, and `uv run engine/tools/record-references.py` the pictures derived from them and the
+reference output, with the public libraries and no engine code (`--check` compares). The gate runs them under v8 coverage, about ten times
 slower than a plain run on hot loops: a test near 2 s in a plain run hits its 20 s limit there.
 
 **Frontend:** `src/test-setup.ts`, globals on, test and hook timeouts 20 s.

@@ -139,8 +139,10 @@ describe('the OpenCV ports equal OpenCV', () => {
     expect(diff(out, kitImage('open_ellipse3.png').data).count).toBe(0);
   });
 
-  it('Canny then dilate(None, iterations=3) is exact', () => {
-    const out = dilateSquare(canny(gray, W, H, 50, 150), W, H, 3);
+  it('Canny, and Canny then dilate(None, iterations=3), are exact', () => {
+    const edges = canny(gray, W, H, 50, 150);
+    expect(diff(edges, kitImage('canny.png').data).count).toBe(0);
+    const out = dilateSquare(edges, W, H, 3);
     expect(diff(out, kitImage('dilate3_x3.png').data).count).toBe(0);
   });
 
@@ -158,7 +160,7 @@ describe('the OpenCV ports equal OpenCV', () => {
       const by = ours[i * 3 + 1]! - hsv[i * 3 + 1]!;
       if (by !== 0) off.push({ by, value: hsv[i * 3 + 2]! });
     }
-    expect(off).toHaveLength(21);
+    expect(off).toHaveLength(9);
     expect(off.filter((o) => o.by !== 1 || ![14, 18].includes(o.value))).toEqual([]);
     const back = new Uint8Array(N * 3);
     for (let i = 0; i < N; i++)
