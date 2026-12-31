@@ -3719,7 +3719,7 @@
     }
   },
   "info": {
-    "description": "A1SI ImagePrep -- local image processing REST API",
+    "description": "A1SI ImagePrep Community -- local image processing REST API",
     "title": "ImagePrep API",
     "version": "1.0.0"
   },
