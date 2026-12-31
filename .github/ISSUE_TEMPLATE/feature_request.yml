@@ -12,7 +12,7 @@ body:
         Look at the [roadmap](https://github.com/A1-Systems-Integrators-Community/A1SI-ImagePrep-Community/blob/main/ROADMAP.md) and the open issues first. An idea you
         would rather talk over fits in [Discussions](https://github.com/A1-Systems-Integrators-Community/A1SI-ImagePrep-Community/discussions).
 
-        The app works on your computer alone: no account, no cloud service, no telemetry. A request that needs one of them won't fit.
+        The app has no account, no cloud service and no telemetry. A request that needs one of them won't fit.
   - type: textarea
     id: problem
     attributes:

@@ -1,8 +1,9 @@
 # A1SI ImagePrep Community
 
-ImagePrep is a desktop app that processes images in batches: resize, convert, correct, clean up scans, watermark and
-enlarge. It runs on your own computer, the AI upscaling model included, and makes no network calls. Your originals
-stay as they were, and every output comes with a record of the steps that made it.
+ImagePrep is a batch image editor that repairs, resizes, converts and upscales whole folders of images. Clean up old
+scans, bring back faded color, enlarge with Real-ESRGAN, and export at the right size for social media, apps and the
+web. Compare each result with its original, see how editing changed its AI-detection score, and review the steps that
+made it.
 
 This is the Community version: free, open source under the Apache License 2.0, and maintained by its community.
 
@@ -21,14 +22,6 @@ This is version 0.1.0. There are no installers to download yet, so for now you
 
 ## What is different about it
 
-Online image tools ask you to hand over your pictures first. Scripts keep them at home, but leave you with a folder of
-files and no record of how each one was made. ImagePrep is built to avoid both problems, and to be careful with files
-that come from strangers.
-
-**Your pictures stay on your computer.** There is no account, telemetry or update check. The processing engine has no network
-port, and the networking of the app's built-in browser is pointed at a proxy that doesn't exist
-([`offline.ts`](desktop/src/policy/offline.ts)).
-
 **You can trace an output back.** A job keeps a frozen copy of every option it ran with. Each step is recorded with how
 long it took, and with what the engine decided by itself, such as the JPEG quality that met a size target. If the
 upscaling model couldn't run and the app enlarged with Lanczos instead, the history says so and gives the reason.
@@ -41,6 +34,10 @@ taken. Copyright fields go too.
 is decoded. Decoding happens in separate worker processes with time and memory limits.
 [How it works](docs/how-it-works.md) says what that protects against and what it doesn't.
 
+**Works offline.** There is no account, telemetry or update check. The processing engine has no network
+port, and the networking of the app's built-in browser is pointed at a proxy that doesn't exist
+([`offline.ts`](desktop/src/policy/offline.ts)).
+
 ## What you can do with it
 
 - Resize, crop, rotate, convert and compress a folder of photos in one run, as JPEG, PNG, WebP or AVIF.
@@ -49,8 +46,7 @@ is decoded. Decoding happens in separate worker processes with time and memory l
   `srcset` widths, link previews and blog covers.
 - Clean up scans of old prints, pages and negatives: straighten, trim the scanner bed, remove dust and halftone dots,
   bring back faded color, flatten the curve of a book page.
-- Enlarge a picture 2, 3 or 4 times with Real-ESRGAN. The app shows a time estimate, measured on your computer, before
-  you start.
+- Enlarge a picture 2, 3 or 4 times with Real-ESRGAN. The app shows a time estimate before you start.
 - Work in Display P3 or Adobe RGB instead of sRGB, with the profile embedded in the output.
 - Keep it all in a library with folders, tags, search, a before-and-after view, backups and export.
 
@@ -66,7 +62,7 @@ down and red where it went up, so you can see what a resize or a sharpening pass
 
 ![An original and its processed version under a draggable divider, with the file changes and the before-and-after result of all ten AI-detection tests](docs/images/image-view.webp)
 
-The score is a heuristic, not a verdict. It measures things like noise, edges and metadata, and ordinary photographs
+The score measures things like noise, edges and metadata, and ordinary photographs
 usually land in the middle of the scale. [The feature tour](docs/features.md#the-ai-detection-score) has the numbers we
 measured.
 

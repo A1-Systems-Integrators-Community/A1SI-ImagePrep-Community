@@ -91,7 +91,7 @@ optical blur.
 
 **Lens and air.** Chromatic aberration, vignetting, barrel and pincushion distortion, purple fringing and haze.
 
-**Extras.** Red-eye correction, which finds the eyes with a face model that runs on your computer, and film grain.
+**Extras.** Red-eye correction, which finds the eyes with a face-detection model, and film grain.
 
 The steps always run in the same order, whatever order you set them in.
 [The reference](reference/processing.md#step-order) lists it.
@@ -113,12 +113,12 @@ but not written, and outputs don't carry the scan's metadata. Your original scan
 
 ## Enlarge a picture
 
-Upscaling makes an image 2, 3 or 4 times larger with Real-ESRGAN x4plus, a neural network that runs on your computer. It
+Upscaling makes an image 2, 3 or 4 times larger with Real-ESRGAN x4plus, a neural network. It
 uses CoreML on a Mac and DirectML on Windows where they are available, and the processor otherwise.
 
 ![A window in a thatched roof enlarged four times: soft with Lanczos on the left, sharper with Real-ESRGAN on the right](images/upscale.webp)
 
-It takes time, so the app measures how fast the model runs on your computer and shows an estimate with a range before
+It takes time, so the app measures how fast the model runs and shows an estimate with a range before
 you start. As one data point, a 1414 x 1414 image enlarged 4 times took 34 seconds with CoreML on an Apple silicon Mac.
 Without an accelerator, a 512 x 512 image took 41 seconds on the same machine
 ([measurements](reference/engine-upscale.md#speed-and-memory-macos-arm64-12-cores-shared-with-other-work-one-process-each)).

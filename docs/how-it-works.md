@@ -104,7 +104,7 @@ Real-ESRGAN runs on ONNX Runtime. An image is cut into 128-pixel tiles that over
 and gives the app a place to report progress and to stop when you cancel.
 
 The time differs widely between a laptop processor and a recent GPU, so the app doesn't guess. It runs the model on two
-test tiles on your computer and works out the estimate from that.
+test tiles and works out the estimate from that.
 [The upscaler's reference](reference/engine-upscale.md) has the measurements, including one kind of tile that DirectML
 never finished and how the app avoids it.
 
