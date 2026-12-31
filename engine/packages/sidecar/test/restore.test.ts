@@ -9,6 +9,7 @@ import { copyFileSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'nod
 import http from 'node:http';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
+import { awake } from '@imageprep/procs';
 import { ZipWriter, backupsDir, takeBackup } from '@imageprep/storage';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { composeApp, type AppConfig, type EngineApp } from '../src/index.js';
@@ -95,6 +96,8 @@ beforeEach(async () => {
   dataDir = tempDir();
   logs = [];
   token = '';
+  // the process's clock keeps one timer for good, from when it is first asked: not one of the app's
+  awake.now();
   vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
   app = await composeApp(config());
   server = http.createServer(app.listener);
