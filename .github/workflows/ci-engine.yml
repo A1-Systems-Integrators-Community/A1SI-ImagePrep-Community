@@ -35,6 +35,12 @@ jobs:
       matrix:
         # No Linux leg: ci-backend.yml runs the same suite there
         os: [macos-latest, windows-latest]
+        include:
+          - os: macos-latest
+            accelerator: coreml
+          # GitHub's Windows has no graphics device DirectML takes, so the upscale has to use the CPU there
+          - os: windows-latest
+            accelerator: none
     runs-on: ${{ matrix.os }}
     # Windows takes 2 to 4 times as long as a Mac, and the tests alone take 3 minutes there
     timeout-minutes: 45
@@ -60,6 +66,8 @@ jobs:
           key: upscale-model-${{ hashFiles('engine/packages/upscale/src/model.ts', 'engine/packages/upscale/src/onnx.ts', 'engine/packages/upscale/src/pth.ts') }}
       - run: node tools/upscale-model.mjs
       - run: npm run check
+        env:
+          IMAGEPREP_TEST_ACCELERATOR: ${{ matrix.accelerator }}
       - run: npm run build
 
   # The conformance report: every trace against the built sidecar, the coverage, a golden for every step the recorded
