@@ -10,7 +10,7 @@ There is no release yet: the app is built from source.
 ### Added
 
 - Batch processing: resize, crop, convert, correct, watermark, deskew, and sizes for common platforms.
-- Upscaling with Real-ESRGAN on your own computer.
+- Upscaling with Real-ESRGAN.
 - A library with folders, tags, processing history, backups, and export and import.
 - An AI-detection score for each image, with the tests it is made of.
 - Desktop packages for Windows 11 (x64), macOS (arm64) and Linux (x64) that you build yourself.

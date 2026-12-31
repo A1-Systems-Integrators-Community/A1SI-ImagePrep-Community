@@ -137,7 +137,7 @@ module.exports = {
     executableName: identity.linuxName,
     syncDesktopName: true,
     synopsis: 'Batch image processing',
-    description: `${identity.name} resizes, converts, crops and prepares images in batches, on your own computer.`,
+    description: `${identity.name} resizes, converts, crops and prepares images in batches.`,
     desktop: {
       entry: {
         Name: identity.name,
