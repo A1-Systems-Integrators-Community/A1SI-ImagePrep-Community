@@ -46,7 +46,7 @@ jobs:
           persist-credentials: false # the audits only read files; no token left in .git/config
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: "22"
+          node-version-file: .node-version
       # npm audit reads package-lock.json; nothing is installed. It fails on high and critical advisories and lists
       # every severity.
       - name: npm audit --audit-level=high

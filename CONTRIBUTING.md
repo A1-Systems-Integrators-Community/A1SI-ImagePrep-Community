@@ -21,7 +21,8 @@ on something that does not fit. [`GOVERNANCE.md`](GOVERNANCE.md) says who decide
 You need macOS (arm64) or Linux (x64) with:
 
 - Git, `make`, `openssl` and `curl`
-- Node 22 (22.14 or later) or 24
+- [Node 24.24.0](https://nodejs.org/en/download), the one version the project uses. It is in `.node-version`, which version
+  managers such as fnm and nodenv read
 - [`uv`](https://docs.astral.sh/uv/), which runs the scripts tests: `make ci` needs it, the app does not
 
 On Windows 11, keep the checkout in WSL and run the app from a copy on the Windows side:
@@ -32,8 +33,9 @@ make setup         # first time, and after a pull that changes a lockfile
 make desktop-dev   # run the desktop application with hot reload
 ```
 
-`make setup` downloads the packages, a pinned Node and the upscaling model into the checkout, about 1.7 GB on disk. It
-installs nothing on your system. `make desktop-dev` keeps its library in `.dev/`, away from any other copy of the app.
+`make setup` downloads the packages, that same Node and the upscaling model into the checkout, about 1.7 GB on disk. It
+installs nothing on your system. Every `make` target runs on the checkout's own copy of Node, as every check on GitHub runs
+on that version. If you call `npm` or `npx` yourself, it stops with `EBADDEVENGINES` on any other one. `make desktop-dev` keeps its library in `.dev/`, away from any other copy of the app.
 
 ## Find your way around
 

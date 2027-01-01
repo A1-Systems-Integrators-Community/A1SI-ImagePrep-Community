@@ -7,7 +7,7 @@
 //
 //   node tools/package-stage.mjs [--out <dir>] [--os darwin|linux|win32] [--cpu x64|arm64]
 //
-//   <out>/node/node[.exe]        the pinned Node (`make engine-node`), with its license
+//   <out>/node/node[.exe]        the pinned Node (`make node`), with its license
 //   <out>/dist/                  the esbuild bundle (`make engine-build`): sidecar.mjs, workers/,
 //                                assets/ (YuNet model, DejaVu font, their licenses), models/ (the upscale model), and
 //                                what a module adds (module-hooks.mjs)
@@ -162,7 +162,7 @@ export async function stage({ out, os = process.platform, cpu = process.arch, lo
   for (const [what, file, hint] of [
     ['the engine bundle', path.join(dist, 'sidecar.mjs'), 'make engine-build'],
     ['the upscale model', model, 'make engine-model'],
-    ['the pinned Node', nodeFile, 'make engine-node'],
+    ['the pinned Node', nodeFile, 'make node'],
   ])
     if (!fs.existsSync(file)) throw new Error(`${what} is missing (${file}): run ${hint}`);
   if (os !== process.platform)
@@ -213,7 +213,16 @@ export async function stage({ out, os = process.platform, cpu = process.arch, lo
       `--os=${os}`,
       `--cpu=${cpu}`,
     ],
-    { cwd: out, stdio: 'inherit', shell: process.platform === 'win32' },
+    {
+      cwd: out,
+      stdio: 'inherit',
+      shell: process.platform === 'win32',
+      // The npm beside this Node, not the computer's
+      env: {
+        ...process.env,
+        PATH: `${path.dirname(process.execPath)}${path.delimiter}${process.env.PATH}`,
+      },
+    },
   );
   const stageLock = JSON.parse(fs.readFileSync(path.join(out, 'package-lock.json'), 'utf8'));
   const problems = lockProblems(stageLock, engineLock, runtimeClosure(stageLock));

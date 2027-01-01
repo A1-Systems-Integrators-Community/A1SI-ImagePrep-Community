@@ -41,7 +41,7 @@ def check(tmp_path: Path, files: dict[str, str]) -> tuple[int, list[str]]:
 
 
 def test_the_source_tree_is_in_us_english() -> None:
-    result = subprocess.run(["make", "-C", str(REPO_ROOT), "spelling-check"], capture_output=True, text=True, check=False)  # noqa: S603, S607
+    result = subprocess.run([NODE, str(SPELLING)], capture_output=True, text=True, check=False)  # noqa: S603 - fixed argv
     assert result.returncode == 0, result.stderr
 
 

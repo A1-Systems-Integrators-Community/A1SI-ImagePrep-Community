@@ -60,7 +60,7 @@ def block(prefix: str) -> str:
 
 
 def test_the_source_tree_has_the_header_everywhere() -> None:
-    result = subprocess.run(["make", "-C", str(REPO_ROOT), "spdx-check"], capture_output=True, text=True, check=False)  # noqa: S603, S607
+    result = spdx(REPO_ROOT, "--check")
     assert result.returncode == 0, result.stderr
 
 

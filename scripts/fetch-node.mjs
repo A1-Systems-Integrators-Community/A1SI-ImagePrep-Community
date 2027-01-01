@@ -2,16 +2,18 @@
 // SPDX-FileCopyrightText: 2025-2026 A1 Systems Integrators LLC
 // SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 
-// Fetches the pinned Node (engine/.node-version, engine/node.lock.json) for this OS and architecture from nodejs.org,
+// Fetches the project's Node (.node-version, engine/node.lock.json) for this OS and architecture from nodejs.org,
 // verifies the archive's SHA-256 against the committed lock AND the official SHASUMS256.txt for that version (a
 // mismatch of either refuses), and unpacks it to .dev/node/ (gitignored). Prints the node binary's path.
 //
 //   node scripts/fetch-node.mjs                  fetch (a no-op when .dev/node already holds the pinned version)
-//   node scripts/fetch-node.mjs --update 24.25.0 re-pin: rewrite .node-version and the lock from the official SHASUMS
+//   node scripts/fetch-node.mjs --update 24.25.0 re-pin: rewrite .node-version, the lock (from the official SHASUMS)
+//                                                and the version each package.json accepts
 //   node scripts/fetch-node.mjs --dest <dir>     unpack elsewhere (tests)
 //
 // The release signature (SHASUMS256.txt.sig) is not checked: the lock is reviewed in a PR and the digest comes from
-// nodejs.org over TLS. No dependency but Node 22 and the system `tar` (bsdtar on Windows reads the .zip).
+// nodejs.org over TLS. This file is the one thing another Node may run, since it is what brings the right one: it needs
+// no package, only the system `tar` (bsdtar on Windows reads the .zip).
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
@@ -22,7 +24,11 @@ import { fileURLToPath } from 'node:url';
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const LOCK = path.join(repo, 'engine', 'node.lock.json');
-const PIN = path.join(repo, 'engine', '.node-version');
+const PIN = path.join(repo, '.node-version');
+/** Each refuses `npm ci`, `npm run` and `npx` on any other Node (`devEngines`). */
+const MANIFESTS = ['desktop', 'e2e', 'engine', 'frontend'].map((dir) =>
+  path.join(repo, dir, 'package.json'),
+);
 const BASE = 'https://nodejs.org/dist';
 export const PLATFORMS = [
   'darwin-arm64',
@@ -75,6 +81,13 @@ async function get(url, fetchImpl = fetch) {
   return res;
 }
 
+/** A package.json's text with `version` as the Node its `devEngines` accepts, and nothing else changed. */
+export function withNodeVersion(text, version) {
+  const runtime = /("devEngines": \{\s*"runtime": \{\s*"name": "node",\s*"version": ")[^"]+(")/;
+  if (!runtime.test(text)) throw new Error('a package.json names no Node in devEngines.runtime');
+  return text.replace(runtime, `$1${version}$2`);
+}
+
 async function update(version) {
   if (!/^24\.\d+\.\d+$/.test(version))
     throw new Error(`"${version}": the pin is a Node 24 LTS release, e.g. 24.24.0`);
@@ -87,6 +100,8 @@ async function update(version) {
   }
   fs.writeFileSync(LOCK, `${JSON.stringify({ version, files }, null, 2)}\n`);
   fs.writeFileSync(PIN, `${version}\n`);
+  for (const file of MANIFESTS)
+    fs.writeFileSync(file, withNodeVersion(fs.readFileSync(file, 'utf8'), version));
   console.log(`fetch-node: pinned ${version}; review the diff of engine/node.lock.json`);
 }
 
@@ -111,7 +126,7 @@ export async function fetchNode({
   const lock = JSON.parse(fs.readFileSync(lockFile, 'utf8'));
   const pin = fs.readFileSync(pinFile, 'utf8').trim();
   if (pin !== lock.version)
-    throw new Error(`engine/.node-version (${pin}) and the lock (${lock.version}) disagree`);
+    throw new Error(`.node-version (${pin}) and the lock (${lock.version}) disagree`);
   const entry = lock.files[key];
   if (!entry) throw new Error(`the lock has no ${key}`);
   const marker = path.join(dest, '.node-version');

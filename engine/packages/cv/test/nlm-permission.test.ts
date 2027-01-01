@@ -28,7 +28,7 @@ describe('under the permission model of a pipeline worker', () => {
           bundle: true,
           platform: 'node',
           format: 'esm',
-          target: 'node22',
+          target: 'node24',
           external: ['sharp'],
           outfile: path.join(dir, 'nlm.mjs'),
           logLevel: 'error',

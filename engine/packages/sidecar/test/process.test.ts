@@ -42,7 +42,7 @@ beforeAll(async () => {
     bundle: true,
     platform: 'node',
     format: 'esm',
-    target: 'node22',
+    target: 'node24',
     define: { __BUILD_COMMIT__: JSON.stringify(COMMIT) }, // as tools/build.mjs does
     external: ['sharp', 'onnxruntime-node', 'better-sqlite3'],
     // The same banner as tools/build.mjs: bundled CommonJS dependencies (Fastify) still need require.

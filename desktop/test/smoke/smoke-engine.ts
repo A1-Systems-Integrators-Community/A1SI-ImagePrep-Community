@@ -6,7 +6,7 @@
  * `npm run smoke:engine`: the shell's own code in a real Electron against the real TypeScript engine and the built UI,
  * driven by clicks, with only the native dialogs faked: import, download, export, restore a backup, a folder import
  * canceled and run again, restore with a database the engine cannot open, the crash dialog.
- * Needs `make engine-node engine-build`, `npm --prefix frontend run build` and a display. Exits 1 on any failure.
+ * Needs `make engine-build`, `npm --prefix frontend run build` and a display. Exits 1 on any failure.
  * `-- --dev` runs it as `make desktop-dev` does instead: the UI from a Vite dev server already running on 127.0.0.1:3005.
  */
 import './quiet';

@@ -408,7 +408,7 @@ export async function main(argv) {
   const before = treeHashes(engine);
   try {
     const node = path.join(engine, 'node', process.platform === 'win32' ? 'node.exe' : 'node');
-    const pinned = fs.readFileSync(path.join(ROOT, '.node-version'), 'utf8').trim();
+    const pinned = fs.readFileSync(path.join(ROOT, '..', '.node-version'), 'utf8').trim();
     const version = spawnSync(node, ['--version'], { encoding: 'utf8' }).stdout.trim();
     check('the packaged Node is the pinned one', version === `v${pinned}`, version);
     // The development engine's launcher (a port, an account reset) is no part of what ships

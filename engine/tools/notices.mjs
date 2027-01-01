@@ -216,7 +216,7 @@ export async function writeNotices({ out, os, context = {}, log = console.log })
   for (const hook of hooks)
     sections.push(...(hook.notices?.sections?.({ os, context, extra }) ?? []));
 
-  const nodeVersion = fs.readFileSync(path.join(ROOT, '.node-version'), 'utf8').trim();
+  const nodeVersion = fs.readFileSync(path.join(REPO, '.node-version'), 'utf8').trim();
   sections.push({
     name: 'Node.js (node/) and the libraries it contains',
     version: nodeVersion,

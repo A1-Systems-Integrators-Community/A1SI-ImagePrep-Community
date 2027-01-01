@@ -240,7 +240,7 @@ describe('profiles', () => {
 
 describe('the pinned Node and path forms', () => {
   it('runs on the Node the engine pins (the permission facts are measured on it)', () => {
-    const pinned = readFileSync(path.resolve(here, '../../../.node-version'), 'utf8').trim();
+    const pinned = readFileSync(path.resolve(here, '../../../../.node-version'), 'utf8').trim();
     expect(process.version).toBe(`v${pinned}`);
   });
 

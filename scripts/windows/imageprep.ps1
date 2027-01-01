@@ -34,13 +34,14 @@ $PinnedNode = Join-Path $Root '.dev\node\node.exe'
 
 function Say { param([string]$m) Write-Log 'imageprep' $m }
 
-# CI runs everything on the pinned Node (engine\.node-version), and a test asserts it: once setup has fetched it,
-# it goes first on PATH for this script, so npm, vitest and the engine all use it, not the host's Node.
+# One Node for everything: the version in .node-version, as in the Makefile. Every target gets it first (the end of this file),
+# and it goes first on PATH for this script, so npm, vitest and the engine all use it. The host's Node only runs the script
+# that fetches it: Windows cannot replace a node.exe that is running.
+$HostNode = (Get-Command 'node.exe').Source
 function Use-PinnedNode {
     $dir = Split-Path $PinnedNode
-    if ((Test-Path $PinnedNode) -and -not $env:Path.StartsWith("$dir;")) { $env:Path = "$dir;" + $env:Path }
+    if (-not $env:Path.StartsWith("$dir;")) { $env:Path = "$dir;" + $env:Path }
 }
-Use-PinnedNode
 function Node { param([string[]]$a) Invoke-Native 'node.exe' $a }
 function Npm { param([string[]]$a) Invoke-Native 'npm.cmd' $a }
 
@@ -72,7 +73,8 @@ foreach ($part in @(Get-ChildItem -Path 'engine\*\*\tools\module.ps1' -ErrorActi
 
 function T-engine-install { Install-Packages 'engine' }
 function T-frontend-install { Install-Packages 'frontend' }
-function T-engine-node { Node @('scripts/fetch-node.mjs'); Use-PinnedNode }
+function T-e2e-install { Install-Packages 'e2e' }
+function T-node { Invoke-Native $HostNode @('scripts/fetch-node.mjs') | Out-Null; Use-PinnedNode }
 function T-engine-model { T-engine-install; Node @('engine/tools/upscale-model.mjs') }
 
 # 32 random bytes, base64url, readable by this user only (icacls is the NTFS counterpart of chmod 600).
@@ -93,8 +95,8 @@ function T-desktop-install {
     Node @('desktop/node_modules/electron/install.js')
 }
 function T-setup {
-    T-engine-install; T-engine-node; T-engine-model; Invoke-Steps $ModuleSetup
-    T-frontend-install; T-desktop-install; T-desktop-token
+    T-engine-install; T-engine-model; Invoke-Steps $ModuleSetup
+    T-frontend-install; T-e2e-install; T-desktop-install; T-desktop-token
     Say 'setup done. Next: imageprep.cmd desktop-dev'
 }
 
@@ -102,7 +104,7 @@ function T-setup {
 
 function T-engine-build { T-engine-install; Npm @('--prefix', 'engine', 'run', 'build') }
 function T-engine-dev {
-    T-engine-node; T-engine-model; T-engine-build
+    T-engine-model; T-engine-build
     Invoke-Steps $ModuleSetup; Invoke-Steps $ModuleDev
 }
 function T-test { T-engine-model; Invoke-Steps $ModuleSetup; Npm @('--prefix', 'engine', 'test') }
@@ -138,7 +140,7 @@ function T-lint-frontend {
 function T-test-frontend { T-frontend-install; Npm @('--prefix', 'frontend', 'test', '--', '--coverage') }
 function T-build-frontend { T-frontend-install; Npm @('--prefix', 'frontend', 'run', 'build') }
 function T-e2e-typecheck {
-    Install-Packages 'e2e'
+    T-e2e-install
     Push-Location 'e2e'
     try { Invoke-Native 'npx.cmd' @('tsc', '--noEmit', '-p', 'tsconfig.json') } finally { Pop-Location }
 }
@@ -181,7 +183,7 @@ function T-desktop-dev {
 
 # An unsigned NSIS installer in desktop\release\ with the engine inside; publishes nothing.
 function T-desktop-package {
-    T-desktop-install; T-frontend-install; T-engine-node; T-engine-model; T-engine-build
+    T-desktop-install; T-frontend-install; T-engine-model; T-engine-build
     Invoke-Steps $ModulePackage
     Npm @('--prefix', 'frontend', 'run', 'build')
     Node @('engine/tools/package-stage.mjs')
@@ -196,8 +198,7 @@ function T-desktop-package-check { Node @('engine/tools/package-check.mjs', 'des
 
 # Playwright starts its own stack (e2e/stack/start.mjs): the engine on 8013 and Vite on 3004. SPEC=<file> as arguments.
 function T-test-e2e {
-    T-engine-dev; T-frontend-install; T-desktop-token
-    if (-not (Test-Path 'e2e\node_modules')) { Npm @('--prefix', 'e2e', 'ci', '--no-audit', '--no-fund') }
+    T-engine-dev; T-frontend-install; T-e2e-install; T-desktop-token
     Push-Location 'e2e'
     try {
         Invoke-Native 'npx.cmd' @('playwright', 'install', 'chromium')
@@ -206,8 +207,7 @@ function T-test-e2e {
 }
 function T-test-e2e-report { T-test-e2e }
 function T-test-e2e-engine {
-    T-desktop-token
-    if (-not (Test-Path 'e2e\node_modules')) { Npm @('--prefix', 'e2e', 'ci', '--no-audit', '--no-fund') }
+    T-e2e-install; T-desktop-token
     if (-not $env:ENGINE) { $env:ENGINE = 'stub' }
     Npm @('--prefix', 'e2e', 'exec', '--', 'playwright', 'test', '--config', 'e2e/engine/playwright.config.ts')
 }
@@ -216,24 +216,23 @@ function T-test-e2e-engine {
 # The library is not in git and not in the mirror: fetch it here (proofs-library), or copy the WSL one with
 # scripts/sync-to-windows.sh --library, or point PROOF_LIBRARY_DIR at it. PROFILE (quick|standard|full) and ONLY (a regex)
 # come from the environment: set PROFILE=quick before the command.
-function Initialize-E2e { Install-Packages 'e2e' }
 function T-proofs-library {
-    Initialize-E2e
+    T-e2e-install
     Node @('e2e/proofs/tools/library.mjs', 'fetch')
     Node @('e2e/proofs/tools/library.mjs', 'plan')
     Node @('e2e/proofs/tools/library.mjs', 'derive')
     Node @('e2e/proofs/tools/library.mjs', 'verify', '--quick')
 }
-function T-proofs-status { Initialize-E2e; Node @('e2e/proofs/tools/library.mjs', 'status') }
+function T-proofs-status { T-e2e-install; Node @('e2e/proofs/tools/library.mjs', 'status') }
 function T-test-proofs {
-    T-engine-dev; T-desktop-token; Initialize-E2e
+    T-engine-dev; T-e2e-install; T-desktop-token
     if (-not $env:PROFILE) { $env:PROOF_PROFILE = 'standard' } else { $env:PROOF_PROFILE = $env:PROFILE }
     if ($env:ONLY) { $env:PROOF_ONLY = $env:ONLY }
     Push-Location 'e2e'
     try { Invoke-Native 'npx.cmd' (@('playwright', 'test', '-c', 'proofs/playwright.config.ts') + $Rest) } finally { Pop-Location }
 }
 function T-test-proofs-ui {
-    T-engine-dev; T-frontend-install; T-desktop-token; Initialize-E2e
+    T-engine-dev; T-frontend-install; T-e2e-install; T-desktop-token
     Push-Location 'e2e'
     try {
         Invoke-Native 'npx.cmd' @('playwright', 'install', 'chromium')
@@ -243,7 +242,7 @@ function T-test-proofs-ui {
 }
 # $env:RUN picks a run, $env:FRESH=1 copies its data again
 function T-proofs-browse {
-    T-engine-dev; T-frontend-install; T-desktop-token; Initialize-E2e
+    T-engine-dev; T-frontend-install; T-e2e-install; T-desktop-token
     Push-Location 'e2e'
     try { Invoke-Native 'npx.cmd' @('playwright', 'install', 'chromium'); Invoke-Native 'node' @('proofs/tools/browse.mjs') } finally { Pop-Location }
 }
@@ -271,8 +270,8 @@ function T-exec {
 
 function T-doctor {
     Say "root: $Root"
-    Say ("node (host): " + (& node.exe --version) + "   npm: " + (& npm.cmd --version))
-    Say ("pinned node: " + $(if (Test-Path $PinnedNode) { & $PinnedNode --version } else { 'not fetched (setup)' }))
+    Say ("node: " + $(if (Test-Path $PinnedNode) { & $PinnedNode --version } else { 'not fetched (setup)' }) + "   wanted: v" + (Get-Content '.node-version'))
+    Say ("node of this computer, which only fetches that one: " + (& $HostNode --version))
     Say ("token: " + $(if (Test-Path $TokenPath) { 'present' } else { 'missing (desktop-token)' }))
     Invoke-Steps $ModuleDoctor
     foreach ($d in 'engine', 'frontend', 'desktop', 'e2e') { Say ("$d\node_modules: " + $(if (Test-Path "$d\node_modules") { 'yes' } else { 'no' })) }
@@ -293,6 +292,7 @@ if (-not (Get-Command $fn -CommandType Function -ErrorAction SilentlyContinue)) 
     exit 2
 }
 try {
+    if ($Target -notin 'help', 'doctor', 'node') { T-node }
     & $fn
 } catch {
     Write-Host "[imageprep] FAILED: $($_.Exception.Message)" -ForegroundColor Red

@@ -6,10 +6,10 @@
 *                               @rredmer
 
 # What the build installs and runs
+/.node-version                  @rredmer
 /engine/package.json            @rredmer
 /engine/package-lock.json       @rredmer
 /engine/node.lock.json          @rredmer
-/engine/.node-version           @rredmer
 /desktop/package.json           @rredmer
 /desktop/package-lock.json      @rredmer
 /frontend/package.json          @rredmer

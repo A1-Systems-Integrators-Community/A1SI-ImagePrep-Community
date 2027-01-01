@@ -6,8 +6,12 @@
   "author": "A1 Systems Integrators LLC <support@a1si.com>",
   "homepage": "https://a1si.com",
   "main": "dist/main.js",
-  "engines": {
-    "node": ">=22.14.0"
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "24.24.0",
+      "onFail": "error"
+    }
   },
   "scripts": {
     "prepare": "node tools/modules.mjs",

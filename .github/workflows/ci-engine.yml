@@ -3,7 +3,7 @@
 # SPDX-FileContributor: Ronald Redmer <rredmer@a1si.com>
 #
 # The TypeScript engine (engine/): dependency graph, lint, format, typecheck, tests and the per-package coverage gate
-# (`npm run check`, which `make engine-check` runs), on the pinned Node (engine/.node-version) on macOS and Windows
+# (`npm run check`, which `make engine-check` runs), on the pinned Node (.node-version) on macOS and Windows
 # (Linux is ci-backend.yml's). No secrets.
 #
 # Started by hand: before a release, and for a change that touches processes, files or paths.
@@ -53,7 +53,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version-file: engine/.node-version
+          node-version-file: .node-version
           cache: npm
           cache-dependency-path: engine/package-lock.json
       # No install script runs in the engine's tree: onnxruntime-node's would download GPU libraries, unchecked, that the
@@ -82,7 +82,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version-file: engine/.node-version
+          node-version-file: .node-version
           cache: npm
           cache-dependency-path: |
             engine/package-lock.json
@@ -129,7 +129,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version-file: engine/.node-version
+          node-version-file: .node-version
           cache: npm
           cache-dependency-path: engine/package-lock.json
       - run: npm ci --ignore-scripts --no-audit --no-fund

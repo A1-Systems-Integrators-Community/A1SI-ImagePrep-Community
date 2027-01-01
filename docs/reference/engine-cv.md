@@ -62,20 +62,21 @@ The table is closed: every row has a port with its measure. The 5.0 build lacks 
 
 ## Memory and time
 
-`node engine/test/perf/cv.mjs --mp 50` (macOS arm64, Node 22, a noisy synthetic photo, one process per step, a shared
-machine; the figure is the peak RSS over the input raster):
+`node engine/test/perf/cv.mjs --mp 50` and `--mp 12` (macOS arm64, 12 cores, Node 24.24.0, 2026-12-31, a noisy synthetic photo,
+one process per step; the figure is the peak RSS over the input raster):
 
 | Step (50 MP)             | Time    | B/px | | Step (12 MP)                 | Time   | B/px |
 | ------------------------ | ------- | ---- | - | ---------------------------- | ------ | ---- |
-| wavelet                  | 2 s     | 17.8 | | bilateral                    | 7 s    | 3.4  |
-| TV (Chambolle)           | 78 s    | 31.1 | | NLM, 4 threads (50 MP: 73.8 s) | 1.5 s/MP | 13   |
-| median (7 x 7)           | 21 s    | 6.5  | | Gaussian, descreen           | 2 s    | 11   |
-| dehaze                   | 13 s    | 10.9 | | purple fringe, restore faded | 1 s    | 11 to 14 |
-| moire                    | 59 s    | 31.1 | | CA, distortion               | 1 s    | 3    |
-| despeckle                | 15 s    | 10.1 | | deskew, Sauvola              | 0.1 to 2 s | 5 to 11 |
-| dewarp                   | 27 s    | 9.7  | | faces                        | 0.1 s  | 3    |
+| wavelet                  | 2 s     | 20.7 | | bilateral                    | 7 s    | 1.6  |
+| TV (Chambolle)           | 76 s    | 26.2 | | NLM, 4 threads (50 MP: 75 s) | 1.5 s/MP | 14   |
+| median (7 x 7)           | 20 s    | 7.0  | | Gaussian, descreen           | 2 s    | 12   |
+| dehaze                   | 13 s    | 14.0 | | purple fringe, restore faded | 1 to 2 s | 10 to 14 |
+| moire                    | 58 s    | 28.4 | | CA, distortion               | 1 s    | 3    |
+| despeckle                | 16 s    | 9.8  | | deskew, Sauvola              | 0.1 to 2 s | 5 to 12 |
+| dewarp                   | 26 s    | 12.6 | | faces                        | 0.1 s  | 4    |
 
-Wavelet, TV and moire work one channel at a time in float32 planes (the rule); the others hold at most 15 B/px.
+Wavelet, TV and moire work one channel at a time in float32 planes (the rule); the others hold at most 16 B/px
+(purple fringe at 50 MP).
 Admission (`pixels` `limits.ts`) estimates 40 B/px for those three (measured 18 to 31) and 16 for the rest. **Non-local means runs in worker threads**: up to 4 `eval` threads, each a stripe of rows over
 `SharedArrayBuffer` planes (nothing copied), output byte-identical to one thread (a test). Measured on a 14-core Mac
 under other work (load 4 to 8), 4 threads: **12 MP 18 s (68 s on one thread), 50 MP 73.8 s, peak 834 MiB, +636 MiB over

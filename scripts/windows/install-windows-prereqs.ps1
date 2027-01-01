@@ -4,8 +4,8 @@
 #
 # Installs what the Windows test tree needs, through winget, skipping what is present:
 #   Git for Windows   (not for commits - the mirror has no .git - but Playwright, npm and electron-builder call it)
-#   Node.js 24       (builds and tests the engine, frontend and shell; the app runs the pinned Node in .dev\node.
-#                      Not newer: Node 25+ needs --allow-net for the workers' fd 3 socket, so the process tests crash)
+#   Node.js           (it only fetches the exact version of .node-version into .dev\node, which then builds, tests and
+#                      runs everything, so one that is installed already will do)
 #   uv                (only for scripts\tests, which run in WSL; optional)
 # Nothing here compiles C: sharp, onnxruntime and Electron ship Windows binaries. No Visual Studio, no Rust, no Python.
 #
@@ -24,10 +24,13 @@ function Get-NodeMajor {
     return [int](((& $n --version) -replace '^v', '').Split('.')[0])
 }
 
+$NodeMajor = (Get-Content (Join-Path $PSScriptRoot '..\..\.node-version')).Split('.')[0]
+$OldestNode = 18  # the first with fetch(), which scripts\fetch-node.mjs uses
+
 Update-SessionPath
 $tools = [ordered]@{
     'Git'                          = { Find-Tool 'git.exe' }
-    'Node.js 22 or 24'             = { if ((Get-NodeMajor) -in 22, 24) { Find-Tool 'node.exe' } }
+    'Node.js'                      = { if ((Get-NodeMajor) -ge $OldestNode) { Find-Tool 'node.exe' } }
     'tar.exe (bsdtar, Windows 10+)' = { Find-Tool 'tar.exe' }
     'uv (optional)'                = { Find-Tool 'uv.exe' }
 }
@@ -57,14 +60,7 @@ function Install-Package {
 }
 
 if (-not (Find-Tool 'git.exe')) { Install-Package @('--id', 'Git.Git') }
-$major = Get-NodeMajor
-if ($major -notin 22, 24) {
-    if ($major -ne 0) {
-        # An MSI will not install an older Node over a newer one.
-        throw "Node $major is installed; this repo needs 22 or 24. Remove it (Settings, Apps, or: winget uninstall --id OpenJS.NodeJS.LTS), open a new terminal and run this again."
-    }
-    Install-Package @('--id', 'OpenJS.NodeJS.24')
-}
+if ((Get-NodeMajor) -lt $OldestNode) { Install-Package @('--id', "OpenJS.NodeJS.$NodeMajor") }
 if (-not (Find-Tool 'uv.exe')) { Install-Package @('--id', 'astral-sh.uv', '--scope', 'user') }
 
 Write-Log 'prereqs' ''

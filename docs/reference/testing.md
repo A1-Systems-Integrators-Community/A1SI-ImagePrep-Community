@@ -111,7 +111,7 @@ make test-e2e-report SPEC=smoke.spec.ts                # one spec (or several, s
 make test-e2e-report SPEC="smoke.spec.ts --headed"     # extra Playwright flags pass through
 ```
 
-`scripts/run-e2e.sh` checks `node`, ports
+`scripts/run-e2e.sh` checks the project's Node, ports
 8013 and 3004 and that `make setup` has run, then runs `make test-e2e` and follows this run's `live.log` (or the make output if
 global setup runs past 60 s). When Playwright exits it prints a summary from `results.json` (total,
 passed, failed, timed out, interrupted, skipped, flaky, did not run) and exits with Playwright's code. A run with no

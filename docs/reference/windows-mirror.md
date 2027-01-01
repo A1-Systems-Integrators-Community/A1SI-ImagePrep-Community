@@ -40,12 +40,12 @@ Not on Windows: `test-scripts` (it drives `make` and bash): run it in WSL.
 Windows 11 x64 with WSL2 and a Debian (or Ubuntu) distro; the repository cloned in WSL. Nothing here needs a Visual Studio
 install, Rust or Python on the Windows side.
 
-1. **WSL, once**: `sudo apt install rsync`. Node 22 or 24 in WSL comes with the Mac and Linux setup ([`operations.md`](operations.md)).
+1. **WSL, once**: `sudo apt install rsync`. Node in WSL comes with the Mac and Linux setup ([`operations.md`](operations.md)).
 2. **WSL**: `scripts/sync-to-windows.sh`.
 3. **Windows, once**: `C:\Dev\A1SI-ImagePrep-Community\scripts\windows\install-windows-prereqs.cmd` (accept the UAC prompts;
-   `-CheckOnly` reports) installs Git, Node.js 24 and uv with winget (Node 22 or 24 only: from Node 25 the engine's worker processes crash
-   under the permission model, so `winget`'s "LTS" package, which is newer, is wrong). Open a new terminal afterward.
-   *By hand:* Git <https://git-scm.com>, Node.js 24 (or 22) <https://nodejs.org>, `tar.exe` (in Windows 10+), uv
+   `-CheckOnly` reports) installs what is missing of Git, Node.js 24 and uv with winget. That Node only fetches the exact version the
+   project uses (`.node-version`) into `.dev\node`, so one you have already will do. Open a new terminal afterward.
+   *By hand:* Git <https://git-scm.com>, Node.js <https://nodejs.org>, `tar.exe` (in Windows 10+), uv
    <https://docs.astral.sh/uv/> (optional).
 4. **Windows**: `scripts\windows\imageprep.cmd setup` (npm packages, the pinned Node into `.dev\node`, the upscale
    model, the dev launch token with a user-only ACL). `imageprep.cmd doctor` reports what is in place.
@@ -64,8 +64,8 @@ To use a different drive or folder: `A1SI_WIN_DST=/mnt/d/Dev/A1SI-ImagePrep-Comm
 - The launch token file is protected with `icacls` (the NTFS counterpart of mode 0600).
 - `desktop-package` may stop extracting electron-builder's `winCodeSign` cache with "Cannot create symbolic link": turn on
   Windows Developer Mode (Settings, System, For developers) and run it again.
-- `imageprep.cmd` puts the pinned Node (`.dev\node`) first on PATH once `setup` has fetched it: a test asserts the engine
-  runs on the pinned Node, and Node 25 or newer breaks the workers. `engine-vitest <files>` runs part of the engine's
+- Every target of `imageprep.cmd` runs on the project's own Node: it fetches the version in `.node-version` into `.dev\node` when it is
+  missing or another one, and puts it first on PATH. `engine-vitest <files>` runs part of the engine's
   tests without the coverage gate; `exec <command>` runs anything in the mirror with that PATH.
 - **Measured on Windows 11 (2026-12-29, Node 24.24 pinned, 8 threads, beside other work):** the engine's tests take 15 to 45 minutes with two test files at once,
   by what else the computer does. What does not run there is listed with its reason in the tests' `not-run.json` (`testing.md`, "What a computer gives a test run").
